@@ -999,10 +999,10 @@
    {
     "nazwa": "pierś z kurczaka",
     "produkt": "pierś z kurczaka",
-    "ilosc": 120,
+    "ilosc": 175,
     "jednostka": "g",
-    "kcal": 132,
-    "bialko": 28,
+    "kcal": 192,
+    "bialko": 41,
     "grupa": null,
     "uwaga": null,
     "kategoria": "zamrażarka"
@@ -1067,19 +1067,19 @@
    "papryka słodka, sól, pieprz"
   ],
   "razem": {
-   "kcal": 480,
-   "bialko": 40
+   "kcal": 540,
+   "bialko": 53
   },
   "na_porcje": {
-   "kcal": 480,
-   "bialko": 40
+   "kcal": 540,
+   "bialko": 53
   },
   "tylko_wybor": false,
   "weekend": false,
   "warianty": [],
   "kroki": [
    "WIECZOREM: kuskus (50 g) zalej 80 ml wrzątku ze szczyptą soli, przykryj na 5 min i rozdrobnij widelcem.",
-   "WIECZOREM: kurczaka (120 g) pokrój w paski, dopraw solą, pieprzem i papryką. Usmaż na suchej patelni 6–7 min (albo airfryer 190°C 10 min). Ostudź.",
+   "WIECZOREM: kurczaka (175 g) pokrój w paski, dopraw solą, pieprzem i papryką. Usmaż na suchej patelni 6–7 min (albo airfryer 190°C 10 min). Ostudź.",
    "Ogórka pokrój w kostkę, pomidorki na pół, fetę (30 g) pokrusz.",
    "Wymieszaj wszystko z ½ łyżki oliwy i łyżką soku z cytryny. Przełóż do pojemnika."
   ],
@@ -1087,7 +1087,7 @@
   "uwaga": null,
   "wieczorem": [
    "WIECZOREM: kuskus (50 g) zalej 80 ml wrzątku ze szczyptą soli, przykryj na 5 min i rozdrobnij widelcem.",
-   "WIECZOREM: kurczaka (120 g) pokrój w paski, dopraw solą, pieprzem i papryką. Usmaż na suchej patelni 6–7 min (albo airfryer 190°C 10 min). Ostudź."
+   "WIECZOREM: kurczaka (175 g) pokrój w paski, dopraw solą, pieprzem i papryką. Usmaż na suchej patelni 6–7 min (albo airfryer 190°C 10 min). Ostudź."
   ],
   "podzial": {},
   "zrodlo": [
@@ -1119,10 +1119,10 @@
    {
     "nazwa": "pierś z kurczaka",
     "produkt": "pierś z kurczaka",
-    "ilosc": 120,
+    "ilosc": 175,
     "jednostka": "g",
-    "kcal": 132,
-    "bialko": 28,
+    "kcal": 192,
+    "bialko": 41,
     "grupa": null,
     "uwaga": null,
     "kategoria": "zamrażarka"
@@ -1187,18 +1187,18 @@
    "czosnek, papryka słodka, sól, pieprz"
   ],
   "razem": {
-   "kcal": 459,
-   "bialko": 45
+   "kcal": 519,
+   "bialko": 58
   },
   "na_porcje": {
-   "kcal": 459,
-   "bialko": 45
+   "kcal": 519,
+   "bialko": 58
   },
   "tylko_wybor": true,
   "weekend": true,
   "warianty": [],
   "kroki": [
-   "WIECZOREM: kurczaka (120 g) pokrój w paski, dopraw solą, pieprzem i papryką. Usmaż na suchej patelni 6–7 min. Ostudź.",
+   "WIECZOREM: kurczaka (175 g) pokrój w paski, dopraw solą, pieprzem i papryką. Usmaż na suchej patelni 6–7 min. Ostudź.",
    "Skyr (40 g) wymieszaj z odrobiną czosnku i solą — to sos.",
    "Tortillę posmaruj sosem. Ułóż sałatę, kurczaka, paprykę w paskach, kukurydzę (40 g) i starty ser (20 g).",
    "Zwiń ciasno, zawiń w folię. Do pracy bierzesz w całości."
@@ -1206,7 +1206,7 @@
   "odgrzewanie": null,
   "uwaga": "Najlepszy na świeżo (weekend). Zrobiony dzień wcześniej mięknie, dlatego apka nie układa go sama w tygodniu — możesz go wybrać ręcznie.",
   "wieczorem": [
-   "WIECZOREM: kurczaka (120 g) pokrój w paski, dopraw solą, pieprzem i papryką. Usmaż na suchej patelni 6–7 min. Ostudź."
+   "WIECZOREM: kurczaka (175 g) pokrój w paski, dopraw solą, pieprzem i papryką. Usmaż na suchej patelni 6–7 min. Ostudź."
   ],
   "podzial": {},
   "zrodlo": [
@@ -1549,10 +1549,10 @@
    {
     "nazwa": "pierś z kurczaka",
     "produkt": "pierś z kurczaka",
-    "ilosc": 130,
+    "ilosc": 175,
     "jednostka": "g",
-    "kcal": 143,
-    "bialko": 30,
+    "kcal": 193,
+    "bialko": 40,
     "grupa": null,
     "uwaga": null,
     "kategoria": "zamrażarka"
@@ -1617,19 +1617,19 @@
    "papryka słodka, sól, pieprz"
   ],
   "razem": {
-   "kcal": 469,
-   "bialko": 45
+   "kcal": 519,
+   "bialko": 55
   },
   "na_porcje": {
-   "kcal": 469,
-   "bialko": 45
+   "kcal": 519,
+   "bialko": 55
   },
   "tylko_wybor": false,
   "weekend": false,
   "warianty": [],
   "kroki": [
    "WIECZOREM: ryż (50 g) ugotuj w osolonej wodzie wg opakowania, odcedź i ostudź.",
-   "WIECZOREM: kurczaka (130 g) pokrój w kostkę, dopraw solą, pieprzem i papryką. Usmaż na suchej patelni 6–7 min. Ostudź.",
+   "WIECZOREM: kurczaka (175 g) pokrój w kostkę, dopraw solą, pieprzem i papryką. Usmaż na suchej patelni 6–7 min. Ostudź.",
    "Paprykę i ser (15 g) pokrój w kostkę, kukurydzę (60 g) odsącz.",
    "DRESSING: 50 g skyru z 1 łyżeczką musztardy, solą i pieprzem. Wymieszaj wszystko i przełóż do pojemnika."
   ],
@@ -1637,7 +1637,7 @@
   "uwaga": null,
   "wieczorem": [
    "WIECZOREM: ryż (50 g) ugotuj w osolonej wodzie wg opakowania, odcedź i ostudź.",
-   "WIECZOREM: kurczaka (130 g) pokrój w kostkę, dopraw solą, pieprzem i papryką. Usmaż na suchej patelni 6–7 min. Ostudź."
+   "WIECZOREM: kurczaka (175 g) pokrój w kostkę, dopraw solą, pieprzem i papryką. Usmaż na suchej patelni 6–7 min. Ostudź."
   ],
   "podzial": {},
   "zrodlo": [
@@ -1658,10 +1658,10 @@
    {
     "nazwa": "pierś z kurczaka",
     "produkt": "pierś z kurczaka",
-    "ilosc": 360,
+    "ilosc": 350,
     "jednostka": "g",
-    "kcal": 396,
-    "bialko": 83,
+    "kcal": 385,
+    "bialko": 81,
     "grupa": null,
     "uwaga": null,
     "kategoria": "zamrażarka"
@@ -1737,12 +1737,12 @@
    "czosnek 2 ząbki, oregano, papryka wędzona, sól, pieprz"
   ],
   "razem": {
-   "kcal": 1197,
-   "bialko": 108
+   "kcal": 1186,
+   "bialko": 106
   },
   "na_porcje": {
-   "kcal": 598,
-   "bialko": 54
+   "kcal": 593,
+   "bialko": 53
   },
   "tylko_wybor": false,
   "weekend": false,
@@ -1776,10 +1776,10 @@
    {
     "nazwa": "dorsz filet",
     "produkt": "dorsz filet",
-    "ilosc": 400,
+    "ilosc": 350,
     "jednostka": "g",
-    "kcal": 320,
-    "bialko": 72,
+    "kcal": 280,
+    "bialko": 63,
     "grupa": null,
     "uwaga": null,
     "kategoria": "zamrażarka"
@@ -1877,12 +1877,12 @@
    "czosnek, sól, pieprz"
   ],
   "razem": {
-   "kcal": 1144,
-   "bialko": 91
+   "kcal": 1104,
+   "bialko": 82
   },
   "na_porcje": {
-   "kcal": 572,
-   "bialko": 46
+   "kcal": 552,
+   "bialko": 41
   },
   "tylko_wybor": false,
   "weekend": false,
@@ -1915,10 +1915,10 @@
    {
     "nazwa": "polędwiczka wieprzowa",
     "produkt": "polędwiczka wieprzowa",
-    "ilosc": 360,
+    "ilosc": 350,
     "jednostka": "g",
-    "kcal": 432,
-    "bialko": 76,
+    "kcal": 420,
+    "bialko": 74,
     "grupa": null,
     "uwaga": null,
     "kategoria": "zamrażarka"
@@ -2005,11 +2005,11 @@
    "majeranek, sól, pieprz"
   ],
   "razem": {
-   "kcal": 1195,
-   "bialko": 101
+   "kcal": 1183,
+   "bialko": 99
   },
   "na_porcje": {
-   "kcal": 598,
+   "kcal": 592,
    "bialko": 50
   },
   "tylko_wybor": false,
@@ -2055,10 +2055,10 @@
    {
     "nazwa": "pierś z kurczaka",
     "produkt": "pierś z kurczaka",
-    "ilosc": 320,
+    "ilosc": 350,
     "jednostka": "g",
-    "kcal": 352,
-    "bialko": 74,
+    "kcal": 385,
+    "bialko": 81,
     "grupa": null,
     "uwaga": null,
     "kategoria": "zamrażarka"
@@ -2112,12 +2112,12 @@
    "czosnek 3 ząbki, gałka muszkatołowa, sól, pieprz"
   ],
   "razem": {
-   "kcal": 1206,
-   "bialko": 104
+   "kcal": 1239,
+   "bialko": 111
   },
   "na_porcje": {
-   "kcal": 603,
-   "bialko": 52
+   "kcal": 620,
+   "bialko": 56
   },
   "tylko_wybor": false,
   "weekend": false,
@@ -2151,10 +2151,10 @@
    {
     "nazwa": "indyk mielony",
     "produkt": "indyk mielony",
-    "ilosc": 320,
+    "ilosc": 350,
     "jednostka": "g",
-    "kcal": 384,
-    "bialko": 64,
+    "kcal": 420,
+    "bialko": 70,
     "grupa": null,
     "uwaga": null,
     "kategoria": "zamrażarka"
@@ -2241,12 +2241,12 @@
    "czosnek 2 ząbki, kmin, papryka słodka i wędzona, sól"
   ],
   "razem": {
-   "kcal": 1221,
-   "bialko": 96
+   "kcal": 1257,
+   "bialko": 102
   },
   "na_porcje": {
-   "kcal": 610,
-   "bialko": 48
+   "kcal": 628,
+   "bialko": 51
   },
   "tylko_wybor": false,
   "weekend": false,
@@ -2254,7 +2254,7 @@
   "kroki": [
    "RYŻ: 100 g ugotuj w osolonej wodzie wg opakowania.",
    "W garnku rozgrzej ½ łyżki oliwy. Smaż cebulę (lub por) i paprykę w kostce 4 min, dodaj czosnek na 30 s.",
-   "Dodaj mięso (320 g) i smaż na mocnym ogniu 6–7 min, rozbijając łopatką. Dopraw 1 łyżeczką kminu, 1 łyżeczką papryki, solą i chili.",
+   "Dodaj mięso (350 g) i smaż na mocnym ogniu 6–7 min, rozbijając łopatką. Dopraw 1 łyżeczką kminu, 1 łyżeczką papryki, solą i chili.",
    "Wlej pomidory (400 g) i 100 ml wody, dodaj odsączoną fasolę (240 g — cała puszka). Duś bez przykrycia 15 min, aż zgęstnieje.",
    "Podaj na ryżu."
   ],
@@ -2291,10 +2291,10 @@
    {
     "nazwa": "pierś z kurczaka",
     "produkt": "pierś z kurczaka",
-    "ilosc": 320,
+    "ilosc": 350,
     "jednostka": "g",
-    "kcal": 352,
-    "bialko": 74,
+    "kcal": 385,
+    "bialko": 81,
     "grupa": null,
     "uwaga": null,
     "kategoria": "zamrażarka"
@@ -2370,12 +2370,12 @@
    "czosnek, kmin, papryka wędzona, sól"
   ],
   "razem": {
-   "kcal": 1311,
-   "bialko": 104
+   "kcal": 1344,
+   "bialko": 111
   },
   "na_porcje": {
-   "kcal": 656,
-   "bialko": 52
+   "kcal": 672,
+   "bialko": 56
   },
   "tylko_wybor": false,
   "weekend": false,
@@ -2409,10 +2409,10 @@
    {
     "nazwa": "łosoś filet",
     "produkt": "łosoś filet",
-    "ilosc": 300,
+    "ilosc": 350,
     "jednostka": "g",
-    "kcal": 600,
-    "bialko": 60,
+    "kcal": 700,
+    "bialko": 70,
     "grupa": null,
     "uwaga": null,
     "kategoria": "zamrażarka"
@@ -2499,12 +2499,12 @@
    "sól"
   ],
   "razem": {
-   "kcal": 1250,
-   "bialko": 74
+   "kcal": 1350,
+   "bialko": 84
   },
   "na_porcje": {
-   "kcal": 625,
-   "bialko": 37
+   "kcal": 675,
+   "bialko": 42
   },
   "tylko_wybor": false,
   "weekend": false,
@@ -2538,10 +2538,10 @@
    {
     "nazwa": "indyk mielony",
     "produkt": "indyk mielony",
-    "ilosc": 360,
+    "ilosc": 350,
     "jednostka": "g",
-    "kcal": 432,
-    "bialko": 72,
+    "kcal": 420,
+    "bialko": 70,
     "grupa": null,
     "uwaga": null,
     "kategoria": "zamrażarka"
@@ -2639,12 +2639,12 @@
    "czosnek, majeranek, sól, pieprz"
   ],
   "razem": {
-   "kcal": 1219,
-   "bialko": 96
+   "kcal": 1207,
+   "bialko": 94
   },
   "na_porcje": {
-   "kcal": 610,
-   "bialko": 48
+   "kcal": 604,
+   "bialko": 47
   },
   "tylko_wybor": false,
   "weekend": false,
@@ -2677,10 +2677,10 @@
    {
     "nazwa": "pierś z kurczaka",
     "produkt": "pierś z kurczaka",
-    "ilosc": 720,
+    "ilosc": 700,
     "jednostka": "g",
-    "kcal": 792,
-    "bialko": 166,
+    "kcal": 770,
+    "bialko": 161,
     "grupa": null,
     "uwaga": null,
     "kategoria": "zamrażarka"
@@ -2767,12 +2767,12 @@
    "czosnek 3 ząbki, curry 2 łyżki, kurkuma, sól"
   ],
   "razem": {
-   "kcal": 2472,
-   "bialko": 215
+   "kcal": 2450,
+   "bialko": 210
   },
   "na_porcje": {
-   "kcal": 618,
-   "bialko": 54
+   "kcal": 612,
+   "bialko": 52
   },
   "tylko_wybor": false,
   "weekend": false,
@@ -2807,10 +2807,10 @@
    {
     "nazwa": "filet z indyka",
     "produkt": "filet z indyka",
-    "ilosc": 720,
+    "ilosc": 700,
     "jednostka": "g",
-    "kcal": 756,
-    "bialko": 173,
+    "kcal": 735,
+    "bialko": 168,
     "grupa": null,
     "uwaga": null,
     "kategoria": "zamrażarka"
@@ -2886,12 +2886,12 @@
    "czosnek 3 ząbki, papryka słodka 2 łyżeczki, papryka wędzona, majeranek, liść laurowy, sól, pieprz"
   ],
   "razem": {
-   "kcal": 2194,
-   "bialko": 227
+   "kcal": 2173,
+   "bialko": 222
   },
   "na_porcje": {
-   "kcal": 548,
-   "bialko": 57
+   "kcal": 543,
+   "bialko": 56
   },
   "tylko_wybor": false,
   "weekend": false,
@@ -2926,10 +2926,10 @@
    {
     "nazwa": "indyk mielony",
     "produkt": "indyk mielony",
-    "ilosc": 720,
+    "ilosc": 700,
     "jednostka": "g",
-    "kcal": 864,
-    "bialko": 144,
+    "kcal": 840,
+    "bialko": 140,
     "grupa": null,
     "uwaga": null,
     "kategoria": "zamrażarka"
@@ -3016,12 +3016,12 @@
    "czosnek 3 ząbki, oregano, bazylia, szczypta cukru, sól, pieprz"
   ],
   "razem": {
-   "kcal": 2441,
-   "bialko": 206
+   "kcal": 2417,
+   "bialko": 202
   },
   "na_porcje": {
-   "kcal": 610,
-   "bialko": 52
+   "kcal": 604,
+   "bialko": 50
   },
   "tylko_wybor": false,
   "weekend": false,
@@ -3056,10 +3056,10 @@
    {
     "nazwa": "pierś z kurczaka",
     "produkt": "pierś z kurczaka",
-    "ilosc": 600,
+    "ilosc": 700,
     "jednostka": "g",
-    "kcal": 660,
-    "bialko": 138,
+    "kcal": 770,
+    "bialko": 161,
     "grupa": null,
     "uwaga": null,
     "kategoria": "zamrażarka"
@@ -3146,18 +3146,18 @@
    "czosnek 3 ząbki, kmin, kurkuma, papryka słodka, bulion 1,5 l (1 kostka na 1 l wody)"
   ],
   "razem": {
-   "kcal": 2074,
-   "bialko": 214
+   "kcal": 2184,
+   "bialko": 237
   },
   "na_porcje": {
-   "kcal": 518,
-   "bialko": 54
+   "kcal": 546,
+   "bialko": 59
   },
   "tylko_wybor": false,
   "weekend": false,
   "warianty": [],
   "kroki": [
-   "KURCZAK: 600 g dopraw solą, pieprzem i papryką. Airfryer 200°C, 18–20 min. Pokrój w kostkę.",
+   "KURCZAK: 700 g dopraw solą, pieprzem i papryką. Airfryer 200°C, 18–20 min. Pokrój w kostkę.",
    "W garnku rozgrzej 1 łyżkę oliwy. Smaż cebulę (lub por) i marchew w kostce 5 min, dodaj czosnek, 1 łyżeczkę kminu i ½ łyżeczki kurkumy na 1 min.",
    "Soczewicę (240 g) przepłucz na sitku. Dodaj do garnka z pomidorami (400 g) i 1,5 l bulionu.",
    "Gotuj 20 min, aż soczewica się rozpadnie. Dopraw solą i sokiem z cytryny. Można częściowo zblendować.",
@@ -3185,10 +3185,10 @@
    {
     "nazwa": "indyk mielony",
     "produkt": "indyk mielony",
-    "ilosc": 720,
+    "ilosc": 700,
     "jednostka": "g",
-    "kcal": 864,
-    "bialko": 144,
+    "kcal": 840,
+    "bialko": 140,
     "grupa": null,
     "uwaga": null,
     "kategoria": "zamrażarka"
@@ -3286,18 +3286,18 @@
    "czosnek 3 ząbki, kmin, papryka słodka i wędzona, bulion 1 l (1 kostka na 1 l wody)"
   ],
   "razem": {
-   "kcal": 2277,
-   "bialko": 205
+   "kcal": 2253,
+   "bialko": 201
   },
   "na_porcje": {
-   "kcal": 569,
-   "bialko": 51
+   "kcal": 563,
+   "bialko": 50
   },
   "tylko_wybor": false,
   "weekend": false,
   "warianty": [],
   "kroki": [
-   "W garnku rozgrzej 1 łyżkę oliwy. Smaż mięso (720 g) na mocnym ogniu 8 min, rozbijając łopatką. Dopraw solą, kminem i papryką.",
+   "W garnku rozgrzej 1 łyżkę oliwy. Smaż mięso (700 g) na mocnym ogniu 8 min, rozbijając łopatką. Dopraw solą, kminem i papryką.",
    "Dodaj cebulę (lub por), papryki w kostce i czosnek. Smaż 5 min.",
    "Wlej passatę (700 g) i 1 l bulionu. Dodaj odsączoną fasolę (480 g — 2 puszki) i kukurydzę (200 g). Gotuj 20 min.",
    "Zdejmij z ognia. HARTOWANIE ŚMIETANY: 200 g śmietany (całe opakowanie) wymieszaj w kubku z 3 łyżkami gorącej zupy, potem wlej do garnka, mieszając."
@@ -4540,10 +4540,10 @@
    {
     "nazwa": "pierś z kurczaka",
     "produkt": "pierś z kurczaka",
-    "ilosc": 140,
+    "ilosc": 175,
     "jednostka": "g",
-    "kcal": 154,
-    "bialko": 32,
+    "kcal": 192,
+    "bialko": 40,
     "grupa": null,
     "uwaga": null,
     "kategoria": "zamrażarka"
@@ -4586,19 +4586,19 @@
    "sól, pieprz"
   ],
   "razem": {
-   "kcal": 533,
-   "bialko": 46
+   "kcal": 571,
+   "bialko": 54
   },
   "na_porcje": {
-   "kcal": 533,
-   "bialko": 46
+   "kcal": 571,
+   "bialko": 54
   },
   "tylko_wybor": false,
   "weekend": false,
   "warianty": [],
   "kroki": [
    "WIECZOREM: makaron (60 g) ugotuj al dente w osolonej wodzie, odcedź i przepłucz zimną wodą.",
-   "WIECZOREM: kurczaka (140 g) pokrój w paski, dopraw solą i pieprzem. Usmaż na suchej patelni 6–7 min (albo airfryer 190°C, 10 min). Ostudź.",
+   "WIECZOREM: kurczaka (175 g) pokrój w paski, dopraw solą i pieprzem. Usmaż na suchej patelni 6–7 min (albo airfryer 190°C, 10 min). Ostudź.",
    "Pomidorki (8 szt.) przekrój na pół. Wymieszaj makaron z pesto (1½ łyżki), kurczakiem i pomidorkami.",
    "Przełóż do pojemnika, parmezan (10 g) zetrzyj na wierzch."
   ],
@@ -4606,7 +4606,7 @@
   "uwaga": null,
   "wieczorem": [
    "WIECZOREM: makaron (60 g) ugotuj al dente w osolonej wodzie, odcedź i przepłucz zimną wodą.",
-   "WIECZOREM: kurczaka (140 g) pokrój w paski, dopraw solą i pieprzem. Usmaż na suchej patelni 6–7 min (albo airfryer 190°C, 10 min). Ostudź."
+   "WIECZOREM: kurczaka (175 g) pokrój w paski, dopraw solą i pieprzem. Usmaż na suchej patelni 6–7 min (albo airfryer 190°C, 10 min). Ostudź."
   ],
   "podzial": {},
   "zrodlo": [
@@ -5112,10 +5112,10 @@
    {
     "nazwa": "pierś z kurczaka",
     "produkt": "pierś z kurczaka",
-    "ilosc": 140,
+    "ilosc": 175,
     "jednostka": "g",
-    "kcal": 154,
-    "bialko": 32,
+    "kcal": 192,
+    "bialko": 40,
     "grupa": null,
     "uwaga": null,
     "kategoria": "zamrażarka"
@@ -5202,19 +5202,19 @@
    "czosnek"
   ],
   "razem": {
-   "kcal": 547,
-   "bialko": 45
+   "kcal": 585,
+   "bialko": 53
   },
   "na_porcje": {
-   "kcal": 547,
-   "bialko": 45
+   "kcal": 585,
+   "bialko": 53
   },
   "tylko_wybor": false,
   "weekend": false,
   "warianty": [],
   "kroki": [
    "WIECZOREM: makaron ryżowy (50 g) zalej wrzątkiem na czas z opakowania (zwykle 4–5 min), odcedź i przepłucz zimną wodą.",
-   "WIECZOREM: kurczaka (140 g) pokrój w paski i usmaż na suchej patelni 6–7 min (albo airfryer 190°C, 10 min). Ostudź.",
+   "WIECZOREM: kurczaka (175 g) pokrój w paski i usmaż na suchej patelni 6–7 min (albo airfryer 190°C, 10 min). Ostudź.",
    "SOS: masło orzechowe (10 g), sos sojowy (1½ łyżki), sok z limonki i odrobinę czosnku wymieszaj z 1 łyżką ciepłej wody.",
    "Ogórka i marchew zetrzyj na tarce w słupki. Wymieszaj wszystko z makaronem i sosem, posyp orzeszkami (15 g). Przełóż do pojemnika."
   ],
@@ -5222,7 +5222,7 @@
   "uwaga": null,
   "wieczorem": [
    "WIECZOREM: makaron ryżowy (50 g) zalej wrzątkiem na czas z opakowania (zwykle 4–5 min), odcedź i przepłucz zimną wodą.",
-   "WIECZOREM: kurczaka (140 g) pokrój w paski i usmaż na suchej patelni 6–7 min (albo airfryer 190°C, 10 min). Ostudź."
+   "WIECZOREM: kurczaka (175 g) pokrój w paski i usmaż na suchej patelni 6–7 min (albo airfryer 190°C, 10 min). Ostudź."
   ],
   "podzial": {},
   "zrodlo": [
@@ -5349,10 +5349,10 @@
    {
     "nazwa": "pierś z kurczaka",
     "produkt": "pierś z kurczaka",
-    "ilosc": 280,
+    "ilosc": 350,
     "jednostka": "g",
-    "kcal": 308,
-    "bialko": 64,
+    "kcal": 385,
+    "bialko": 80,
     "grupa": null,
     "uwaga": null,
     "kategoria": "zamrażarka"
@@ -5472,12 +5472,12 @@
    "czosnek 2 ząbki, cukier szczypta"
   ],
   "razem": {
-   "kcal": 1252,
-   "bialko": 97
+   "kcal": 1329,
+   "bialko": 113
   },
   "na_porcje": {
-   "kcal": 626,
-   "bialko": 48
+   "kcal": 664,
+   "bialko": 56
   },
   "tylko_wybor": false,
   "weekend": false,
@@ -5512,10 +5512,10 @@
    {
     "nazwa": "pierś z kurczaka",
     "produkt": "pierś z kurczaka",
-    "ilosc": 280,
+    "ilosc": 350,
     "jednostka": "g",
-    "kcal": 308,
-    "bialko": 64,
+    "kcal": 385,
+    "bialko": 80,
     "grupa": null,
     "uwaga": null,
     "kategoria": "zamrażarka"
@@ -5613,18 +5613,18 @@
    "czosnek 3 ząbki, garam masala 2 łyżeczki, papryka słodka, kurkuma, sól"
   ],
   "razem": {
-   "kcal": 1143,
-   "bialko": 86
+   "kcal": 1220,
+   "bialko": 102
   },
   "na_porcje": {
-   "kcal": 572,
-   "bialko": 43
+   "kcal": 610,
+   "bialko": 51
   },
   "tylko_wybor": false,
   "weekend": false,
   "warianty": [],
   "kroki": [
-   "MARYNATA (może być rano): kurczaka (280 g) pokrój w kostkę 3 cm i wymieszaj z jogurtem (150 g), 1 łyżeczką garam masali, papryką, solą i 1 ząbkiem czosnku. Odstaw na min. 30 min (najlepiej kilka godzin w lodówce).",
+   "MARYNATA (może być rano): kurczaka (350 g) pokrój w kostkę 3 cm i wymieszaj z jogurtem (150 g), 1 łyżeczką garam masali, papryką, solą i 1 ząbkiem czosnku. Odstaw na min. 30 min (najlepiej kilka godzin w lodówce).",
    "RYŻ: 100 g przepłucz i ugotuj w osolonej wodzie wg opakowania.",
    "Na patelni rozgrzej oliwę (1 łyżka). Smaż cebulę (lub por) 4 min, dodaj resztę czosnku, imbir, garam masalę i kurkumę na 1 min.",
    "Wlej passatę (300 g) i 100 ml wody, gotuj 5 min.",
@@ -5664,10 +5664,10 @@
    {
     "nazwa": "pierś z kurczaka",
     "produkt": "pierś z kurczaka",
-    "ilosc": 280,
+    "ilosc": 350,
     "jednostka": "g",
-    "kcal": 308,
-    "bialko": 64,
+    "kcal": 385,
+    "bialko": 80,
     "grupa": null,
     "uwaga": null,
     "kategoria": "zamrażarka"
@@ -5754,12 +5754,12 @@
    "kmin, papryka wędzona, czosnek, sól, pieprz"
   ],
   "razem": {
-   "kcal": 1184,
-   "bialko": 106
+   "kcal": 1261,
+   "bialko": 122
   },
   "na_porcje": {
-   "kcal": 592,
-   "bialko": 53
+   "kcal": 630,
+   "bialko": 61
   },
   "tylko_wybor": false,
   "weekend": false,
@@ -5794,10 +5794,10 @@
    {
     "nazwa": "wołowina mielona",
     "produkt": "wołowina mielona",
-    "ilosc": 320,
+    "ilosc": 350,
     "jednostka": "g",
-    "kcal": 448,
-    "bialko": 64,
+    "kcal": 490,
+    "bialko": 70,
     "grupa": null,
     "uwaga": null,
     "kategoria": "zamrażarka"
@@ -5873,12 +5873,12 @@
    "czosnek 3 ząbki, oregano, bazylia, szczypta cukru, sól, pieprz"
   ],
   "razem": {
-   "kcal": 1266,
-   "bialko": 98
+   "kcal": 1308,
+   "bialko": 104
   },
   "na_porcje": {
-   "kcal": 633,
-   "bialko": 49
+   "kcal": 654,
+   "bialko": 52
   },
   "tylko_wybor": false,
   "weekend": false,
@@ -5923,10 +5923,10 @@
    {
     "nazwa": "wołowina mielona",
     "produkt": "wołowina mielona",
-    "ilosc": 320,
+    "ilosc": 350,
     "jednostka": "g",
-    "kcal": 448,
-    "bialko": 64,
+    "kcal": 490,
+    "bialko": 70,
     "grupa": null,
     "uwaga": null,
     "kategoria": "zamrażarka"
@@ -6035,19 +6035,19 @@
    "czosnek 2 ząbki, kmin, papryka wędzona, sól"
   ],
   "razem": {
-   "kcal": 1219,
-   "bialko": 97
+   "kcal": 1261,
+   "bialko": 103
   },
   "na_porcje": {
-   "kcal": 610,
-   "bialko": 48
+   "kcal": 630,
+   "bialko": 52
   },
   "tylko_wybor": false,
   "weekend": false,
   "warianty": [],
   "kroki": [
    "Na patelni rozgrzej oliwę (½ łyżki). Smaż cebulę (lub por) 3 min, dodaj czosnek na 30 s.",
-   "Dodaj mięso (320 g) i smaż na mocnym ogniu 7 min, rozbijając łopatką. Dopraw kminem, papryką wędzoną, chili i solą.",
+   "Dodaj mięso (350 g) i smaż na mocnym ogniu 7 min, rozbijając łopatką. Dopraw kminem, papryką wędzoną, chili i solą.",
    "Dodaj odsączoną fasolę (100 g) i 50 ml wody, duś 5 min, lekko rozgniatając część fasoli.",
    "SALSA: pomidory krojone (200 g) wymieszaj z sokiem z limonki i solą. Nadmiar soku z puszki odlej. SOS: jogurt (100 g) z solą i odrobiną czosnku.",
    "Tortille podgrzej 20 s na suchej patelni. Na każdą nałóż mięso z fasolą, sałatę (40 g), ser (30 g), salsę i sos. Zegnij boki do środka i zwiń burrito."
@@ -6074,10 +6074,10 @@
    {
     "nazwa": "łosoś filet",
     "produkt": "łosoś filet",
-    "ilosc": 260,
+    "ilosc": 350,
     "jednostka": "g",
-    "kcal": 520,
-    "bialko": 52,
+    "kcal": 700,
+    "bialko": 70,
     "grupa": null,
     "uwaga": null,
     "kategoria": "zamrażarka"
@@ -6175,12 +6175,12 @@
    "czosnek"
   ],
   "razem": {
-   "kcal": 1157,
-   "bialko": 72
+   "kcal": 1337,
+   "bialko": 90
   },
   "na_porcje": {
-   "kcal": 578,
-   "bialko": 36
+   "kcal": 668,
+   "bialko": 45
   },
   "tylko_wybor": false,
   "weekend": false,
@@ -6215,10 +6215,10 @@
    {
     "nazwa": "pierś z kurczaka",
     "produkt": "pierś z kurczaka",
-    "ilosc": 280,
+    "ilosc": 350,
     "jednostka": "g",
-    "kcal": 308,
-    "bialko": 64,
+    "kcal": 385,
+    "bialko": 80,
     "grupa": null,
     "uwaga": null,
     "kategoria": "zamrażarka"
@@ -6294,12 +6294,12 @@
    "czosnek 2 ząbki, tymianek, sól, pieprz, bulion 100 ml"
   ],
   "razem": {
-   "kcal": 1073,
-   "bialko": 90
+   "kcal": 1150,
+   "bialko": 106
   },
   "na_porcje": {
-   "kcal": 536,
-   "bialko": 45
+   "kcal": 575,
+   "bialko": 53
   },
   "tylko_wybor": false,
   "weekend": false,
@@ -6333,10 +6333,10 @@
    {
     "nazwa": "indyk mielony",
     "produkt": "indyk mielony",
-    "ilosc": 320,
+    "ilosc": 350,
     "jednostka": "g",
-    "kcal": 384,
-    "bialko": 64,
+    "kcal": 420,
+    "bialko": 70,
     "grupa": null,
     "uwaga": null,
     "kategoria": "zamrażarka"
@@ -6423,12 +6423,12 @@
    "czosnek 2 ząbki, papryka wędzona, sól, pieprz"
   ],
   "razem": {
-   "kcal": 1056,
-   "bialko": 83
+   "kcal": 1092,
+   "bialko": 89
   },
   "na_porcje": {
-   "kcal": 528,
-   "bialko": 42
+   "kcal": 546,
+   "bialko": 44
   },
   "tylko_wybor": false,
   "weekend": false,
@@ -6462,10 +6462,10 @@
    {
     "nazwa": "polędwiczka wieprzowa",
     "produkt": "polędwiczka wieprzowa",
-    "ilosc": 300,
+    "ilosc": 350,
     "jednostka": "g",
-    "kcal": 360,
-    "bialko": 63,
+    "kcal": 420,
+    "bialko": 74,
     "grupa": null,
     "uwaga": null,
     "kategoria": "zamrażarka"
@@ -6585,12 +6585,12 @@
    "czosnek 2 ząbki"
   ],
   "razem": {
-   "kcal": 1120,
-   "bialko": 85
+   "kcal": 1180,
+   "bialko": 96
   },
   "na_porcje": {
-   "kcal": 560,
-   "bialko": 42
+   "kcal": 590,
+   "bialko": 48
   },
   "tylko_wybor": false,
   "weekend": false,
@@ -6624,10 +6624,10 @@
    {
     "nazwa": "dorsz filet",
     "produkt": "dorsz filet",
-    "ilosc": 320,
+    "ilosc": 350,
     "jednostka": "g",
-    "kcal": 256,
-    "bialko": 58,
+    "kcal": 280,
+    "bialko": 63,
     "grupa": null,
     "uwaga": null,
     "kategoria": "zamrażarka"
@@ -6714,12 +6714,12 @@
    "czosnek 2 ząbki, oregano, sól, pieprz"
   ],
   "razem": {
-   "kcal": 920,
-   "bialko": 81
+   "kcal": 944,
+   "bialko": 86
   },
   "na_porcje": {
-   "kcal": 460,
-   "bialko": 40
+   "kcal": 472,
+   "bialko": 43
   },
   "tylko_wybor": false,
   "weekend": false,
@@ -6753,10 +6753,10 @@
    {
     "nazwa": "indyk mielony",
     "produkt": "indyk mielony",
-    "ilosc": 320,
+    "ilosc": 350,
     "jednostka": "g",
-    "kcal": 384,
-    "bialko": 64,
+    "kcal": 420,
+    "bialko": 70,
     "grupa": null,
     "uwaga": null,
     "kategoria": "zamrażarka"
@@ -6832,19 +6832,19 @@
    "czosnek 2 ząbki, oregano, bazylia, sól, pieprz"
   ],
   "razem": {
-   "kcal": 1399,
-   "bialko": 108
+   "kcal": 1435,
+   "bialko": 114
   },
   "na_porcje": {
-   "kcal": 700,
-   "bialko": 54
+   "kcal": 718,
+   "bialko": 57
   },
   "tylko_wybor": false,
   "weekend": false,
   "warianty": [],
   "kroki": [
    "Makaron (120 g) ugotuj 2 min krócej niż na opakowaniu, odcedź. Piekarnik 190°C.",
-   "Na patelni rozgrzej oliwę (1 łyżka). Smaż cebulę (lub por) 3 min, dodaj czosnek i mięso (320 g), smaż 7 min, rozbijając.",
+   "Na patelni rozgrzej oliwę (1 łyżka). Smaż cebulę (lub por) 3 min, dodaj czosnek i mięso (350 g), smaż 7 min, rozbijając.",
    "Dodaj cukinię w kostce, smaż 4 min. Wlej passatę (300 g), dopraw oregano, bazylią, solą i pieprzem, gotuj 5 min.",
    "Wymieszaj z makaronem, przełóż do naczynia i posyp startym serem (80 g).",
    "Zapiekaj 15–20 min, aż ser się zarumieni."
@@ -6871,10 +6871,10 @@
    {
     "nazwa": "wołowina mielona",
     "produkt": "wołowina mielona",
-    "ilosc": 320,
+    "ilosc": 350,
     "jednostka": "g",
-    "kcal": 448,
-    "bialko": 64,
+    "kcal": 490,
+    "bialko": 70,
     "grupa": null,
     "uwaga": null,
     "kategoria": "zamrażarka"
@@ -6972,19 +6972,19 @@
    "czosnek 2 ząbki, kmin, papryka wędzona, oregano, sól"
   ],
   "razem": {
-   "kcal": 1363,
-   "bialko": 95
+   "kcal": 1405,
+   "bialko": 101
   },
   "na_porcje": {
-   "kcal": 682,
-   "bialko": 48
+   "kcal": 702,
+   "bialko": 50
   },
   "tylko_wybor": false,
   "weekend": false,
   "warianty": [],
   "kroki": [
    "RYŻ: 100 g przepłucz i ugotuj w osolonej wodzie wg opakowania.",
-   "W garnku rozgrzej oliwę (1 łyżka). Smaż cebulę (lub por) 3 min, dodaj czosnek i mięso (320 g), smaż 7 min, rozbijając łopatką.",
+   "W garnku rozgrzej oliwę (1 łyżka). Smaż cebulę (lub por) 3 min, dodaj czosnek i mięso (350 g), smaż 7 min, rozbijając łopatką.",
    "Dodaj kmin, paprykę wędzoną, chili i oregano. Wlej passatę (300 g) i 100 ml wody.",
    "Dodaj paprykę w kostce, fasolę (200 g) i kukurydzę (60 g). Gotuj pod przykryciem 20 min.",
    "Podaj z ryżem."
@@ -8645,10 +8645,10 @@
    {
     "nazwa": "pierś z kurczaka",
     "produkt": "pierś z kurczaka",
-    "ilosc": 140,
+    "ilosc": 175,
     "jednostka": "g",
-    "kcal": 154,
-    "bialko": 32,
+    "kcal": 192,
+    "bialko": 40,
     "grupa": null,
     "uwaga": null,
     "kategoria": "zamrażarka"
@@ -8735,19 +8735,19 @@
    "papryka słodka, sól, pieprz"
   ],
   "razem": {
-   "kcal": 527,
-   "bialko": 46
+   "kcal": 565,
+   "bialko": 54
   },
   "na_porcje": {
-   "kcal": 527,
-   "bialko": 46
+   "kcal": 565,
+   "bialko": 54
   },
   "tylko_wybor": false,
   "weekend": false,
   "warianty": [],
   "kroki": [
    "WIECZOREM: bulgur (50 g) wsyp do 100 ml wrzącej osolonej wody, gotuj pod przykryciem 10–12 min, odstaw na 5 min i rozdrobnij widelcem. Przestudź.",
-   "WIECZOREM: kurczaka (140 g) pokrój w kostkę, dopraw solą, pieprzem i papryką słodką. Usmaż na suchej patelni 6–7 min (albo airfryer 190°C, 10 min). Ostudź.",
+   "WIECZOREM: kurczaka (175 g) pokrój w kostkę, dopraw solą, pieprzem i papryką słodką. Usmaż na suchej patelni 6–7 min (albo airfryer 190°C, 10 min). Ostudź.",
    "Paprykę i ogórka pokrój w kostkę, pomidorki na pół, fetę (30 g) pokrusz.",
    "Wymieszaj wszystko z ½ łyżki oliwy, sokiem z cytryny i natką. Przełóż do pojemnika."
   ],
@@ -8755,7 +8755,7 @@
   "uwaga": null,
   "wieczorem": [
    "WIECZOREM: bulgur (50 g) wsyp do 100 ml wrzącej osolonej wody, gotuj pod przykryciem 10–12 min, odstaw na 5 min i rozdrobnij widelcem. Przestudź.",
-   "WIECZOREM: kurczaka (140 g) pokrój w kostkę, dopraw solą, pieprzem i papryką słodką. Usmaż na suchej patelni 6–7 min (albo airfryer 190°C, 10 min). Ostudź."
+   "WIECZOREM: kurczaka (175 g) pokrój w kostkę, dopraw solą, pieprzem i papryką słodką. Usmaż na suchej patelni 6–7 min (albo airfryer 190°C, 10 min). Ostudź."
   ],
   "podzial": {},
   "zrodlo": [
@@ -9026,10 +9026,10 @@
    {
     "nazwa": "pierś z kurczaka",
     "produkt": "pierś z kurczaka",
-    "ilosc": 140,
+    "ilosc": 175,
     "jednostka": "g",
-    "kcal": 154,
-    "bialko": 32,
+    "kcal": 192,
+    "bialko": 40,
     "grupa": null,
     "uwaga": null,
     "kategoria": "zamrażarka"
@@ -9116,19 +9116,19 @@
    "kmin, papryka wędzona, sól, pieprz"
   ],
   "razem": {
-   "kcal": 501,
-   "bialko": 48
+   "kcal": 539,
+   "bialko": 56
   },
   "na_porcje": {
-   "kcal": 501,
-   "bialko": 48
+   "kcal": 539,
+   "bialko": 56
   },
   "tylko_wybor": false,
   "weekend": false,
   "warianty": [],
   "kroki": [
    "WIECZOREM: ryż (40 g) ugotuj w osolonej wodzie wg opakowania, odcedź i ostudź.",
-   "WIECZOREM: kurczaka (140 g) pokrój w kostkę, dopraw kminem, papryką wędzoną, solą i pieprzem. Usmaż na suchej patelni 6–7 min (albo airfryer 190°C, 10 min). Ostudź.",
+   "WIECZOREM: kurczaka (175 g) pokrój w kostkę, dopraw kminem, papryką wędzoną, solą i pieprzem. Usmaż na suchej patelni 6–7 min (albo airfryer 190°C, 10 min). Ostudź.",
    "Fasolę (100 g) i kukurydzę (50 g) odsącz. Paprykę pokrój w kostkę, sałatę porwij.",
    "SOS: jogurt (60 g) z sokiem z limonki, solą i pieprzem. Wymieszaj wszystko, sos zabierz osobno."
   ],
@@ -9136,7 +9136,7 @@
   "uwaga": null,
   "wieczorem": [
    "WIECZOREM: ryż (40 g) ugotuj w osolonej wodzie wg opakowania, odcedź i ostudź.",
-   "WIECZOREM: kurczaka (140 g) pokrój w kostkę, dopraw kminem, papryką wędzoną, solą i pieprzem. Usmaż na suchej patelni 6–7 min (albo airfryer 190°C, 10 min). Ostudź."
+   "WIECZOREM: kurczaka (175 g) pokrój w kostkę, dopraw kminem, papryką wędzoną, solą i pieprzem. Usmaż na suchej patelni 6–7 min (albo airfryer 190°C, 10 min). Ostudź."
   ],
   "podzial": {},
   "zrodlo": [
@@ -9273,10 +9273,10 @@
    {
     "nazwa": "pierś z kurczaka",
     "produkt": "pierś z kurczaka",
-    "ilosc": 360,
+    "ilosc": 350,
     "jednostka": "g",
-    "kcal": 396,
-    "bialko": 83,
+    "kcal": 385,
+    "bialko": 81,
     "grupa": null,
     "uwaga": null,
     "kategoria": "zamrażarka"
@@ -9352,12 +9352,12 @@
    "czosnek 2 ząbki, tymianek, sól, pieprz"
   ],
   "razem": {
-   "kcal": 1102,
-   "bialko": 102
+   "kcal": 1091,
+   "bialko": 100
   },
   "na_porcje": {
-   "kcal": 551,
-   "bialko": 51
+   "kcal": 546,
+   "bialko": 50
   },
   "tylko_wybor": false,
   "weekend": false,
@@ -9402,10 +9402,10 @@
    {
     "nazwa": "indyk mielony",
     "produkt": "indyk mielony",
-    "ilosc": 360,
+    "ilosc": 350,
     "jednostka": "g",
-    "kcal": 432,
-    "bialko": 72,
+    "kcal": 420,
+    "bialko": 70,
     "grupa": null,
     "uwaga": null,
     "kategoria": "zamrażarka"
@@ -9470,19 +9470,19 @@
    "czosnek 2 ząbki, oregano, bazylia, sól, pieprz"
   ],
   "razem": {
-   "kcal": 1204,
-   "bialko": 103
+   "kcal": 1192,
+   "bialko": 101
   },
   "na_porcje": {
-   "kcal": 602,
-   "bialko": 52
+   "kcal": 596,
+   "bialko": 50
   },
   "tylko_wybor": false,
   "weekend": false,
   "warianty": [],
   "kroki": [
    "Makaron (120 g) ugotuj al dente w osolonej wodzie.",
-   "Na patelni rozgrzej oliwę (½ łyżki). Smaż mięso (360 g) na mocnym ogniu 6 min, rozbijając łopatką. Dopraw solą i pieprzem.",
+   "Na patelni rozgrzej oliwę (½ łyżki). Smaż mięso (350 g) na mocnym ogniu 6 min, rozbijając łopatką. Dopraw solą i pieprzem.",
    "Dodaj cebulę (lub por) i cukinię w kostce, smaż 3 min, dodaj czosnek na 30 s.",
    "Wlej passatę (350 g) i 100 ml wody, dodaj oregano i bazylię. Duś bez przykrycia 12 min.",
    "Wymieszaj makaron z sosem, posyp parmezanem (20 g)."
@@ -9509,10 +9509,10 @@
    {
     "nazwa": "dorsz filet",
     "produkt": "dorsz filet",
-    "ilosc": 400,
+    "ilosc": 350,
     "jednostka": "g",
-    "kcal": 320,
-    "bialko": 72,
+    "kcal": 280,
+    "bialko": 63,
     "grupa": null,
     "uwaga": null,
     "kategoria": "zamrażarka"
@@ -9588,12 +9588,12 @@
    "czosnek 2 ząbki, oregano, papryka słodka, sól, pieprz"
   ],
   "razem": {
-   "kcal": 1101,
-   "bialko": 98
+   "kcal": 1061,
+   "bialko": 89
   },
   "na_porcje": {
-   "kcal": 550,
-   "bialko": 49
+   "kcal": 530,
+   "bialko": 44
   },
   "tylko_wybor": false,
   "weekend": false,
@@ -9627,10 +9627,10 @@
    {
     "nazwa": "pierś z kurczaka",
     "produkt": "pierś z kurczaka",
-    "ilosc": 720,
+    "ilosc": 700,
     "jednostka": "g",
-    "kcal": 792,
-    "bialko": 166,
+    "kcal": 770,
+    "bialko": 161,
     "grupa": null,
     "uwaga": null,
     "kategoria": "zamrażarka"
@@ -9706,12 +9706,12 @@
    "czosnek 3 ząbki, tymianek, sól, pieprz"
   ],
   "razem": {
-   "kcal": 2462,
-   "bialko": 221
+   "kcal": 2440,
+   "bialko": 216
   },
   "na_porcje": {
-   "kcal": 616,
-   "bialko": 55
+   "kcal": 610,
+   "bialko": 54
   },
   "tylko_wybor": false,
   "weekend": false,
@@ -9745,10 +9745,10 @@
    {
     "nazwa": "indyk mielony",
     "produkt": "indyk mielony",
-    "ilosc": 720,
+    "ilosc": 700,
     "jednostka": "g",
-    "kcal": 864,
-    "bialko": 144,
+    "kcal": 840,
+    "bialko": 140,
     "grupa": null,
     "uwaga": null,
     "kategoria": "zamrażarka"
@@ -9835,18 +9835,18 @@
    "czosnek 3 ząbki, papryka słodka i wędzona, majeranek, sól, pieprz"
   ],
   "razem": {
-   "kcal": 2439,
-   "bialko": 194
+   "kcal": 2415,
+   "bialko": 190
   },
   "na_porcje": {
-   "kcal": 610,
+   "kcal": 604,
    "bialko": 48
   },
   "tylko_wybor": false,
   "weekend": false,
   "warianty": [],
   "kroki": [
-   "Na mocnym ogniu rozgrzej 1 łyżkę oliwy. Smaż mięso (720 g) 8 min, rozbijając łopatką. Dopraw solą, pieprzem i papryką wędzoną, odłóż.",
+   "Na mocnym ogniu rozgrzej 1 łyżkę oliwy. Smaż mięso (700 g) 8 min, rozbijając łopatką. Dopraw solą, pieprzem i papryką wędzoną, odłóż.",
    "Na drugiej łyżce oliwy smaż cebulę (lub por) 4 min, dodaj czosnek. Dodaj papryki i cukinie w kostce, smaż 5 min.",
    "Wróć z mięsem, wlej passatę (400 g) i 200 ml wody, dodaj paprykę słodką i majeranek. Duś bez przykrycia 15 min.",
    "RYŻ: 100 g ugotuj dziś, 100 g jutro świeży.",
@@ -9874,10 +9874,10 @@
    {
     "nazwa": "indyk mielony",
     "produkt": "indyk mielony",
-    "ilosc": 720,
+    "ilosc": 700,
     "jednostka": "g",
-    "kcal": 864,
-    "bialko": 144,
+    "kcal": 840,
+    "bialko": 140,
     "grupa": null,
     "uwaga": null,
     "kategoria": "zamrażarka"
@@ -9942,11 +9942,11 @@
    "czosnek 3 ząbki, majeranek, sól, pieprz"
   ],
   "razem": {
-   "kcal": 2544,
-   "bialko": 202
+   "kcal": 2520,
+   "bialko": 198
   },
   "na_porcje": {
-   "kcal": 636,
+   "kcal": 630,
    "bialko": 50
   },
   "tylko_wybor": false,
@@ -9954,7 +9954,7 @@
   "warianty": [],
   "kroki": [
    "Piekarnik nagrzej do 200°C. Ziemniaki (1000 g) obierz, pokrój w cienkie plasterki i gotuj we wrzątku 6 min, odcedź.",
-   "Na patelni rozgrzej oliwę (1 łyżka). Smaż cebulę (lub por) 3 min, dodaj mięso (720 g) i smaż 8 min, rozbijając łopatką. Dopraw solą, pieprzem i majerankiem.",
+   "Na patelni rozgrzej oliwę (1 łyżka). Smaż cebulę (lub por) 3 min, dodaj mięso (700 g) i smaż 8 min, rozbijając łopatką. Dopraw solą, pieprzem i majerankiem.",
    "SOS: śmietanę (200 g) wymieszaj ze 100 ml wody i przeciśniętym czosnkiem.",
    "W naczyniu ułóż połowę ziemniaków, mięso, resztę ziemniaków. Polej sosem i posyp serem (120 g).",
    "Piecz 25 min, aż ser się zarumieni. Odstaw na 5 min i pokrój na 4 porcje."
@@ -9981,10 +9981,10 @@
    {
     "nazwa": "wołowina (pręga/łopatka)",
     "produkt": "wołowina (pręga/łopatka)",
-    "ilosc": 600,
+    "ilosc": 700,
     "jednostka": "g",
-    "kcal": 840,
-    "bialko": 120,
+    "kcal": 980,
+    "bialko": 140,
     "grupa": null,
     "uwaga": null,
     "kategoria": "zamrażarka"
@@ -10071,18 +10071,18 @@
    "czosnek 3 ząbki, papryka słodka 2 łyżeczki, majeranek, kmin, liść laurowy, bulion 1,2 l (1 kostka na 1 l wody)"
   ],
   "razem": {
-   "kcal": 2399,
-   "bialko": 173
+   "kcal": 2539,
+   "bialko": 193
   },
   "na_porcje": {
-   "kcal": 600,
-   "bialko": 43
+   "kcal": 635,
+   "bialko": 48
   },
   "tylko_wybor": false,
   "weekend": false,
   "warianty": [],
   "kroki": [
-   "WIECZOREM: mięso (600 g) wyjmij z zamrażarki do lodówki.",
+   "WIECZOREM: mięso (700 g) wyjmij z zamrażarki do lodówki.",
    "Wołowinę pokrój w kostkę 2 cm, dopraw solą i pieprzem. W garnku rozgrzej oliwę (1 łyżka), obsmaż mięso w 2 partiach po 4 min, odłóż.",
    "W tym samym garnku smaż cebulę (lub por) 4 min, dodaj czosnek, paprykę słodką i kmin na 1 min.",
    "Wlej passatę (300 g) i 1,2 l bulionu, wróć z mięsem, dodaj liść laurowy i majeranek. Gotuj pod przykryciem 40 min.",
@@ -10092,7 +10092,7 @@
   "odgrzewanie": "W garnku 5–7 min, w razie potrzeby dolej wody.",
   "uwaga": "Cebula tylko dla niego — dla niej użyj pora.",
   "wieczorem": [
-   "WIECZOREM: mięso (600 g) wyjmij z zamrażarki do lodówki."
+   "WIECZOREM: mięso (700 g) wyjmij z zamrażarki do lodówki."
   ],
   "podzial": {},
   "zrodlo": [
@@ -10113,10 +10113,10 @@
    {
     "nazwa": "pierś z kurczaka",
     "produkt": "pierś z kurczaka",
-    "ilosc": 720,
+    "ilosc": 700,
     "jednostka": "g",
-    "kcal": 792,
-    "bialko": 166,
+    "kcal": 770,
+    "bialko": 161,
     "grupa": null,
     "uwaga": null,
     "kategoria": "zamrażarka"
@@ -10203,18 +10203,18 @@
    "czosnek 2 ząbki, gałka muszkatołowa, sól, pieprz, bulion 1 l (1 kostka na 1 l wody)"
   ],
   "razem": {
-   "kcal": 2022,
-   "bialko": 212
+   "kcal": 2000,
+   "bialko": 207
   },
   "na_porcje": {
-   "kcal": 506,
-   "bialko": 53
+   "kcal": 500,
+   "bialko": 52
   },
   "tylko_wybor": false,
   "weekend": false,
   "warianty": [],
   "kroki": [
-   "KURCZAK: 720 g dopraw solą i pieprzem. Airfryer 200°C, 18–20 min (albo patelnia 6–7 min z każdej strony). Pokrój w kostkę.",
+   "KURCZAK: 700 g dopraw solą i pieprzem. Airfryer 200°C, 18–20 min (albo patelnia 6–7 min z każdej strony). Pokrój w kostkę.",
    "W garnku rozgrzej oliwę (1 łyżka). Smaż cebulę (lub por) 3 min, dodaj czosnek. Dodaj kalafior (800 g) w różyczkach i ziemniaki (400 g) w kostce.",
    "Wlej 1 l bulionu, gotuj 20 min, aż warzywa będą bardzo miękkie. Zblenduj na gładki krem, dodaj gałkę, sól i pieprz.",
    "ZDEJMIJ Z OGNIA: śmietanę (100 g) zahartuj 3 łyżkami zupy i wlej do garnka.",
@@ -10242,10 +10242,10 @@
    {
     "nazwa": "indyk mielony",
     "produkt": "indyk mielony",
-    "ilosc": 720,
+    "ilosc": 700,
     "jednostka": "g",
-    "kcal": 864,
-    "bialko": 144,
+    "kcal": 840,
+    "bialko": 140,
     "grupa": null,
     "uwaga": null,
     "kategoria": "zamrażarka"
@@ -10332,18 +10332,18 @@
    "czosnek 3 ząbki, oregano, bazylia, szczypta cukru, sól, pieprz, bulion 800 ml (1 kostka na 1 l wody)"
   ],
   "razem": {
-   "kcal": 2137,
-   "bialko": 196
+   "kcal": 2113,
+   "bialko": 192
   },
   "na_porcje": {
-   "kcal": 534,
-   "bialko": 49
+   "kcal": 528,
+   "bialko": 48
   },
   "tylko_wybor": false,
   "weekend": false,
   "warianty": [],
   "kroki": [
-   "WIECZOREM: mięso (720 g) wyjmij z zamrażarki do lodówki.",
+   "WIECZOREM: mięso (700 g) wyjmij z zamrażarki do lodówki.",
    "Mięso wymieszaj z jajkiem, połową parmezanu (20 g), 1 ząbkiem czosnku, ½ łyżeczki soli i pieprzem. Mokrymi dłońmi uformuj ok. 30 małych pulpecików.",
    "W garnku rozgrzej oliwę (1 łyżka). Smaż cebulę (lub por) i startą marchew 4 min, dodaj resztę czosnku. Wlej passatę (700 g) i 800 ml bulionu, dodaj oregano, bazylię, cukier i sól. Zagotuj.",
    "Wrzuć pulpeciki do zupy i gotuj na małym ogniu 15 min.",
@@ -10352,7 +10352,7 @@
   "odgrzewanie": "Zupę w garnku 5–7 min, makaron ugotuj świeży (3 min).",
   "uwaga": "Cebula tylko dla niego — dla niej użyj pora.",
   "wieczorem": [
-   "WIECZOREM: mięso (720 g) wyjmij z zamrażarki do lodówki."
+   "WIECZOREM: mięso (700 g) wyjmij z zamrażarki do lodówki."
   ],
   "podzial": {},
   "zrodlo": [
@@ -10384,10 +10384,10 @@
    {
     "nazwa": "pierś z kurczaka",
     "produkt": "pierś z kurczaka",
-    "ilosc": 240,
+    "ilosc": 350,
     "jednostka": "g",
-    "kcal": 264,
-    "bialko": 55,
+    "kcal": 385,
+    "bialko": 80,
     "grupa": null,
     "uwaga": null,
     "kategoria": "zamrażarka"
@@ -10474,12 +10474,12 @@
    "czosnek 2 ząbki, majeranek, papryka słodka, sól, pieprz"
   ],
   "razem": {
-   "kcal": 1340,
-   "bialko": 103
+   "kcal": 1461,
+   "bialko": 128
   },
   "na_porcje": {
-   "kcal": 670,
-   "bialko": 52
+   "kcal": 730,
+   "bialko": 64
   },
   "tylko_wybor": false,
   "weekend": false,
@@ -10526,10 +10526,10 @@
    {
     "nazwa": "indyk mielony",
     "produkt": "indyk mielony",
-    "ilosc": 250,
+    "ilosc": 350,
     "jednostka": "g",
-    "kcal": 300,
-    "bialko": 50,
+    "kcal": 420,
+    "bialko": 70,
     "grupa": null,
     "uwaga": null,
     "kategoria": "zamrażarka"
@@ -10594,18 +10594,18 @@
    "czosnek 2 ząbki, oregano, bazylia, słodka papryka, sól, pieprz"
   ],
   "razem": {
-   "kcal": 1312,
-   "bialko": 90
+   "kcal": 1432,
+   "bialko": 110
   },
   "na_porcje": {
-   "kcal": 656,
-   "bialko": 45
+   "kcal": 716,
+   "bialko": 55
   },
   "tylko_wybor": false,
   "weekend": false,
   "warianty": [],
   "kroki": [
-   "Piekarnik 220°C. Na patelni rozgrzej oliwę (1 łyżka), smaż indyka (250 g) 6–7 min, rozbijając na grudki. Dodaj czosnek, oregano, bazylię, paprykę słodką, sól i pieprz.",
+   "Piekarnik 220°C. Na patelni rozgrzej oliwę (1 łyżka), smaż indyka (350 g) 6–7 min, rozbijając na grudki. Dodaj czosnek, oregano, bazylię, paprykę słodką, sól i pieprz.",
    "Wlej passatę (120 g) i gotuj 3 min, aż sos zgęstnieje. Zdejmij z ognia.",
    "Bagietkę przekrój wzdłuż i lekko wydrąż środek. Wypełnij sosem z indykiem.",
    "Posyp paprykę w paski i kukurydzę (40 g), na wierzch ser żółty starty (70 g).",

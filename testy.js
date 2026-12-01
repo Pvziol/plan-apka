@@ -948,6 +948,7 @@
     for (const d of DB.dania.values()) {
       for (const i of d.skladniki) if (/^(cebula|por)$/.test(i.produkt) && !/^kanapki/.test(d.id)) prawda(!/tylko dla|dla niego|dla niej/i.test(i.uwaga || ''), d.nazwa + ': ' + i.uwaga);
       prawda(!/cebul\w* lub por|cebule lub pory/i.test((d.kroki || []).join(' ')), d.nazwa + ': „cebula lub por” w krokach');
+      prawda(!/użyj pora|lub por/i.test(d.uwaga || ''), d.nazwa + ': notka o porze w opisie dania');
       prawda(!/cebul\w*[^.]{0,12}(tylko dla niego|dla niego)/i.test((d.kroki || []).join(' ')), d.nazwa + ': cebula tylko dla niego w krokach');
     }
     const k = DB.dania.get('krem-pomidorowy-pieczony-lub-duszony');
@@ -1123,6 +1124,15 @@
       lodowka = {}; zmienLodowke('Wieprzowina mielona (łopatka)', 'g', 500); zmienLodowke('wieprzowina mielona', 'g', 300); zmienLodowke('Filet z piersi kurczaka', 'g', 200);
       rowne(JSON.stringify(lodowka), JSON.stringify({ 'wieprzowina mielona': { g: 800 }, kurczak: { g: 200 } }), 'ręczne wpisy lądują na jednej pozycji');
     } finally { lodowka = sl; lodData = sd; zuzyte = sz; zamiennik = sm; LS.set = lset; }
+  });
+  await test('Dania: gołąbki', 'gołąbki z wieprzowiną mieloną są w puli obiadów na 2 dni, z kapustą w zakupach i jednym woreczkiem mięsa na garnek', async () => {
+    const d = DB.dania.get('golabki-z-wieprzowina-mielona-w-sosie-pomidorowym'); prawda(d, 'brak gołąbków');
+    rowne([d.typ, d.porcje], ['obiad_2dni', 4]); prawda(DB.pula.ob2.includes(d), 'gołąbki w puli obiadów na 2 dni');
+    rowne(d.skladniki.find(i => i.produkt === 'wieprzowina mielona').ilosc, 2 * WOREK, 'dwa woreczki mięsa na garnek');
+    rowne((DB.produkty.get('kapusta biała') || {}).kat, 'świeże', 'kapusta w świeżych'); prawda(Math.abs(d.skladniki.reduce((s, i) => s + i.kcal, 0) - d.razem.kcal) < 5, 'kcal się zgadza');
+    prawda(d.kroki.length >= 8 && !/ziemniaków obierz/.test(d.kroki.join(' ')), 'kroki przepisu');
+    const c = cele(), g = oblicz({ start: '2026-11-30', dni: Array.from({ length: 7 }, (_, i) => Object.assign(JSON.parse(JSON.stringify(plan.dni[i])), i === 3 ? { ob: d.id, ob2: true } : i === 4 ? { ob: null } : {})) }, c).garnki.find(x => x.dish.id === d.id);
+    prawda(g && g.porcje.some(q => q.d === 4), 'gołąbki liczą się na dwa dni');
   });
   profil = svProfil; plan = svPlan;
   const ok = wyniki.filter(x => x.ok).length, blad = wyniki.length - ok;

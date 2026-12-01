@@ -7,10 +7,10 @@
    {
     "nazwa": "ćwiartki/porcja rosołowa z kurczaka",
     "produkt": "ćwiartki / porcja rosołowa z kurczaka",
-    "ilosc": 1200.0,
+    "ilosc": 1050.0,
     "jednostka": "g",
-    "kcal": 1320,
-    "bialko": 144,
+    "kcal": 1155,
+    "bialko": 126,
     "grupa": null,
     "uwaga": "mięso po ugotowaniu ~600 g",
     "kategoria": "zamrażarka"
@@ -108,12 +108,12 @@
    "cebula opalona 1, liść laurowy 2, ziele 4, pieprz"
   ],
   "razem": {
-   "kcal": 2550,
-   "bialko": 179
+   "kcal": 2385,
+   "bialko": 161
   },
   "na_porcje": {
-   "kcal": 638,
-   "bialko": 45
+   "kcal": 596,
+   "bialko": 40
   },
   "warianty": [],
   "zrodlo": [
@@ -128,8 +128,8 @@
    "on_bialko": null
   },
   "nazwa": "Rosół + mięso z wywaru z ziemniakami",
-  "tytul_kcal": 638,
-  "tytul_bialko": 45,
+  "tytul_kcal": 596,
+  "tytul_bialko": 40,
   "czas": "2,5 h (aktywnie 20 min)",
   "sprzet": "garnek 5 l, sitko, patelnia, 2 mniejsze garnki (ziemniaki, makaron)",
   "wystapienia": [],
@@ -157,10 +157,10 @@
    {
     "nazwa": "pierś z kurczaka",
     "produkt": "pierś z kurczaka",
-    "ilosc": 720.0,
+    "ilosc": 700.0,
     "jednostka": "g",
-    "kcal": 792,
-    "bialko": 166,
+    "kcal": 770,
+    "bialko": 161,
     "grupa": null,
     "uwaga": "gotowany w zupie lub pieczony, w kawałkach do miski",
     "kategoria": "zamrażarka"
@@ -258,12 +258,12 @@
    "liść laurowy, ziele, cukier szczypta"
   ],
   "razem": {
-   "kcal": 2317,
-   "bialko": 203
+   "kcal": 2295,
+   "bialko": 198
   },
   "na_porcje": {
-   "kcal": 579,
-   "bialko": 51
+   "kcal": 574,
+   "bialko": 50
   },
   "warianty": [],
   "zrodlo": [
@@ -278,13 +278,13 @@
    "on_bialko": null
   },
   "nazwa": "Pomidorówka z ryżem",
-  "tytul_kcal": 579,
-  "tytul_bialko": 51,
+  "tytul_kcal": 574,
+  "tytul_bialko": 50,
   "czas": "1 h",
   "sprzet": "garnek 5 l, garnek na ryż",
   "wystapienia": [],
   "kroki": [
-   "Kurczaka (720 g, całe piersi) zalej 2,5 l zimnej wody i zagotuj. Zbierz szumowiny.",
+   "Kurczaka (700 g, całe piersi) zalej 2,5 l zimnej wody i zagotuj. Zbierz szumowiny.",
    "Dodaj obraną marchew (2), pietruszkę (1), por, 2 liście laurowe, 3 ziela i 1 łyżeczkę soli. Gotuj 40 min na małym ogniu.",
    "RYŻ: 240 g ugotuj osobno w ok. 2 l osolonej wody (12–15 min) i odcedź.",
    "Wyjmij kurczaka i warzywa. Kurczaka pokrój w kostkę, marchew w plasterki i włóż ją z powrotem.",
@@ -304,10 +304,10 @@
    {
     "nazwa": "pierś z kurczaka",
     "produkt": "pierś z kurczaka",
-    "ilosc": 720.0,
+    "ilosc": 700.0,
     "jednostka": "g",
-    "kcal": 792,
-    "bialko": 166,
+    "kcal": 770,
+    "bialko": 161,
     "grupa": null,
     "uwaga": "gotowany w zupie lub pieczony, w kawałkach do miski",
     "kategoria": "zamrażarka"
@@ -405,12 +405,12 @@
    "liść laurowy, ziele"
   ],
   "razem": {
-   "kcal": 2362,
-   "bialko": 208
+   "kcal": 2340,
+   "bialko": 203
   },
   "na_porcje": {
-   "kcal": 590,
-   "bialko": 52
+   "kcal": 585,
+   "bialko": 51
   },
   "warianty": [],
   "zrodlo": [
@@ -425,13 +425,13 @@
    "on_bialko": null
   },
   "nazwa": "Ogórkowa",
-  "tytul_kcal": 590,
-  "tytul_bialko": 52,
+  "tytul_kcal": 585,
+  "tytul_bialko": 51,
   "czas": "1 h",
   "sprzet": "garnek 5 l, tarka",
   "wystapienia": [],
   "kroki": [
-   "Kurczaka (720 g) zalej 2,5 l wody i zagotuj, zbierz szumowiny. Dodaj w całości marchew (2), pietruszkę (1) i por, liście laurowe, ziele i 1 łyżeczkę soli. Gotuj 30 min.",
+   "Kurczaka (700 g) zalej 2,5 l wody i zagotuj, zbierz szumowiny. Dodaj w całości marchew (2), pietruszkę (1) i por, liście laurowe, ziele i 1 łyżeczkę soli. Gotuj 30 min.",
    "Wyjmij kurczaka i pokrój go. Marchew i pietruszkę zetrzyj na grubej tarce i włóż z powrotem.",
    "Ziemniaki (1 kg) pokrój w kostkę 1,5 cm i gotuj w wywarze 15 min.",
    "8 ogórków zetrzyj na grubej tarce i dodaj razem z 1 szklanką zalewy. Gotuj 10 min. Spróbuj — jeśli za mało kwaśna, dolej zalewy.",
@@ -451,10 +451,10 @@
    {
     "nazwa": "pierś z kurczaka",
     "produkt": "pierś z kurczaka",
-    "ilosc": 720.0,
+    "ilosc": 700.0,
     "jednostka": "g",
-    "kcal": 792,
-    "bialko": 166,
+    "kcal": 770,
+    "bialko": 161,
     "grupa": null,
     "uwaga": "gotowany w zupie lub pieczony, w kawałkach do miski",
     "kategoria": "zamrażarka"
@@ -550,12 +550,12 @@
   ],
   "przyprawy": [],
   "razem": {
-   "kcal": 2494,
-   "bialko": 231
+   "kcal": 2472,
+   "bialko": 226
   },
   "na_porcje": {
-   "kcal": 624,
-   "bialko": 58
+   "kcal": 618,
+   "bialko": 56
   },
   "warianty": [],
   "zrodlo": [
@@ -570,13 +570,13 @@
    "on_bialko": null
   },
   "nazwa": "Szczawiowa z jajkiem",
-  "tytul_kcal": 624,
-  "tytul_bialko": 58,
+  "tytul_kcal": 618,
+  "tytul_bialko": 56,
   "czas": "50 min",
   "sprzet": "garnek 5 l, mały garnek na jajka",
   "wystapienia": [],
   "kroki": [
-   "Wywar: kurczak (720 g) i włoszczyzna (2 marchewki, pietruszka, por) w 2,5 l wody, 1 łyżeczka soli. Gotuj 30 min, potem wyjmij i pokrój kurczaka.",
+   "Wywar: kurczak (700 g) i włoszczyzna (2 marchewki, pietruszka, por) w 2,5 l wody, 1 łyżeczka soli. Gotuj 30 min, potem wyjmij i pokrój kurczaka.",
    "4 jajka ugotuj na twardo (9 min) i obierz.",
    "Ziemniaki (800 g) pokrój w kostkę i gotuj w wywarze 15 min.",
    "Dodaj szczaw ze słoika (300 g) razem z zalewą i gotuj 5 min.",
@@ -606,10 +606,10 @@
    {
     "nazwa": "pierś z kurczaka",
     "produkt": "pierś z kurczaka",
-    "ilosc": 400.0,
+    "ilosc": 350.0,
     "jednostka": "g",
-    "kcal": 440,
-    "bialko": 92,
+    "kcal": 385,
+    "bialko": 80,
     "grupa": null,
     "uwaga": "wywar + mięso do miski",
     "kategoria": "zamrażarka"
@@ -685,12 +685,12 @@
    "czosnek 4 ząbki, majeranek, liść laurowy"
   ],
   "razem": {
-   "kcal": 2552,
-   "bialko": 175
+   "kcal": 2497,
+   "bialko": 163
   },
   "na_porcje": {
-   "kcal": 638,
-   "bialko": 44
+   "kcal": 624,
+   "bialko": 41
   },
   "warianty": [],
   "zrodlo": [
@@ -705,13 +705,13 @@
    "on_bialko": null
   },
   "nazwa": "Żurek z kiełbasą i jajkiem",
-  "tytul_kcal": 638,
-  "tytul_bialko": 44,
+  "tytul_kcal": 624,
+  "tytul_bialko": 41,
   "czas": "50 min",
   "sprzet": "garnek 5 l, mały garnek na jajka",
   "wystapienia": [],
   "kroki": [
-   "Kurczaka (400 g) i kiełbasę (200 g) zalej 2 l zimnej wody. Dodaj liść laurowy, 3 ziela i 1 łyżeczkę soli.",
+   "Kurczaka (350 g) i kiełbasę (200 g) zalej 2 l zimnej wody. Dodaj liść laurowy, 3 ziela i 1 łyżeczkę soli.",
    "Gotuj 25 min (kiełbasa nie dłużej, bo popęka). Wyjmij oba. Kiełbasę pokrój w plasterki, kurczaka w kostkę.",
    "4 jajka ugotuj na twardo (9 min) i obierz.",
    "Ziemniaki (800 g) pokrój w kostkę i gotuj w wywarze 15 min.",
@@ -743,10 +743,10 @@
    {
     "nazwa": "pierś z kurczaka",
     "produkt": "pierś z kurczaka",
-    "ilosc": 400.0,
+    "ilosc": 350.0,
     "jednostka": "g",
-    "kcal": 440,
-    "bialko": 92,
+    "kcal": 385,
+    "bialko": 80,
     "grupa": null,
     "uwaga": "wywar + mięso do miski",
     "kategoria": "zamrażarka"
@@ -822,12 +822,12 @@
    "czosnek, majeranek"
   ],
   "razem": {
-   "kcal": 2592,
-   "bialko": 176
+   "kcal": 2537,
+   "bialko": 164
   },
   "na_porcje": {
-   "kcal": 648,
-   "bialko": 44
+   "kcal": 634,
+   "bialko": 41
   },
   "warianty": [],
   "zrodlo": [
@@ -842,13 +842,13 @@
    "on_bialko": null
   },
   "nazwa": "Barszcz biały z kiełbasą i jajkiem",
-  "tytul_kcal": 648,
-  "tytul_bialko": 44,
+  "tytul_kcal": 634,
+  "tytul_bialko": 41,
   "czas": "50 min",
   "sprzet": "garnek 5 l, mały garnek na jajka",
   "wystapienia": [],
   "kroki": [
-   "Kurczaka (400 g) i kiełbasę (200 g) zalej 2 l zimnej wody. Dodaj liść laurowy, 3 ziela i 1 łyżeczkę soli. Gotuj 25 min.",
+   "Kurczaka (350 g) i kiełbasę (200 g) zalej 2 l zimnej wody. Dodaj liść laurowy, 3 ziela i 1 łyżeczkę soli. Gotuj 25 min.",
    "Wyjmij mięso. Kiełbasę pokrój w plasterki, kurczaka w kostkę.",
    "4 jajka ugotuj na twardo (9 min) i obierz.",
    "Ziemniaki (800 g) pokrój w kostkę i gotuj w wywarze 15 min.",
@@ -880,24 +880,13 @@
    {
     "nazwa": "cebula",
     "produkt": "cebula",
-    "ilosc": 0.5,
+    "ilosc": 1.0,
     "jednostka": "szt.",
-    "kcal": 16,
+    "kcal": 40,
     "bialko": 1,
     "grupa": null,
-    "uwaga": "tylko dla niego",
+    "uwaga": null,
     "kategoria": "zapas"
-   },
-   {
-    "nazwa": "por",
-    "produkt": "por",
-    "ilosc": 0.5,
-    "jednostka": "szt.",
-    "kcal": 24,
-    "bialko": 0,
-    "grupa": null,
-    "uwaga": "tylko dla niej",
-    "kategoria": "świeże"
    },
    {
     "nazwa": "ziemniaki",
@@ -935,10 +924,10 @@
    {
     "nazwa": "pierś z kurczaka",
     "produkt": "pierś z kurczaka",
-    "ilosc": 720.0,
+    "ilosc": 700.0,
     "jednostka": "g",
-    "kcal": 792,
-    "bialko": 166,
+    "kcal": 770,
+    "bialko": 161,
     "grupa": null,
     "uwaga": "gotowany w zupie lub pieczony, w kawałkach do miski",
     "kategoria": "zamrażarka"
@@ -970,12 +959,12 @@
    "czosnek 3 ząbki, papryka wędzona, bulion 1,2 l (1 kostka rosołowa lub warzywna na 1 l wody)"
   ],
   "razem": {
-   "kcal": 2422,
-   "bialko": 212
+   "kcal": 2400,
+   "bialko": 207
   },
   "na_porcje": {
-   "kcal": 606,
-   "bialko": 53
+   "kcal": 600,
+   "bialko": 52
   },
   "warianty": [],
   "zrodlo": [
@@ -990,16 +979,16 @@
    "on_bialko": null
   },
   "nazwa": "Krem z papryki",
-  "tytul_kcal": 606,
-  "tytul_bialko": 53,
+  "tytul_kcal": 600,
+  "tytul_bialko": 52,
   "czas": "1 h",
   "sprzet": "garnek, blender ręczny, blacha lub airfryer",
   "wystapienia": [],
   "kroki": [
    "Wybierz metodę. PIECZONA (słodsza): 6 papryk przekrój, usuń gniazda i ułóż skórą do góry na blasze. Piecz w 200°C 25 min, aż skóra sczernieje. Przełóż do miski pod folię na 10 min i obierz ze skóry.",
    "DUSZONA (szybsza): 6 papryk pokrój w kostkę.",
-   "KURCZAK: 720 g natrzyj 1 łyżką oliwy, solą i papryką wędzoną. Piecz w airfryerze lub piekarniku w 200°C 18–20 min, potem pokrój w kostkę.",
-   "W garnku rozgrzej 1 łyżkę oliwy. Smaż cebulę lub por 4 min, dodaj 3 ząbki czosnku na 1 min.",
+   "KURCZAK: 700 g natrzyj 1 łyżką oliwy, solą i papryką wędzoną. Piecz w airfryerze lub piekarniku w 200°C 18–20 min, potem pokrój w kostkę.",
+   "W garnku rozgrzej 1 łyżkę oliwy. Smaż cebulę 4 min, dodaj 3 ząbki czosnku na 1 min.",
    "Dodaj paprykę, 400 g ziemniaków w kostce, 1,2 l bulionu i ½ łyżeczki papryki wędzonej. Gotuj 20 min, aż ziemniaki będą miękkie.",
    "Zblenduj na gładko. Dopraw solą i pieprzem.",
    "Zdejmij z ognia i HARTOWANIE ŚMIETANY: 200 g śmietany (całe opakowanie) wymieszaj w kubku z 3 łyżkami gorącej zupy, potem wlej do garnka, mieszając (inaczej się zwarzy).",
@@ -1073,10 +1062,10 @@
    {
     "nazwa": "pierś z kurczaka",
     "produkt": "pierś z kurczaka",
-    "ilosc": 720.0,
+    "ilosc": 700.0,
     "jednostka": "g",
-    "kcal": 792,
-    "bialko": 166,
+    "kcal": 770,
+    "bialko": 161,
     "grupa": null,
     "uwaga": "gotowany w zupie lub pieczony, w kawałkach do miski",
     "kategoria": "zamrażarka"
@@ -1108,12 +1097,12 @@
    "czosnek, gałka muszkatołowa, bulion 1,2 l (1 kostka rosołowa lub warzywna na 1 l wody)"
   ],
   "razem": {
-   "kcal": 2214,
-   "bialko": 231
+   "kcal": 2192,
+   "bialko": 226
   },
   "na_porcje": {
-   "kcal": 554,
-   "bialko": 58
+   "kcal": 548,
+   "bialko": 56
   },
   "warianty": [],
   "zrodlo": [
@@ -1128,13 +1117,13 @@
    "on_bialko": null
   },
   "nazwa": "Krem z brokułu",
-  "tytul_kcal": 554,
-  "tytul_bialko": 58,
+  "tytul_kcal": 548,
+  "tytul_bialko": 56,
   "czas": "45 min",
   "sprzet": "garnek, blender ręczny, airfryer",
   "wystapienia": [],
   "kroki": [
-   "KURCZAK: 720 g dopraw solą i pieprzem. Airfryer 200°C, 18–20 min, bez tłuszczu. Pokrój w kostkę.",
+   "KURCZAK: 700 g dopraw solą i pieprzem. Airfryer 200°C, 18–20 min, bez tłuszczu. Pokrój w kostkę.",
    "W garnku rozgrzej 1 łyżkę oliwy. Smaż pora (w półplasterkach) 4 min, dodaj czosnek.",
    "Dodaj 400 g ziemniaków w kostce i 1,2 l bulionu. Gotuj 10 min.",
    "Dodaj brokuł (800 g) — różyczki i obraną, pokrojoną łodygę. Gotuj 8–10 min, nie dłużej, bo zszarzeje.",
@@ -1210,10 +1199,10 @@
    {
     "nazwa": "pierś z kurczaka",
     "produkt": "pierś z kurczaka",
-    "ilosc": 720.0,
+    "ilosc": 700.0,
     "jednostka": "g",
-    "kcal": 792,
-    "bialko": 166,
+    "kcal": 770,
+    "bialko": 161,
     "grupa": null,
     "uwaga": "gotowany w zupie lub pieczony, w kawałkach do miski",
     "kategoria": "zamrażarka"
@@ -1256,12 +1245,12 @@
    "czosnek, bulion 1,2 l (1 kostka rosołowa lub warzywna na 1 l wody)"
   ],
   "razem": {
-   "kcal": 2403,
-   "bialko": 204
+   "kcal": 2381,
+   "bialko": 199
   },
   "na_porcje": {
-   "kcal": 601,
-   "bialko": 51
+   "kcal": 595,
+   "bialko": 50
   },
   "warianty": [],
   "zrodlo": [
@@ -1276,15 +1265,15 @@
    "on_bialko": null
   },
   "nazwa": "Krem z dyni",
-  "tytul_kcal": 601,
-  "tytul_bialko": 51,
+  "tytul_kcal": 595,
+  "tytul_bialko": 50,
   "czas": "1 h",
   "sprzet": "garnek, blender ręczny, blacha lub airfryer, patelnia",
   "wystapienia": [],
   "kroki": [
    "Dynię obierz, usuń pestki i pokrój w kostkę 3 cm (1,2 kg po obraniu).",
    "PIECZONA: wymieszaj z 1 łyżką oliwy i solą, piecz w 200°C 30 min. GOTOWANA: od razu do garnka.",
-   "KURCZAK: 720 g dopraw solą i pieprzem. Airfryer 200°C, 18–20 min. Pokrój w kostkę.",
+   "KURCZAK: 700 g dopraw solą i pieprzem. Airfryer 200°C, 18–20 min. Pokrój w kostkę.",
    "W garnku rozgrzej 1 łyżkę oliwy. Smaż por 4 min, potem czosnek i 1 łyżeczkę startego imbiru 1 min.",
    "Dodaj dynię, 2 marchewki w plasterkach i 1,2 l bulionu. Gotuj 20 min (pieczona dynia: 10 min).",
    "Zblenduj, HARTOWANIE ŚMIETANY: 200 g śmietany (całe opakowanie) wymieszaj w kubku z 3 łyżkami gorącej zupy, potem wlej do garnka, mieszając (inaczej się zwarzy), sól i pieprz.",
@@ -1315,24 +1304,13 @@
    {
     "nazwa": "cebula",
     "produkt": "cebula",
-    "ilosc": 0.5,
+    "ilosc": 1.0,
     "jednostka": "szt.",
-    "kcal": 16,
+    "kcal": 40,
     "bialko": 1,
     "grupa": null,
-    "uwaga": "tylko dla niego",
+    "uwaga": null,
     "kategoria": "zapas"
-   },
-   {
-    "nazwa": "por",
-    "produkt": "por",
-    "ilosc": 0.5,
-    "jednostka": "szt.",
-    "kcal": 24,
-    "bialko": 0,
-    "grupa": null,
-    "uwaga": "tylko dla niej",
-    "kategoria": "świeże"
    },
    {
     "nazwa": "ziemniaki",
@@ -1370,10 +1348,10 @@
    {
     "nazwa": "pierś z kurczaka",
     "produkt": "pierś z kurczaka",
-    "ilosc": 720.0,
+    "ilosc": 700.0,
     "jednostka": "g",
-    "kcal": 792,
-    "bialko": 166,
+    "kcal": 770,
+    "bialko": 161,
     "grupa": null,
     "uwaga": "gotowany w zupie lub pieczony, w kawałkach do miski",
     "kategoria": "zamrażarka"
@@ -1405,12 +1383,12 @@
    "czosnek 4 ząbki, bazylia, bulion: 500 ml (1 kostka rosołowa lub warzywna na 1 l wody)"
   ],
   "razem": {
-   "kcal": 2362,
-   "bialko": 216
+   "kcal": 2340,
+   "bialko": 211
   },
   "na_porcje": {
-   "kcal": 590,
-   "bialko": 54
+   "kcal": 585,
+   "bialko": 53
   },
   "warianty": [],
   "zrodlo": [
@@ -1425,14 +1403,14 @@
    "on_bialko": null
   },
   "nazwa": "Krem pomidorowy (z pomidorów z puszki)",
-  "tytul_kcal": 590,
-  "tytul_bialko": 54,
+  "tytul_kcal": 585,
+  "tytul_bialko": 53,
   "czas": "45 min",
   "sprzet": "garnek, blender ręczny, airfryer",
   "wystapienia": [],
   "kroki": [
-   "W garnku rozgrzej 1 łyżkę oliwy. Smaż cebulę lub por 4 min, dodaj 4 ząbki czosnku na 1 min. Wlej pomidory krojone z puszek (1,2 kg) i duś 20 min.",
-   "KURCZAK: 720 g dopraw solą i pieprzem. Airfryer 200°C, 18–20 min. Pokrój w kostkę.",
+   "W garnku rozgrzej 1 łyżkę oliwy. Smaż cebulę 4 min, dodaj 4 ząbki czosnku na 1 min. Wlej pomidory krojone z puszek (1,2 kg) i duś 20 min.",
+   "KURCZAK: 700 g dopraw solą i pieprzem. Airfryer 200°C, 18–20 min. Pokrój w kostkę.",
    "Do garnka z pomidorami dodaj 400 g ziemniaków w kostce i bulion (500 ml). Gotuj 15 min.",
    "Zblenduj. Dopraw solą, pieprzem i szczyptą cukru. Dodaj HARTOWANIE ŚMIETANY: 200 g śmietany (całe opakowanie) wymieszaj w kubku z 3 łyżkami gorącej zupy, potem wlej do garnka, mieszając (inaczej się zwarzy).",
    "GRZANKI: 4 kromki w kostkę, wymieszane z pozostałą łyżką oliwy. Airfryer 180°C, 5–6 min."
@@ -1450,10 +1428,10 @@
    {
     "nazwa": "ćwiartki/porcja rosołowa z kurczaka",
     "produkt": "ćwiartki / porcja rosołowa z kurczaka",
-    "ilosc": 1000.0,
+    "ilosc": 1050.0,
     "jednostka": "g",
-    "kcal": 1100,
-    "bialko": 120,
+    "kcal": 1155,
+    "bialko": 126,
     "grupa": null,
     "uwaga": null,
     "kategoria": "zamrażarka"
@@ -1551,12 +1529,12 @@
    "liść laurowy, ziele"
   ],
   "razem": {
-   "kcal": 2381,
-   "bialko": 164
+   "kcal": 2436,
+   "bialko": 170
   },
   "na_porcje": {
-   "kcal": 595,
-   "bialko": 41
+   "kcal": 609,
+   "bialko": 42
   },
   "warianty": [],
   "zrodlo": [
@@ -1571,8 +1549,8 @@
    "on_bialko": null
   },
   "nazwa": "Zupa z zacierkami",
-  "tytul_kcal": 595,
-  "tytul_bialko": 41,
+  "tytul_kcal": 609,
+  "tytul_bialko": 42,
   "czas": "2 h (aktywnie 30 min)",
   "sprzet": "garnek 5 l, tarka, deska",
   "wystapienia": [],
@@ -1599,10 +1577,10 @@
    {
     "nazwa": "pierś z kurczaka",
     "produkt": "pierś z kurczaka",
-    "ilosc": 720.0,
+    "ilosc": 700.0,
     "jednostka": "g",
-    "kcal": 792,
-    "bialko": 166,
+    "kcal": 770,
+    "bialko": 161,
     "grupa": null,
     "uwaga": "gotowany w zupie lub pieczony, w kawałkach do miski",
     "kategoria": "zamrażarka"
@@ -1700,12 +1678,12 @@
    "czosnek 3 ząbki, tymianek, bulion 800 ml (1 kostka rosołowa lub warzywna na 1 l wody)"
   ],
   "razem": {
-   "kcal": 2346,
-   "bialko": 226
+   "kcal": 2324,
+   "bialko": 221
   },
   "na_porcje": {
-   "kcal": 587,
-   "bialko": 57
+   "kcal": 581,
+   "bialko": 55
   },
   "warianty": [],
   "zrodlo": [
@@ -1720,13 +1698,13 @@
    "on_bialko": null
   },
   "nazwa": "Kremowa zupa z kurczakiem i gnocchi",
-  "tytul_kcal": 587,
-  "tytul_bialko": 57,
+  "tytul_kcal": 581,
+  "tytul_bialko": 55,
   "czas": "40 min",
   "sprzet": "garnek 4–5 l",
   "wystapienia": [],
   "kroki": [
-   "Kurczaka (720 g) pokrój w kostkę 2 cm, posól i popieprz.",
+   "Kurczaka (700 g) pokrój w kostkę 2 cm, posól i popieprz.",
    "W garnku rozgrzej 1 łyżkę oliwy na średnim ogniu. Smaż kurczaka 5 min (w środku nie musi być gotowy).",
    "Dodaj pora w półplasterkach, 2 marchewki w kostce i 3 ząbki czosnku. Smaż 4 min.",
    "Oprósz 20 g mąki (2 łyżki) i mieszaj 1 min.",
@@ -1748,10 +1726,10 @@
    {
     "nazwa": "indyk mielony",
     "produkt": "indyk mielony",
-    "ilosc": 720.0,
+    "ilosc": 700.0,
     "jednostka": "g",
-    "kcal": 864,
-    "bialko": 144,
+    "kcal": 840,
+    "bialko": 140,
     "grupa": null,
     "uwaga": null,
     "kategoria": "zamrażarka"
@@ -1827,12 +1805,12 @@
    "czosnek, gałka, majeranek, bulion 1,5 l (1 kostka rosołowa lub warzywna na 1 l wody)"
   ],
   "razem": {
-   "kcal": 2484,
-   "bialko": 195
+   "kcal": 2460,
+   "bialko": 191
   },
   "na_porcje": {
-   "kcal": 621,
-   "bialko": 49
+   "kcal": 615,
+   "bialko": 48
   },
   "warianty": [],
   "zrodlo": [
@@ -1847,13 +1825,13 @@
    "on_bialko": null
   },
   "nazwa": "Zupa serowa z porem i mielonym",
-  "tytul_kcal": 621,
-  "tytul_bialko": 49,
+  "tytul_kcal": 615,
+  "tytul_bialko": 48,
   "czas": "45 min",
   "sprzet": "garnek 5 l",
   "wystapienia": [],
   "kroki": [
-   "W garnku rozgrzej 1 łyżkę oliwy. Dodaj mięso (720 g) i smaż na mocnym ogniu 8 min, rozbijając łopatką. Dopraw solą, pieprzem i 1 łyżeczką majeranku.",
+   "W garnku rozgrzej 1 łyżkę oliwy. Dodaj mięso (700 g) i smaż na mocnym ogniu 8 min, rozbijając łopatką. Dopraw solą, pieprzem i 1 łyżeczką majeranku.",
    "Pokrój 3 pory w półplasterki i dokładnie wypłucz z piasku. Dodaj do garnka z 2 ząbkami czosnku i smaż 5 min.",
    "Dodaj ziemniaki (600 g) i 2 marchewki pokrojone w kostkę 1 cm. Wlej 1,5 l bulionu i gotuj 20 min.",
    "Zmniejsz ogień. Dodaj 200 g sera topionego w kawałkach i mieszaj 2–3 min, aż się rozpuści. Od tej chwili już nie gotuj mocno.",
@@ -1916,10 +1894,10 @@
    {
     "nazwa": "wołowina (pręga/łopatka)",
     "produkt": "wołowina (pręga/łopatka)",
-    "ilosc": 600.0,
+    "ilosc": 700.0,
     "jednostka": "g",
-    "kcal": 840,
-    "bialko": 120,
+    "kcal": 980,
+    "bialko": 140,
     "grupa": null,
     "uwaga": "gotowana w bulionie, do miski",
     "kategoria": "zamrażarka"
@@ -1951,12 +1929,12 @@
    "tymianek, liść laurowy, bulion wołowy 1,5 l (wywar z gotowania wołowiny)"
   ],
   "razem": {
-   "kcal": 2206,
-   "bialko": 171
+   "kcal": 2346,
+   "bialko": 191
   },
   "na_porcje": {
-   "kcal": 552,
-   "bialko": 43
+   "kcal": 586,
+   "bialko": 48
   },
   "warianty": [],
   "zrodlo": [
@@ -1971,13 +1949,13 @@
    "on_bialko": null
   },
   "nazwa": "Zupa cebulowa z grzanką serową",
-  "tytul_kcal": 552,
-  "tytul_bialko": 43,
+  "tytul_kcal": 586,
+  "tytul_bialko": 48,
   "czas": "2,5 h (wołowina) + 1 h (zupa); wołowinę można ugotować dzień wcześniej",
   "sprzet": "2 garnki (jeden z grubym dnem), airfryer",
   "wystapienia": [],
   "kroki": [
-   "WOŁOWINA: 600 g wołowiny gotuj w 2 l wody z liściem laurowym, zielem i 1 łyżeczką soli 1,5–2 h, aż będzie miękka. Wyjmij i pokrój w kostkę. Wywar to Twój bulion (1,5 l).",
+   "WOŁOWINA: 700 g wołowiny gotuj w 2 l wody z liściem laurowym, zielem i 1 łyżeczką soli 1,5–2 h, aż będzie miękka. Wyjmij i pokrój w kostkę. Wywar to Twój bulion (1,5 l).",
    "10 cebul pokrój w cienkie piórka.",
    "W garnku z grubym dnem rozgrzej 1 łyżkę oliwy i 3 łyżeczki masła na średnim ogniu. Wrzuć cebulę ze szczyptą soli.",
    "Duś 40 min na MAŁYM ogniu, mieszając co 5 min. Cebula ma zmięknąć i zrobić się złotobrązowa, a nie przypalona. Jeśli przywiera, dodaj łyżkę wody.",
@@ -1999,10 +1977,10 @@
    {
     "nazwa": "wieprzowina mielona (łopatka)",
     "produkt": "wieprzowina mielona (łopatka)",
-    "ilosc": 440.0,
+    "ilosc": 700.0,
     "jednostka": "g",
-    "kcal": 880,
-    "bialko": 75,
+    "kcal": 1400,
+    "bialko": 119,
     "grupa": null,
     "uwaga": null,
     "kategoria": "zamrażarka"
@@ -2032,24 +2010,13 @@
    {
     "nazwa": "cebula",
     "produkt": "cebula",
-    "ilosc": 0.5,
+    "ilosc": 1.0,
     "jednostka": "szt.",
-    "kcal": 16,
+    "kcal": 40,
     "bialko": 1,
     "grupa": null,
-    "uwaga": "tylko dla niego",
+    "uwaga": null,
     "kategoria": "zapas"
-   },
-   {
-    "nazwa": "por",
-    "produkt": "por",
-    "ilosc": 0.5,
-    "jednostka": "szt.",
-    "kcal": 24,
-    "bialko": 0,
-    "grupa": null,
-    "uwaga": "tylko dla niej",
-    "kategoria": "świeże"
    },
    {
     "nazwa": "marchew",
@@ -2100,12 +2067,12 @@
    "czosnek 3 ząbki, oregano, bazylia, szczypta cukru, sól, pieprz"
   ],
   "razem": {
-   "kcal": 2610,
-   "bialko": 154
+   "kcal": 3130,
+   "bialko": 198
   },
   "na_porcje": {
-   "kcal": 652,
-   "bialko": 39
+   "kcal": 782,
+   "bialko": 50
   },
   "warianty": [],
   "zrodlo": [
@@ -2120,16 +2087,16 @@
    "on_bialko": null
   },
   "nazwa": "Lasagne wieprzowa bez beszamelu",
-  "tytul_kcal": 652,
-  "tytul_bialko": 39,
+  "tytul_kcal": 782,
+  "tytul_bialko": 50,
   "czas": "1 h 30 min (w tym 45 min pieczenia)",
   "sprzet": "naczynie żaroodporne ok. 30×20 cm, głęboka patelnia, folia aluminiowa",
   "wystapienia": [],
   "kroki": [
    "Nagrzej piekarnik do 180°C.",
-   "Cebulę lub por i 3 ząbki czosnku drobno posiekaj. Marchew zetrzyj na drobnej tarce.",
-   "Na głębokiej patelni, na średnim ogniu, rozgrzej 1 łyżkę oliwy. Smaż cebulę lub por i marchew 4 min, dodaj czosnek na 30 s.",
-   "Dodaj mięso (440 g). Smaż na mocnym ogniu 7–8 min, rozbijając łopatką na drobno, aż straci różowy kolor. Nadmiar tłuszczu odlej łyżką.",
+   "Cebulę i 3 ząbki czosnku drobno posiekaj. Marchew zetrzyj na drobnej tarce.",
+   "Na głębokiej patelni, na średnim ogniu, rozgrzej 1 łyżkę oliwy. Smaż cebulę i marchew 4 min, dodaj czosnek na 30 s.",
+   "Dodaj mięso (700 g). Smaż na mocnym ogniu 7–8 min, rozbijając łopatką na drobno, aż straci różowy kolor. Nadmiar tłuszczu odlej łyżką.",
    "Wlej 700 g passaty. Dodaj 1 łyżeczkę oregano, ½ łyżeczki bazylii, szczyptę cukru, ½ łyżeczki soli i pieprz.",
    "Duś bez przykrycia na małym ogniu 15–20 min. Sos ma być GĘSTY.",
    "WARSTWA ZAMIAST BESZAMELU: 400 g jogurtu (całe opakowanie) wymieszaj z 50 g startego sera, szczyptą soli i szczyptą gałki.",
@@ -2151,10 +2118,10 @@
    {
     "nazwa": "pierś z kurczaka",
     "produkt": "pierś z kurczaka",
-    "ilosc": 720.0,
+    "ilosc": 700.0,
     "jednostka": "g",
-    "kcal": 792,
-    "bialko": 166,
+    "kcal": 770,
+    "bialko": 161,
     "grupa": null,
     "uwaga": null,
     "kategoria": "zamrażarka"
@@ -2184,24 +2151,13 @@
    {
     "nazwa": "cebula",
     "produkt": "cebula",
-    "ilosc": 1.0,
+    "ilosc": 2.0,
     "jednostka": "szt.",
-    "kcal": 32,
+    "kcal": 80,
     "bialko": 2,
     "grupa": null,
-    "uwaga": "tylko dla niego",
+    "uwaga": null,
     "kategoria": "zapas"
-   },
-   {
-    "nazwa": "por",
-    "produkt": "por",
-    "ilosc": 1.0,
-    "jednostka": "szt.",
-    "kcal": 48,
-    "bialko": 0,
-    "grupa": null,
-    "uwaga": "tylko dla niej",
-    "kategoria": "świeże"
    },
    {
     "nazwa": "oliwa / olej",
@@ -2274,12 +2230,12 @@
    "papryka słodka 2 łyżeczki, sól, pieprz"
   ],
   "razem": {
-   "kcal": 2362,
-   "bialko": 216
+   "kcal": 2340,
+   "bialko": 211
   },
   "na_porcje": {
-   "kcal": 590,
-   "bialko": 54
+   "kcal": 585,
+   "bialko": 53
   },
   "warianty": [],
   "zrodlo": [
@@ -2294,17 +2250,17 @@
    "on_bialko": null
   },
   "nazwa": "Strogonow z kurczaka z kaszą",
-  "tytul_kcal": 590,
-  "tytul_bialko": 54,
+  "tytul_kcal": 585,
+  "tytul_bialko": 53,
   "czas": "45 min",
   "sprzet": "duża patelnia (najlepiej 30 cm), garnek z pokrywką",
   "wystapienia": [],
   "kroki": [
    "KASZA: 200 g wsyp do 500 ml wrzącej wody z 1 łyżeczką soli. Gotuj pod przykryciem na małym ogniu 15 min, potem odstaw na 5 min.",
-   "Kurczaka (720 g) pokrój w paski 1×5 cm. Dopraw solą, pieprzem i 1 łyżeczką papryki słodkiej.",
-   "Pieczarki (500 g, cała paczka) pokrój w plastry, cebulę lub por w półplasterki, 4 ogórki kiszone w kostkę.",
+   "Kurczaka (700 g) pokrój w paski 1×5 cm. Dopraw solą, pieprzem i 1 łyżeczką papryki słodkiej.",
+   "Pieczarki (500 g, cała paczka) pokrój w plastry, cebulę w półplasterki, 4 ogórki kiszone w kostkę.",
    "Na mocnym ogniu rozgrzej 1 łyżkę oliwy. Smaż kurczaka w 2 partiach po 5–6 min, w jednej warstwie — inaczej się dusi zamiast rumienić. Odłóż na talerz.",
-   "Na tej samej patelni, na średnim ogniu, rozgrzej 1 łyżkę oliwy i smaż cebulę lub por 3 min.",
+   "Na tej samej patelni, na średnim ogniu, rozgrzej 1 łyżkę oliwy i smaż cebulę 3 min.",
    "Dodaj 1 łyżkę oliwy i pieczarki. Smaż 7–8 min, aż woda całkiem odparuje i zaczną się rumienić.",
    "Włóż kurczaka z powrotem. Dodaj 2 łyżki koncentratu, 1 łyżeczkę papryki i 150 ml wody, duś 5 min.",
    "ZDEJMIJ Z OGNIA i odczekaj 1 min. HARTOWANIE: 200 g śmietany (całe opakowanie) i 2 łyżeczki musztardy wymieszaj w kubku z 3 łyżkami sosu z patelni, potem wlej na patelnię, mieszając. Już nie gotuj, bo się zwarzy.",
@@ -2323,10 +2279,10 @@
    {
     "nazwa": "indyk mielony",
     "produkt": "indyk mielony",
-    "ilosc": 720.0,
+    "ilosc": 700.0,
     "jednostka": "g",
-    "kcal": 864,
-    "bialko": 144,
+    "kcal": 840,
+    "bialko": 140,
     "grupa": null,
     "uwaga": null,
     "kategoria": "zamrażarka"
@@ -2367,24 +2323,13 @@
    {
     "nazwa": "cebula",
     "produkt": "cebula",
-    "ilosc": 1.0,
+    "ilosc": 2.0,
     "jednostka": "szt.",
-    "kcal": 32,
+    "kcal": 80,
     "bialko": 2,
     "grupa": null,
-    "uwaga": "tylko dla niego",
+    "uwaga": null,
     "kategoria": "zapas"
-   },
-   {
-    "nazwa": "por",
-    "produkt": "por",
-    "ilosc": 1.0,
-    "jednostka": "szt.",
-    "kcal": 48,
-    "bialko": 0,
-    "grupa": null,
-    "uwaga": "tylko dla niej",
-    "kategoria": "świeże"
    },
    {
     "nazwa": "oliwa / olej",
@@ -2413,12 +2358,12 @@
    "czosnek 3 ząbki, oregano, bazylia, szczypta cukru"
   ],
   "razem": {
-   "kcal": 2479,
-   "bialko": 202
+   "kcal": 2455,
+   "bialko": 198
   },
   "na_porcje": {
-   "kcal": 620,
-   "bialko": 51
+   "kcal": 614,
+   "bialko": 50
   },
   "warianty": [],
   "zrodlo": [
@@ -2433,15 +2378,15 @@
    "on_bialko": null
   },
   "nazwa": "Spaghetti bolognese (sos na 2 dni, makaron świeży)",
-  "tytul_kcal": 620,
-  "tytul_bialko": 51,
+  "tytul_kcal": 614,
+  "tytul_bialko": 50,
   "czas": "50 min (sos), makaron 10 min każdego dnia",
   "sprzet": "garnek z grubym dnem lub głęboka patelnia, garnek na makaron",
   "wystapienia": [],
   "kroki": [
-   "Posiekaj 2 cebule lub pory i 3 ząbki czosnku. Zetrzyj 2 marchewki.",
+   "Posiekaj 2 cebule i 3 ząbki czosnku. Zetrzyj 2 marchewki.",
    "Na średnim ogniu rozgrzej 2 łyżki oliwy. Smaż cebulę i marchew 5 min, dodaj czosnek na 30 s.",
-   "Dodaj mięso (720 g). Smaż na mocnym ogniu 8–10 min, rozbijając łopatką.",
+   "Dodaj mięso (700 g). Smaż na mocnym ogniu 8–10 min, rozbijając łopatką.",
    "Wlej 700 g passaty. Dodaj 1 łyżeczkę oregano, 1 łyżeczkę bazylii, szczyptę cukru, ¾ łyżeczki soli i pieprz.",
    "Przykryj, zostawiając szparę, i duś na małym ogniu 20–30 min, mieszając co 5 min. Im dłużej, tym lepszy.",
    "CZWARTEK: połowę sosu przełóż do pojemnika i wstaw do lodówki.",
@@ -2461,10 +2406,10 @@
    {
     "nazwa": "indyk mielony",
     "produkt": "indyk mielony",
-    "ilosc": 720.0,
+    "ilosc": 700.0,
     "jednostka": "g",
-    "kcal": 864,
-    "bialko": 144,
+    "kcal": 840,
+    "bialko": 140,
     "grupa": null,
     "uwaga": null,
     "kategoria": "zamrażarka"
@@ -2516,24 +2461,13 @@
    {
     "nazwa": "cebula",
     "produkt": "cebula",
-    "ilosc": 1.0,
+    "ilosc": 2.0,
     "jednostka": "szt.",
-    "kcal": 32,
+    "kcal": 80,
     "bialko": 2,
     "grupa": null,
-    "uwaga": "tylko dla niego",
+    "uwaga": null,
     "kategoria": "zapas"
-   },
-   {
-    "nazwa": "por",
-    "produkt": "por",
-    "ilosc": 1.0,
-    "jednostka": "szt.",
-    "kcal": 48,
-    "bialko": 0,
-    "grupa": null,
-    "uwaga": "tylko dla niej",
-    "kategoria": "świeże"
    },
    {
     "nazwa": "ser żółty starty",
@@ -2573,12 +2507,12 @@
    "czosnek, oregano, bazylia"
   ],
   "razem": {
-   "kcal": 2659,
-   "bialko": 218
+   "kcal": 2635,
+   "bialko": 214
   },
   "na_porcje": {
-   "kcal": 665,
-   "bialko": 55
+   "kcal": 659,
+   "bialko": 54
   },
   "warianty": [],
   "zrodlo": [
@@ -2593,16 +2527,16 @@
    "on_bialko": null
   },
   "nazwa": "Zapiekanka makaronowa z indykiem",
-  "tytul_kcal": 665,
-  "tytul_bialko": 55,
+  "tytul_kcal": 659,
+  "tytul_bialko": 54,
   "czas": "1 h",
   "sprzet": "duże naczynie żaroodporne ok. 30×22 cm, duża patelnia, garnek",
   "wystapienia": [],
   "kroki": [
    "Nagrzej piekarnik do 190°C.",
    "Ugotuj 200 g makaronu w 2 l osolonej wody, 2 min krócej niż na opakowaniu (dojdzie w piekarniku). Odcedź.",
-   "Cebulę lub por i czosnek posiekaj. 2 papryki pokrój w kostkę, pieczarki (500 g) w plastry.",
-   "Na dużej patelni rozgrzej 1 łyżkę oliwy. Smaż cebulę 3 min, potem mięso (720 g) 7–8 min.",
+   "Cebulę i czosnek posiekaj. 2 papryki pokrój w kostkę, pieczarki (500 g) w plastry.",
+   "Na dużej patelni rozgrzej 1 łyżkę oliwy. Smaż cebulę 3 min, potem mięso (700 g) 7–8 min.",
    "Dodaj paprykę i pieczarki, smaż 5–6 min, aż odparuje woda z pieczarek.",
    "Wlej 700 g passaty. Dodaj oregano, bazylię, ¾ łyżeczki soli i pieprz, duś 10 min.",
    "Wymieszaj sos z makaronem, przełóż do naczynia i wyrównaj. Nałóż łyżką kleksy śmietany (200 g, całe opakowanie) i posyp 60 g sera.",
@@ -3744,10 +3678,10 @@
    {
     "nazwa": "pierś z kurczaka",
     "produkt": "pierś z kurczaka",
-    "ilosc": 140.0,
+    "ilosc": 175.0,
     "jednostka": "g",
-    "kcal": 154,
-    "bialko": 32,
+    "kcal": 192,
+    "bialko": 40,
     "grupa": null,
     "uwaga": null,
     "kategoria": "zamrażarka"
@@ -3856,12 +3790,12 @@
    "papryka słodka, sól, pieprz"
   ],
   "razem": {
-   "kcal": 454,
-   "bialko": 50
+   "kcal": 492,
+   "bialko": 58
   },
   "na_porcje": {
-   "kcal": 454,
-   "bialko": 50
+   "kcal": 492,
+   "bialko": 58
   },
   "warianty": [],
   "zrodlo": [
@@ -3877,16 +3811,16 @@
    "on_bialko": 50
   },
   "nazwa": "Sałatka z kurczakiem, kaszą i kukurydzą",
-  "tytul_kcal": 454,
-  "tytul_bialko": 50,
-  "czas": "20 min wieczorem dzień wcześniej (kurczaka 140 g wyjmij z zamrażarki do lodówki dwa dni przed jedzeniem)",
+  "tytul_kcal": 492,
+  "tytul_bialko": 58,
+  "czas": "20 min wieczorem dzień wcześniej (kurczaka 175 g wyjmij z zamrażarki do lodówki dwa dni przed jedzeniem)",
   "sprzet": "mały garnek, patelnia nieprzywierająca lub airfryer, pojemnik + mały pojemnik na dressing",
   "wystapienia": [
    "A:sro"
   ],
   "kroki": [
    "WIECZOREM: 40 g kaszy gryczanej ugotuj w osolonej wodzie wg opakowania (ok. 15 min), odcedź i ostudź.",
-   "WIECZOREM: kurczaka (140 g) pokrój w paski, dopraw solą, pieprzem i papryką słodką. Usmaż na suchej patelni nieprzywierającej 6–7 min (albo airfryer 190°C 10 min). Ostudź i schowaj do lodówki razem z kaszą.",
+   "WIECZOREM: kurczaka (175 g) pokrój w paski, dopraw solą, pieprzem i papryką słodką. Usmaż na suchej patelni nieprzywierającej 6–7 min (albo airfryer 190°C 10 min). Ostudź i schowaj do lodówki razem z kaszą.",
    "RANO: sałatę (25 g) porwij, pomidora i ogórka kiszonego pokrój w kostkę, ser (20 g) w kostkę. Kukurydzę (40 g) odsącz.",
    "DRESSING: 40 g skyru wymieszaj z 1 łyżeczką musztardy, łyżką soku z cytryny, solą i pieprzem — do osobnego małego pojemnika.",
    "Do pojemnika: kasza, kurczak, warzywa, ser i kukurydza. Dressing polej tuż przed jedzeniem."
@@ -3895,7 +3829,7 @@
   "uwaga": null,
   "wieczorem": [
    "WIECZOREM: 40 g kaszy gryczanej ugotuj w osolonej wodzie wg opakowania (ok. 15 min), odcedź i ostudź.",
-   "WIECZOREM: kurczaka (140 g) pokrój w paski, dopraw solą, pieprzem i papryką słodką. Usmaż na suchej patelni nieprzywierającej 6–7 min (albo airfryer 190°C 10 min). Ostudź i schowaj do lodówki razem z kaszą."
+   "WIECZOREM: kurczaka (175 g) pokrój w paski, dopraw solą, pieprzem i papryką słodką. Usmaż na suchej patelni nieprzywierającej 6–7 min (albo airfryer 190°C 10 min). Ostudź i schowaj do lodówki razem z kaszą."
   ],
   "id": "d7-salatka-z-kurczakiem-kasza-i-kukurydza"
  },
@@ -3907,10 +3841,10 @@
    {
     "nazwa": "pierś z kurczaka",
     "produkt": "pierś z kurczaka",
-    "ilosc": 360.0,
+    "ilosc": 350.0,
     "jednostka": "g",
-    "kcal": 396,
-    "bialko": 83,
+    "kcal": 385,
+    "bialko": 81,
     "grupa": null,
     "uwaga": null,
     "kategoria": "zamrażarka"
@@ -3962,24 +3896,13 @@
    {
     "nazwa": "cebula",
     "produkt": "cebula",
-    "ilosc": 0.5,
+    "ilosc": 1.0,
     "jednostka": "szt.",
-    "kcal": 16,
+    "kcal": 40,
     "bialko": 1,
     "grupa": null,
-    "uwaga": "tylko dla niego",
+    "uwaga": null,
     "kategoria": "zapas"
-   },
-   {
-    "nazwa": "por",
-    "produkt": "por",
-    "ilosc": 0.5,
-    "jednostka": "szt.",
-    "kcal": 24,
-    "bialko": 0,
-    "grupa": null,
-    "uwaga": "tylko dla niej",
-    "kategoria": "świeże"
    },
    {
     "nazwa": "ananas z puszki",
@@ -4050,12 +3973,12 @@
   ],
   "przyprawy": [],
   "razem": {
-   "kcal": 1157,
-   "bialko": 95
+   "kcal": 1146,
+   "bialko": 93
   },
   "na_porcje": {
-   "kcal": 578,
-   "bialko": 48
+   "kcal": 573,
+   "bialko": 46
   },
   "warianty": [],
   "zrodlo": [
@@ -4071,8 +3994,8 @@
    "on_bialko": 48
   },
   "nazwa": "Kurczak słodko-kwaśny z ryżem",
-  "tytul_kcal": 578,
-  "tytul_bialko": 48,
+  "tytul_kcal": 573,
+  "tytul_bialko": 46,
   "czas": "30 min (kurczaka rozmroź dzień wcześniej w lodówce)",
   "sprzet": "wok lub patelnia 28 cm, garnek, 2 kubki",
   "wystapienia": [
@@ -4081,12 +4004,12 @@
   ],
   "kroki": [
    "RYŻ: 100 g przepłucz na sitku i wsyp do 1 l wrzącej wody z 1 łyżeczką soli. Gotuj wg opakowania (zwykle 12–15 min) i odcedź.",
-   "W tym czasie pokrój: kurczaka (360 g) w kostkę 2 cm, paprykę w kostkę 2 cm, marchew w cienkie półplasterki, cebulę lub por w piórka.",
+   "W tym czasie pokrój: kurczaka (350 g) w kostkę 2 cm, paprykę w kostkę 2 cm, marchew w cienkie półplasterki, cebulę w piórka.",
    "Ananasa (całą małą puszkę) odsącz, syrop zachowaj — 2 łyżki idą do sosu. Owoce (ok. 140 g) pokrój w kawałki.",
    "SOS (kubek 1): 2 łyżki ketchupu, 1 łyżka octu, 1 łyżeczka miodu, 1 łyżka sosu sojowego, 2 łyżki syropu z ananasa, 80 ml wody.",
    "ZAGĘSTNIK (kubek 2): ½ łyżeczki skrobi i 2 łyżki ZIMNEJ wody. Wymieszaj.",
    "Wok rozgrzewaj 2 min na mocnym ogniu, wlej 1 łyżkę oleju. Wrzuć kurczaka w jednej warstwie i nie ruszaj go przez 2 min. Potem smaż, mieszając, jeszcze 4–5 min, aż będzie zrumieniony i biały w środku.",
-   "Dodaj marchew i cebulę lub por, smaż 2 min. Dodaj paprykę na 2 min — ma zostać jędrna.",
+   "Dodaj marchew i cebulę, smaż 2 min. Dodaj paprykę na 2 min — ma zostać jędrna.",
    "Wlej sos i zagotuj (1 min). Wlej zagęstnik, mieszając — po 30 s sos zgęstnieje i będzie szklisty.",
    "Dorzuć ananasa (cała mała puszka, ok. 140 g owoców po odsączeniu) i zdejmij z ognia."
   ],
@@ -4103,10 +4026,10 @@
    {
     "nazwa": "pierś z kurczaka",
     "produkt": "pierś z kurczaka",
-    "ilosc": 360.0,
+    "ilosc": 350.0,
     "jednostka": "g",
-    "kcal": 396,
-    "bialko": 83,
+    "kcal": 385,
+    "bialko": 81,
     "grupa": null,
     "uwaga": null,
     "kategoria": "zamrażarka"
@@ -4158,24 +4081,13 @@
    {
     "nazwa": "cebula",
     "produkt": "cebula",
-    "ilosc": 0.5,
+    "ilosc": 1.0,
     "jednostka": "szt.",
-    "kcal": 16,
+    "kcal": 40,
     "bialko": 1,
     "grupa": null,
-    "uwaga": "tylko dla niego",
+    "uwaga": null,
     "kategoria": "zapas"
-   },
-   {
-    "nazwa": "por",
-    "produkt": "por",
-    "ilosc": 0.5,
-    "jednostka": "szt.",
-    "kcal": 24,
-    "bialko": 0,
-    "grupa": null,
-    "uwaga": "tylko dla niej",
-    "kategoria": "świeże"
    },
    {
     "nazwa": "gochujang",
@@ -4259,11 +4171,11 @@
    "czosnek 2 ząbki, woda 60 ml"
   ],
   "razem": {
-   "kcal": 1238,
-   "bialko": 101
+   "kcal": 1227,
+   "bialko": 99
   },
   "na_porcje": {
-   "kcal": 619,
+   "kcal": 614,
    "bialko": 50
   },
   "warianty": [],
@@ -4280,7 +4192,7 @@
    "on_bialko": 50
   },
   "nazwa": "Dak galbi — kurczak po koreańsku z ryżem",
-  "tytul_kcal": 619,
+  "tytul_kcal": 614,
   "tytul_bialko": 50,
   "czas": "35 min (+ opcjonalnie 30 min marynowania)",
   "sprzet": "duża patelnia z pokrywką, garnek",
@@ -4290,7 +4202,7 @@
   ],
   "kroki": [
    "RYŻ: 100 g przepłucz i ugotuj w 1 l osolonej wody wg opakowania.",
-   "Kurczaka (360 g) pokrój w kostkę 2–3 cm. Marchew (2 szt.) pokrój w plasterki 3 mm, paprykę w paski, cebulę lub por w piórka. Czosnek (2 ząbki) przeciśnij, imbir (½ łyżeczki) zetrzyj.",
+   "Kurczaka (350 g) pokrój w kostkę 2–3 cm. Marchew (2 szt.) pokrój w plasterki 3 mm, paprykę w paski, cebulę w piórka. Czosnek (2 ząbki) przeciśnij, imbir (½ łyżeczki) zetrzyj.",
    "SOS: 1 łyżeczka gochujang (nie więcej, jest ostry), 3 łyżki sosu sojowego, 2 łyżeczki miodu, czosnek, imbir, 1 łyżeczka oleju sezamowego, 150 g passaty, 60 ml wody. Wymieszaj.",
    "Opcjonalnie: zamarynuj kurczaka w połowie sosu na 15–30 min. Smak będzie głębszy.",
    "Patelnię rozgrzej na mocnym ogniu z 1 łyżką oleju. Smaż kurczaka 5–6 min. Dodaj warzywa i smaż 2 min.",
@@ -4311,10 +4223,10 @@
    {
     "nazwa": "pierś z kurczaka",
     "produkt": "pierś z kurczaka",
-    "ilosc": 360.0,
+    "ilosc": 350.0,
     "jednostka": "g",
-    "kcal": 396,
-    "bialko": 83,
+    "kcal": 385,
+    "bialko": 81,
     "grupa": null,
     "uwaga": null,
     "kategoria": "zamrażarka"
@@ -4366,24 +4278,13 @@
    {
     "nazwa": "cebula",
     "produkt": "cebula",
-    "ilosc": 0.5,
+    "ilosc": 1.0,
     "jednostka": "szt.",
-    "kcal": 16,
+    "kcal": 40,
     "bialko": 1,
     "grupa": null,
-    "uwaga": "tylko dla niego",
+    "uwaga": null,
     "kategoria": "zapas"
-   },
-   {
-    "nazwa": "por",
-    "produkt": "por",
-    "ilosc": 0.5,
-    "jednostka": "szt.",
-    "kcal": 24,
-    "bialko": 0,
-    "grupa": null,
-    "uwaga": "tylko dla niej",
-    "kategoria": "świeże"
    },
    {
     "nazwa": "GLAZURA (średnio, wg wybranego smaku — tabela niżej)",
@@ -4399,12 +4300,12 @@
   ],
   "przyprawy": [],
   "razem": {
-   "kcal": 1126,
-   "bialko": 94
+   "kcal": 1115,
+   "bialko": 92
   },
   "na_porcje": {
-   "kcal": 563,
-   "bialko": 47
+   "kcal": 558,
+   "bialko": 46
   },
   "warianty": [
    {
@@ -4441,8 +4342,8 @@
    "on_bialko": 47
   },
   "nazwa": "Kurczak w glazurze z ryżem — 4 smaki do wyboru",
-  "tytul_kcal": 563,
-  "tytul_bialko": 47,
+  "tytul_kcal": 558,
+  "tytul_bialko": 46,
   "czas": "30 min",
   "sprzet": "airfryer lub grill elektryczny, patelnia, garnek, pędzelek",
   "wystapienia": [
@@ -4451,14 +4352,14 @@
   ],
   "kroki": [
    "RYŻ: 100 g ugotuj w 1 l osolonej wody wg opakowania.",
-   "Kurczaka (360 g) przekrój poziomo na cienkie płaty albo pokrój w duże kawałki 4–5 cm. Natrzyj ½ łyżki oleju, solą i pieprzem.",
+   "Kurczaka (350 g) przekrój poziomo na cienkie płaty albo pokrój w duże kawałki 4–5 cm. Natrzyj ½ łyżki oleju, solą i pieprzem.",
    "W miseczce wymieszaj składniki wybranej glazury (tabela niżej).",
    "AIRFRYER: 190°C, 12 min, przewróć po 6 min. Posmaruj pędzlem połową glazury i piecz 3 min. Posmaruj resztą i piecz jeszcze 2–3 min.",
    "GRILL zamiast airfryera: 5 min z każdej strony. Potem glazura dwa razy, za każdym razem po 2 min z każdej strony.",
    "Glazurę nakładaj dopiero na koniec. Miód położony od początku spali się na gorzko.",
-   "Paprykę pokrój w paski, marchew w półplasterki, cebulę lub por w piórka. Podsmaż na ½ łyżki oleju 5 min na średnim ogniu, posól.",
+   "Paprykę pokrój w paski, marchew w półplasterki, cebulę w piórka. Podsmaż na ½ łyżki oleju 5 min na średnim ogniu, posól.",
    "Kurczaka pokrój w plastry, polej resztką glazury z dna.",
-   "WARIANT: zamiast 100 g ryżu 400 g ziemniaków na frytki (airfryer 200°C, 20–25 min, bez tłuszczu). Kalorie wychodzą podobne."
+   "WARIANT: zamiast 100 g ryżu ok. 250 g mrożonych frytek (airfryer 200°C, 15–18 min, bez tłuszczu, prosto z zamrażarki). Kalorie wychodzą podobne."
   ],
   "odgrzewanie": null,
   "uwaga": null,
@@ -5355,10 +5256,10 @@
    {
     "nazwa": "pierś z kurczaka",
     "produkt": "pierś z kurczaka",
-    "ilosc": 280.0,
+    "ilosc": 350.0,
     "jednostka": "g",
-    "kcal": 308,
-    "bialko": 64,
+    "kcal": 385,
+    "bialko": 80,
     "grupa": null,
     "uwaga": null,
     "kategoria": "zamrażarka"
@@ -5470,7 +5371,7 @@
     "kcal": 10,
     "bialko": 0,
     "grupa": null,
-    "uwaga": "TYLKO dla niego",
+    "uwaga": null,
     "kategoria": "świeże"
    },
    {
@@ -5501,12 +5402,12 @@
    "przyprawa kebab/gyros 2 łyżeczki, czosnek"
   ],
   "razem": {
-   "kcal": 1172,
-   "bialko": 134
+   "kcal": 1249,
+   "bialko": 150
   },
   "na_porcje": {
-   "kcal": 586,
-   "bialko": 67
+   "kcal": 624,
+   "bialko": 75
   },
   "warianty": [],
   "zrodlo": [
@@ -5522,8 +5423,8 @@
    "on_bialko": 67
   },
   "nazwa": "Kebab z kurczaka w bułce twarogowej",
-  "tytul_kcal": 586,
-  "tytul_bialko": 67,
+  "tytul_kcal": 624,
+  "tytul_bialko": 75,
   "czas": "50 min (w tym 22 min pieczenia)",
   "sprzet": "piekarnik, blacha z papierem, blender, grill elektryczny lub patelnia, tarka",
   "wystapienia": [
@@ -5535,10 +5436,10 @@
    "BUŁKI: 250 g twarogu (całe opakowanie) i 1 jajko zblenduj na gładko (albo bardzo dokładnie rozgnieć widelcem). Wmieszaj 55 g mąki, ½ łyżeczki proszku do pieczenia i szczyptę soli. Ciasto ma być gęste i klejące.",
    "Mokrymi dłońmi uformuj 4 równe kule (ciasto podziel na 4 równe części). Ułóż na blasze w odstępach i spłaszcz do 2 cm.",
    "Piecz 20–22 min, aż będą złote. Ostudź 10 min — gorące rozpadają się przy krojeniu.",
-   "MARYNATA (w trakcie pieczenia): kurczaka (280 g) pokrój w paski 1 cm. Wymieszaj z ½ łyżki oleju i 2 łyżeczkami przyprawy kebab/gyros i odstaw na 15 min.",
+   "MARYNATA (w trakcie pieczenia): kurczaka (350 g) pokrój w paski 1 cm. Wymieszaj z ½ łyżki oleju i 2 łyżeczkami przyprawy kebab/gyros i odstaw na 15 min.",
    "TZATZIKI: 1 ogórka zetrzyj na grubej tarce i MOCNO odciśnij w dłoniach. Wymieszaj z 200 g jogurtu (połowa opakowania 400 g — druga połowa na jutrzejszy obiad, zakręć i do lodówki), 1 przeciśniętym ząbkiem czosnku, 1 łyżką koperku, łyżeczką soku z cytryny i solą.",
    "Kurczaka grilluj 5–6 min na zamkniętym grillu albo smaż 7 min na patelni na mocnym ogniu.",
-   "Sałatę (60 g) porwij, pomidora pokrój w plastry, paprykę w cienkie paski, cebulę w krążki (tylko dla niego).",
+   "Sałatę (60 g) porwij, pomidora pokrój w plastry, paprykę w cienkie paski, cebulę w krążki.",
    "Bułki przekrój jak kieszeń, nie do końca. Wypełnij sałatą, kurczakiem, pomidorem, papryką i tzatzikami."
   ],
   "odgrzewanie": null,
@@ -5587,10 +5488,10 @@
    {
     "nazwa": "pierś z kurczaka",
     "produkt": "pierś z kurczaka",
-    "ilosc": 280.0,
+    "ilosc": 350.0,
     "jednostka": "g",
-    "kcal": 308,
-    "bialko": 64,
+    "kcal": 385,
+    "bialko": 80,
     "grupa": null,
     "uwaga": null,
     "kategoria": "zamrażarka"
@@ -5678,12 +5579,12 @@
    "oregano, czosnek"
   ],
   "razem": {
-   "kcal": 1320,
-   "bialko": 148
+   "kcal": 1397,
+   "bialko": 164
   },
   "na_porcje": {
-   "kcal": 660,
-   "bialko": 74
+   "kcal": 698,
+   "bialko": 82
   },
   "warianty": [],
   "zrodlo": [
@@ -5699,8 +5600,8 @@
    "on_bialko": 74
   },
   "nazwa": "Pizza na spodzie proteinowym",
-  "tytul_kcal": 660,
-  "tytul_bialko": 74,
+  "tytul_kcal": 698,
+  "tytul_bialko": 82,
   "czas": "45 min",
   "sprzet": "piekarnik, blacha z papierem, blender, patelnia",
   "wystapienia": [
@@ -5712,7 +5613,7 @@
    "SPÓD: 250 g twarogu i 2 jaja zblenduj na gładko. Wmieszaj 60 g mąki, ½ łyżeczki proszku do pieczenia, szczyptę soli i ½ łyżeczki oregano.",
    "Rozsmaruj ciasto na papierze BARDZO CIENKO (3–4 mm) na całej blasze. To Wasz patent na 10/10.",
    "Piecz spód 15 min, aż się zetnie, a brzegi zrumienią.",
-   "W tym czasie pokrój kurczaka (280 g) w kostkę 1,5 cm. Dopraw solą, papryką i czosnkiem, obsmaż na suchej patelni z powłoką nieprzywierającą 5–6 min (bez tłuszczu).",
+   "W tym czasie pokrój kurczaka (350 g) w kostkę 1,5 cm. Dopraw solą, papryką i czosnkiem, obsmaż na suchej patelni z powłoką nieprzywierającą 5–6 min (bez tłuszczu).",
    "Paprykę pokrój w paski, pomidora w plasterki. Ser (20 g) zetrzyj.",
    "SOS: 150 g passaty, szczypta soli, oregano i przeciśnięty ząbek czosnku.",
    "Rozsmaruj sos na spodzie. Ułóż kurczaka, paprykę i pomidora, posyp serem.",
@@ -5733,10 +5634,10 @@
    {
     "nazwa": "pierś z kurczaka",
     "produkt": "pierś z kurczaka",
-    "ilosc": 280.0,
+    "ilosc": 350.0,
     "jednostka": "g",
-    "kcal": 308,
-    "bialko": 64,
+    "kcal": 385,
+    "bialko": 80,
     "grupa": null,
     "uwaga": null,
     "kategoria": "zamrażarka"
@@ -5753,15 +5654,15 @@
     "kategoria": "zapas"
    },
    {
-    "nazwa": "ziemniaki na frytki",
-    "produkt": "ziemniaki",
-    "ilosc": 500.0,
+    "nazwa": "frytki mrożone",
+    "produkt": "frytki mrożone",
+    "ilosc": 310.0,
     "jednostka": "g",
     "kcal": 400,
     "bialko": 10,
     "grupa": null,
-    "uwaga": "beztłuszczowo",
-    "kategoria": "zapas"
+    "uwaga": "prosto z zamrażarki, bez rozmrażania",
+    "kategoria": "zamrażarka"
    },
    {
     "nazwa": "jogurt",
@@ -5837,7 +5738,7 @@
     "kcal": 10,
     "bialko": 0,
     "grupa": null,
-    "uwaga": "TYLKO dla niego",
+    "uwaga": null,
     "kategoria": "świeże"
    },
    {
@@ -5856,12 +5757,12 @@
    "przyprawa gyros 2 łyżeczki, czosnek"
   ],
   "razem": {
-   "kcal": 1177,
-   "bialko": 98
+   "kcal": 1254,
+   "bialko": 114
   },
   "na_porcje": {
-   "kcal": 588,
-   "bialko": 49
+   "kcal": 627,
+   "bialko": 57
   },
   "warianty": [],
   "zrodlo": [
@@ -5877,8 +5778,8 @@
    "on_bialko": 49
   },
   "nazwa": "Gyros z kurczaka + frytki z airfryera",
-  "tytul_kcal": 588,
-  "tytul_bialko": 49,
+  "tytul_kcal": 627,
+  "tytul_bialko": 57,
   "czas": "40 min",
   "sprzet": "airfryer, grill elektryczny lub patelnia",
   "wystapienia": [
@@ -5886,12 +5787,12 @@
    "B:sob"
   ],
   "kroki": [
-   "FRYTKI: 500 g ziemniaków obierz i pokrój w słupki 1 cm. Wypłucz w zimnej wodzie, żeby zeszła skrobia, i DOKŁADNIE osusz ręcznikiem.",
-   "Posyp solą i ½ łyżeczki papryki słodkiej. Airfryer 200°C, 20–25 min, BEZ tłuszczu, przetrząśnij co 7–8 min. Układaj jedną warstwę (rób partiami) — wtedy są chrupiące.",
-   "Kurczaka (280 g) pokrój w paski. Wymieszaj z 1 łyżką oleju i 2 łyżeczkami przyprawy gyros i odstaw na 15 min.",
+   "FRYTKI: 310 g mrożonych frytek wysyp prosto z zamrażarki, nie rozmrażaj.",
+   "Posyp solą i ½ łyżeczki papryki słodkiej. Airfryer 200°C, 15–18 min, BEZ tłuszczu, przetrząśnij co 7–8 min. Układaj jedną warstwę (rób partiami) — wtedy są chrupiące.",
+   "Kurczaka (350 g) pokrój w paski. Wymieszaj z 1 łyżką oleju i 2 łyżeczkami przyprawy gyros i odstaw na 15 min.",
    "Kurczaka grilluj 5–6 min albo smaż 7 min na patelni na mocnym ogniu.",
    "SOS: 200 g jogurtu (połowa opakowania 400 g — druga połowa na jutrzejszy obiad), przeciśnięty ząbek czosnku, 1 łyżka koperku i sól.",
-   "Sałatę (60 g) porwij, pomidora, ogórka i paprykę pokrój w kostkę, cebulę dla niego w krążki. Ser (40 g) zetrzyj."
+   "Sałatę (60 g) porwij, pomidora, ogórka i paprykę pokrój w kostkę, cebulę w krążki. Ser (40 g) zetrzyj."
   ],
   "odgrzewanie": null,
   "uwaga": null,
@@ -6150,10 +6051,10 @@
    {
     "nazwa": "wołowina mielona",
     "produkt": "wołowina mielona",
-    "ilosc": 320.0,
+    "ilosc": 350.0,
     "jednostka": "g",
-    "kcal": 448,
-    "bialko": 64,
+    "kcal": 490,
+    "bialko": 70,
     "grupa": null,
     "uwaga": null,
     "kategoria": "zamrażarka"
@@ -6170,15 +6071,15 @@
     "kategoria": "zamrażarka"
    },
    {
-    "nazwa": "ziemniaki na frytki",
-    "produkt": "ziemniaki",
-    "ilosc": 260.0,
+    "nazwa": "frytki mrożone",
+    "produkt": "frytki mrożone",
+    "ilosc": 160.0,
     "jednostka": "g",
     "kcal": 208,
     "bialko": 5,
     "grupa": null,
-    "uwaga": "beztłuszczowo",
-    "kategoria": "zapas"
+    "uwaga": "prosto z zamrażarki, bez rozmrażania",
+    "kategoria": "zamrażarka"
    },
    {
     "nazwa": "ser żółty (plaster)",
@@ -6254,18 +6155,18 @@
     "kcal": 10,
     "bialko": 0,
     "grupa": null,
-    "uwaga": "TYLKO dla niego",
+    "uwaga": null,
     "kategoria": "zapas"
    }
   ],
   "przyprawy": [],
   "razem": {
-   "kcal": 1310,
-   "bialko": 101
+   "kcal": 1352,
+   "bialko": 107
   },
   "na_porcje": {
-   "kcal": 655,
-   "bialko": 50
+   "kcal": 676,
+   "bialko": 54
   },
   "warianty": [],
   "zrodlo": [
@@ -6281,8 +6182,8 @@
    "on_bialko": 50
   },
   "nazwa": "Burgery wołowe + frytki",
-  "tytul_kcal": 655,
-  "tytul_bialko": 50,
+  "tytul_kcal": 676,
+  "tytul_bialko": 54,
   "czas": "40 min",
   "sprzet": "airfryer, grill elektryczny lub patelnia grillowa",
   "wystapienia": [
@@ -6291,13 +6192,13 @@
   ],
   "kroki": [
    "RANO: wyjmij 2 bułki z zamrażarki. Rozmrożą się w 2–3 h.",
-   "FRYTKI: 260 g ziemniaków obierz i pokrój w słupki 1 cm. Wypłucz w zimnej wodzie (zejdzie skrobia) i DOKŁADNIE osusz ręcznikiem. Posól i posyp ½ łyżeczki papryki słodkiej. Airfryer 200°C, 20–25 min, BEZ tłuszczu, przetrząsając co 7–8 min. Układaj jedną warstwę (partiami) — tylko wtedy są chrupiące.",
-   "KOTLETY: wołowinę (320 g) dopraw ½ łyżeczki soli, pieprzem i szczyptą czosnku granulowanego. Podziel na 2 części.",
+   "FRYTKI: 160 g mrożonych frytek wysyp prosto z zamrażarki, nie rozmrażaj. Posól i posyp ½ łyżeczki papryki słodkiej. Airfryer 200°C, 15–18 min, BEZ tłuszczu, przetrząsając co 7–8 min. Układaj jedną warstwę (partiami) — tylko wtedy są chrupiące.",
+   "KOTLETY: wołowinę (350 g) dopraw ½ łyżeczki soli, pieprzem i szczyptą czosnku granulowanego. Podziel na 2 części.",
    "Uformuj kotlety grubości 1,5 cm, szersze niż bułka — skurczą się. Kciukiem zrób dołek na środku, żeby się nie wybrzuszyły. Nie ugniataj długo.",
    "Grilluj na mocnym ogniu 3–4 min z każdej strony (medium). Nie dociskaj łopatką, bo wypłynie sok. Na ostatnią minutę połóż plaster sera (10 g na kotlet) i przykryj.",
    "SOS: 200 g jogurtu (reszta z sobotniego opakowania), 1 łyżeczka musztardy, szczypta soli. Połowa do burgerów, połowa jako dip do frytek.",
    "Bułki przekrój i opiecz przekrojem 1 min na grillu.",
-   "SKŁADANIE: dół bułki, sos, sałata (30 g), kotlet z serem, plastry pomidora i ogórka kiszonego, cebula (tylko dla niego), góra bułki."
+   "SKŁADANIE: dół bułki, sos, sałata (30 g), kotlet z serem, plastry pomidora i ogórka kiszonego, cebula, góra bułki."
   ],
   "odgrzewanie": null,
   "uwaga": null,
@@ -6312,24 +6213,24 @@
    {
     "nazwa": "łosoś filet",
     "produkt": "łosoś filet",
-    "ilosc": 260.0,
+    "ilosc": 350.0,
     "jednostka": "g",
-    "kcal": 520,
-    "bialko": 52,
+    "kcal": 700,
+    "bialko": 70,
     "grupa": null,
     "uwaga": "~130 g/os.",
     "kategoria": "zamrażarka"
    },
    {
-    "nazwa": "ziemniaki na frytki",
-    "produkt": "ziemniaki",
-    "ilosc": 600.0,
+    "nazwa": "frytki mrożone",
+    "produkt": "frytki mrożone",
+    "ilosc": 370.0,
     "jednostka": "g",
     "kcal": 480,
     "bialko": 12,
     "grupa": null,
-    "uwaga": "beztłuszczowo",
-    "kategoria": "zapas"
+    "uwaga": "prosto z zamrażarki, bez rozmrażania",
+    "kategoria": "zamrażarka"
    },
    {
     "nazwa": "jogurt",
@@ -6402,12 +6303,12 @@
    "czosnek, sól"
   ],
   "razem": {
-   "kcal": 1169,
-   "bialko": 76
+   "kcal": 1349,
+   "bialko": 94
   },
   "na_porcje": {
-   "kcal": 584,
-   "bialko": 38
+   "kcal": 674,
+   "bialko": 47
   },
   "warianty": [],
   "zrodlo": [
@@ -6423,8 +6324,8 @@
    "on_bialko": 38
   },
   "nazwa": "Łosoś pieczony + frytki + sos koperkowy",
-  "tytul_kcal": 584,
-  "tytul_bialko": 38,
+  "tytul_kcal": 674,
+  "tytul_bialko": 47,
   "czas": "35 min (łososia rozmroź dzień wcześniej w lodówce, ok. 12 h)",
   "sprzet": "airfryer lub piekarnik",
   "wystapienia": [
@@ -6432,9 +6333,9 @@
    "B:nie"
   ],
   "kroki": [
-   "FRYTKI: 600 g ziemniaków obierz i pokrój w słupki 1 cm. Wypłucz w zimnej wodzie (zejdzie skrobia) i DOKŁADNIE osusz ręcznikiem. Posól i posyp ½ łyżeczki papryki słodkiej. Airfryer 200°C, 20–25 min, BEZ tłuszczu, przetrząsając co 7–8 min. Układaj jedną warstwę (partiami) — tylko wtedy są chrupiące.",
+   "FRYTKI: 370 g mrożonych frytek wysyp prosto z zamrażarki, nie rozmrażaj. Posól i posyp ½ łyżeczki papryki słodkiej. Airfryer 200°C, 15–18 min, BEZ tłuszczu, przetrząsając co 7–8 min. Układaj jedną warstwę (partiami) — tylko wtedy są chrupiące.",
    "Gotowe frytki trzymaj w piekarniku w 80°C, gdy pieczesz łososia.",
-   "ŁOSOŚ: osusz ręcznikiem i podziel na 2 kawałki po 130 g. Dopraw solą, pieprzem i sokiem z ½ cytryny.",
+   "ŁOSOŚ: osusz ręcznikiem i podziel na 2 kawałki po 175 g. Dopraw solą, pieprzem i sokiem z ½ cytryny.",
    "Airfryer 180°C, 10–12 min, skórą do dołu (albo piekarnik 200°C, 12–15 min). Gotowy, gdy w najgrubszym miejscu rozchodzi się widelcem na płatki.",
    "SOS: 200 g jogurtu (reszta z sobotniego opakowania), 2 łyżki posiekanego koperku, 1 łyżeczka soku z cytryny, ½ ząbka czosnku, sól.",
    "SURÓWKA: sałatę (60 g) porwij, pomidora i 2 ogórki kiszone pokrój w kostkę."
@@ -6461,15 +6362,15 @@
     "kategoria": "zamrażarka"
    },
    {
-    "nazwa": "ziemniaki na frytki",
-    "produkt": "ziemniaki",
-    "ilosc": 400.0,
+    "nazwa": "frytki mrożone",
+    "produkt": "frytki mrożone",
+    "ilosc": 250.0,
     "jednostka": "g",
     "kcal": 320,
     "bialko": 8,
     "grupa": null,
-    "uwaga": "beztłuszczowo",
-    "kategoria": "zapas"
+    "uwaga": "prosto z zamrażarki, bez rozmrażania",
+    "kategoria": "zamrażarka"
    },
    {
     "nazwa": "jogurt",
@@ -6561,7 +6462,7 @@
    "B:nie"
   ],
   "kroki": [
-   "FRYTKI: 400 g ziemniaków obierz i pokrój w słupki 1 cm. Wypłucz w zimnej wodzie (zejdzie skrobia) i DOKŁADNIE osusz ręcznikiem. Posól i posyp ½ łyżeczki papryki słodkiej. Airfryer 200°C, 20–25 min, BEZ tłuszczu, przetrząsając co 7–8 min. Układaj jedną warstwę (partiami) — tylko wtedy są chrupiące.",
+   "FRYTKI: 250 g mrożonych frytek wysyp prosto z zamrażarki, nie rozmrażaj. Posól i posyp ½ łyżeczki papryki słodkiej. Airfryer 200°C, 15–18 min, BEZ tłuszczu, przetrząsając co 7–8 min. Układaj jedną warstwę (partiami) — tylko wtedy są chrupiące.",
    "Frytki wkładasz pierwsze — paluszki dokładasz później.",
    "PALUSZKI: 360 g (ok. 12 szt.) prosto z zamrażarki, nie rozmrażaj. Gdy frytkom zostanie 12 min, dołóż paluszki (albo piecz je drugą partią). 200°C, 10–12 min, przewróć w połowie. Bez tłuszczu.",
    "SURÓWKA: 2 marchewki zetrzyj na drobnej tarce. Dodaj 2 ogórki kiszone w drobnej kostce, 1 łyżkę jogurtu, sól i pieprz.",

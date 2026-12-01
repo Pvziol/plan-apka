@@ -1472,3 +1472,28 @@ body::before, body::after { animation: none; filter: none; will-change: auto; }
 .karta, details.dzien, .kafel, .postep > div, .szybka, .seg, .hero-liczby span, .btn, .chip, .wskazowka, .ps-os, .sw-karta, .got-x, .got-skl, .got-sk-krok, .got-lista, .got-panel, .got-t, .got-mic, .got-pelny { -webkit-backdrop-filter: none; backdrop-filter: none; }
 .cialo-svg .oddech, .cialo-svg .duch, .cialo-svg .cn-poswiata, .cialo-svg .sito.sel .halo, .got-et::before { animation-iteration-count: 3; }
 .cialo-scena.anim .duch { animation-iteration-count: 1, 3; }
+
+/* ---------- wybór dania: szukaj na górze, pasek grup, kompaktowe wiersze ---------- */
+.szukaj-poz { display: block; margin: 4px 0 10px; }
+.szukaj-poz input { width: 100%; min-height: 48px; }
+#modal-box .dla-kogo { grid-template-columns: auto 1fr; align-items: center; gap: 8px 10px; margin: 0 0 10px; }
+#modal-box .dla-kogo .seg { min-width: 0; }
+#modal-box .dla-kogo .seg button { min-height: 40px; font-size: 14px; padding: 0 8px; }
+#modal-box .dla-kogo > .btn { grid-column: 1 / -1; }
+.wyb-chipy { display: flex; gap: 8px; overflow-x: auto; margin: 2px -18px 8px; padding: 4px 18px 8px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.wyb-chipy::-webkit-scrollbar { display: none; }
+.wyb-chipy .chip { flex: none; white-space: nowrap; }
+.wyb-chipy .chip b { font-weight: 800; opacity: .65; margin-left: 2px; }
+.wyb-nag { display: flex; align-items: center; gap: 8px; margin: 16px 2px 4px; font-size: 14px; letter-spacing: .02em; text-transform: uppercase; color: var(--mute); }
+.wyb-w .wyb-rz { display: flex; align-items: center; gap: 2px; }
+.wyb-w .wyb-rz .wybor { flex: 1; min-width: 0; padding: 8px 6px 8px 8px; }
+.wyb-w .obr { width: 46px; height: 46px; border-radius: 14px; }
+.wyb-w .wybor b { font-size: 15px; line-height: 1.25; }
+.wyb-w .wybor .tx > .mute { font-size: 12.5px; line-height: 1.35; }
+.wyb-w .wybor .tx > .wyb-tagi { margin-top: 2px; }
+.wyb-wiecej { flex: none; width: 44px; height: 44px; margin: 0 4px 0 0; padding: 0; border-radius: 14px; border: 0; background: transparent; box-shadow: none; font-size: 22px; line-height: 1; font-weight: 800; color: var(--mute); }
+.wyb-wiecej.akt { background: var(--zielony-tlo); color: var(--zielony); }
+.wyb-w .oceny { padding: 0 12px 6px; margin-top: 0; }
+.wyb-opis { font-size: 12.5px; margin: 6px 0 0; }
+#modal-box .dla-kogo .seg button { white-space: nowrap; }
+@media (max-width: 380px) { #modal-box .dla-kogo { grid-template-columns: 1fr; } #modal-box .dla-kogo > .mute { display: none; } }

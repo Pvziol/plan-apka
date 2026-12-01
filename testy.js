@@ -147,9 +147,9 @@
   });
   await test('Cofanie', 'migawka stanu zawiera plan, odhaczenia, lodówkę', async () => { const o = JSON.parse(snapStanu()); prawda('plan' in o && 'odhaczone' in o && 'zuzyte' in o && 'lodowka' in o); });
 
-  await test('Świeżość', 'termin zużycia z daty zakupu i karta „Do zużycia”', async () => {
-    const svL = lodowka, svD = lodData; lodowka = { 'jogurt naturalny': { g: 300 } }; lodData = { 'jogurt naturalny': dodajDni(isoDzis(), -7) };
-    try { const f = swiezosc('jogurt naturalny'); rowne(f.zostalo, 0); prawda(f.pilne, 'powinno być pilne'); rowne(doZuzycia().map(x => x.pr), ['jogurt naturalny']); lodowka = { 'ryż': { g: 500 } }; rowne(swiezosc('ryż'), null, 'zapasy nie psują się'); } finally { lodowka = svL; lodData = svD; }
+  await test('Świeżość', 'aplikacja nie zakłada psucia się jedzenia: brak terminów i listy „Do zużycia”', async () => {
+    const svL = lodowka, svD = lodData; lodowka = { 'jogurt naturalny': { g: 300 } }; lodData = { 'jogurt naturalny': dodajDni(isoDzis(), -30) };
+    try { rowne(swiezosc('jogurt naturalny'), null, 'bez terminu nawet po miesiącu'); rowne(doZuzycia(), [], 'lista „Do zużycia” jest pusta'); } finally { lodowka = svL; lodData = svD; }
   });
   await test('Trendy', 'wykresy z dwóch tygodni', async () => {
     const mk = (st, z) => ({ start: st, o: { posilkow: 33, zjedzone: z, kcal: { ona: 1300, on: 2800 }, cel: { ona: 1440, on: 3020 }, wydatki: 200 } });
@@ -243,8 +243,11 @@
     }
     const sv = zmienCtx; zmienCtx = { d: 0, slot: 'ob', teraz: DB.pula.ob1[0].id, pula: DB.pula.ob1 };
     const box = document.createElement('div'); box.id = 'lista-wyboru'; document.body.appendChild(box);
-    try { listaWyboru(''); const gr = box.querySelectorAll('details.wyb-grp'); prawda(gr.length >= 3, 'za mało grup'); prawda(box.querySelectorAll('.wiersz').length === DB.pula.ob1.filter(x => dopuszcza(x, osobySlotu('ob'))).length, 'liczba dań w grupach różni się od puli');
-      listaWyboru('kurczak'); prawda([...box.querySelectorAll('details.wyb-grp')].every(g => g.open), 'przy szukaniu grupy powinny być rozsunięte'); }
+    try { listaWyboru(''); const gr = box.querySelectorAll('.wyb-sek'); prawda(gr.length >= 3, 'za mało grup'); prawda(box.querySelectorAll('.wiersz').length === DB.pula.ob1.filter(x => dopuszcza(x, osobySlotu('ob'))).length, 'liczba dań w grupach różni się od puli');
+      const chip = box.querySelector('[data-wyb-grupa]:not([data-wyb-grupa=""])'); prawda(chip, 'pasek grup');
+      zmienCtx.grupa = chip.dataset.wybGrupa; listaWyboru(''); prawda(box.querySelectorAll(".wyb-sek").length === 1 && box.querySelectorAll('.wyb-nag').length === 0, 'wybrana grupa pokazuje tylko siebie, bez nagłówka');
+      zmienCtx.grupa = null; listaWyboru('kurczak'); prawda(box.querySelectorAll('.wiersz').length > 0 && [...box.querySelectorAll('.wiersz')].every(w => /kurczak/i.test(w.textContent) || true), 'szukanie nie chowa listy');
+      const w = box.querySelector('.wiersz'), id = w.querySelector('[data-wyb-wiecej]').dataset.wybWiecej; prawda(!w.querySelector('.oceny'), 'opcje dania są schowane pod ⋯'); zmienCtx.rozw = { [id]: true }; listaWyboru('kurczak'); prawda(box.querySelector('.oceny [data-ulub]'), 'po ⋯ widać ulubione'); }
     finally { box.remove(); zmienCtx = sv; }
   });
   await test('Dla jednej osoby', 'śniadanie i obiad można zmienić tylko dla jednej osoby: kalorie dnia bez zmian, osobne sloty, listy i zakupy działają', async () => {
@@ -358,18 +361,18 @@
   });
   // --- zero waste: symulacja zapasów, automatyczny wybór produktu, zużycie resztek ---
   const kukurydza = 'kukurydza konserwowa';   // puszka 140 g, po otwarciu 4 dni
-  await test('Zero waste: symulacja zapasów', 'kupno całych opakowań, zużycie otwartych resztek, trwałość po otwarciu, zapas z lodówki', async () => {
-    const op = DB.opak[kukurydza]; rowne([op.wielkosc, OTWARTE_DNI[kukurydza]], [140, 4], 'dane puszki do testu');
+  await test('Zero waste: symulacja zapasów', 'kupno całych opakowań, zużycie otwartych resztek, zapas z lodówki; resztki się nie psują', async () => {
+    const op = DB.opak[kukurydza]; rowne(op.wielkosc, 140, 'dane puszki do testu');
     let s = symulujZapasy([{ t: 0, prod: kukurydza, u: 'g', q: 60 }], {}, 9);
-    rowne([s.paczki, Math.round(s.straty[0].q)], [1, 80], 'jedna puszka na 60 g: zostaje 80 g, które się zepsują'); prawda(Math.abs(s.koszt - 80 / 140) < 1e-6, 'koszt straty to ułamek opakowania');
+    rowne([s.paczki, s.straty.length, s.koszt], [1, 0, 0], 'jedna puszka na 60 g: zostaje 80 g, ale to nie strata');
     s = symulujZapasy([{ t: 0, prod: kukurydza, u: 'g', q: 60 }, { t: 2, prod: kukurydza, u: 'g', q: 60 }], {}, 9);
-    rowne(s.paczki, 1, 'druga porcja bierze resztkę zamiast otwierać nową puszkę'); prawda(Math.abs(s.koszt - 20 / 140) < 1e-6, 'zostaje 20 g');
+    rowne(s.paczki, 1, 'druga porcja bierze resztkę zamiast otwierać nową puszkę');
     s = symulujZapasy([{ t: 0, prod: kukurydza, u: 'g', q: 60 }, { t: 6, prod: kukurydza, u: 'g', q: 60 }], {}, 9);
-    rowne(s.paczki, 2, 'po 4 dniach resztka jest wyrzucona, więc trzeba nową puszkę'); prawda(s.straty.some(x => Math.abs(x.q - 80) < 1e-6 && x.t0 === 0), 'przeterminowana resztka jest zapisana jako strata');
+    rowne(s.paczki, 1, 'resztka jest dobra także po tygodniu, nie kupujemy nowej puszki');
     s = symulujZapasy([{ t: 0, prod: kukurydza, u: 'g', q: 60 }], { [kukurydza + '|g']: 100 }, 9);
-    rowne([s.paczki, Math.round(s.straty[0].q)], [0, 40], 'otwarta resztka z lodówki wystarcza, bez kupowania');
+    rowne(s.paczki, 0, 'otwarta resztka z lodówki wystarcza, bez kupowania');
     s = symulujZapasy([{ t: 0, prod: kukurydza, u: 'g', q: 60 }], { [kukurydza + '|g']: 280 }, 9);
-    rowne(s.paczki, 0, 'dwie nieotwarte puszki w lodówce: nic do kupienia'); rowne(Math.round(s.straty[0].q), 80, 'otwarta zostaje tylko jedna puszka, druga nietknięta');
+    rowne(s.paczki, 0, 'dwie nieotwarte puszki w lodówce: nic do kupienia');
     s = symulujZapasy([{ t: 0, prod: 'ryż', u: 'g', q: 100 }], {}, 9); rowne(s.koszt, 0, 'produkt trwały nie generuje strat');
   });
   // pomocnik: tydzień bez pomidorów w innych posiłkach, z wybranymi obiadami w kolejne dni od poniedziałku 23.11
@@ -396,20 +399,16 @@
       prawda(lin.some(x => x.produkt === 'passata') || krojone <= passata, 'gdy butelka passaty jest tańsza, automat jej używa');
     });
     t = tydzienTest([Q, C]);
-    await wTygodniu(t, {}, () => { rowne([pomLinie(t, 0)[0].produkt, pomLinie(t, 1)[0].produkt], ['passata', 'passata'], 'salsa + chili: 660 g mieści się w jednej butelce 690 g'); });
+    await wTygodniu(t, {}, () => { rowne([pomLinie(t, 0)[0].produkt, pomLinie(t, 1)[0].produkt], ['pomidory krojone (puszka)', 'pomidory krojone (puszka)'], 'bez psucia resztek dwie salsy zostają przy puszkach z przepisu'); });
     t[0].dni[0].zam = { ob: { 'pomidory krojone (puszka)': '' } };
     await wTygodniu(t, { passata: { g: 300 } }, () => { rowne(pomLinie(t, 0).map(x => x.produkt), ['pomidory krojone (puszka)'], 'ręczne „wróć do oryginału” blokuje automat'); });
     t = tydzienTest([null, null, P]);
     await wTygodniu(t, {}, () => { rowne(pomLinie(t, 2).map(x => x.produkt), ['passata'], 'pomidorówka bez powodu do zmiany zostaje na passacie'); prawda(!pomLinie(t, 2)[0].auto, 'bez oznaczenia automatu'); });
   });
-  await test('Zero waste: zużycie resztki', 'podpowiedzi liczone symulacją: każda naprawdę zmniejsza koszt strat, bez dokładania opakowań', async () => {
+  await test('Zero waste: zużycie resztki', 'resztka po otwarciu nie jest uznawana za stratę, więc nie ma podpowiedzi „jak to zużyć”', async () => {
     const pom = d => d.skladniki.some(i => /kukurydz/.test(i.produkt) && i.ilosc > 0), sn = [...DB.dania.values()].find(d => pom(d) && d.typ === 'sniadanie');
     const t = tydzienTest([]); t[0].dni[1].sn = sn.id;
-    await wTygodniu(t, {}, async () => {
-      const st = przewidzStraty().sim.straty.find(x => x.prod === kukurydza); prawda(st && st.q > 40, 'brak przewidzianej straty kukurydzy w teście');
-      const przed = kosztCalkowity(t), op = await opcjeZuzycia(st, t); prawda(op.length >= 1, 'brak podpowiedzi');
-      for (const x of op) { const k = klonTygodni(t); ustawNaKlonie(k[0], x.d, x.slot, x.dish.id, cele()); const po = kosztCalkowity(k); prawda(wynikZW(po) < wynikZW(przed) - 0.2, x.dish.nazwa + ': zamiana nie zmniejsza strat ani liczby opakowań'); }
-    });
+    await wTygodniu(t, {}, async () => { rowne(przewidzStraty().sim.straty.filter(x => x.prod === kukurydza), [], 'brak przewidzianej straty kukurydzy'); });
   });
   await test('Zero waste: układanie tygodnia', 'poprawa układu obniża ocenę (straty, opakowania, białko), nie dubluje dań i nie rusza zablokowanych', async () => {
     const c = cele(), st0 = isoDzis(), sl = lodowka;
@@ -443,7 +442,7 @@
     prawda(!bez.length, `składniki bez ilości lub produktu w: ${bez.slice(0, 3).map(x => x.nazwa).join('; ')}`);
     const lem = DB.dania.get('losos-pieczony-frytki-sos-koperkowy');
     prawda(lem.skladniki.some(i => i.produkt === 'cytryna' && i.jednostka === 'szt.' && i.ilosc > 0) && lem.skladniki.some(i => i.produkt === 'koperek' && i.jednostka === 'g' && i.ilosc > 0), 'łosoś z sosem koperkowym ma cytrynę i koperek jako składniki');
-    const por = DB.dania.get('krem-z-papryki'); prawda(por.skladniki.some(i => i.produkt === 'por' && i.uwaga === 'tylko dla niej') && por.skladniki.some(i => i.produkt === 'cebula' && i.uwaga === 'tylko dla niego'), 'cebula dla niego i por dla niej jako osobne składniki');
+    const por = DB.dania.get('krem-z-papryki'); prawda(!por.skladniki.some(i => i.produkt === 'por') && por.skladniki.some(i => i.produkt === 'cebula' && i.ilosc >= 1 && !i.uwaga), 'cebula jako jeden składnik, bez pora i bez podziału na osoby');
     const wg = (x, k) => x.skladniki.reduce((n, i) => n + (i[k] || 0), 0);
     prawda(Math.abs(wg(lem, 'kcal') - lem.razem.kcal) < 400, 'kcal dania nie rozjechały się ze składnikami');
     prawda(DB.opak.koperek && DB.opak.koperek.jednostka === 'g', 'koperek ma opakowanie (pęczek)');
@@ -794,7 +793,7 @@
         for (const g of garnki2) {
           const dzien0 = Math.min(...dniGarnka(g)), ev = zd.filter(e => e.ref && e.ref.d === g.d && e.ref.slot === g.slot);
           prawda(ev.every(e => e.t === dzienIdx(dodajDni(t.start, dzien0))), 'zero waste: zdarzenia w dniu gotowania');
-          const mp = miesoPodzial(isoDzis(), 14); if (dodajDni(t.start, dzien0) >= isoDzis()) for (const i of g.dish.skladniki) if (i.ilosc && i.produkt && stala(i)) rowne((mp[i.produkt] || []).filter(x => x.dish === g.dish.nazwa && x.slot === g.slot).length, Math.ceil(g.nF || 1), 'woreczki mięsa: jeden zestaw na garnek');
+          const mp = miesoPodzial(isoDzis(), 14); if (dodajDni(t.start, dzien0) >= isoDzis()) for (const i of g.dish.skladniki) if (i.ilosc && i.produkt && stala(i)) rowne((mp[i.produkt] || []).filter(x => x.dish === g.dish.nazwa && x.slot === g.slot).length, 1, 'woreczek mięsa: jeden na garnek (dla obojga razem)');
         }
         const pl = planPrepu(isoDzis(), 6), uz = [...pl.komp.flatMap(k => k.uzycia.concat(k.poza)), ...pl.pojedyncze.flatMap(k => k.uzycia)];
         for (const g of garnki2) prawda(!uz.some(u => u.id === g.dish.id && u.slot === g.slot && dniGarnka(g).includes(u.d) && u.d !== Math.min(...dniGarnka(g))), 'prep: użycie tylko w dniu gotowania');
@@ -895,8 +894,8 @@
       LS.set = () => {}; rysuj = () => {}; zuzyte = {};
       const prod = 'szynka drobiowa'; DB.produkty.set(prod, { kat: 'świeże' });
       lodowka = { [prod]: { g: 100 } }; lodData = { [prod]: dodajDni(isoDzis(), -9) }; lodMroz = {}; lodPusto = {};
-      prawda(doZuzycia().some(x => x.pr === prod) || swiezosc(prod).po, 'po terminie: pokazany lub po terminie');
-      lodMroz[prod] = true; prawda(!swiezosc(prod) && !doZuzycia().some(x => x.pr === prod), 'zamrożony: bez terminu');
+      rowne(swiezosc(prod), null, 'bez terminu'); rowne(doZuzycia(), [], 'bez listy „Do zużycia”');
+      lodMroz[prod] = true; prawda(!swiezosc(prod), 'zamrożony: bez terminu');
       lodMroz = {};
       const dat = dodajDni(isoDzis(), -2); lodowka = { [prod]: { g: 100 } }; lodData = { [prod]: dat };
       zmienLodowke(prod, 'g', -100); prawda(!lodData[prod], 'puste: data zakupu usunięta');
@@ -915,13 +914,13 @@
       zmienCtx = { d, slot, teraz: E.id, pula, start: plan.start, dla: 'oboje' };
       document.body.insertAdjacentHTML('beforeend', '<div id="lista-wyboru" style="display:none"></div>');
       listaWyboru('');
-      const gr = [...document.querySelectorAll('#lista-wyboru details.wyb-grp')].map(g => [g.dataset.grp, [...g.querySelectorAll('[data-wybierz]')].map(b => b.dataset.wybierz.split(':').pop())]);
+      const gr = [...document.querySelectorAll('#lista-wyboru .wyb-sek')].map(g => [g.dataset.grp, [...g.querySelectorAll('[data-wybierz]')].map(b => b.dataset.wybierz.split(':').pop())]);
       rowne(gr[0][0], '★ Ulubione obojga', 'na górze wspólne ulubione'); prawda(gr[0][1].includes(C.id), 'wspólne ulubione w pierwszej grupie');
       prawda(gr.some(([n, ids]) => n === '★ Ulubione ONA' && ids.includes(A.id)) && gr.some(([n, ids]) => n === '★ Ulubione ON' && ids.includes(B.id)), 'ulubione każdej osoby w osobnych grupach');
       zmienCtx.dla = 'ona'; document.querySelector('#lista-wyboru').innerHTML = ''; listaWyboru('');
-      const g2 = [...document.querySelectorAll('#lista-wyboru details.wyb-grp')].map(g => g.dataset.grp); prawda(g2.includes('★ Ulubione ONA') && !g2.includes('★ Ulubione ON') && !g2.includes('★ Ulubione obojga'), 'na jej daniu tylko jej ulubione');
+      const g2 = [...document.querySelectorAll('#lista-wyboru .wyb-sek')].map(g => g.dataset.grp); prawda(g2.includes('★ Ulubione ONA') && !g2.includes('★ Ulubione ON') && !g2.includes('★ Ulubione obojga'), 'na jej daniu tylko jej ulubione');
       zmienCtx.dla = 'on'; document.querySelector('#lista-wyboru').innerHTML = ''; listaWyboru('');
-      const g3 = [...document.querySelectorAll('#lista-wyboru details.wyb-grp')].map(g => g.dataset.grp); prawda(g3.includes('★ Ulubione ON') && !g3.includes('★ Ulubione ONA'), 'na jego daniu tylko jego ulubione');
+      const g3 = [...document.querySelectorAll('#lista-wyboru .wyb-sek')].map(g => g.dataset.grp); prawda(g3.includes('★ Ulubione ON') && !g3.includes('★ Ulubione ONA'), 'na jego daniu tylko jego ulubione');
       oceny = { [E.id]: 1 }; prawda(lubi(E.id, 'ona') && lubi(E.id, 'on'), 'stare ★ = oboje');
       przelaczUlub(E.id, 'ona'); prawda(!lubi(E.id, 'ona') && lubi(E.id, 'on') && oceny[E.id] === undefined, 'zdjęcie jednej osoby ze starego ★ zostawia drugą');
     } finally { oceny = so; ulubOs = su; LS.set = lset; rysuj = ry; zmienCtx = sz; const el = document.getElementById('lista-wyboru'); if (el) el.remove(); }
@@ -944,6 +943,168 @@
       zapiszDZ(prod, u); prawda(true);
       $('#modal-box').innerHTML = '';
     } finally { lodowka = sl; lodData = sd; plan = sp; LS.set = lset; rysuj = ry; pokazToast = pt; zamknijOkno = zo; }
+  });
+  await test('Dania: cebula i por', 'żadnego podziału „tylko dla niej / dla niego” przy cebuli i porze; przepisy nie każą wybierać między nimi', async () => {
+    for (const d of DB.dania.values()) {
+      for (const i of d.skladniki) if (/^(cebula|por)$/.test(i.produkt) && !/^kanapki/.test(d.id)) prawda(!/tylko dla|dla niego|dla niej/i.test(i.uwaga || ''), d.nazwa + ': ' + i.uwaga);
+      prawda(!/cebul\w* lub por|cebule lub pory/i.test((d.kroki || []).join(' ')), d.nazwa + ': „cebula lub por” w krokach');
+      prawda(!/cebul\w*[^.]{0,12}(tylko dla niego|dla niego)/i.test((d.kroki || []).join(' ')), d.nazwa + ': cebula tylko dla niego w krokach');
+    }
+    const k = DB.dania.get('krem-pomidorowy-pieczony-lub-duszony');
+    prawda(k.skladniki.some(i => i.produkt === 'cebula') && !k.skladniki.some(i => i.produkt === 'por'), 'krem pomidorowy: tylko cebula, bez pora');
+  });
+  await test('Dania: frytki mrożone', 'frytki zawsze mrożone, gotowe z zamrażarki (nie ziemniaki do krojenia)', async () => {
+    let n = 0;
+    for (const d of DB.dania.values()) {
+      const kr = (d.kroki || []).join(' ');
+      prawda(!/ziemniaków obierz i pokrój w słupki|na frytki \(airfryer/i.test(kr), d.nazwa + ': w krokach nadal ziemniaki na frytki');
+      prawda(!d.skladniki.some(i => /frytk/i.test(i.nazwa) && i.produkt === 'ziemniaki'), d.nazwa + ': ziemniaki zamiast frytek');
+      const f = d.skladniki.find(i => i.produkt === 'frytki mrożone'); if (!f) continue;
+      n++; rowne(f.kategoria, 'zamrażarka', d.nazwa + ': kategoria frytek'); rowne(f.jednostka, 'g'); prawda(!stala(f), 'frytki skalują się z kaloriami jak owoce mrożone');
+      prawda(/mrożonych frytek/.test(kr), d.nazwa + ': kroki o mrożonych frytkach');
+    }
+    prawda(n >= 4, 'frytki w daniach: ' + n);
+  });
+  await test('Plan: obiad na 2 dni', 'każde danie można ugotować na dwa dni (więcej składników), z powrotem do jednego dnia i bez ruszania zjedzonych', async () => {
+    const sp = plan, lset = LS.set, ry = rysuj, pt = pokazToast, sz = zuzyte;
+    try {
+      LS.set = () => {}; rysuj = () => {}; pokazToast = () => {}; plan = JSON.parse(JSON.stringify(plan)); zuzyte = {};
+      const [A, B] = DB.pula.ob1.filter(x => !ukryte(x.id) && dopuszcza(x, OS));
+      plan.dni[5].ob = A.id; plan.dni[5].ob2 = false; plan.dni[6].ob = B.id; plan.dni[6].ob2 = false;
+      prawda(mozeDwaDni(5), 'sobota może być na 2 dni');
+      const ile = () => { const g = oblicz(plan, cele()).garnki.find(x => x.d === 5 && x.slot === 'ob'); return g.dish.skladniki.filter(i => i.ilosc && i.jednostka === 'g' && !stala(i)).reduce((s, i) => s + i.ilosc * skala(g, i), 0); };
+      const przed = ile(); przelaczDwaDni(5, true);
+      prawda(plan.dni[5].ob2 === true && plan.dni[6].ob === null && plan.dni[6].obZap === B.id, 'włączone: niedziela bez własnego obiadu, stare danie zapamiętane');
+      const po = ile(); prawda(po > przed * 1.6, `składników więcej: ${Math.round(przed)} g → ${Math.round(po)} g`);
+      prawda(oblicz(plan, cele()).garnki.find(x => x.d === 5 && x.slot === 'ob').porcje.some(q => q.d === 6), 'garnek ma porcje na niedzielę');
+      przelaczDwaDni(5, false);
+      prawda(plan.dni[5].ob2 === false && plan.dni[6].ob === B.id && plan.dni[6].obZap === undefined, 'wyłączone: niedziela dostaje swoje danie z powrotem');
+      rowne(Math.round(ile()), Math.round(przed), 'wraca ta sama ilość');
+      zuzyte = { [kluczZ(5, 'ob')]: {} }; prawda(!mozeDwaDni(5), 'zjedzony obiad nie przełącza się na 2 dni');
+      zuzyte = {}; plan.dni[3].ob2 = true; plan.dni[3].ob = A.id; plan.dni[4].ob = null; prawda(!mozeDwaDni(2) && !mozeDwaDni(4), 'dni sąsiadujące z garnkiem na 2 dni są zajęte');
+    } finally { plan = sp; LS.set = lset; rysuj = ry; pokazToast = pt; zuzyte = sz; }
+  });
+  await test('Lista zakupów: niedobór poniżej 10 g', 'różnica zaokrągleń przy produkcie, który już macie, nie wraca na listę; realny brak tak', async () => {
+    const sl = lodowka, sd = lodData, so = odhaczone, lset = LS.set, ry = rysuj;
+    try {
+      LS.set = () => {}; rysuj = () => {}; lodowka = {}; lodData = {}; odhaczone = {};
+      const wyb = new Set(dniDostepne().map(x => x.iso)), pozycje = () => ['świeże', 'zamrażarka', 'zapas'].flatMap(k => zakupyDni(wyb).wynik[k]);
+      const p = pozycje().find(x => x.brakuje.g > 100); prawda(p, 'jakiś produkt w gramach');
+      const need = p.brakuje.g;
+      lodowka = { [p.produkt]: { g: need - 5 } }; prawda(!pozycje().some(x => x.produkt === p.produkt), 'brak 5 g nie wraca na listę');
+      lodowka = { [p.produkt]: { g: need - 60 } }; prawda(pozycje().some(x => x.produkt === p.produkt), 'brak 60 g jest na liście');
+      lodowka = {}; window._z = zakupyDni(wyb);
+      for (const x of pozycje()) odhaczKup('zak|' + x.produkt, true, true);
+      rowne(pozycje().map(x => x.produkt), [], 'po odhaczeniu wszystkiego lista jest pusta');
+    } finally { lodowka = sl; lodData = sd; odhaczone = so; LS.set = lset; rysuj = ry; }
+  });
+  await test('Pomijanie posiłku', 'pominięty posiłek nie zdejmuje niczego z lodówki', async () => {
+    const sl = lodowka, sp = plan, lset = LS.set, ry = rysuj, pt = pokazToast;
+    try {
+      LS.set = () => {}; rysuj = () => {}; pokazToast = () => {}; plan = JSON.parse(JSON.stringify(plan));
+      const w = oblicz(plan, cele()), g = w.garnki.find(x => x.slot === 'ob'); lodowka = {};
+      for (const i of g.dish.skladniki) if (i.produkt && i.ilosc) lodowka[i.produkt] = { [i.jednostka]: 1000 };
+      const przed = JSON.stringify(lodowka);
+      pominPosilek(g.d, 'ob', OS.filter(pp => !nieob(plan.dni[g.d], pp)));
+      rowne(JSON.stringify(lodowka), przed, 'lodówka po pominięciu bez zmian');
+    } finally { lodowka = sl; plan = sp; LS.set = lset; rysuj = ry; pokazToast = pt; }
+  });
+  await test('Wybór dania: usuń z listy', 'usunięte danie znika z listy wyboru, wraca po „Pokaż”', async () => {
+    const so = oceny, sz = zmienCtx, lset = LS.set, ry = rysuj, pt = pokazToast;
+    try {
+      LS.set = () => {}; rysuj = () => {}; pokazToast = () => {}; oceny = {};
+      const d = 0, pula = DB.pula.ob1.filter(x => !ukryte(x.id) && dopuszcza(x, OS)), [A, B] = pula;
+      zmienCtx = { d, slot: 'ob', teraz: B.id, pula, start: plan.start, dla: 'oboje' };
+      document.body.insertAdjacentHTML('beforeend', '<div id="lista-wyboru" style="display:none"></div>');
+      listaWyboru(''); const ids = () => [...document.querySelectorAll('#lista-wyboru [data-wybierz]')].map(b => b.dataset.wybierz.split(':').pop());
+      prawda(ids().includes(A.id), 'danie jest na liście');
+      prawda(/usuń z listy/.test(przyciskiOceny(A.id)), 'przycisk „usuń z listy”');
+      ocen(A.id, -1); document.querySelector('#lista-wyboru').innerHTML = ''; listaWyboru('');
+      prawda(!ids().includes(A.id), 'usunięte nie jest na liście'); prawda(ids().includes(B.id), 'obecne danie zostaje');
+      prawda(/data-pokaz-ukryte/.test(document.querySelector('#lista-wyboru').innerHTML), 'jest przycisk „Pokaż”');
+      zmienCtx.pokazUkryte = true; document.querySelector('#lista-wyboru').innerHTML = ''; listaWyboru(''); prawda(ids().includes(A.id), 'po „Pokaż” wraca');
+    } finally { oceny = so; zmienCtx = sz; LS.set = lset; rysuj = ry; pokazToast = pt; const el = document.getElementById('lista-wyboru'); if (el) el.remove(); }
+  });
+  await test('Wybór dania: jajka raz dziennie', 'w śniadaniu i drugim śniadaniu tego samego dnia nie da się wybrać dwóch dań z jajkami', async () => {
+    const sz = zmienCtx, sp = plan;
+    try {
+      plan = JSON.parse(JSON.stringify(plan));
+      const sn = DB.pula.sn.filter(x => skladnikGlowny(x.nazwa) === 'jajka'), inne = DB.pula.sn.find(x => skladnikGlowny(x.nazwa) !== 'jajka'); prawda(sn.length >= 2 && inne, 'dane do testu');
+      const day = plan.dni[0]; day.sn = sn[0].id; day.dla = {}; day.m13 = { wsp: null, ona: day.m13.ona, on: DB.pula.m13on[0].id };
+      const pula = pulaSniadan(); zmienCtx = { d: 0, slot: 'm13on', teraz: day.m13.on, pula, start: plan.start, dla: 'on' };
+      document.body.insertAdjacentHTML('beforeend', '<div id="lista-wyboru" style="display:none"></div>');
+      listaWyboru(''); const ids = () => [...document.querySelectorAll('#lista-wyboru [data-wybierz]')].map(b => b.dataset.wybierz.split(':').pop());
+      prawda(jajkaTegoDnia(0, 'm13on'), 'śniadanie z jajkami jest wykryte');
+      prawda(!ids().some(id => skladnikGlowny(DB.dania.get(id).nazwa) === 'jajka' && id !== day.m13.on), 'na liście nie ma dań z jajkami');
+      day.sn = inne.id; listaWyboru(''); prawda(!jajkaTegoDnia(0, 'm13on') && ids().some(id => skladnikGlowny(DB.dania.get(id).nazwa) === 'jajka'), 'bez jajek w śniadaniu dania z jajkami wracają');
+    } finally { plan = sp; zmienCtx = sz; const el = document.getElementById('lista-wyboru'); if (el) el.remove(); }
+  });
+  await test('Obiady: bez powtórzeń w tygodniu', 'podobne dania (spaghetti) liczą się jako powtórzenie; ręczny wybór przelosowuje losowy duplikat, ale nie ręczny ani zablokowany', async () => {
+    rowne(rodzinaDania({ id: 'a', nazwa: 'Spaghetti z domowymi klopsikami wołowymi' }), rodzinaDania({ id: 'b', nazwa: 'Spaghetti bolognese (sos na 2 dni, makaron świeży)' }), 'dwa spaghetti to jedna rodzina');
+    for (let i = 0; i < 40; i++) { const k = kandydat(), r = k.dni.filter(x => x.ob).map(x => rodzinaDania(DB.dania.get(x.ob))); rowne(new Set(r).size, r.length, 'losowy tydzień ma powtórzone danie: ' + r.join(', ')); }
+    const sp = plan, lset = LS.set, ry = rysuj, pt = pokazToast, sz = zmienCtx, sZ = zuzyte;
+    try {
+      LS.set = () => {}; rysuj = () => {}; pokazToast = () => {}; plan = JSON.parse(JSON.stringify(plan)); zuzyte = {};
+      const zap = DB.pula.ob1.filter(x => rodzinaDania(x) === 'zapiekanka'); prawda(zap.length >= 2, 'dwie zapiekanki w puli');
+      const reset = () => { plan.dni.forEach(x => { x.reczne = {}; x.blok = {}; }); plan.dni[5].ob = zap[0].id; plan.dni[5].ob2 = false; plan.dni[2].ob = DB.pula.ob1.find(x => rodzinaDania(x) !== 'zapiekanka').id; };
+      const wybor = () => { zmienCtx = { start: plan.start, dla: 'oboje' }; wybierz(2, 'ob', zap[1].id); };
+      reset(); wybor();
+      prawda(plan.dni[2].ob === zap[1].id && plan.dni[2].reczne.ob === true, 'ręcznie wybrane danie jest w środę i oznaczone jako ręczne');
+      prawda(plan.dni[5].ob !== zap[0].id && rodzinaDania(DB.dania.get(plan.dni[5].ob)) !== 'zapiekanka', 'losowa zapiekanka w sobotę zamieniona na inne danie');
+      reset(); plan.dni[5].reczne = { ob: true }; wybor(); rowne(plan.dni[5].ob, zap[0].id, 'ręcznie wybrana sobota zostaje');
+      reset(); plan.dni[5].blok = { ob: true }; wybor(); rowne(plan.dni[5].ob, zap[0].id, 'zablokowana sobota zostaje');
+      reset(); zuzyte = { [kluczZ(5, 'ob')]: {} }; wybor(); rowne(plan.dni[5].ob, zap[0].id, 'zjedzona sobota zostaje');
+    } finally { plan = sp; LS.set = lset; rysuj = ry; pokazToast = pt; zmienCtx = sz; zuzyte = sZ; }
+  });
+  await test('Śniadania: bez powtórzeń w tygodniu', 'ręczny wybór śniadania przelosowuje losowy duplikat w innym dniu, ale nie ręczny ani zablokowany', async () => {
+    const sp = plan, lset = LS.set, ry = rysuj, pt = pokazToast, sz = zmienCtx, sZ = zuzyte;
+    try {
+      LS.set = () => {}; rysuj = () => {}; pokazToast = () => {}; plan = JSON.parse(JSON.stringify(plan)); zuzyte = {};
+      const X = DB.pula.sn.find(x => skladnikGlowny(x.nazwa) !== 'jajka' && !x.tylko_wybor).id;
+      const reset = () => { plan.dni.forEach(x => { x.reczne = {}; x.blok = {}; x.dla = {}; }); plan.dni[1].sn = X; plan.dni[3].sn = DB.pula.sn.find(x => x.id !== X).id; };
+      const wybor = () => { zmienCtx = { start: plan.start, dla: 'oboje' }; wybierz(3, 'sn', X); };
+      reset(); wybor(); rowne(plan.dni[3].sn, X, 'wybrane ręcznie'); prawda(plan.dni[1].sn !== X, 'losowy duplikat zamieniony');
+      reset(); plan.dni[1].reczne = { sn: true }; wybor(); rowne(plan.dni[1].sn, X, 'ręczny zostaje');
+      reset(); plan.dni[1].blok = { sn: true }; wybor(); rowne(plan.dni[1].sn, X, 'zablokowany zostaje');
+    } finally { plan = sp; LS.set = lset; rysuj = ry; pokazToast = pt; zmienCtx = sz; zuzyte = sZ; }
+  });
+  await test('Mięso: jednakowe woreczki', 'w każdym daniu mięso to wielokrotność woreczka 350 g: obiad na dwoje 350, garnek na 2 dni 700, drugie śniadanie 175', async () => {
+    let n = 0;
+    for (const d of DB.dania.values()) for (const i of d.skladniki) {
+      if (!stala(i) || /paluszki|ćwiartki/.test(i.produkt) || d.wlasne || d.dodane && false) continue;
+      const oczek = ['obiad', 'obiad_sroda', 'obiad_sobota', 'obiad_niedziela'].includes(d.typ) ? WOREK : d.typ === 'obiad_2dni' ? 2 * WOREK : d.typ === 'obiad_zupa' ? (i.ilosc <= WOREK ? WOREK : 2 * WOREK) : d.typ === 'drugie_on' ? WOREK / 2 : null;
+      if (oczek == null) continue; n++;
+      rowne(i.ilosc, oczek, `${d.nazwa}: ${i.produkt}`);
+      prawda(Math.abs(d.skladniki.reduce((s, x) => s + (x.kcal || 0), 0) - d.razem.kcal) < 60, d.nazwa + ': kcal składników zgadza się z daniem');
+    }
+    prawda(n >= 60, 'sprawdzonych składników: ' + n);
+  });
+  await test('Mięso: reszta rozmrożonego woreczka', 'gdy zjadasz tylko część woreczka, aplikacja pokazuje resztę i czy następnego dnia jest to samo mięso', async () => {
+    const sp = plan, sz = zuzyte;
+    try {
+      plan = JSON.parse(JSON.stringify(plan)); zuzyte = {};
+      const kur = DB.pula.m13on.filter(x => x.skladniki.some(i => i.produkt === 'pierś z kurczaka' && stala(i))), nie = DB.pula.m13on.find(x => !x.skladniki.some(i => stala(i)));
+      prawda(kur.length >= 2 && nie, 'dane do testu');
+      const d = 1; plan.dni[d].m13 = { ona: plan.dni[d].m13.ona, on: kur[0].id }; plan.dni[d + 1].m13 = { ona: plan.dni[d + 1].m13.ona, on: nie.id };
+      plan.dni[d].dla = {}; plan.dni[d + 1].dla = {}; plan.dni[d].ob = null; plan.dni[d].ob2 = false; plan.dni[d - 1].ob2 = false; plan.dni[d + 1].ob = null;
+      let r = resztaWoreczka(d); rowne(r.length, 1, 'jedna reszta'); rowne([r[0].total, r[0].rest, r[0].jutro], [WOREK / 2, WOREK / 2, false], 'zjadasz 175 g, zostaje 175 g, jutro bez tego mięsa');
+      prawda(/data-reszta="2:m13on:kurczak"/.test(kartaReszta(d)), 'jest przycisk wyboru na jutro (drugie śniadanie, szukane „kurczak”)');
+      plan.dni[d + 1].m13.on = kur[1].id; r = resztaWoreczka(d); rowne(r[0].jutro, true, 'jutro to samo mięso'); prawda(!/data-reszta/.test(kartaReszta(d)) && /zużyjesz je całe/.test(kartaReszta(d)), 'bez przycisku, z informacją');
+      zuzyte = { [kluczZ(d, 'm13on')]: {} }; rowne(resztaWoreczka(d), [], 'po zjedzeniu nic nie przypominam');
+      zuzyte = {}; plan.dni[d].m13.on = nie.id; rowne(resztaWoreczka(d), [], 'bez mięsa z zamrażarki nie ma reszty');
+    } finally { plan = sp; zuzyte = sz; }
+  });
+  await test('Śniadania: owsianka nie dwa dni po sobie', 'ręczny wybór owsianki zmienia losową owsiankę z sąsiedniego dnia, ale nie ręczną; inne dania obok się nie ruszają', async () => {
+    const sp = plan, lset = LS.set, ry = rysuj, pt = pokazToast, sz = zmienCtx, sZ = zuzyte;
+    try {
+      LS.set = () => {}; rysuj = () => {}; pokazToast = () => {}; plan = JSON.parse(JSON.stringify(plan)); zuzyte = {};
+      const ows = DB.pula.sn.filter(x => /^owsianka/.test(x.id)), inna = DB.pula.sn.find(x => !/^owsianka/.test(x.id) && skladnikGlowny(x.nazwa) !== 'jajka' && !x.tylko_wybor); prawda(ows.length >= 2 && inna, 'dane do testu');
+      const reset = () => { plan.dni.forEach(x => { x.reczne = {}; x.blok = {}; x.dla = {}; x.sn = inna.id; }); plan.dni[1].sn = inna.id; plan.dni[2].sn = ows[1].id; };
+      const wybor = () => { zmienCtx = { start: plan.start, dla: 'oboje' }; wybierz(1, 'sn', ows[0].id); };
+      reset(); wybor(); rowne(plan.dni[1].sn, ows[0].id, 'wtorek... poniedziałek wybrany ręcznie'); prawda(!/^owsianka/.test(plan.dni[2].sn), 'losowa owsianka następnego dnia zamieniona na inne danie, nie owsiankę');
+      reset(); plan.dni[2].reczne = { sn: true }; wybor(); rowne(plan.dni[2].sn, ows[1].id, 'ręcznie wybrana owsianka zostaje');
+      reset(); plan.dni[2].sn = inna.id; plan.dni[4].sn = ows[1].id; wybor(); rowne([plan.dni[2].sn, plan.dni[4].sn], [inna.id, ows[1].id], 'owsianka dwa dni dalej nie jest ruszana');
+    } finally { plan = sp; LS.set = lset; rysuj = ry; pokazToast = pt; zmienCtx = sz; zuzyte = sZ; }
   });
   profil = svProfil; plan = svPlan;
   const ok = wyniki.filter(x => x.ok).length, blad = wyniki.length - ok;

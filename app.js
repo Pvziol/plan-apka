@@ -330,6 +330,47 @@ function migrujOwoceMroz() {
   }
   if (zm.length) Z(zm);
 }
+// Jedna, ogólna nazwa mięsa i ryb w przepisach, zakupach i lodówce (wcześniej np. „pierś z kurczaka” obok „kurczak”,
+// „wieprzowina mielona (łopatka)” obok „wieprzowina mielona”: wpisane ręcznie nie dodawało się do tego z przepisu). Nazwy składników w przepisach zostają.
+const NOWE_NAZWY = { 'pierś z kurczaka': 'kurczak', 'filet z indyka': 'kurczak', 'indyk mielony': 'wieprzowina mielona', 'wieprzowina mielona (łopatka)': 'wieprzowina mielona', 'wołowina (pręga/łopatka)': 'wołowina', 'ćwiartki / porcja rosołowa z kurczaka': 'ćwiartki z kurczaka', 'dorsz filet': 'dorsz', 'łosoś filet': 'łosoś' };
+function normalizujNazwy(d) { for (const i of d.skladniki) if (i.produkt && NOWE_NAZWY[i.produkt]) i.produkt = NOWE_NAZWY[i.produkt]; }
+// Dane zapisane na telefonie i we wspólnym planie (lodówka, ceny, paragony, zamiany, „zjedzone”) przenoszę na nowe nazwy. Bezpieczne do wielokrotnego wywołania.
+function migrujNazwy() {
+  const zm = [], lacz = (a, b) => Math.round(((a || 0) + b) * 100) / 100;
+  for (const [stary, nowy] of Object.entries(NOWE_NAZWY)) {
+    const us = lodowka[stary];
+    if (us) { lodowka[nowy] = lodowka[nowy] || {}; for (const [u, q] of Object.entries(us)) { lodowka[nowy][u] = lacz(lodowka[nowy][u], q); zm.push([['lodowka', nowy, u], lodowka[nowy][u]]); } delete lodowka[stary]; zm.push([['lodowka', stary], undefined]); LS.set('lodowka', lodowka); }
+    if (lodData && lodData[stary]) { if (!lodData[nowy] || lodData[stary] > lodData[nowy]) { lodData[nowy] = lodData[stary]; zm.push([['lodData', nowy], lodData[nowy]]); } delete lodData[stary]; zm.push([['lodData', stary], undefined]); LS.set('lodData', lodData); }
+    if (lodMroz && lodMroz[stary]) { lodMroz[nowy] = true; zm.push([['lodMroz', nowy], true]); delete lodMroz[stary]; zm.push([['lodMroz', stary], undefined]); LS.set('lodMroz', lodMroz); }
+    if (lodPusto && lodPusto[stary]) { lodPusto[nowy] = lodPusto[nowy] || lodPusto[stary]; delete lodPusto[stary]; LS.set('lodPusto', lodPusto); }
+    if (ceny[stary]) { if (!ceny[nowy]) { ceny[nowy] = ceny[stary]; zm.push([['ceny', nowy], ceny[nowy]]); } delete ceny[stary]; zm.push([['ceny', stary], undefined]); LS.set('ceny', ceny); }
+    if (pakiety[stary]) { if (!pakiety[nowy]) { pakiety[nowy] = pakiety[stary]; zm.push([['pakiety', nowy], pakiety[nowy]]); } delete pakiety[stary]; zm.push([['pakiety', stary], undefined]); LS.set('pakiety', pakiety); }
+    if (wlasneProd[stary]) { delete wlasneProd[stary]; zm.push([['wlasneProd', stary], undefined]); LS.set('wlasneProd', wlasneProd); }
+    for (const [k, v] of Object.entries(mapaPar)) if (v === stary) { mapaPar[k] = nowy; zm.push([['mapaPar', k], nowy]); LS.set('mapaPar', mapaPar); }
+    for (const [k, v] of Object.entries(kody)) if (v && v.p === stary) { v.p = nowy; zm.push([['kody', k, 'p'], nowy]); LS.set('kody', kody); }
+    const ok = 'zak|' + stary;
+    if (odhaczone[ok] !== undefined) { if (odhaczone['zak|' + nowy] === undefined) { odhaczone['zak|' + nowy] = odhaczone[ok]; zm.push([['odhaczone', 'zak|' + nowy], odhaczone[ok]]); } delete odhaczone[ok]; zm.push([['odhaczone', ok], undefined]); LS.set('odhaczone', odhaczone); }
+    { const kup = LS.get('miesoKup', {}) || {}; if (kup[stary]) { kup[nowy] = kup[nowy] || kup[stary]; delete kup[stary]; LS.set('miesoKup', kup); } }
+  }
+  // zamiany składników („zawsze w tym daniu” i w konkretnym posiłku): klucz = produkt z przepisu, wartość = zamiennik
+  const zamKlucze = m => { let z = false; for (const k of Object.keys(m)) { const n = NOWE_NAZWY[k]; if (n) { if (m[n] === undefined) m[n] = m[k]; delete m[k]; z = true; } } for (const k of Object.keys(m)) if (NOWE_NAZWY[m[k]]) { m[k] = NOWE_NAZWY[m[k]]; z = true; } return z; };
+  for (const [id, m] of Object.entries(zamiennik || {})) if (m && typeof m === 'object' && zamKlucze(m)) { zm.push([['zamiennik', id], m]); LS.set('zamiennik', zamiennik); }
+  for (const [pref, t] of [[['dni'], plan], [['inny', 'dni'], inny]]) if (t && t.dni) t.dni.forEach((day, d) => { if (day && day.zam) { let z = false; for (const sl of Object.keys(day.zam)) if (day.zam[sl] && typeof day.zam[sl] === 'object' && zamKlucze(day.zam[sl])) z = true; if (z) { zm.push([[...pref, d, 'zam'], day.zam]); LS.set(pref[0] === 'inny' ? 'inny' : 'plan', pref[0] === 'inny' ? inny : plan); } } });
+  // „zjedzone”: ile czego zeszło z lodówki (żeby cofnięcie oddało właściwy produkt)
+  for (const [pref, M] of [[['zuzyte'], zuzyte], [['inny', 'zuzyte'], inny && inny.zuzyte]]) if (M) for (const [k, us] of Object.entries(M)) if (us && typeof us === 'object') { let z = false; for (const pr of Object.keys(us)) { const n = NOWE_NAZWY[pr]; if (n) { us[n] = Object.assign({}, us[pr], us[n] || {}); delete us[pr]; z = true; } } if (z) { zm.push([[...pref, k], us]); LS.set(pref[0] === 'inny' ? 'inny' : 'zuzyte', pref[0] === 'inny' ? inny : zuzyte); } }
+  if (zm.length) Z(zm);
+}
+// Wpisana ręcznie nazwa → produkt z przepisów („kurczak”, „wieprzowina mielona”, „filet z piersi kurczaka”…), żeby nie powstawały dwie pozycje tego samego w lodówce.
+const _kanon = { n: -1, m: new Map() };
+function kanonProd(nazwa) {
+  const raw = String(nazwa == null ? '' : nazwa).trim();
+  if (!raw || !DB.produkty || !DB.produkty.size || DB.produkty.has(raw)) return nazwa;
+  if (_kanon.n !== DB.produkty.size) { _kanon.n = DB.produkty.size; _kanon.m = new Map([...DB.produkty.keys()].map(k => [znorm(k), k])); }
+  const n = znorm(raw); if (_kanon.m.has(n)) return _kanon.m.get(n);
+  if (wlasneProd && wlasneProd[raw]) return nazwa;
+  if (n.length <= 45) for (const [prod, re] of ALIASY) if (re.test(n) && DB.produkty.has(prod)) return prod;
+  return nazwa;
+}
 // Wszystko w gramach: łyżki i łyżeczki z przepisów zamieniam na gramy (wg produktu), a opis „≈ 1 łyżka” zostaje jako podpowiedź.
 const G_LYZKA = { 'oliwa / olej': 10, 'miód': 20, 'sos sojowy': 15, 'sezam': 10, 'koncentrat pomidorowy': 15, 'dżem': 20, 'ketchup': 20, 'pesto bazyliowe': 15 };
 const G_LYZECZKA = { 'masło': 5, 'musztarda': 5, 'kakao gorzkie': 3, 'miód': 7, 'chrzan': 5, 'skrobia ziemniaczana': 5, 'gochujang': 6, 'olej sezamowy': 4 };
@@ -437,7 +478,7 @@ async function wczytajBaze() {
     wczytaj('dania.json'), wczytaj('dania-dodane.json', []), wczytaj('shake.json'), wczytaj('opakowania.json', {})
   ]);
   DB.dania.clear();
-  for (const d of dania.concat(dodane, wlasneDania.map(x => JSON.parse(JSON.stringify(x))))) { normalizujPomidory(d); normalizujScalone(d); normalizujOwoce(d); normalizujLyzki(d); normalizujPuszki(d); DB.dania.set(d.id, d); }
+  for (const d of dania.concat(dodane, wlasneDania.map(x => JSON.parse(JSON.stringify(x))))) { normalizujPomidory(d); normalizujScalone(d); normalizujOwoce(d); normalizujLyzki(d); normalizujPuszki(d); normalizujNazwy(d); DB.dania.set(d.id, d); }
   const wsz = [...DB.dania.values()];
   const typ = (...t) => wsz.filter(d => t.includes(d.typ));
   DB.pula = {
@@ -1204,7 +1245,7 @@ function oknoPrzepis(gi) { pokazPrzepis(window._w.garnki[gi], false); }
 // ---------- zamiana składnika w daniu ----------
 // Klasy składników, które można sensownie zamienić jeden na drugi (mięso za mięso, warzywo za warzywo…). Gramatura zamiennika trzyma kalorie, a białko się zmienia.
 const POM_SOS = 'pomidory w sosie';   // passata i pomidory krojone z puszki: zamieniają się 1:1 w gramach (kalorie nie są tu miarą)
-const KLASY_ZAM = [[POM_SOS, /passata|pomidory krojone/], ['wędliny', /szynk|kielbas|parowk|salami/], ['mielone', /mielon/], ['drób', /kurczak|indyk/], ['wołowina i wieprzowina', /wolowin|wieprz|schab|karkowk|lopatk|prega|poledwic/], ['ryby', /dorsz|losos|tunczyk|ryb|mintaj|makrel|pstrag/], ['strączki i tofu', /ciecierzyc|soczewic|tofu|fasola czerw|fasola biala/], ['warzywa', /brokul|kalafior|cukini|papryk|marchew|szpinak|pieczark|^por\b|seler|dynia|fasolk|groszek|pomidor|ogork|cebul|salat|rukol|burak|kapust/], ['dodatki skrobiowe', /makaron|^ryz|kasza|kuskus|bulgur|ziemniak|batat|tortill|chleb|bulk/], ['nabiał', /skyr|jogurt|twarog|serek/], ['sery', /^ser |^ser$|feta|mozzarell|parmezan|oscypek/], ['owoce', /banan|jablk|owoce mrozone|maliny|truskaw|mango|ananas|gruszk/]];
+const KLASY_ZAM = [[POM_SOS, /passata|pomidory krojone/], ['wędliny', /szynk|kielbas|parowk|salami/], ['mielone', /mielon/], ['mięso (całe)', /kurczak|indyk|wolowin|wieprz|schab|karkowk|lopatk|prega|poledwic/], ['ryby', /dorsz|losos|tunczyk|ryb|mintaj|makrel|pstrag/], ['strączki i tofu', /ciecierzyc|soczewic|tofu|fasola czerw|fasola biala/], ['warzywa', /brokul|kalafior|cukini|papryk|marchew|szpinak|pieczark|^por\b|seler|dynia|fasolk|groszek|pomidor|ogork|cebul|salat|rukol|burak|kapust/], ['dodatki skrobiowe', /makaron|^ryz|kasza|kuskus|bulgur|ziemniak|batat|tortill|chleb|bulk/], ['nabiał', /skyr|jogurt|twarog|serek/], ['sery', /^ser |^ser$|feta|mozzarell|parmezan|oscypek/], ['owoce', /banan|jablk|owoce mrozone|maliny|truskaw|mango|ananas|gruszk/]];
 const klasaZam = prod => { const n = znorm(prod || ''), k = KLASY_ZAM.find(([, re]) => re.test(n)); return k ? k[0] : null; };
 // ---------- zero waste: zapasy, trwałość po otwarciu i równoważne produkty ----------
 let _bezAuto = 0, _autoTyg = null, _autoCache = { sig: '', mapa: {} }, _stratyCache = { sig: '', wynik: null };
@@ -1529,17 +1570,17 @@ function parsujParagon(tekst) {
 }
 const NIE_JEDZENIE = /(torba|\bmata\b|pod miski|miski|kubek|szczotk|gabka|zabawk|swieczk|baterie|bateria|cola|pepsi|fanta|sprite|napoj|energy|red bull|monster|black napoj|piwo|\bipa\b|wino|whisk|wodka|vodka|likier|jameson|\bgin\b|\brum\b|lomza|kaucj|torba|reklamow|papier toal|recznik|worki?\b|mydl|plyn|detergent|proszek|tabletk|pielucha|zmywar|czekolad|baton|chips|lody\b|ciastka|wafle|zelki|cukierk|guma do zucia|papieros|gazeta|bilet|doladowanie)/;
 const ALIASY = [
-  ['jaja', /^jaj(a|ka)\b|^jaja/], ['mleko 2%', /^mleko(?! kokos| owsiane)/], ['jogurt naturalny', /jogurt nat/], ['skyr naturalny', /skyr/], ['masło orzechowe', /maslo orzech/], ['masło', /^maslo/],
+  ['jaja', /^jaj(a|ka)\b|^jaja/], ['mleko 2%', /^mleko(?! kokos| owsiane)/], ['jogurt naturalny', /jogurt nat|^jogurt$/], ['skyr naturalny', /skyr/], ['masło orzechowe', /maslo orzech/], ['masło', /^maslo/],
   ['ser topiony', /ser topion|serek topion/], ['serek wiejski', /serek wiejski|twarog wiejski/], ['twaróg półtłusty', /twarog/], ['feta', /\bfeta\b|ser salatk/], ['parmezan', /parmezan|grana padano|pecorino/],
   ['ser żółty', /ser (zolty|gouda|edam|tylz|cheddar|ementaler)|^gouda|^edam|plastry ser|ser w plastrach/], ['śmietana 12%', /^smietana(?!nk)|smietana \d+/],
-  ['pierś z kurczaka', /piers.*kurcz|filet.*kurcz|kurczak.*(piers|filet)/], ['ćwiartki / porcja rosołowa z kurczaka', /cwiartk|udka|podudzi|porcja rosolowa|rosolow/], ['indyk mielony', /mielon.*indyk|indyk.*mielon/],
-  ['wołowina mielona', /mielon.*wolow|wolow.*mielon/], ['wieprzowina mielona (łopatka)', /mielon.*wieprz|wieprz.*mielon|mielone? z lopatki/], ['polędwiczka wieprzowa', /poledwicz/],
-  ['filet z indyka', /filet.*indyk|piers.*indyk/], ['szynka z indyka', /szynka/], ['kiełbasa biała', /kielbasa bial/], ['łosoś wędzony', /losos wedz|losos.*wedz/], ['łosoś filet', /^losos|filet.*losos/], ['dorsz filet', /dorsz/],
+  ['ćwiartki z kurczaka', /cwiartk|udka|podudzi|porcja rosolowa|rosolow/], ['wieprzowina mielona', /mielon.*(wieprz|indyk)|(wieprz|indyk).*mielon|mielone? z lopatki|lopatka.*mielon|mielon.*lopatk/], ['kurczak', /piers.*kurcz|filet.*kurcz|kurczak.*(piers|filet)|^kurczak\b|^kurcz\w* |filet.*indyk|piers.*indyk|^indyk\b/],
+  ['wołowina mielona', /mielon.*wolow|wolow.*mielon/], ['wołowina', /^wolowina\b(?! mielon)|^prega|wolow.*(gulasz|prega|lopatk)/], ['polędwiczka wieprzowa', /poledwi/],
+  ['szynka z indyka', /\bszynka\b/], ['kiełbasa biała', /kielbasa bial/], ['łosoś wędzony', /losos wedz|losos.*wedz/], ['łosoś', /^losos|filet.*losos/], ['dorsz', /dorsz/],
   ['tuńczyk w sosie własnym', /tunczyk/], ['ryż', /^ryz\b/], ['kasza gryczana', /kasza gryczan/], ['kasza jaglana', /jaglan|kasza jagl/], ['kasza manna', /\bmanna\b/], ['kasza bulgur', /bulgur/], ['kuskus', /kuskus|couscous/],
   ['makaron ryżowy', /makaron ryzow/], ['makaron pszenny', /makaron|spaghetti|penne|fusilli|rurki|wstazki/], ['płaty lasagne', /lasagne|lazanki/], ['gnocchi', /gnocchi|kopytka/],
   ['płatki owsiane', /platki owsiane/], ['granola', /granola|musli/], ['miód', /^miod\b/], ['oliwa / olej', /^oliw|^olej(?! sezam)|olej rzepak/], ['passata', /passata/], ['koncentrat pomidorowy', /koncentrat pomidor/],
   ['pomidory krojone (puszka)', /pomidory krojone|pomidory w puszce|pomidory (w )?sosie wlasnym/], ['ketchup', /ketchup/], ['musztarda', /musztard/], ['dżem', /dzem|konfitur/], ['sos sojowy', /sos sojowy/],
-  ['kukurydza konserwowa', /^kukurydza|kukurydza (konserw|z puszki|w puszce|slodka)/], ['ciecierzyca z puszki (odsączona)', /ciecierzyc/], ['fasola czerwona z puszki (odsączona)', /fasol/], ['soczewica czerwona', /soczewic/], ['ogórek kiszony', /korniszon|ogorki kiszon|ogorek kiszon/],
+  ['kukurydza konserwowa', /^kukurydza\b|kukurydza (konserw|z puszki|w puszce|slodka)/], ['ciecierzyca z puszki (odsączona)', /ciecierzyc/], ['fasola czerwona z puszki (odsączona)', /fasol/], ['soczewica czerwona', /soczewic/], ['ogórek kiszony', /korniszon|ogorki kiszon|ogorek kiszon/],
   ['ogórek świeży', /ogork|ogorek/], ['cebula', /^cebul(?!k|a prazon)/], ['papryka', /^papryk(?!a mielon|a wedzon)/], ['pomidorki koktajlowe', /koktajl|cherry|^pomidor(?!y krojon|y w |y suszon|y pelati)/],
   ['marchew', /marchew/], ['ziemniaki', /ziemniak/], ['bataty', /batat/], ['por', /^por\b/], ['seler korzeniowy', /^seler/], ['natka pietruszki', /natk/], ['koperek', /koper/], ['szczypiorek', /szczypior/], ['imbir', /imbir/], ['papryczka chili', /^papryczk|^chili/], ['cytryna', /^cytryn/], ['limonka', /^limonk/], ['pietruszka (korzeń)', /pietruszk/], ['brokuł', /brokul/], ['kalafior', /kalafior/], ['cukinia', /cukini/],
   ['sałata', /^salat|rukola|roszponka|mix salat/], ['szpinak świeży', /szpinak/], ['pieczarki', /pieczark/], ['awokado', /awokad/], ['banan', /banan/], ['jabłko', /jablk/], ['dynia piżmowa', /^dyni/], ['rzodkiewka (pęczek)', /rzodkiew/],
@@ -2421,7 +2462,7 @@ function dodajDoBazy(d) {
   _nutri = null;
 }
 function usunZBazy(id) { DB.dania.delete(id); for (const a of Object.values(DB.pula)) { const i = a.findIndex(x => x.id === id); if (i >= 0) a.splice(i, 1); } }
-function zastosujWlasneDania() { for (const d of wlasneDania) if (!DB.dania.has(d.id) && DB.pula) { const k = JSON.parse(JSON.stringify(d)); normalizujPomidory(k); normalizujScalone(k); normalizujOwoce(k); normalizujLyzki(k); normalizujPuszki(k); dodajDoBazy(k); } for (const id of [...DB.dania.keys()]) if (id.startsWith('wlasne-') && !wlasneDania.some(x => x.id === id)) usunZBazy(id); }
+function zastosujWlasneDania() { for (const d of wlasneDania) if (!DB.dania.has(d.id) && DB.pula) { const k = JSON.parse(JSON.stringify(d)); normalizujPomidory(k); normalizujScalone(k); normalizujOwoce(k); normalizujLyzki(k); normalizujPuszki(k); normalizujNazwy(k); dodajDoBazy(k); } for (const id of [...DB.dania.keys()]) if (id.startsWith('wlasne-') && !wlasneDania.some(x => x.id === id)) usunZBazy(id); }
 // Czyta wklejony przepis: pierwsza linia to nazwa, linie typu „kurczak 300 g” albo „300 g kurczaka” to składniki, reszta to kroki.
 function czytajPrzepis(tekst) {
   const linie = String(tekst || '').split(/\r?\n/).map(x => x.trim()).filter(Boolean), skl = [], kroki = [];
@@ -4102,7 +4143,7 @@ function rysuj() {
   }
   if (!profil || !zapotrzebowanie(profil.ona) || !zapotrzebowanie(profil.on)) { ekranStartowy = true; $('#tabs').hidden = true; widokUstawienia(true); return; }
   naprawBrakujace();
-  if (!window._migrPusz) { window._migrPusz = true; zastosujWlasne(); zastosujPakiety(); migrujPuszki(); migrujScalenia(); migrujLyzkiStanow(); migrujOwoceMroz(); }
+  if (!window._migrPusz) { window._migrPusz = true; zastosujWlasne(); zastosujPakiety(); migrujPuszki(); migrujScalenia(); migrujLyzkiStanow(); migrujOwoceMroz(); migrujNazwy(); }
   if (inny && !tydzienZywy(inny.start)) { inny = null; LS.del('inny'); Z([[['inny'], undefined]]); }
   uporzadkujTygodnie();
   archiwizuj();
@@ -4486,6 +4527,7 @@ function zapiszWage(p) {
 
 // ---------- lodówka ----------
 function zmienLodowke(p, u, delta) {
+  p = kanonProd(p);
   delta = Math.round(delta * 100) / 100;
   if (!delta) return;
   lodowka[p] = lodowka[p] || {};
@@ -4663,7 +4705,7 @@ function dodajStanReczny() {
   const n = (($('#dod-p') || {}).value || '').trim(), q = parseFloat(String(($('#dod-q') || {}).value).replace(',', '.'));
   if (!n) { pokazToast('Wpisz nazwę produktu'); const i = $('#dod-p'); if (i) i.focus(); return; }
   if (!(q > 0)) { pokazToast('Wpisz ilość, np. 500'); const i = $('#dod-q'); if (i) i.focus(); return; }
-  const znany = [...DB.produkty.keys()].find(k => znorm(k) === znorm(n)) || n;
+  const znany = kanonProd(n);
   const pk = dodU === 'opak.' ? pakProd(znany) : null, qb = pk ? q * pk.r : q, ub = pk ? pk.u : dodU;
   zmienLodowke(znany, ub, qb); rysuj();
   pokazToast(pk ? `Dodano: ${znany} ${fmtPak(q)} × ${pk.et} ${pk.r} ${pk.u} = ${fmtStan(qb, ub)}` : `Dodano: ${znany} ${fmtStan(q, dodU)}`);
@@ -4676,7 +4718,7 @@ function szybkieDodanie(tekst) {
     const m = lin.trim().match(/^(.+?)(?:\s+(\d+(?:[.,]\d+)?)\s*([a-ząćęłńóśźż.]*))?$/i);
     if (!m || !m[1].trim()) continue;
     const wpis = m[1].trim(), zn = znorm(wpis);
-    let nazwa = [...DB.produkty.keys()].find(k => znorm(k) === zn);
+    let nazwa = [...DB.produkty.keys()].find(k => znorm(k) === zn) || (DB.produkty.has(kanonProd(wpis)) ? kanonProd(wpis) : undefined);
     if (!nazwa && zn.length >= 3) nazwa = [...DB.produkty.keys()].filter(k => znorm(k).includes(zn) || zn.includes(znorm(k))).sort((a, b) => a.length - b.length)[0];
     const znany = nazwa ? DB.produkty.get(nazwa) : null, op = nazwa && DB.opak[nazwa];
     let q = m[2] ? parseFloat(m[2].replace(',', '.')) : null, u = mapa[(m[3] || '').toLowerCase()] || null;
@@ -5122,7 +5164,7 @@ window.App = {
       }
       LS.set('parOczek', zostaje);
     }
-    uporzadkujTygodnie();
+    uporzadkujTygodnie(); migrujNazwy();
     if (stabilny({ profil, plan, odhaczone, oceny, waga, obw, lodowka, zuzyte, inny }) === przed && !ekranCzekania) return;   // nic nowego (np. potwierdzenie własnej zmiany)
     LS.set('profil', profil); LS.set('plan', plan); LS.set('odhaczone', odhaczone);
     LS.set('wyklucz', wyklucz); LS.set('smaki', smaki); LS.set('korekta', korekta); LS.set('paragony', paragony); LS.set('ceny', ceny); LS.set('mapaPar', mapaPar); LS.set('pakiety', pakiety); LS.set('sesje', sesje); LS.set('historia', historia); LS.set('trasa', trasa); LS.set('wlasneDania', wlasneDania); LS.set('lodData', lodData); LS.set('lodMroz', lodMroz); LS.set('wlasneProd', wlasneProd); LS.set('kody', kody);

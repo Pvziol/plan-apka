@@ -2143,17 +2143,17 @@
   "typ": "obiad",
   "porcje": 2,
   "kod": null,
-  "nazwa": "Chili z indykiem, fasolą i ryżem",
+  "nazwa": "Chili z wieprzowiną mieloną, fasolą i ryżem",
   "dodane": true,
   "czas": "35 min",
   "sprzet": "garnek z grubym dnem, garnek na ryż",
   "skladniki": [
    {
-    "nazwa": "indyk mielony",
-    "produkt": "indyk mielony",
+    "nazwa": "wieprzowina mielona",
+    "produkt": "wieprzowina mielona",
     "ilosc": 350,
     "jednostka": "g",
-    "kcal": 420,
+    "kcal": 525,
     "bialko": 70,
     "grupa": null,
     "uwaga": null,
@@ -2241,11 +2241,11 @@
    "czosnek 2 ząbki, kmin, papryka słodka i wędzona, sól"
   ],
   "razem": {
-   "kcal": 1257,
+   "kcal": 1362,
    "bialko": 102
   },
   "na_porcje": {
-   "kcal": 628,
+   "kcal": 681,
    "bialko": 51
   },
   "tylko_wybor": false,
@@ -2530,17 +2530,17 @@
   "typ": "obiad",
   "porcje": 2,
   "kod": null,
-  "nazwa": "Kotleciki z indyka z puree i mizerią",
+  "nazwa": "Kotleciki mielone z puree i mizerią",
   "dodane": true,
   "czas": "40 min",
   "sprzet": "patelnia, garnek, tłuczek do ziemniaków",
   "skladniki": [
    {
-    "nazwa": "indyk mielony",
-    "produkt": "indyk mielony",
+    "nazwa": "wieprzowina mielona",
+    "produkt": "wieprzowina mielona",
     "ilosc": 350,
     "jednostka": "g",
-    "kcal": 420,
+    "kcal": 525,
     "bialko": 70,
     "grupa": null,
     "uwaga": null,
@@ -2639,11 +2639,11 @@
    "czosnek, majeranek, sól, pieprz"
   ],
   "razem": {
-   "kcal": 1207,
+   "kcal": 1312,
    "bialko": 94
   },
   "na_porcje": {
-   "kcal": 604,
+   "kcal": 656,
    "bialko": 47
   },
   "tylko_wybor": false,
@@ -2799,18 +2799,18 @@
   "typ": "obiad_2dni",
   "porcje": 4,
   "kod": null,
-  "nazwa": "Gulasz z indyka z papryką i kaszą bulgur",
+  "nazwa": "Gulasz z kurczaka z papryką i kaszą bulgur",
   "dodane": true,
   "czas": "1 h",
   "sprzet": "garnek z grubym dnem, garnek na kaszę",
   "skladniki": [
    {
-    "nazwa": "filet z indyka",
-    "produkt": "filet z indyka",
+    "nazwa": "pierś z kurczaka",
+    "produkt": "kurczak",
     "ilosc": 700,
     "jednostka": "g",
-    "kcal": 735,
-    "bialko": 168,
+    "kcal": 770,
+    "bialko": 161,
     "grupa": null,
     "uwaga": null,
     "kategoria": "zamrażarka"
@@ -2886,18 +2886,18 @@
    "czosnek 3 ząbki, papryka słodka 2 łyżeczki, papryka wędzona, majeranek, liść laurowy, sól, pieprz"
   ],
   "razem": {
-   "kcal": 2173,
-   "bialko": 222
+   "kcal": 2208,
+   "bialko": 215
   },
   "na_porcje": {
-   "kcal": 543,
-   "bialko": 56
+   "kcal": 552,
+   "bialko": 54
   },
   "tylko_wybor": false,
   "weekend": false,
   "warianty": [],
   "kroki": [
-   "Indyka (720 g) pokrój w kostkę 3 cm, dopraw solą, pieprzem i 1 łyżeczką papryki słodkiej.",
+   "Kurczaka (720 g) pokrój w kostkę 3 cm, dopraw solą, pieprzem i 1 łyżeczką papryki słodkiej.",
    "Na mocnym ogniu rozgrzej 1 łyżkę oliwy. Obsmaż mięso w 2 partiach po 4–5 min, odłóż.",
    "Na drugiej łyżce oliwy smaż cebulę (lub por) 4 min, dodaj pieczarki (500 g) w ćwiartkach i smaż 7 min, aż odparują. Dodaj czosnek.",
    "Dodaj papryki w kostce, mięso, passatę (350 g), 300 ml wody, liść laurowy, majeranek i resztę papryki. Duś pod przykryciem 30 min.",
@@ -2918,17 +2918,17 @@
   "typ": "obiad_2dni",
   "porcje": 4,
   "kod": null,
-  "nazwa": "Pulpety z indyka w sosie pomidorowym z kuskusem",
+  "nazwa": "Pulpety z wieprzowiny mielonej w sosie pomidorowym z kuskusem",
   "dodane": true,
   "czas": "50 min",
   "sprzet": "głęboka patelnia z pokrywką, miska",
   "skladniki": [
    {
-    "nazwa": "indyk mielony",
-    "produkt": "indyk mielony",
+    "nazwa": "wieprzowina mielona",
+    "produkt": "wieprzowina mielona",
     "ilosc": 700,
     "jednostka": "g",
-    "kcal": 840,
+    "kcal": 1050,
     "bialko": 140,
     "grupa": null,
     "uwaga": null,
@@ -3016,11 +3016,11 @@
    "czosnek 3 ząbki, oregano, bazylia, szczypta cukru, sól, pieprz"
   ],
   "razem": {
-   "kcal": 2417,
+   "kcal": 2627,
    "bialko": 202
   },
   "na_porcje": {
-   "kcal": 604,
+   "kcal": 657,
    "bialko": 50
   },
   "tylko_wybor": false,
@@ -3177,17 +3177,17 @@
   "typ": "obiad_zupa",
   "porcje": 4,
   "kod": null,
-  "nazwa": "Zupa meksykańska z indykiem, fasolą i kukurydzą",
+  "nazwa": "Zupa meksykańska z wieprzowiną mieloną, fasolą i kukurydzą",
   "dodane": true,
   "czas": "45 min",
   "sprzet": "garnek 5 l",
   "skladniki": [
    {
-    "nazwa": "indyk mielony",
-    "produkt": "indyk mielony",
+    "nazwa": "wieprzowina mielona",
+    "produkt": "wieprzowina mielona",
     "ilosc": 700,
     "jednostka": "g",
-    "kcal": 840,
+    "kcal": 1050,
     "bialko": 140,
     "grupa": null,
     "uwaga": null,
@@ -3286,11 +3286,11 @@
    "czosnek 3 ząbki, kmin, papryka słodka i wędzona, bulion 1 l (1 kostka na 1 l wody)"
   ],
   "razem": {
-   "kcal": 2253,
+   "kcal": 2463,
    "bialko": 201
   },
   "na_porcje": {
-   "kcal": 563,
+   "kcal": 616,
    "bialko": 50
   },
   "tylko_wybor": false,
@@ -6325,17 +6325,17 @@
   "typ": "obiad_sobota",
   "porcje": 2,
   "kod": null,
-  "nazwa": "Kotlety z indyka z pieczonymi batatami i surówką",
+  "nazwa": "Kotlety mielone z pieczonymi batatami i surówką",
   "dodane": true,
   "czas": "45 min",
   "sprzet": "blacha lub airfryer, patelnia, miska",
   "skladniki": [
    {
-    "nazwa": "indyk mielony",
-    "produkt": "indyk mielony",
+    "nazwa": "wieprzowina mielona",
+    "produkt": "wieprzowina mielona",
     "ilosc": 350,
     "jednostka": "g",
-    "kcal": 420,
+    "kcal": 525,
     "bialko": 70,
     "grupa": null,
     "uwaga": null,
@@ -6423,11 +6423,11 @@
    "czosnek 2 ząbki, papryka wędzona, sól, pieprz"
   ],
   "razem": {
-   "kcal": 1092,
+   "kcal": 1197,
    "bialko": 89
   },
   "na_porcje": {
-   "kcal": 546,
+   "kcal": 598,
    "bialko": 44
   },
   "tylko_wybor": false,
@@ -6745,17 +6745,17 @@
   "typ": "obiad_niedziela",
   "porcje": 2,
   "kod": null,
-  "nazwa": "Zapiekanka makaronowa z indykiem i cukinią",
+  "nazwa": "Zapiekanka makaronowa z wieprzowiną mieloną i cukinią",
   "dodane": true,
   "czas": "45 min",
   "sprzet": "garnek, patelnia, naczynie do zapiekania",
   "skladniki": [
    {
-    "nazwa": "indyk mielony",
-    "produkt": "indyk mielony",
+    "nazwa": "wieprzowina mielona",
+    "produkt": "wieprzowina mielona",
     "ilosc": 350,
     "jednostka": "g",
-    "kcal": 420,
+    "kcal": 525,
     "bialko": 70,
     "grupa": null,
     "uwaga": null,
@@ -6832,11 +6832,11 @@
    "czosnek 2 ząbki, oregano, bazylia, sól, pieprz"
   ],
   "razem": {
-   "kcal": 1435,
+   "kcal": 1540,
    "bialko": 114
   },
   "na_porcje": {
-   "kcal": 718,
+   "kcal": 770,
    "bialko": 57
   },
   "tylko_wybor": false,
@@ -9383,7 +9383,7 @@
   "typ": "obiad",
   "porcje": 2,
   "kod": null,
-  "nazwa": "Makaron z sosem z indyka, cukinią i parmezanem",
+  "nazwa": "Makaron z sosem z wieprzowiny mielonej, cukinią i parmezanem",
   "dodane": true,
   "czas": "30 min",
   "sprzet": "duża patelnia, garnek",
@@ -9400,11 +9400,11 @@
     "kategoria": "zapas"
    },
    {
-    "nazwa": "indyk mielony",
-    "produkt": "indyk mielony",
+    "nazwa": "wieprzowina mielona",
+    "produkt": "wieprzowina mielona",
     "ilosc": 350,
     "jednostka": "g",
-    "kcal": 420,
+    "kcal": 525,
     "bialko": 70,
     "grupa": null,
     "uwaga": null,
@@ -9470,11 +9470,11 @@
    "czosnek 2 ząbki, oregano, bazylia, sól, pieprz"
   ],
   "razem": {
-   "kcal": 1192,
+   "kcal": 1297,
    "bialko": 101
   },
   "na_porcje": {
-   "kcal": 596,
+   "kcal": 648,
    "bialko": 50
   },
   "tylko_wybor": false,
@@ -9737,17 +9737,17 @@
   "typ": "obiad_2dni",
   "porcje": 4,
   "kod": null,
-  "nazwa": "Leczo z indykiem i ryżem",
+  "nazwa": "Leczo z wieprzowiną mieloną i ryżem",
   "dodane": true,
   "czas": "45 min",
   "sprzet": "duży garnek lub głęboka patelnia, garnek na ryż",
   "skladniki": [
    {
-    "nazwa": "indyk mielony",
-    "produkt": "indyk mielony",
+    "nazwa": "wieprzowina mielona",
+    "produkt": "wieprzowina mielona",
     "ilosc": 700,
     "jednostka": "g",
-    "kcal": 840,
+    "kcal": 1050,
     "bialko": 140,
     "grupa": null,
     "uwaga": null,
@@ -9835,11 +9835,11 @@
    "czosnek 3 ząbki, papryka słodka i wędzona, majeranek, sól, pieprz"
   ],
   "razem": {
-   "kcal": 2415,
+   "kcal": 2625,
    "bialko": 190
   },
   "na_porcje": {
-   "kcal": 604,
+   "kcal": 656,
    "bialko": 48
   },
   "tylko_wybor": false,
@@ -9866,17 +9866,17 @@
   "typ": "obiad_2dni",
   "porcje": 4,
   "kod": null,
-  "nazwa": "Zapiekanka ziemniaczana z indykiem i serem",
+  "nazwa": "Zapiekanka ziemniaczana z wieprzowiną mieloną i serem",
   "dodane": true,
   "czas": "1 h (większość to pieczenie)",
   "sprzet": "garnek, patelnia, naczynie żaroodporne, piekarnik",
   "skladniki": [
    {
-    "nazwa": "indyk mielony",
-    "produkt": "indyk mielony",
+    "nazwa": "wieprzowina mielona",
+    "produkt": "wieprzowina mielona",
     "ilosc": 700,
     "jednostka": "g",
-    "kcal": 840,
+    "kcal": 1050,
     "bialko": 140,
     "grupa": null,
     "uwaga": null,
@@ -9942,11 +9942,11 @@
    "czosnek 3 ząbki, majeranek, sól, pieprz"
   ],
   "razem": {
-   "kcal": 2520,
+   "kcal": 2730,
    "bialko": 198
   },
   "na_porcje": {
-   "kcal": 630,
+   "kcal": 682,
    "bialko": 50
   },
   "tylko_wybor": false,
@@ -10234,17 +10234,17 @@
   "typ": "obiad_zupa",
   "porcje": 4,
   "kod": null,
-  "nazwa": "Zupa pomidorowa z pulpecikami z indyka i makaronem",
+  "nazwa": "Zupa pomidorowa z pulpecikami z wieprzowiny mielonej i makaronem",
   "dodane": true,
   "czas": "50 min",
   "sprzet": "garnek 5 l, miska",
   "skladniki": [
    {
-    "nazwa": "indyk mielony",
-    "produkt": "indyk mielony",
+    "nazwa": "wieprzowina mielona",
+    "produkt": "wieprzowina mielona",
     "ilosc": 700,
     "jednostka": "g",
-    "kcal": 840,
+    "kcal": 1050,
     "bialko": 140,
     "grupa": null,
     "uwaga": null,
@@ -10332,11 +10332,11 @@
    "czosnek 3 ząbki, oregano, bazylia, szczypta cukru, sól, pieprz, bulion 800 ml (1 kostka na 1 l wody)"
   ],
   "razem": {
-   "kcal": 2113,
+   "kcal": 2323,
    "bialko": 192
   },
   "na_porcje": {
-   "kcal": 528,
+   "kcal": 581,
    "bialko": 48
   },
   "tylko_wybor": false,
@@ -10507,7 +10507,7 @@
   "typ": "obiad",
   "porcje": 2,
   "kod": null,
-  "nazwa": "Zapiekanka pizzowa z indykiem, papryką i kukurydzą",
+  "nazwa": "Zapiekanka pizzowa z wieprzowiną mieloną, papryką i kukurydzą",
   "dodane": true,
   "czas": "25 min",
   "sprzet": "patelnia, piekarnik, blacha",
@@ -10524,11 +10524,11 @@
     "kategoria": "świeże"
    },
    {
-    "nazwa": "indyk mielony",
-    "produkt": "indyk mielony",
+    "nazwa": "wieprzowina mielona",
+    "produkt": "wieprzowina mielona",
     "ilosc": 350,
     "jednostka": "g",
-    "kcal": 420,
+    "kcal": 525,
     "bialko": 70,
     "grupa": null,
     "uwaga": null,
@@ -10594,20 +10594,20 @@
    "czosnek 2 ząbki, oregano, bazylia, słodka papryka, sól, pieprz"
   ],
   "razem": {
-   "kcal": 1432,
+   "kcal": 1537,
    "bialko": 110
   },
   "na_porcje": {
-   "kcal": 716,
+   "kcal": 768,
    "bialko": 55
   },
   "tylko_wybor": false,
   "weekend": false,
   "warianty": [],
   "kroki": [
-   "Piekarnik 220°C. Na patelni rozgrzej oliwę (1 łyżka), smaż indyka (350 g) 6–7 min, rozbijając na grudki. Dodaj czosnek, oregano, bazylię, paprykę słodką, sól i pieprz.",
+   "Piekarnik 220°C. Na patelni rozgrzej oliwę (1 łyżka), smaż mięso (350 g) 6–7 min, rozbijając na grudki. Dodaj czosnek, oregano, bazylię, paprykę słodką, sól i pieprz.",
    "Wlej passatę (120 g) i gotuj 3 min, aż sos zgęstnieje. Zdejmij z ognia.",
-   "Bagietkę przekrój wzdłuż i lekko wydrąż środek. Wypełnij sosem z indykiem.",
+   "Bagietkę przekrój wzdłuż i lekko wydrąż środek. Wypełnij sosem z mięsem mielonym.",
    "Posyp paprykę w paski i kukurydzę (40 g), na wierzch ser żółty starty (70 g).",
    "Piecz 8–10 min, aż ser się zarumieni. Przekrój na pół — dwie długie porcje, smak jak z pizzerii."
   ],

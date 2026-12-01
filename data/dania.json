@@ -1724,11 +1724,11 @@
   "kod": null,
   "skladniki": [
    {
-    "nazwa": "indyk mielony",
-    "produkt": "indyk mielony",
+    "nazwa": "wieprzowina mielona",
+    "produkt": "wieprzowina mielona",
     "ilosc": 700.0,
     "jednostka": "g",
-    "kcal": 840,
+    "kcal": 1050,
     "bialko": 140,
     "grupa": null,
     "uwaga": null,
@@ -1805,11 +1805,11 @@
    "czosnek, gałka, majeranek, bulion 1,5 l (1 kostka rosołowa lub warzywna na 1 l wody)"
   ],
   "razem": {
-   "kcal": 2460,
+   "kcal": 2670,
    "bialko": 191
   },
   "na_porcje": {
-   "kcal": 615,
+   "kcal": 668,
    "bialko": 48
   },
   "warianty": [],
@@ -1825,7 +1825,7 @@
    "on_bialko": null
   },
   "nazwa": "Zupa serowa z porem i mielonym",
-  "tytul_kcal": 615,
+  "tytul_kcal": 668,
   "tytul_bialko": 48,
   "czas": "45 min",
   "sprzet": "garnek 5 l",
@@ -1975,12 +1975,12 @@
   "kod": null,
   "skladniki": [
    {
-    "nazwa": "wieprzowina mielona (łopatka)",
-    "produkt": "wieprzowina mielona (łopatka)",
+    "nazwa": "wieprzowina mielona",
+    "produkt": "wieprzowina mielona",
     "ilosc": 700.0,
     "jednostka": "g",
-    "kcal": 1400,
-    "bialko": 119,
+    "kcal": 1050,
+    "bialko": 140,
     "grupa": null,
     "uwaga": null,
     "kategoria": "zamrażarka"
@@ -2067,12 +2067,12 @@
    "czosnek 3 ząbki, oregano, bazylia, szczypta cukru, sól, pieprz"
   ],
   "razem": {
-   "kcal": 3130,
-   "bialko": 198
+   "kcal": 2780,
+   "bialko": 219
   },
   "na_porcje": {
-   "kcal": 782,
-   "bialko": 50
+   "kcal": 695,
+   "bialko": 55
   },
   "warianty": [],
   "zrodlo": [
@@ -2087,8 +2087,8 @@
    "on_bialko": null
   },
   "nazwa": "Lasagne wieprzowa bez beszamelu",
-  "tytul_kcal": 782,
-  "tytul_bialko": 50,
+  "tytul_kcal": 695,
+  "tytul_bialko": 55,
   "czas": "1 h 30 min (w tym 45 min pieczenia)",
   "sprzet": "naczynie żaroodporne ok. 30×20 cm, głęboka patelnia, folia aluminiowa",
   "wystapienia": [],
@@ -2277,11 +2277,11 @@
   "kod": null,
   "skladniki": [
    {
-    "nazwa": "indyk mielony",
-    "produkt": "indyk mielony",
+    "nazwa": "wieprzowina mielona",
+    "produkt": "wieprzowina mielona",
     "ilosc": 700.0,
     "jednostka": "g",
-    "kcal": 840,
+    "kcal": 1050,
     "bialko": 140,
     "grupa": null,
     "uwaga": null,
@@ -2358,11 +2358,11 @@
    "czosnek 3 ząbki, oregano, bazylia, szczypta cukru"
   ],
   "razem": {
-   "kcal": 2455,
+   "kcal": 2665,
    "bialko": 198
   },
   "na_porcje": {
-   "kcal": 614,
+   "kcal": 666,
    "bialko": 50
   },
   "warianty": [],
@@ -2378,7 +2378,7 @@
    "on_bialko": null
   },
   "nazwa": "Spaghetti bolognese (sos na 2 dni, makaron świeży)",
-  "tytul_kcal": 614,
+  "tytul_kcal": 666,
   "tytul_bialko": 50,
   "czas": "50 min (sos), makaron 10 min każdego dnia",
   "sprzet": "garnek z grubym dnem lub głęboka patelnia, garnek na makaron",
@@ -2404,11 +2404,11 @@
   "kod": null,
   "skladniki": [
    {
-    "nazwa": "indyk mielony",
-    "produkt": "indyk mielony",
+    "nazwa": "wieprzowina mielona",
+    "produkt": "wieprzowina mielona",
     "ilosc": 700.0,
     "jednostka": "g",
-    "kcal": 840,
+    "kcal": 1050,
     "bialko": 140,
     "grupa": null,
     "uwaga": null,
@@ -2507,11 +2507,11 @@
    "czosnek, oregano, bazylia"
   ],
   "razem": {
-   "kcal": 2635,
+   "kcal": 2845,
    "bialko": 214
   },
   "na_porcje": {
-   "kcal": 659,
+   "kcal": 711,
    "bialko": 54
   },
   "warianty": [],
@@ -2526,8 +2526,8 @@
    "on_kcal": null,
    "on_bialko": null
   },
-  "nazwa": "Zapiekanka makaronowa z indykiem",
-  "tytul_kcal": 659,
+  "nazwa": "Zapiekanka makaronowa z wieprzowiną mieloną",
+  "tytul_kcal": 711,
   "tytul_bialko": 54,
   "czas": "1 h",
   "sprzet": "duże naczynie żaroodporne ok. 30×22 cm, duża patelnia, garnek",

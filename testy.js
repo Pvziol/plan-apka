@@ -89,7 +89,7 @@
     const w = parsujParagon(await tekst('testy/paragon-lidl.txt')); prawda(w.poz.length >= 10, 'za mało pozycji'); prawda(w.suma != null && Math.abs(w.sumaPoz - w.suma) < 0.05, `suma ${w.sumaPoz} vs ${w.suma}`);
   });
   await test('Paragony', 'dopasowanie nazw do produktów', async () => {
-    const t = { 'Mleko UHT 3,2%': 'mleko 2%', 'Filet z piersi kurczaka': 'pierś z kurczaka', 'Banany luz': 'banan', 'Pomidory malinowe': 'pomidorki koktajlowe', 'Pomidorki cherry 250g': 'pomidorki koktajlowe', 'Pomidory krojone w puszce 400g': 'pomidory krojone (puszka)', 'Cebula czerwona': 'cebula', 'Jaja ściółkowe 30szt': 'jaja', 'Ogórki kiszone': 'ogórek kiszony', 'Passata pomidorowa': 'passata' };
+    const t = { 'Mleko UHT 3,2%': 'mleko 2%', 'Filet z piersi kurczaka': 'kurczak', 'Banany luz': 'banan', 'Pomidory malinowe': 'pomidorki koktajlowe', 'Pomidorki cherry 250g': 'pomidorki koktajlowe', 'Pomidory krojone w puszce 400g': 'pomidory krojone (puszka)', 'Cebula czerwona': 'cebula', 'Jaja ściółkowe 30szt': 'jaja', 'Ogórki kiszone': 'ogórek kiszony', 'Passata pomidorowa': 'passata' };
     for (const [n, p] of Object.entries(t)) rowne(dopasujProdukt(n).produkt, p, n);
     prawda(dopasujProdukt('Torba T-SHIRT').pomin && dopasujProdukt('Coca Cola 0,5l').pomin, 'nie-jedzenie nie pominięte');
   });
@@ -278,7 +278,7 @@
     prawda(osobySlotu('snona')[0] === 'ona' && bazaSlotu('obon') === 'ob' && osobaSlotu('k18') === null && bazaSlotu('m13xon') === 'm13' && osobaSlotu('k18ona') === 'ona' && osobaSlotu('m13ona') === null, 'pomocnicy slotów');
   });
   await test('Zamiana składnika', 'zamiennik trzyma kalorie, zmienia białko; kroki, zakupy i cofanie działają', async () => {
-    const c = cele(), kand = [...DB.dania.values()].filter(d => d.skladniki.some(i => /kurczak/.test(i.produkt) && i.jednostka === 'g' && i.kcal > 0 && i.produkt === 'pierś z kurczaka'));
+    const c = cele(), kand = [...DB.dania.values()].filter(d => d.skladniki.some(i => /kurczak/.test(i.produkt) && i.jednostka === 'g' && i.kcal > 0 && i.produkt === 'kurczak'));
     prawda(kand.length >= 3, 'za mało dań z kurczakiem do testu');
     const sz = zamiennik, kk = JSON.parse(JSON.stringify(kandydat()));
     try {
@@ -286,22 +286,22 @@
       const d0 = kk.dni.findIndex(x => x.ob && !x.ob2); prawda(d0 >= 0, 'brak dnia z obiadem 1-dniowym');
       for (const dish of kand.slice(0, 6)) {
         const day = kk.dni[d0]; const stary = day.ob; day.ob = dish.id; day.ob2 = false; day.zam = undefined;
-        const w0 = oblicz(kk, c), g0 = w0.garnki.find(g => g.d === d0 && g.slot === 'ob'), i0 = g0.dish.skladniki.find(i => i.produkt === 'pierś z kurczaka');
-        const op = kandydatyZamiany(g0, i0); prawda(op.length >= 1, dish.nazwa + ': brak zamienników'); prawda(op.every(x => klasaZam(x.prod) === 'drób' && !/szynk|rosolow|cwiartk/i.test(znorm(x.prod))), dish.nazwa + ': zły zamiennik ' + op.map(x => x.prod));
-        day.zam = { ob: { 'pierś z kurczaka': op[0].prod } };
+        const w0 = oblicz(kk, c), g0 = w0.garnki.find(g => g.d === d0 && g.slot === 'ob'), i0 = g0.dish.skladniki.find(i => i.produkt === 'kurczak');
+        const op = kandydatyZamiany(g0, i0); prawda(op.length >= 1, dish.nazwa + ': brak zamienników'); prawda(op.every(x => klasaZam(x.prod) === klasaZam('kurczak') && !/szynk|rosolow|cwiartk/i.test(znorm(x.prod))), dish.nazwa + ': zły zamiennik ' + op.map(x => x.prod));
+        day.zam = { ob: { 'kurczak': op[0].prod } };
         const w1 = oblicz(kk, c), g1 = w1.garnki.find(g => g.d === d0 && g.slot === 'ob'), i1 = g1.dish.skladniki.find(i => i.zam);
-        prawda(i1 && i1.produkt === op[0].prod && i1.zam.z === 'pierś z kurczaka', dish.nazwa + ': składnik niezamieniony');
+        prawda(i1 && i1.produkt === op[0].prod && i1.zam.z === 'kurczak', dish.nazwa + ': składnik niezamieniony');
         prawda(Math.abs(g1.K - g0.K) < 1, `${dish.nazwa}: kcal porcji zmieniły się ${Math.round(g0.K)} → ${Math.round(g1.K)}`);
         for (const pp of OS) prawda(Math.abs(w1.dni[d0][pp].kcal - w0.dni[d0][pp].kcal) < 1, dish.nazwa + ': kcal dnia ' + pp);
         prawda(g1.dish.skladniki.every(i => isFinite(i.ilosc) && i.ilosc > 0), dish.nazwa + ': NaN w ilościach');
         const tekst = g1.dish.kroki.map(t => krokPrzeliczony(g1, t)).join(' ');
         if (/indyk/.test(op[0].prod) && /kurczak/i.test(DB.dania.get(dish.id).kroki.join(' '))) prawda(!/kurczak/i.test(tekst), dish.nazwa + ': w krokach został kurczak');
-        day.zam = { ob: { 'pierś z kurczaka': '' } }; zamiennik = { [dish.id]: { 'pierś z kurczaka': op[0].prod } };
+        day.zam = { ob: { 'kurczak': '' } }; zamiennik = { [dish.id]: { 'kurczak': op[0].prod } };
         prawda(!oblicz(kk, c).garnki.find(g => g.d === d0 && g.slot === 'ob').dish.skladniki.some(i => i.zam), dish.nazwa + ': pusty wpis w posiłku powinien przywrócić oryginał');
         day.zam = undefined; prawda(oblicz(kk, c).garnki.find(g => g.d === d0 && g.slot === 'ob').dish.skladniki.some(i => i.zam), dish.nazwa + ': zamiana „zawsze” nie działa');
         zamiennik = {}; day.ob = stary;
       }
-      prawda(zamienDrobWKrokach('Kurczaka pokrój, usmaż kurczak z piersi z kurczaka.', { dish: { skladniki: [{ zam: { z: 'pierś z kurczaka' }, produkt: 'filet z indyka' }] } }) === 'Indyka pokrój, usmaż indyk z piersi z indyka.', 'podmiana kurczak → indyk');
+      prawda(zamienDrobWKrokach('Kurczaka pokrój, usmaż kurczak z piersi z kurczaka.', { dish: { skladniki: [{ zam: { z: 'kurczak' }, produkt: 'indyk' }] } }) === 'Indyka pokrój, usmaż indyk z piersi z indyka.', 'podmiana kurczak → indyk');
     } finally { zamiennik = sz; }
   });
   await test('Przegląd', 'skróty dni, prognoza bez ujemnych stanów, kolejność ONA/ON, kod dania, własny cel', async () => {
@@ -1083,7 +1083,7 @@
     const sp = plan, sz = zuzyte;
     try {
       plan = JSON.parse(JSON.stringify(plan)); zuzyte = {};
-      const kur = DB.pula.m13on.filter(x => x.skladniki.some(i => i.produkt === 'pierś z kurczaka' && stala(i))), nie = DB.pula.m13on.find(x => !x.skladniki.some(i => stala(i)));
+      const kur = DB.pula.m13on.filter(x => x.skladniki.some(i => i.produkt === 'kurczak' && stala(i))), nie = DB.pula.m13on.find(x => !x.skladniki.some(i => stala(i)));
       prawda(kur.length >= 2 && nie, 'dane do testu');
       const d = 1; plan.dni[d].m13 = { ona: plan.dni[d].m13.ona, on: kur[0].id }; plan.dni[d + 1].m13 = { ona: plan.dni[d + 1].m13.ona, on: nie.id };
       plan.dni[d].dla = {}; plan.dni[d + 1].dla = {}; plan.dni[d].ob = null; plan.dni[d].ob2 = false; plan.dni[d - 1].ob2 = false; plan.dni[d + 1].ob = null;
@@ -1105,6 +1105,24 @@
       reset(); plan.dni[2].reczne = { sn: true }; wybor(); rowne(plan.dni[2].sn, ows[1].id, 'ręcznie wybrana owsianka zostaje');
       reset(); plan.dni[2].sn = inna.id; plan.dni[4].sn = ows[1].id; wybor(); rowne([plan.dni[2].sn, plan.dni[4].sn], [inna.id, ows[1].id], 'owsianka dwa dni dalej nie jest ruszana');
     } finally { plan = sp; LS.set = lset; rysuj = ry; pokazToast = pt; zmienCtx = sz; zuzyte = sZ; }
+  });
+  await test('Produkty: jedna nazwa mięsa', 'przepisy bazują na kurczaku, wieprzowinie mielonej i wołowinie; wpisane warianty trafiają na tę samą pozycję w lodówce; stare dane się scalają', async () => {
+    for (const nz of ['pierś z kurczaka', 'filet z indyka', 'indyk mielony', 'wieprzowina mielona (łopatka)', 'wołowina (pręga/łopatka)', 'dorsz filet', 'łosoś filet', 'ćwiartki / porcja rosołowa z kurczaka']) prawda(!DB.produkty.has(nz), 'stara nazwa w przepisach: ' + nz);
+    for (const nz of ['kurczak', 'wieprzowina mielona', 'wołowina mielona']) prawda(DB.produkty.has(nz), 'brak produktu ' + nz);
+    for (const d of DB.dania.values()) prawda(!/indyk/i.test(d.skladniki.filter(i => i.produkt && i.ilosc).map(i => i.produkt).filter(x => x !== 'szynka z indyka').join(' ')), d.nazwa + ': indyk w składnikach');
+    rowne(kanonProd('Wieprzowina mielona'), 'wieprzowina mielona'); rowne(kanonProd('wieprzowina mielona (łopatka)'), 'wieprzowina mielona'); rowne(kanonProd('filet z piersi kurczaka'), 'kurczak'); rowne(kanonProd('Pierś z kurczaka'), 'kurczak');
+    rowne(kanonProd('indyk mielony'), 'wieprzowina mielona'); rowne(kanonProd('ser'), 'ser'); rowne(kanonProd('schab'), 'schab'); rowne(kanonProd('jajka'), 'jaja');
+    const sl = lodowka, sd = lodData, sz = zuzyte, sm = zamiennik, lset = LS.set;
+    try {
+      LS.set = () => {};
+      lodowka = { 'wieprzowina mielona (łopatka)': { g: 230 }, 'wieprzowina mielona': { g: 1800 }, 'indyk mielony': { g: 100 }, 'pierś z kurczaka': { g: 500 } }; lodData = {};
+      zuzyte = { 'x|0|ob': { 'indyk mielony': { g: 350 } } }; zamiennik = { abc: { 'pierś z kurczaka': 'dorsz filet' } };
+      migrujNazwy();
+      rowne(lodowka['wieprzowina mielona'].g, 2130, '1800 + 230 + 100 w jednej pozycji'); rowne(Object.keys(lodowka).sort(), ['kurczak', 'wieprzowina mielona'], 'stare pozycje zniknęły');
+      rowne(zuzyte['x|0|ob']['wieprzowina mielona'].g, 350, '„zjedzone” ma nową nazwę'); rowne(JSON.stringify(zamiennik.abc), JSON.stringify({ kurczak: 'dorsz' }), 'zamiennik ma nowe nazwy');
+      lodowka = {}; zmienLodowke('Wieprzowina mielona (łopatka)', 'g', 500); zmienLodowke('wieprzowina mielona', 'g', 300); zmienLodowke('Filet z piersi kurczaka', 'g', 200);
+      rowne(JSON.stringify(lodowka), JSON.stringify({ 'wieprzowina mielona': { g: 800 }, kurczak: { g: 200 } }), 'ręczne wpisy lądują na jednej pozycji');
+    } finally { lodowka = sl; lodData = sd; zuzyte = sz; zamiennik = sm; LS.set = lset; }
   });
   profil = svProfil; plan = svPlan;
   const ok = wyniki.filter(x => x.ok).length, blad = wyniki.length - ok;

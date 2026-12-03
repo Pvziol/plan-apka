@@ -1134,6 +1134,37 @@
     const c = cele(), g = oblicz({ start: '2026-11-30', dni: Array.from({ length: 7 }, (_, i) => Object.assign(JSON.parse(JSON.stringify(plan.dni[i])), i === 3 ? { ob: d.id, ob2: true } : i === 4 ? { ob: null } : {})) }, c).garnki.find(x => x.dish.id === d.id);
     prawda(g && g.porcje.some(q => q.d === 4), 'gołąbki liczą się na dwa dni');
   });
+  await test('Kroki gotowania: spójność z listą składników', 'każdy krok ma przypisane liczby i składniki; część składnika w kroku zgadza się z liczbami w tekście; suma części ≤ 1', async () => {
+    let n = 0;
+    for (const d of DB.dania.values()) {
+      if (d.wlasne || !d.kroki || !d.kroki.length) continue; n++;
+      for (const w of d.wieczorem || []) prawda(d.kroki.includes(w), d.nazwa + ': krok wieczorny nie jest krokiem przepisu: ' + w.slice(0, 50));
+      rowne(d.kroki_liczby && d.kroki_liczby.length, d.kroki.length, d.nazwa + ': kroki_liczby'); rowne(d.kroki_skl && d.kroki_skl.length, d.kroki.length, d.nazwa + ': kroki_skl');
+      const ref = r => d.skladniki.find(i => i.ref === r || (i.refs && i.refs.includes(r))), suma = {};
+      d.kroki_skl.forEach((ch, ni) => {
+        for (const [r, c] of ch) {
+          const i = ref(r); prawda(i, d.nazwa + ': brak składnika ' + r); suma[r] = (suma[r] || 0) + c;
+          const M = (d.kroki_liczby[ni] || []).filter(e => e[1] === r);
+          if (M.length && !i.refs && (i.jednostka === 'g' || i.jednostka === 'ml')) {
+            const ile = M.reduce((s, e) => { const m = /^(\d+(?:,\d+)?)\s?(kg|ml|g|l)$/.exec(e[0]); const v = parseFloat(m[1].replace(',', '.')) * (m[2] === 'kg' || m[2] === 'l' ? 1000 : 1); return s + v * e[2]; }, 0) / i.ilosc;
+            prawda(Math.abs(Math.min(1, ile) - c) <= 0.07 || c < Math.min(1, ile), `${d.nazwa}, krok ${ni + 1}: ${i.nazwa} — w tekście ${Math.round(ile * 100)}% składnika, w kroku ${Math.round(c * 100)}%`);
+          }
+        }
+      });
+      for (const [r, s] of Object.entries(suma)) prawda(s <= 1.06, `${d.nazwa}: ${r} użyty w ${Math.round(s * 100)}% (powtórzony w kilku krokach)`);
+      d.kroki_liczby.forEach((lk, ni) => lk.forEach(e => { if (e[1]) prawda(ref(e[1]), d.nazwa + ': liczba wskazuje nieistniejący składnik'); }));
+    }
+    prawda(n >= 100, 'sprawdzonych dań: ' + n);
+  });
+  await test('Kroki gotowania: liczba w kroku = lista składników', 'granola w kroku (po 15 g) ma tę samą skalę co granola na liście, a nie odżywka o tej samej gramaturze; „W tym kroku” pokazuje składnik raz', async () => {
+    const d = DB.dania.get('owsianka-nocna-z-miodem-i-owocami'); prawda(d, 'brak dania');
+    const g = garnekSpont(d, 1), gran = d.skladniki.find(i => i.produkt === 'granola'), odz = d.skladniki.find(i => i.produkt === 'odżywka białkowa');
+    g.lev = new Set([odz]); g.a = 1.5; g.b = 0.6;      // różne skale składników o tej samej gramaturze
+    const ik = d.kroki.findIndex(k => /granol/.test(k)), t = krokPrzeliczony(g, d.kroki[ik]), m = /po (\d+) g granoli/.exec(t); prawda(m, 'liczba przy granoli w kroku: ' + t);
+    const lista = gran.ilosc * skala(g, gran); prawda(Math.abs(+m[1] * (g.porcje.length > 1 ? 2 : 1) - lista) <= 6, `granola: krok ${m[1]} g na słoik, lista ${Math.round(lista)} g razem`);
+    const sk = skladnikiKroku(g, d.kroki[ik]).join(' | '); prawda(/granola/.test(sk) && /razem/.test(sk), 'chip granoli: ' + sk);
+    const wszystkie = d.kroki.flatMap(k => skladnikiKroku(g, k)).filter(x => /granola/.test(x)); rowne(wszystkie.length, 1, 'granola pokazana raz w całym przepisie');
+  });
   profil = svProfil; plan = svPlan;
   const ok = wyniki.filter(x => x.ok).length, blad = wyniki.length - ok;
   window.__TESTY = { ok, blad, wyniki };

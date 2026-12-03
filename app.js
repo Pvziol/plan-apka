@@ -173,15 +173,28 @@ function zamienDrobWKrokach(t, g) {
   return out;
 }
 function krokPrzeliczony(g, tekst) { return zamienDrobWKrokach(krokPrzeliczony0(g, tekst), g); }
+// Wiersz składnika po stałym identyfikatorze (ref) z danych przepisu; przy połączonych wierszach (pomidory, owoce) także po refs.
+const ingPoRef = (g, ref) => g.dish.skladniki.find(i => i.ref === ref || (i.refs && i.refs.includes(ref)));
+// Przypisanie liczb w kroku do składników (dish.kroki_liczby[nr kroku] = [[„70 g”, ref składnika | null, mnożnik], …] w kolejności występowania): każda liczba g/ml skaluje się wg SWOJEGO składnika.
+// Bez tego liczba „15 g” pasowała wartością do pierwszego składnika o 15, 30 albo 60 g (np. odżywki zamiast granoli) i krok pokazywał inną ilość niż lista składników.
+function mapaLiczb(g, tekst) {
+  const ik = (g.dish.kroki || []).indexOf(tekst), m = ik >= 0 && g.dish.kroki_liczby ? g.dish.kroki_liczby[ik] : null;
+  return m ? m.slice() : null;
+}
 function krokPrzeliczony0(g, tekst) {
+  const mp = mapaLiczb(g, tekst);
   return krokLiczby(g, tekst).replace(/(\d+(?:,\d+)?)(\s?)(kg|ml|g|l)(?![\wąćęłńóśźż°])/g, (cale, liczba, odstep, u) => {
     const v = parseFloat(liczba.replace(',', '.'));
     let sk = g.s;
     if (u === 'g' || u === 'ml') {
-      const pas = g.dish.skladniki.filter(i => i.jednostka === u && (i.ilosc === v || i.ilosc === 2 * v || i.ilosc === 4 * v));
-      const zam = g.dish.skladniki.find(i => i.zam && i.jednostka === u && [v, 2 * v, 4 * v].includes(i.zam.ilosc));
-      if (zam) sk = skala(g, zam) * (zam.ilosc / zam.zam.ilosc);      // w kroku liczba nowego składnika, nie starego
-      else if (pas.length) sk = skala(g, pas[0]);
+      const e = mp && mp.length && mp[0][0] === cale ? mp.shift() : null, ing = e && e[1] ? ingPoRef(g, e[1]) : null;
+      if (ing) sk = skala(g, ing) * (ing.zam ? ing.ilosc / ing.zam.ilosc : 1);       // w kroku liczba składnika z przepisu; przy zamienniku przeliczam na nowy
+      else if (!e) {
+        const pas = g.dish.skladniki.filter(i => i.jednostka === u && (i.ilosc === v || i.ilosc === 2 * v || i.ilosc === 4 * v));
+        const zam = g.dish.skladniki.find(i => i.zam && i.jednostka === u && [v, 2 * v, 4 * v].includes(i.zam.ilosc));
+        if (zam) sk = skala(g, zam) * (zam.ilosc / zam.zam.ilosc);      // w kroku liczba nowego składnika, nie starego
+        else if (pas.length) sk = skala(g, pas[0]);
+      }
     }
     const n = v * sk;
     if (u === 'kg' || u === 'l') return (Math.round(n * 10) / 10).toString().replace('.', ',') + odstep + u;
@@ -249,10 +262,12 @@ function normalizujPomidory(d) {
     if (i.produkt !== 'pomidorki koktajlowe') return true;
     const k = (i.grupa || '') + '|' + i.jednostka, p = widziane.get(k);
     if (!p) { widziane.set(k, i); return true; }
-    p.ilosc += i.ilosc; p.kcal = (p.kcal || 0) + (i.kcal || 0); p.bialko = (p.bialko || 0) + (i.bialko || 0);
+    p.ilosc += i.ilosc; p.kcal = (p.kcal || 0) + (i.kcal || 0); p.bialko = (p.bialko || 0) + (i.bialko || 0); scalRef(p, i);
     return false;
   });
 }
+// Przy łączeniu powtórzonych wierszy składnika zachowuję identyfikatory (ref) obu, żeby przypisania w krokach nadal trafiały we właściwy wiersz.
+const scalRef = (p, i) => { p.refs = (p.refs || (p.ref ? [p.ref] : [])).concat(i.refs || (i.ref ? [i.ref] : [])); };
 // Jeden produkt zamiast kilku odmian: zawsze kupujecie pomidorki koktajlowe i zwykłą cebulę, więc „pomidory świeże”, „pomidor” i „cebula czerwona”
 // łączę z nimi w przepisach, zakupach i lodówce. [nowy produkt, gramów na sztukę]. Pomidory z puszki, passata i ogórek kiszony zostają osobno.
 const SCAL = { 'pomidory świeże': ['pomidorki koktajlowe', 15], 'pomidor': ['pomidorki koktajlowe', 15], 'cebula czerwona': ['cebula', 100] };
@@ -268,7 +283,7 @@ function normalizujScalone(d) {
     if (!nowe.has(i.produkt) || !i.ilosc) return true;
     const k = (i.grupa || '') + '|' + i.produkt + '|' + i.jednostka, pr = widziane.get(k);
     if (!pr) { widziane.set(k, i); return true; }
-    pr.ilosc += i.ilosc; pr.kcal = (pr.kcal || 0) + (i.kcal || 0); pr.bialko = (pr.bialko || 0) + (i.bialko || 0);
+    pr.ilosc += i.ilosc; pr.kcal = (pr.kcal || 0) + (i.kcal || 0); pr.bialko = (pr.bialko || 0) + (i.bialko || 0); scalRef(pr, i);
     return false;
   });
 }
@@ -307,7 +322,7 @@ function normalizujOwoce(d) {
     bylo = true; i.produkt = OWOCE_MROZ; i.nazwa = OWOCE_MROZ;
     const k = (i.grupa || '') + '|' + i.jednostka, p = widziane.get(k);
     if (!p) { widziane.set(k, i); return true; }
-    p.ilosc += i.ilosc; p.kcal = (p.kcal || 0) + (i.kcal || 0); p.bialko = (p.bialko || 0) + (i.bialko || 0);
+    p.ilosc += i.ilosc; p.kcal = (p.kcal || 0) + (i.kcal || 0); p.bialko = (p.bialko || 0) + (i.bialko || 0); scalRef(p, i);
     return false;
   });
   for (const pole of ['kroki', 'wieczorem']) if (Array.isArray(d[pole])) d[pole] = d[pole].map(owoceTekst);
@@ -402,7 +417,9 @@ function krokiNaGramyPrzed(t) {
   });
 }
 function normalizujLyzki(d) {
-  if (Array.isArray(d.kroki)) d.kroki = d.kroki.map(k => krokiNaGramyPrzed(krokiNaGramy(k)).replace(/(drugiej|pierwszej|kolejnej) (łyżce|łyżeczce) (oliwy|masła|oleju)/gi, (c, ktora, sl, prod) => `${ktora} porcji ${prod} (${/oliw|olej/i.test(prod) ? 10 : 5} g)`));
+  const przetwKrok = k => krokiNaGramyPrzed(krokiNaGramy(k)).replace(/(drugiej|pierwszej|kolejnej) (łyżce|łyżeczce) (oliwy|masła|oleju)/gi, (c, ktora, sl, prod) => `${ktora} porcji ${prod} (${/oliw|olej/i.test(prod) ? 10 : 5} g)`);
+  if (Array.isArray(d.kroki)) d.kroki = d.kroki.map(przetwKrok);
+  if (Array.isArray(d.wieczorem)) d.wieczorem = d.wieczorem.map(przetwKrok);      // kroki wieczorne to te same teksty co w krokach: muszą się z nimi zgadzać, żeby trafiać w przypisania liczb i składników
   for (const i of d.skladniki) if (i.ilosc && (i.jednostka === 'łyż.' || i.jednostka === 'łyżecz.')) {
     const per = gNaLyzke(i.produkt, i.jednostka);
     i.orig = { ilosc: i.ilosc, jednostka: i.jednostka, g: per };
@@ -3019,7 +3036,19 @@ function wykryjTimery(tekst) {
 }
 const fmtCzas = sek => { sek = Math.max(0, Math.round(sek)); const h = Math.floor(sek / 3600), m = Math.floor(sek % 3600 / 60), x = sek % 60; return (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(x).padStart(2, '0'); };
 function podswietl(t) { return esc(t).replace(new RegExp(`(\\d+(?:[.,]\\d+)?(?:\\s?[–-]\\s?\\d+)?\\s?(?:g|ml|kg|l|min|s|sek|°C|szt\\.?|krom${PL}*|łyż${PL}*)(?!${PL}))`, 'gi'), '<mark>$1</mark>'); }
+// „W tym kroku”: tylko składniki użyte w TYM kroku i ich ilość w tym kroku, bez powtarzania (dish.kroki_skl[nr kroku] = [[ref, część składnika, razem], …]).
+// Ilość = część × całkowita ilość składnika z listy (po przeliczeniu na Waszą porcję), więc zawsze zgadza się z listą składników i z liczbami w tekście kroku.
 function skladnikiKroku(g, tekst) {
+  const d = g.dish, ik = (d.kroki || []).indexOf(tekst), ks = ik >= 0 && d.kroki_skl ? d.kroki_skl[ik] : null;
+  if (!ks) return skladnikiKrokuStare(g, tekst);
+  const out = new Map();
+  for (const [ref, czesc, razem] of ks) {
+    const i = ingPoRef(g, ref); if (!i || !i.ilosc) continue;
+    const o = out.get(i) || { q: 0, razem: false }; o.q += i.ilosc * skala(g, i) * czesc; o.razem = o.razem || !!razem; out.set(i, o);
+  }
+  return [...out].map(([i, o]) => `${i.produkt || i.nazwa} — ${fqS(i, o.q)}${o.razem ? ' (razem)' : ''}`);
+}
+function skladnikiKrokuStare(g, tekst) {
   const t = znorm(tekst), slowa = new Set(t.split(/[^a-z0-9]+/).filter(Boolean)), out = [];
   for (const i of g.dish.skladniki) {
     if (!i.ilosc || !i.produkt) continue;

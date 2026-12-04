@@ -625,15 +625,15 @@
     "ref": "s0"
    },
    {
-    "nazwa": "szpinak świeży",
-    "produkt": "szpinak świeży",
+    "nazwa": "szpinak mrożony",
+    "produkt": "szpinak mrożony",
     "ilosc": 100,
     "jednostka": "g",
     "kcal": 23,
     "bialko": 3,
     "grupa": null,
     "uwaga": null,
-    "kategoria": "świeże",
+    "kategoria": "zamrażarka",
     "ref": "s1"
    },
    {
@@ -713,7 +713,7 @@
   "warianty": [],
   "kroki": [
    "Szynkę (80 g) pokrój w paski, fetę (60 g) pokrusz, pomidorki przekrój na pół.",
-   "Na patelni rozgrzej ½ łyżki oliwy. Wrzuć szpinak (100 g) z przeciśniętym ząbkiem czosnku i smaż 1–2 min, aż zwiędnie. Dodaj szynkę.",
+   "Na patelni rozgrzej ½ łyżki oliwy. Wrzuć mrożony szpinak (100 g) z przeciśniętym ząbkiem czosnku i smaż 3–4 min, aż się rozmrozi i woda odparuje. Dodaj szynkę.",
    "6 jaj roztrzep z solą i pieprzem, wylej na patelnię. Smaż pod przykryciem na małym ogniu 5–6 min, aż wierzch się zetnie.",
    "Posyp fetą, złóż na pół i podziel na 2 części. Podaj z chlebem i pomidorkami."
   ],
@@ -3445,15 +3445,15 @@
     "ref": "s1"
    },
    {
-    "nazwa": "szpinak świeży",
-    "produkt": "szpinak świeży",
+    "nazwa": "szpinak mrożony",
+    "produkt": "szpinak mrożony",
     "ilosc": 150,
     "jednostka": "g",
     "kcal": 34,
     "bialko": 4,
     "grupa": null,
     "uwaga": null,
-    "kategoria": "świeże",
+    "kategoria": "zamrażarka",
     "ref": "s2"
    },
    {
@@ -3510,7 +3510,7 @@
   "kroki": [
    "Makaron (140 g) ugotuj al dente w osolonej wodzie. Przed odcedzeniem odlej pół szklanki wody z gotowania.",
    "Kurczaka (350 g) pokrój w paski, dopraw solą i pieprzem. Na mocnym ogniu rozgrzej 1 łyżkę oliwy i smaż 5–6 min.",
-   "Dodaj 3 przeciśnięte ząbki czosnku na 30 s, potem szpinak (150 g) — mieszaj 1–2 min, aż zwiędnie.",
+   "Dodaj 3 przeciśnięte ząbki czosnku na 30 s, potem mrożony szpinak (150 g) — mieszaj 3–4 min, aż się rozmrozi.",
    "Zdejmij z ognia. Śmietanę (100 g) zahartuj 3 łyżkami wody z makaronu i wlej na patelnię ze szczyptą gałki.",
    "Wmieszaj makaron, w razie potrzeby rozrzedź wodą z gotowania. Posyp parmezanem (20 g)."
   ],
@@ -10341,15 +10341,15 @@
     "ref": "s1"
    },
    {
-    "nazwa": "brokuł",
-    "produkt": "brokuł",
+    "nazwa": "brokuł mrożony",
+    "produkt": "brokuł mrożony",
     "ilosc": 300,
     "jednostka": "g",
     "kcal": 102,
     "bialko": 9,
     "grupa": null,
     "uwaga": null,
-    "kategoria": "świeże",
+    "kategoria": "zamrażarka",
     "ref": "s2"
    },
    {
@@ -10443,7 +10443,7 @@
    "RYŻ: 100 g przepłucz i ugotuj w osolonej wodzie wg opakowania.",
    "SOS TERIYAKI: sos sojowy (2 łyżki), miód (1 łyżka), starty imbir, przeciśnięty czosnek i 2 łyżki wody wymieszaj.",
    "Łososia (350 g) osusz, podziel na 2 kawałki i polej połową sosu na 10 min.",
-   "Brokuł (300 g) podziel na różyczki. Gotuj na parze lub we wrzątku 4 min, odcedź.",
+   "Mrożony brokuł (300 g) gotuj prosto z woreczka na parze lub we wrzątku 4–5 min, odcedź.",
    "Łososia smaż na patelni z oliwą (½ łyżki) skórą do dołu 4 min, odwróć na 3 min, wlej resztę sosu i gotuj 1 min, aż zgęstnieje (albo airfryer 180°C, 10 min).",
    "Podaj na ryżu z brokułem, polej sosem z patelni i posyp sezamem (1 łyżka). Skrop sokiem z ½ limonki."
   ],
@@ -11014,15 +11014,15 @@
     "ref": "s2"
    },
    {
-    "nazwa": "brokuł",
-    "produkt": "brokuł",
+    "nazwa": "brokuł mrożony",
+    "produkt": "brokuł mrożony",
     "ilosc": 250,
     "jednostka": "g",
     "kcal": 85,
     "bialko": 8,
     "grupa": null,
     "uwaga": null,
-    "kategoria": "świeże",
+    "kategoria": "zamrażarka",
     "ref": "s3"
    },
    {
@@ -11127,8 +11127,8 @@
   "kroki": [
    "RYŻ: 100 g przepłucz i ugotuj w osolonej wodzie wg opakowania.",
    "Polędwiczkę (350 g) pokrój w cienkie plastry. SOS: sos sojowy (3 łyżki), miód (1 łyżka), starty imbir, czosnek i 3 łyżki wody wymieszaj.",
-   "Brokuł podziel na różyczki, paprykę i marchew pokrój w paski.",
-   "Na bardzo mocnym ogniu rozgrzej oliwę (1 łyżka). Smaż mięso 3 min, odłóż. Wrzuć marchew i brokuł na 3 min, dodaj paprykę na 2 min.",
+   "Paprykę i marchew pokrój w paski. Mrożony brokuł zostaw w woreczku do smażenia.",
+   "Na bardzo mocnym ogniu rozgrzej oliwę (1 łyżka). Smaż mięso 3 min, odłóż. Wrzuć marchew i mrożony brokuł (bez rozmrażania) na 4 min, dodaj paprykę na 2 min.",
    "Wróć z mięsem, wlej sos, mieszaj 1–2 min. Podaj na ryżu, posyp sezamem (1 łyżka)."
   ],
   "odgrzewanie": null,
@@ -16007,15 +16007,15 @@
     "ref": "s2"
    },
    {
-    "nazwa": "szpinak świeży",
-    "produkt": "szpinak świeży",
+    "nazwa": "szpinak mrożony",
+    "produkt": "szpinak mrożony",
     "ilosc": 100,
     "jednostka": "g",
     "kcal": 23,
     "bialko": 3,
     "grupa": null,
     "uwaga": null,
-    "kategoria": "świeże",
+    "kategoria": "zamrażarka",
     "ref": "s3"
    },
    {
@@ -16072,7 +16072,7 @@
   "kroki": [
    "Dorsza (350 g) osusz, podziel na 2 porcje, dopraw solą i pieprzem.",
    "Na patelni rozgrzej oliwę (1 łyżka). Smaż cebulę 3 min, dodaj czosnek na 30 s. Wlej pomidory (400 g), dodaj oregano i paprykę, gotuj 5 min.",
-   "Włóż dorsza i szpinak (100 g). Przykryj i duś na małym ogniu 8 min, aż ryba będzie się rozchodzić.",
+   "Włóż dorsza i mrożony szpinak (100 g). Przykryj i duś na małym ogniu 8 min, aż ryba będzie się rozchodzić.",
    "KUSKUS: 120 g zalej 200 ml wrzątku ze szczyptą soli, przykryj na 5 min, rozdrobnij widelcem.",
    "Podaj dorsza z sosem na kuskusie, posyp pokruszoną fetą (30 g)."
   ],
@@ -17080,15 +17080,15 @@
     "ref": "s0"
    },
    {
-    "nazwa": "kalafior",
-    "produkt": "kalafior",
+    "nazwa": "kalafior mrożony",
+    "produkt": "kalafior mrożony",
     "ilosc": 800,
     "jednostka": "g",
     "kcal": 200,
     "bialko": 15,
     "grupa": null,
     "uwaga": null,
-    "kategoria": "świeże",
+    "kategoria": "zamrażarka",
     "ref": "s1"
    },
    {
@@ -17180,7 +17180,7 @@
   "warianty": [],
   "kroki": [
    "KURCZAK: 700 g dopraw solą i pieprzem. Airfryer 200°C, 18–20 min (albo patelnia 6–7 min z każdej strony). Pokrój w kostkę.",
-   "W garnku rozgrzej oliwę (1 łyżka). Smaż cebulę 3 min, dodaj czosnek. Dodaj kalafior (800 g) w różyczkach i ziemniaki (400 g) w kostce.",
+   "W garnku rozgrzej oliwę (1 łyżka). Smaż cebulę 3 min, dodaj czosnek. Dodaj mrożony kalafior (800 g) prosto z woreczka i ziemniaki (400 g) w kostce.",
    "Wlej 1 l bulionu, gotuj 20 min, aż warzywa będą bardzo miękkie. Zblenduj na gładki krem, dodaj gałkę, sól i pieprz.",
    "ZDEJMIJ Z OGNIA: śmietanę (100 g) zahartuj 3 łyżkami zupy i wlej do garnka.",
    "Do misek dodaj kurczaka i starty ser (40 g). Podaj z chlebem."

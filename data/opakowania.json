@@ -40,11 +40,6 @@
   "wielkosc": 100,
   "jednostka": "g"
  },
- "szpinak świeży": {
-  "rodzaj": "opak.",
-  "wielkosc": 150,
-  "jednostka": "g"
- },
  "twaróg półtłusty": {
   "rodzaj": "kostka",
   "wielkosc": 250,
@@ -108,16 +103,6 @@
  "kukurydza konserwowa": {
   "rodzaj": "puszka",
   "wielkosc": 140,
-  "jednostka": "g"
- },
- "brokuł": {
-  "rodzaj": "sztuka",
-  "wielkosc": 500,
-  "jednostka": "g"
- },
- "kalafior": {
-  "rodzaj": "sztuka",
-  "wielkosc": 800,
   "jednostka": "g"
  },
  "kiełbasa biała": {
@@ -353,6 +338,21 @@
  "imbir": {
   "rodzaj": "kawałek korzenia",
   "wielkosc": 100,
+  "jednostka": "g"
+ },
+ "brokuł mrożony": {
+  "rodzaj": "opak.",
+  "wielkosc": 450,
+  "jednostka": "g"
+ },
+ "kalafior mrożony": {
+  "rodzaj": "opak.",
+  "wielkosc": 450,
+  "jednostka": "g"
+ },
+ "szpinak mrożony": {
+  "rodzaj": "opak.",
+  "wielkosc": 450,
   "jednostka": "g"
  }
 }

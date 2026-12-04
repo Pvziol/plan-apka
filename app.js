@@ -349,7 +349,7 @@ function migrujOwoceMroz() {
 }
 // Jedna, ogólna nazwa mięsa i ryb w przepisach, zakupach i lodówce (wcześniej np. „pierś z kurczaka” obok „kurczak”,
 // „wieprzowina mielona (łopatka)” obok „wieprzowina mielona”: wpisane ręcznie nie dodawało się do tego z przepisu). Nazwy składników w przepisach zostają.
-const NOWE_NAZWY = { 'pierś z kurczaka': 'kurczak', 'filet z indyka': 'kurczak', 'indyk mielony': 'wieprzowina mielona', 'wieprzowina mielona (łopatka)': 'wieprzowina mielona', 'wołowina (pręga/łopatka)': 'wołowina', 'ćwiartki / porcja rosołowa z kurczaka': 'ćwiartki z kurczaka', 'dorsz filet': 'dorsz', 'łosoś filet': 'łosoś' };
+const NOWE_NAZWY = { 'brokuł': 'brokuł mrożony', 'kalafior': 'kalafior mrożony', 'szpinak świeży': 'szpinak mrożony', 'pierś z kurczaka': 'kurczak', 'filet z indyka': 'kurczak', 'indyk mielony': 'wieprzowina mielona', 'wieprzowina mielona (łopatka)': 'wieprzowina mielona', 'wołowina (pręga/łopatka)': 'wołowina', 'ćwiartki / porcja rosołowa z kurczaka': 'ćwiartki z kurczaka', 'dorsz filet': 'dorsz', 'łosoś filet': 'łosoś' };
 function normalizujNazwy(d) { for (const i of d.skladniki) if (i.produkt && NOWE_NAZWY[i.produkt]) i.produkt = NOWE_NAZWY[i.produkt]; }
 // Dane zapisane na telefonie i we wspólnym planie (lodówka, ceny, paragony, zamiany, „zjedzone”) przenoszę na nowe nazwy. Bezpieczne do wielokrotnego wywołania.
 function migrujNazwy() {
@@ -411,10 +411,10 @@ function migrujJednostkiLod() {
 const FORMY = {
   'kurczak': ['kurczak', 'kurczaka', 'kurczaka', 'kurczakiem', 'kurczaki'], 'wołowina': ['wołowina', 'wołowiny', 'wołowinę', 'wołowiną', 'wołowiny'],
   'polędwiczka wieprzowa': ['polędwiczka', 'polędwiczki', 'polędwiczkę', 'polędwiczką', 'polędwiczki'], 'dorsz': ['dorsz', 'dorsza', 'dorsza', 'dorszem', 'dorsze'], 'łosoś': ['łosoś', 'łososia', 'łososia', 'łososiem', 'łososie'],
-  'brokuł': ['brokuł', 'brokułu', 'brokuł', 'brokułem', 'brokuły'], 'kalafior': ['kalafior', 'kalafiora', 'kalafior', 'kalafiorem', 'kalafiory'], 'kapusta biała': ['kapusta', 'kapusty', 'kapustę', 'kapustą', 'kapusty'],
+  'brokuł mrożony': ['brokuł', 'brokułu', 'brokuł', 'brokułem', 'brokuły'], 'kalafior mrożony': ['kalafior', 'kalafiora', 'kalafior', 'kalafiorem', 'kalafiory'], 'kapusta biała': ['kapusta', 'kapusty', 'kapustę', 'kapustą', 'kapusty'],
   'cukinia': ['cukinia', 'cukinii', 'cukinię', 'cukinią', 'cukinie'], 'dynia piżmowa': ['dynia', 'dyni', 'dynię', 'dynią', 'dynie'],
   'marchew': ['marchew', 'marchwi', 'marchew', 'marchwią', 'marchewki'], 'seler korzeniowy': ['seler', 'selera', 'seler', 'selerem', 'selery'], 'pietruszka (korzeń)': ['pietruszka', 'pietruszki', 'pietruszkę', 'pietruszką', 'pietruszki'],
-  'szpinak świeży': ['szpinak', 'szpinaku', 'szpinak', 'szpinakiem', 'szpinaki'], 'sałata': ['sałata', 'sałaty', 'sałatę', 'sałatą', 'sałaty'],
+  'szpinak mrożony': ['szpinak', 'szpinaku', 'szpinak', 'szpinakiem', 'szpinaki'], 'sałata': ['sałata', 'sałaty', 'sałatę', 'sałatą', 'sałaty'],
   'por': ['por', 'pora', 'pora', 'porem', 'pory'], 'cebula': ['cebula', 'cebuli', 'cebulę', 'cebulą', 'cebule'],
   'papryka': ['papryka', 'papryki', 'paprykę', 'papryką', 'papryki'], 'ogórek świeży': ['ogórek', 'ogórka', 'ogórka', 'ogórkiem', 'ogórki'], 'pieczarki': ['pieczarki', 'pieczarek', 'pieczarki', 'pieczarkami', 'pieczarki'],
   'ryż': ['ryż', 'ryżu', 'ryż', 'ryżem', 'ryże'], 'kasza gryczana': ['kasza', 'kaszy', 'kaszę', 'kaszą', 'kasze'], 'kasza bulgur': ['bulgur', 'bulguru', 'bulgur', 'bulgurem', 'bulgury'], 'kuskus': ['kuskus', 'kuskusu', 'kuskus', 'kuskusem', 'kuskusy'],
@@ -426,6 +426,7 @@ function zamienNazwyWKrokach(t, g) {
   let out = t;
   for (const i of g.dish.skladniki) if (i.zam && FORMY[i.zam.z] && FORMY[i.produkt] && i.zam.z !== i.produkt) {
     const st = FORMY[i.zam.z], no = FORMY[i.produkt];
+    if (/mrożon/.test(i.zam.z) && !/mrożon/.test(i.produkt)) out = out.replace(new RegExp(`mrożon\\w*\\s+(?=${st.filter(Boolean).join('|')})`, 'gi'), '');
     st.forEach((f, k) => { if (!f || !no[k]) return; out = out.replace(new RegExp(`(?<!${LIT})${f}(?!${LIT})`, 'gi'), m => (m[0] === m[0].toUpperCase() && m[0] !== m[0].toLowerCase() ? no[k].charAt(0).toUpperCase() + no[k].slice(1) : no[k])); });
   }
   return out;
@@ -450,6 +451,7 @@ const sciezkaDnia = (t, d) => t.start === plan.start ? ['dni', d] : ['inny', 'dn
 // Czy reszta po opakowaniu to realna strata: jest wyraźna, a w następnych dniach (poza wybranymi do zakupów) nic jej nie zużyje.
 function resztaDoZuzycia(p, wyb, gp) {
   const r = p.reszta; if (!r || !p.brakuje) return null;
+  if ((DB.produkty.get(p.produkt) || {}).kat === 'zamrażarka') return null;   // mrożonka nie psuje się w zamrażarce: reszta nie jest stratą
   const u = r.u, mal = u === 'g' || u === 'ml' ? 25 : 1;
   if (r.q < mal || r.ulamek < 0.15) return null;
   const dzis = isoDzis(), ost = [...wyb].sort().pop() || dzis, gr = dodajDni(ost, 7);
@@ -1385,7 +1387,7 @@ function dzienPo(w, d, n) {
 // są w karcie „Jutro · śniadania” na Dziś, z przyciskiem „Gotuj teraz”.
 const sniadaniowy = g => /^(sn|m13)/.test(g.slot) && !/^koktajl/.test(g.dish.typ || '');   // śniadanie do zrobienia wieczorem (bez koktajli: te robi się na świeżo)
 const sniadanieJutro = g => /^(sn|m13)/.test(g.slot);   // wszystko, co jest rano/w południe (z koktajlem na 13:00)
-const mrozOwoceDoWyjecia = g => g.dish.skladniki.filter(i => i.kategoria === 'zamrażarka' && i.ilosc && /mrożon/.test(i.produkt) && !/paluszki|bułka/.test(i.produkt)).map(i => `Wyjmij z zamrażarki do lodówki: ${i.produkt} ${fqS(i, i.ilosc * skala(g, i))} (${g.dish.nazwa})`);
+const mrozOwoceDoWyjecia = g => g.dish.skladniki.filter(i => i.kategoria === 'zamrażarka' && i.ilosc && /mrożon/.test(i.produkt) && !/paluszki|bułka|brokuł|kalafior|szpinak/.test(i.produkt)).map(i => `Wyjmij z zamrażarki do lodówki: ${i.produkt} ${fqS(i, i.ilosc * skala(g, i))} (${g.dish.nazwa})`);
 function wieczorem(w, d) {
   const jutro = dzienPo(w, d, 1); if (!jutro) return [];
   const out = [], dowDnia = n => new Date(dodajDni(plan.start, d + n) + 'T12:00:00').getDay(), weekendDnia = n => dowDnia(n) === 0 || dowDnia(n) === 6;
@@ -1427,7 +1429,7 @@ let _bezAuto = 0, _autoTyg = null, _autoCache = { sig: '', mapa: {} }, _stratyCa
 // Ile dni po otwarciu opakowania resztka nadaje się do jedzenia. Brak wpisu = produkt trwały (suche, tłuszcze, słoiki): jego resztka nie jest stratą.
 const OTWARTE_DNI = { 'passata': 5, 'pomidory krojone (puszka)': 4, 'kukurydza konserwowa': 4, 'ciecierzyca z puszki (odsączona)': 4, 'fasola czerwona z puszki (odsączona)': 4, 'ananas z puszki (mała 230 g)': 4,
   'jogurt naturalny': 6, 'skyr naturalny': 6, 'śmietana 12%': 5, 'serek wiejski': 4, 'twaróg półtłusty': 5, 'feta': 7, 'ser topiony': 10, 'ser żółty': 14, 'szynka z indyka': 4, 'kiełbasa biała': 5, 'łosoś wędzony': 3, 'mleko 2%': 5,
-  'sałata': 3, 'szpinak świeży': 3, 'pieczarki': 4, 'brokuł': 4, 'kalafior': 5, 'cukinia': 6, 'dynia piżmowa': 7, 'papryka': 7, 'pomidorki koktajlowe': 5, 'ogórek świeży': 5, 'awokado': 3, 'gnocchi': 5, 'rzodkiewka (pęczek)': 5, 'bułka pełnoziarnista': 3, 'bagietka': 2 };
+  'sałata': 3, 'pieczarki': 4, 'cukinia': 6, 'dynia piżmowa': 7, 'papryka': 7, 'pomidorki koktajlowe': 5, 'ogórek świeży': 5, 'awokado': 3, 'gnocchi': 5, 'rzodkiewka (pęczek)': 5, 'bułka pełnoziarnista': 3, 'bagietka': 2 };
 // Produkty, które w przepisie można podmienić na prawie to samo: produkt → [[zamiennik, tryb]]. „masa” = tyle samo gramów, „kcal” = tyle samo kalorii.
 const ROWNOW = new Map([
   ['pomidory krojone (puszka)', [['passata', 'masa']]],
@@ -1760,8 +1762,8 @@ const ALIASY = [
   ['pomidory krojone (puszka)', /pomidory krojone|pomidory w puszce|pomidory (w )?sosie wlasnym/], ['ketchup', /ketchup/], ['musztarda', /musztard/], ['dżem', /dzem|konfitur/], ['sos sojowy', /sos sojowy/],
   ['kukurydza konserwowa', /^kukurydza\b|kukurydza (konserw|z puszki|w puszce|slodka)/], ['ciecierzyca z puszki (odsączona)', /ciecierzyc/], ['fasola czerwona z puszki (odsączona)', /fasol/], ['soczewica czerwona', /soczewic/], ['ogórek kiszony', /korniszon|ogorki kiszon|ogorek kiszon/],
   ['ogórek świeży', /ogork|ogorek/], ['cebula', /^cebul(?!k|a prazon)/], ['papryka', /^papryk(?!a mielon|a wedzon)/], ['pomidorki koktajlowe', /koktajl|cherry|^pomidor(?!y krojon|y w |y suszon|y pelati)/],
-  ['marchew', /marchew/], ['ziemniaki', /ziemniak/], ['bataty', /batat/], ['por', /^por\b/], ['seler korzeniowy', /^seler/], ['natka pietruszki', /natk/], ['koperek', /koper/], ['szczypiorek', /szczypior/], ['imbir', /imbir/], ['papryczka chili', /^papryczk|^chili/], ['cytryna', /^cytryn/], ['limonka', /^limonk/], ['pietruszka (korzeń)', /pietruszk/], ['brokuł', /brokul/], ['kalafior', /kalafior/], ['cukinia', /cukini/],
-  ['sałata', /^salat|rukola|roszponka|mix salat/], ['szpinak świeży', /szpinak/], ['pieczarki', /pieczark/], ['awokado', /awokad/], ['banan', /banan/], ['jabłko', /jablk/], ['dynia piżmowa', /^dyni/], ['rzodkiewka (pęczek)', /rzodkiew/],
+  ['marchew', /marchew/], ['ziemniaki', /ziemniak/], ['bataty', /batat/], ['por', /^por\b/], ['seler korzeniowy', /^seler/], ['natka pietruszki', /natk/], ['koperek', /koper/], ['szczypiorek', /szczypior/], ['imbir', /imbir/], ['papryczka chili', /^papryczk|^chili/], ['cytryna', /^cytryn/], ['limonka', /^limonk/], ['pietruszka (korzeń)', /pietruszk/], ['brokuł mrożony', /brokul/], ['kalafior mrożony', /kalafior/], ['cukinia', /cukini/],
+  ['sałata', /^salat|rukola|roszponka|mix salat/], ['szpinak mrożony', /szpinak/], ['pieczarki', /pieczark/], ['awokado', /awokad/], ['banan', /banan/], ['jabłko', /jablk/], ['dynia piżmowa', /^dyni/], ['rzodkiewka (pęczek)', /rzodkiew/],
   ['tortilla pełnoziarnista', /tortill/], ['chleb żytni', /chleb|pieczywo (zytnie|razowe)/], ['bułka pełnoziarnista', /^bulk/], ['pieczywo chrupkie', /chrupk/], ['paluszki rybne', /paluszki rybne/],
   ['owoce mrożone', /maliny|truskawk|jagod|owoce mrozon|mrozone owoce|mieszanka owocow mrozon|^mango|tropikaln/], ['ananas z puszki (mała 230 g)', /ananas/],
   ['orzechy włoskie', /orzechy wloskie|orzech wloski/], ['orzeszki ziemne', /orzeszki/], ['sezam', /^sezam/], ['chia', /^chia|nasiona chia/], ['pesto bazyliowe', /pesto/], ['chrzan', /chrzan/], ['mąka pszenna', /make pszenna|^maka\b/],

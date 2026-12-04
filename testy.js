@@ -1256,11 +1256,12 @@
     } finally { lodowka = sl; lodData = sd; LS.set = lset; odhaczone = so; }
   });
   await test('Zamiana składnika: sensowne zamienniki i teksty kroków', 'brokuł nie zamienia się na koncentrat pomidorowy; po zamianie na kalafior krok mówi „kalafior”, a nie „brokuł”', async () => {
-    const d = [...DB.dania.values()].find(x => x.skladniki.some(i => i.produkt === 'brokuł' && i.ilosc) && x.kroki && x.kroki.some(k => /brokuł/i.test(k))); prawda(d, 'danie z brokułem');
-    const g = garnekSpont(d, 1), i = d.skladniki.find(x => x.produkt === 'brokuł'), kand = kandydatyZamiany(g, i).map(x => x.prod);
-    prawda(!kand.includes('koncentrat pomidorowy') && kand.every(x => klasaZam(x) === klasaZam('brokuł')), 'zamienniki brokułu: ' + kand.join(', ')); prawda(kand.includes('kalafior'), 'kalafior jest zamiennikiem: ' + kand.join(', '));
-    const dz = JSON.parse(JSON.stringify(d)); dz.skladniki.find(x => x.produkt === 'brokuł').zam = { z: 'brokuł', ilosc: 100 }; dz.skladniki.find(x => x.zam).produkt = 'kalafior';
+    const d = [...DB.dania.values()].find(x => x.skladniki.some(i => i.produkt === 'brokuł mrożony' && i.ilosc) && x.kroki && x.kroki.some(k => /brokuł/i.test(k))); prawda(d, 'danie z brokułem');
+    const g = garnekSpont(d, 1), i = d.skladniki.find(x => x.produkt === 'brokuł mrożony'), kand = kandydatyZamiany(g, i).map(x => x.prod);
+    prawda(!kand.includes('koncentrat pomidorowy') && kand.every(x => klasaZam(x) === klasaZam('brokuł mrożony')), 'zamienniki brokułu: ' + kand.join(', ')); prawda(kand.includes('kalafior mrożony'), 'kalafior jest zamiennikiem: ' + kand.join(', '));
+    const dz = JSON.parse(JSON.stringify(d)); dz.skladniki.find(x => x.produkt === 'brokuł mrożony').zam = { z: 'brokuł mrożony', ilosc: 100 }; dz.skladniki.find(x => x.zam).produkt = 'kalafior mrożony';
     const tekst = dz.kroki.find(k => /brokuł/i.test(k)), po = zamienNazwyWKrokach(tekst, { dish: dz }); prawda(/kalafior/i.test(po) && !/brokuł/i.test(po), 'tekst po zamianie: ' + po);
+    const dk = JSON.parse(JSON.stringify(d)); dk.skladniki.find(x => x.produkt === 'brokuł mrożony').zam = { z: 'brokuł mrożony', ilosc: 100 }; dk.skladniki.find(x => x.zam).produkt = 'kapusta biała'; const t2 = zamienNazwyWKrokach('Dodaj mrożony brokuł (800 g) prosto z woreczka.', { dish: dk }); prawda(!/mrożon/i.test(t2) && /kapust/i.test(t2), 'zamiana mrożonki na świeże warzywo: ' + t2);
     rowne(zamienNazwyWKrokach('Kurczaka (350 g) pokrój. Dodaj kurczak.', { dish: { skladniki: [{ zam: { z: 'kurczak' }, produkt: 'wołowina' }] } }), 'Wołowiny (350 g) pokrój. Dodaj wołowina.', 'odmiana: dopełniacz i mianownik');
     for (const [kl, re] of [['sosy i koncentraty', 'koncentrat pomidorowy'], ['warzywa kapustne', 'kalafior']]) rowne(klasaZam(re), kl, re);
   });
@@ -1298,10 +1299,10 @@
       // zamiana: kalafior → brokuł w kolejnych dniach
       const dk = DB.dania.get('krem-z-kalafiora-z-kurczakiem'), dz = Math.min(dzisIdx(), 6); plan.dni[dz].ob = dk.id; plan.dni[dz].ob2 = true; if (dz < 6) plan.dni[dz + 1].ob = null;
       const wk = new Set([dodajDni(plan.start, dz)]), gk = garnkiPlanu(wk), gg = gk.find(x => x.g.dish.id === dk.id && x.g.slot === 'ob'); prawda(gg, 'garnek kremu z kalafiora');
-      const ik = gg.g.dish.skladniki.find(i => i.produkt === 'kalafior'), q = ik.ilosc * skala(gg.g, ik), zam = opcjeZamiany('brokuł', q, 'g', gk);
-      prawda(zam.some(o => o.x.g.dish.id === dk.id && o.j.produkt === 'kalafior'), 'kalafior → brokuł w opcjach: ' + zam.map(o => o.j.produkt).join(','));
-      window._reszta = { prod: 'brokuł', dol: [], zam }; const iz = zam.findIndex(o => o.x.g.dish.id === dk.id); zastosujZamianeReszty(iz);
-      const g2 = oblicz(plan, cele()).garnki.find(x => x.d === dz && x.slot === 'ob'); prawda(g2.dish.skladniki.some(i => i.produkt === 'brokuł' && i.zam), 'zamiana zastosowana'); prawda(g2.dish.kroki.some(k => /brokuł/i.test(krokPrzeliczony(g2, k))) && !g2.dish.kroki.some(k => /kalafior/i.test(krokPrzeliczony(g2, k))), 'teksty kroków mówią o brokule');
+      const ik = gg.g.dish.skladniki.find(i => i.produkt === 'kalafior mrożony'), q = ik.ilosc * skala(gg.g, ik), zam = opcjeZamiany('brokuł mrożony', q, 'g', gk);
+      prawda(zam.some(o => o.x.g.dish.id === dk.id && o.j.produkt === 'kalafior mrożony'), 'kalafior → brokuł w opcjach: ' + zam.map(o => o.j.produkt).join(','));
+      window._reszta = { prod: 'brokuł mrożony', dol: [], zam }; const iz = zam.findIndex(o => o.x.g.dish.id === dk.id); zastosujZamianeReszty(iz);
+      const g2 = oblicz(plan, cele()).garnki.find(x => x.d === dz && x.slot === 'ob'); prawda(g2.dish.skladniki.some(i => i.produkt === 'brokuł mrożony' && i.zam), 'zamiana zastosowana'); prawda(g2.dish.kroki.some(k => /brokuł/i.test(krokPrzeliczony(g2, k))) && !g2.dish.kroki.some(k => /kalafior/i.test(krokPrzeliczony(g2, k))), 'teksty kroków mówią o brokule');
     } finally { plan = sp; lodowka = sl; odhaczone = so; LS.set = lset; rysuj = ry; pokazToast = pt; }
   });
   await test('Zakupy: własne pozycje', 'można dopisać rzeczy spoza przepisów (chusteczki), odhaczyć, usunąć; nie dublują się, są na liście do udostępnienia i na ekranie zakupów', async () => {

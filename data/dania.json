@@ -1770,15 +1770,15 @@
   "kod": null,
   "skladniki": [
    {
-    "nazwa": "brokuł",
-    "produkt": "brokuł",
+    "nazwa": "brokuł mrożony",
+    "produkt": "brokuł mrożony",
     "ilosc": 800.0,
     "jednostka": "g",
     "kcal": 272,
     "bialko": 24,
     "grupa": null,
     "uwaga": null,
-    "kategoria": "świeże",
+    "kategoria": "zamrażarka",
     "ref": "s0"
    },
    {
@@ -1899,7 +1899,7 @@
    "KURCZAK: 700 g dopraw solą i pieprzem. Airfryer 200°C, 18–20 min, bez tłuszczu. Pokrój w kostkę.",
    "W garnku rozgrzej 1 łyżkę oliwy. Smaż pora (w półplasterkach) 4 min, dodaj czosnek.",
    "Dodaj 400 g ziemniaków w kostce i 1,2 l bulionu. Gotuj 10 min.",
-   "Dodaj brokuł (800 g) — różyczki i obraną, pokrojoną łodygę. Gotuj 8–10 min, nie dłużej, bo zszarzeje.",
+   "Dodaj mrożony brokuł (800 g) prosto z woreczka, bez rozmrażania. Gotuj 8–10 min, aż zmięknie.",
    "Zblenduj. Dodaj 100 g sera topionego i mieszaj, aż się rozpuści.",
    "Dopraw szczyptą gałki, solą i pieprzem.",
    "GRZANKI: 4 kromki w kostkę. Airfryer 180°C, 5–6 min, bez tłuszczu.",
@@ -2810,15 +2810,15 @@
     "ref": "s1"
    },
    {
-    "nazwa": "szpinak świeży",
-    "produkt": "szpinak świeży",
+    "nazwa": "szpinak mrożony",
+    "produkt": "szpinak mrożony",
     "ilosc": 150.0,
     "jednostka": "g",
     "kcal": 34,
     "bialko": 4,
     "grupa": null,
-    "uwaga": "cała paczka",
-    "kategoria": "świeże",
+    "uwaga": null,
+    "kategoria": "zamrażarka",
     "ref": "s2"
    },
    {
@@ -2930,7 +2930,7 @@
    "Oprósz 20 g mąki (2 łyżki) i mieszaj 1 min.",
    "Wlewaj powoli 800 ml bulionu, cały czas mieszając, żeby nie było grudek. Potem wlej 500 ml mleka i dodaj ½ łyżeczki tymianku.",
    "Gotuj 12 min na małym ogniu. Nie gotuj mocno, bo mleko wykipi.",
-   "Dodaj gnocchi (500 g) i gotuj 3 min, aż wypłyną. Dodaj szpinak (150 g) na 1 min.",
+   "Dodaj gnocchi (500 g) i gotuj 3 min, aż wypłyną. Dodaj mrożony szpinak (150 g) i gotuj 2 min, aż się rozmrozi.",
    "Wmieszaj 40 g parmezanu, dopraw solą i pieprzem."
   ],
   "odgrzewanie": "Gnocchi zagęszczają zupę — dolej 150 ml wody albo mleka i podgrzewaj na małym ogniu.",

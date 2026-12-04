@@ -3411,7 +3411,7 @@ function rysujGot() {
   if (got._ostI !== i) { const kier = got._ostI === undefined ? 0 : (i > got._ostI ? 1 : -1); got._ostI = i; const m = $('#gotuj .got-main'); if (m && kier) m.dataset.kier = kier; if (m) m.scrollTop = 0; }
 }
 document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target && e.target.id === 'dop-tekst') oknoDopasuj(rozumiemTekst(e.target.value)); });
-document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target && e.target.id === 'zw-n') { e.preventDefault(); if (dodajZakWlasne(e.target.value)) { rysuj(); setTimeout(() => { const x = $('#zw-n'); if (x) x.focus(); }, 40); } } });
+document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target && e.target.id === 'zw-n') { e.preventDefault(); if (dodajZakWlasne(e.target.value)) { rysuj(); if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); } } });
 document.addEventListener('paste', e => { if (e.target && e.target.id === 'par-tekst' && e.clipboardData && e.clipboardData.files && e.clipboardData.files.length) { e.preventDefault(); wczytajPlik(e.clipboardData.files[0]); return; } if (e.target && e.target.id === 'par-tekst') setTimeout(() => { const v = e.target.value; if (v && v.length > 40) wczytajParagon(v); }, 30); });
 document.addEventListener('keydown', e => { if (!got) return; if (e.key === 'ArrowRight') gotIdz(got.i + 1); else if (e.key === 'ArrowLeft') gotIdz(got.i - 1); else if (e.key === 'Escape') zamknijGotowanie(); });
 (function () {   // przesunięcie palcem: w lewo = dalej, w prawo = wstecz
@@ -3884,7 +3884,7 @@ function kartaMiesa() {
   const ik = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9M9.5 4.5L12 6.5l2.5-2M9.5 19.5l2.5-2 2.5 2"/></svg>';
   let h = `<section class="karta miesc"><div class="miesc-gora"><span class="miesc-ik">${ik}</span><div><b>Podział mięsa i ryb</b><small>Jak zapakować do zamrażarki na najbliższe ${MIESO_DNI} dni (od ${dzienTxt(dzis)})</small></div></div>`;
   if (!prods.length) return h + `<p class="mute miesc-pusto">W planie na kolejne dni nie ma dań z mięsem ani rybą z zamrażarki.</p></section>`;
-  h += `<p class="mute miesc-regula">Po zakupach dziel każde mięso i rybę na woreczki o stałej wadze, jedno danie lub dwa dni gotowania to jeden lub dwa woreczki. Nie musisz nic wpisywać.</p>`;
+  h += `<p class="mute miesc-regula">Po zakupach dziel każde mięso i rybę na woreczki o stałej wadze, jedno danie to jeden woreczek. Nie musisz nic wpisywać.</p>`;
   h += prods.map(pr => {
     const bags = dane[pr], razem = bags.reduce((a, x) => a + x.g, 0), wg = {};
     bags.forEach(x => { wg[x.g] = (wg[x.g] || 0) + 1; });
@@ -3892,7 +3892,7 @@ function kartaMiesa() {
     const opis = rozm.map(g => `<span class="miesc-wor"><b>${wg[g]}×</b> ${g} g</span>`).join('');
     return `<div class="miesc-prod"><div class="miesc-prod-gora"><b>${esc(pr)}</b><span class="mute">razem ok. ${esc(gTxt(razem))}</span></div><div class="miesc-wory">${opis}<span class="mute">${sztuk} ${mn(sztuk, 'woreczek', 'woreczki', 'woreczków')}</span></div></div>`;
   }).join('');
-  return h + `<details class="miesc-tipy"><summary>Jak pakować i rozmrażać</summary><ul class="mute"><li>Woreczek 350 g to obiad dla pary; danie gotowane na dwa dni to dwa woreczki. Połowa (175 g) to porcja na jedną osobę, np. lunch jego o 13:00.</li><li>Ryby (łosoś, dorsz) pakuj tak samo, po 350 g. Paluszki rybne i inne gotowe produkty zostają w oryginalnych opakowaniach.</li><li>Woreczki strunowe, mięso rozpłaszczone na płasko, podpisane nazwą i datą; ważysz na wadze kuchennej.</li><li>Rozmrażanie w lodówce wieczorem dzień wcześniej (apka przypomni w „Wieczorem na jutro”). Przy daniach robionych wieczorem dzień wcześniej mięso wyjmujesz dwa dni przed jedzeniem. Rozmrożonego surowego mięsa nie mrozisz ponownie.</li><li>Mięso i ryby zjadaj w ciągu ok. 3 miesięcy.</li></ul></details></section>`;
+  return h + `<details class="miesc-tipy"><summary>Jak pakować i rozmrażać</summary><ul class="mute"><li>Woreczek 350 g to obiad dla pary. Danie gotowane na dwa dni (np. zupa, gar na dwa dni) ma jeden woreczek 700 g. Połowa (175 g) to porcja na jedną osobę, np. lunch jego o 13:00.</li><li>Ryby (łosoś, dorsz) pakuj tak samo, po 350 g. Paluszki rybne i inne gotowe produkty zostają w oryginalnych opakowaniach.</li><li>Woreczki strunowe, mięso rozpłaszczone na płasko, podpisane nazwą i datą; ważysz na wadze kuchennej.</li><li>Rozmrażanie w lodówce wieczorem dzień wcześniej (apka przypomni w „Wieczorem na jutro”). Przy daniach robionych wieczorem dzień wcześniej mięso wyjmujesz dwa dni przed jedzeniem. Rozmrożonego surowego mięsa nie mrozisz ponownie.</li><li>Mięso i ryby zjadaj w ciągu ok. 3 miesięcy.</li></ul></details></section>`;
 }
 let zakOtw = false;
 // „sob 21.11 – pon 23.11” zamiast listy dat (zakresy ciągłe, reszta po przecinku)
@@ -5297,7 +5297,7 @@ document.addEventListener('click', async e => {
   }
   else if (t.id === 'przeladuj') location.reload();
   else if (t.id === 'aktualizuj') aktualizujApke();
-  else if (t.dataset.zwDodaj !== undefined) { const el = $('#zw-n'); if (dodajZakWlasne(el && el.value)) { rysuj(); setTimeout(() => { const e = $('#zw-n'); if (e) e.focus(); }, 40); } }
+  else if (t.dataset.zwDodaj !== undefined) { const el = $('#zw-n'); if (dodajZakWlasne(el && el.value)) { rysuj(); if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); } }
   else if (t.dataset.zwKup) { const x = zakWlasne.find(y => y.id === t.dataset.zwKup); if (x) { x.ok = !x.ok; zapiszZakWlasne(); rysuj(); } }
   else if (t.dataset.zwUsun) { zakWlasne = zakWlasne.filter(y => y.id !== t.dataset.zwUsun); zapiszZakWlasne(); rysuj(); }
   else if (t.dataset.zwWyczysc !== undefined) { zakWlasne = zakWlasne.filter(y => !y.ok); zapiszZakWlasne(); rysuj(); }

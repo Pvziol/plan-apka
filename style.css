@@ -1527,3 +1527,7 @@ body::before, body::after { animation: none; filter: none; will-change: auto; }
 .zk-wlasne-w.kupione .zw-n { text-decoration: line-through; color: var(--mute); }
 .zk-wlasne-w.kupione .zk-ptak { background: var(--zielony); border-color: var(--zielony); }
 .zk-wlasne-w.kupione .zk-ptak::after { color: #fff; }
+.miesc-regula { margin: 10px 0 2px; font-size: 13px; line-height: 1.45; }
+.miesc-wory { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.miesc-wor { padding: 5px 10px; border-radius: 999px; background: var(--on-tlo); color: var(--on); font-size: 13.5px; }
+.miesc-wory > .mute { font-size: 12.5px; }

@@ -180,6 +180,10 @@
     pr = pytaj('t'); document.querySelector('[data-pyt="0"].btn').click(); rowne(await pr, false); prawda(!document.getElementById('pytanie'));
     const kod = await tekst('app.js'); prawda(!/[^a-zA-Z_.]confirm\(|[^a-zA-Z_.]alert\(/.test(kod.replace(/\/\/.*$/gm, '').replace(/confirm\(' \+ txt/g, '')), 'w kodzie został confirm() albo alert()');
   });
+  await test('Mięso', 'karta podziału mięsa bez wpisywania ilości, worki po 350 g', async () => {
+    const h = kartaMiesa(); prawda(!/<input/.test(h), 'karta ma pole do wpisywania'); prawda(!/data-mieso-podziel/.test(h));
+    const d = miesoPodzial(isoDzis(), 14), pr = Object.keys(d); if (pr.length) { prawda(/miesc-wor/.test(h), 'brak woreczków'); prawda(h.includes('350 g'), 'brak 350 g'); }
+  });
   await test('Mięso', 'podział mięsa liczony od dziś, niezależnie od zaznaczonych dni', async () => {
     const d = miesoPodzial(isoDzis(), 14); for (const [pr, w] of Object.entries(d)) for (const x of w) prawda(x.dt >= isoDzis() && x.g > 0, pr + ' ma woreczek z przeszłości');
     prawda(/id="sync-pasek"|sync-pasek/.test(await tekst('app.js')));

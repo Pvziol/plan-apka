@@ -3878,30 +3878,21 @@ function rozdzielMieso(bags, B) {
   return { pelne, czesc, brak, zostaje: Math.round(Math.max(0, zost) / 5) * 5, potrzeba: ord.reduce((a, x) => a + x.g, 0) };
 }
 const gTxt = g => g >= 1000 ? (g / 1000).toFixed(2).replace(/0$/, '').replace('.', ',') + ' kg' : g + ' g';
-// Karta w Zakupach: wpisujesz, ile mięsa lub ryby kupiliście, a apka dzieli to na woreczki na kolejne dni planu od dziś (lodówka do 2 dni, reszta zamrażarka).
+// Karta w Zakupach: bez wpisywania ilości. Worki są ustandaryzowane (WOREK g), więc pokazuję tylko, ile woreczków jakiej wielkości zrobić z każdego mięsa/ryby na najbliższe dni planu.
 function kartaMiesa() {
-  const dzis = isoDzis(), dane = miesoPodzial(dzis, MIESO_DNI), prods = Object.keys(dane).sort((a, b) => a.localeCompare(b, 'pl')), kup = LS.get('miesoKup', {}) || {};
-  window._miesoProds = prods;
-  const dniDo = dt => Math.round((new Date(dt + 'T12:00:00') - new Date(dzis + 'T12:00:00')) / 864e5);
+  const dzis = isoDzis(), dane = miesoPodzial(dzis, MIESO_DNI), prods = Object.keys(dane).sort((a, b) => a.localeCompare(b, 'pl'));
   const ik = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9M9.5 4.5L12 6.5l2.5-2M9.5 19.5l2.5-2 2.5 2"/></svg>';
-  let h = `<section class="karta miesc"><div class="miesc-gora"><span class="miesc-ik">${ik}</span><div><b>Podział mięsa i ryb</b><small>Wpisz, ile kupiliście, a podzielę na kolejne dni od dziś (${dzienTxt(dzis)})</small></div></div>`;
+  let h = `<section class="karta miesc"><div class="miesc-gora"><span class="miesc-ik">${ik}</span><div><b>Podział mięsa i ryb</b><small>Jak zapakować do zamrażarki na najbliższe ${MIESO_DNI} dni (od ${dzienTxt(dzis)})</small></div></div>`;
   if (!prods.length) return h + `<p class="mute miesc-pusto">W planie na kolejne dni nie ma dań z mięsem ani rybą z zamrażarki.</p></section>`;
-  h += prods.map((pr, i) => {
-    const bags = dane[pr], k = kup[pr], nazwaEt = pr.replace(/ filet| mielon\w*/g, '');
-    let wynik = '';
-    if (k && k.g > 0) {
-      const r = rozdzielMieso(bags, k.g), wor = x => { const lod = dniDo(x.dt) <= 2, za = dniDo(x.dt); return { lod, za }; };
-      const wiersz = (x, g, niep) => { const { lod, za } = wor(x); return `<div class="wor ${lod ? 'lod' : 'mroz'}"><span class="wor-g">${g}<small>g</small></span><span class="wor-tx"><b>${dzienTxt(x.dt)}${za === 0 ? ' · dziś' : za === 1 ? ' · jutro' : ''}</b><span class="mute">${esc(x.dish)}</span>${niep ? `<small class="ostrz-txt">tylko ${g} g z ${x.g} g potrzebnych</small>` : `<small>Podpisz: ${esc(nazwaEt)} ${g} g · ${dzienTxt(x.dt)}</small>`}</span><span class="znaczek ${lod ? '' : 'mroz'}">${lod ? 'LODÓWKA' : 'ZAMRAŻARKA'}</span></div>`; };
-      const pierwszy = r.pelne[0] || (r.czesc && r.czesc.x);
-      wynik = `<div class="miesc-wynik"><p class="miesc-pod"><b>${esc(gTxt(k.g))}</b> na ${r.pelne.length + (r.czesc ? 1 : 0)} ${mn(r.pelne.length + (r.czesc ? 1 : 0), 'posiłek', 'posiłki', 'posiłków')}${pierwszy ? ` · pierwszy woreczek: ${dzienTxt(pierwszy.dt)}` : ''}</p>${r.pelne.map(x => wiersz(x, x.g, false)).join('')}${r.czesc ? wiersz(r.czesc.x, r.czesc.g, true) : ''}
-        ${r.brak.length ? `<p class="miesc-brak">Na te dni już nie starczy: ${esc(r.brak.map(x => dzienTxt(x.dt)).join(', '))}. Do planu brakuje ok. ${gTxt(Math.max(0, r.potrzeba - k.g))}.</p>` : ''}
-        ${!r.brak.length && !r.czesc && r.zostaje >= 20 ? (() => { const typ = Math.round(bags.map(x => x.g).sort((x, y) => x - y)[Math.floor(bags.length / 2)] / 5) * 5, n = typ ? Math.floor(r.zostaje / typ) : 0; return `<p class="miesc-zostaje">Zostaje ${esc(gTxt(r.zostaje))} ponad plan na najbliższe dni${n >= 1 ? `: to ${n} ${mn(n, 'woreczek', 'woreczki', 'woreczków')} po ${typ} g (typowa porcja) na kolejne tygodnie` : ''}. Zamroź osobno i podpisz.</p>`; })() : ''}
-        <div class="rzad"><button class="btn maly" data-mieso-gotowe="${i}">Gotowe, schowaj</button></div></div>`;
-    }
-    return `<div class="miesc-prod"><div class="miesc-prod-gora"><b>${esc(pr)}</b><span class="mute">plan na ${MIESO_DNI} dni: ${esc(gTxt(bags.reduce((a, x) => a + x.g, 0)))}</span></div>
-      <div class="lod-rzad miesc-wpis"><input id="mieso-in-${i}" type="text" inputmode="decimal" autocomplete="off" placeholder="Ile kupiliście? np. 2,5 kg" value="${k ? esc(gTxt(k.g)) : ''}" aria-label="Ile ${esc(pr)} kupiliście"><button class="btn glowny maly" data-mieso-podziel="${i}">${k ? 'Przelicz' : 'Podziel'}</button></div>${wynik}</div>`;
+  h += `<p class="mute miesc-regula">Po zakupach dziel każde mięso i rybę na woreczki o stałej wadze, jedno danie lub dwa dni gotowania to jeden lub dwa woreczki. Nie musisz nic wpisywać.</p>`;
+  h += prods.map(pr => {
+    const bags = dane[pr], razem = bags.reduce((a, x) => a + x.g, 0), wg = {};
+    bags.forEach(x => { wg[x.g] = (wg[x.g] || 0) + 1; });
+    const rozm = Object.keys(wg).map(Number).sort((a, b) => b - a), sztuk = bags.length;
+    const opis = rozm.map(g => `<span class="miesc-wor"><b>${wg[g]}×</b> ${g} g</span>`).join('');
+    return `<div class="miesc-prod"><div class="miesc-prod-gora"><b>${esc(pr)}</b><span class="mute">razem ok. ${esc(gTxt(razem))}</span></div><div class="miesc-wory">${opis}<span class="mute">${sztuk} ${mn(sztuk, 'woreczek', 'woreczki', 'woreczków')}</span></div></div>`;
   }).join('');
-  return h + `<details class="miesc-tipy"><summary>Jak pakować i rozmrażać</summary><ul class="mute"><li>Woreczki strunowe, mięso rozpłaszczone na płasko; ważysz na wadze kuchennej.</li><li>Rozmrażanie w lodówce wieczorem dzień wcześniej (apka przypomni w „Wieczorem na jutro”). Przy daniach robionych wieczorem dzień wcześniej (np. sałatki z kurczakiem) mięso wyjmujesz dwa dni przed jedzeniem. Rozmrożonego surowego mięsa nie mrozisz ponownie.</li><li>Mięso i ryby zjadaj w ciągu ok. 3 miesięcy.</li></ul></details></section>`;
+  return h + `<details class="miesc-tipy"><summary>Jak pakować i rozmrażać</summary><ul class="mute"><li>Woreczek 350 g to obiad dla pary; danie gotowane na dwa dni to dwa woreczki. Połowa (175 g) to porcja na jedną osobę, np. lunch jego o 13:00.</li><li>Ryby (łosoś, dorsz) pakuj tak samo, po 350 g. Paluszki rybne i inne gotowe produkty zostają w oryginalnych opakowaniach.</li><li>Woreczki strunowe, mięso rozpłaszczone na płasko, podpisane nazwą i datą; ważysz na wadze kuchennej.</li><li>Rozmrażanie w lodówce wieczorem dzień wcześniej (apka przypomni w „Wieczorem na jutro”). Przy daniach robionych wieczorem dzień wcześniej mięso wyjmujesz dwa dni przed jedzeniem. Rozmrożonego surowego mięsa nie mrozisz ponownie.</li><li>Mięso i ryby zjadaj w ciągu ok. 3 miesięcy.</li></ul></details></section>`;
 }
 let zakOtw = false;
 // „sob 21.11 – pon 23.11” zamiast listy dat (zakresy ciągłe, reszta po przecinku)
@@ -5285,13 +5276,6 @@ document.addEventListener('click', async e => {
     const s = wybraneDni(), dniT = dniDostepne().filter(x => x.start === t.dataset.zakweek).map(x => x.iso), wsz = dniT.every(x => s.has(x));
     dniT.forEach(x => wsz ? s.delete(x) : s.add(x)); zakDni = [...s].sort(); LS.set('zakDni', zakDni); rysuj();
   }
-  else if (t.dataset.miesoPodziel !== undefined) {
-    const pr = (window._miesoProds || [])[+t.dataset.miesoPodziel], inp = $('#mieso-in-' + t.dataset.miesoPodziel), g = parsujMase(inp && inp.value);
-    if (!pr) return;
-    if (!g) { pokazToast('Wpisz ilość, np. 2,5 kg albo 800 g'); return; }
-    const kup = LS.get('miesoKup', {}) || {}; kup[pr] = { g, dt: isoDzis() }; LS.set('miesoKup', kup); rysuj();
-  }
-  else if (t.dataset.miesoGotowe !== undefined) { const pr = (window._miesoProds || [])[+t.dataset.miesoGotowe], kup = LS.get('miesoKup', {}) || {}; if (pr) { delete kup[pr]; LS.set('miesoKup', kup); rysuj(); } }
   else if (t.dataset.zakpreset) { zakDni = t.dataset.zakpreset === 'auto' ? null : []; if (zakDni) LS.set('zakDni', zakDni); else LS.del('zakDni'); rysuj(); }
   else if ('nowy' in t.dataset) { if (await pytaj('Ułożyć ten tydzień od nowa?', 'Twoje zamiany w nim przepadną.', 'Ułóż od nowa')) { const sn = snapStanu(); ulozTydzien(plan.start); rysuj(); toastCofnij('Tydzień ułożony od nowa', sn); } }
   else if (t.id === 'doZakupowDzis') { zakDni = null; LS.del('zakDni'); zakOtw = false; zakladka = 'zakupy'; rysuj(); window.scrollTo(0, 0); }   // z przypomnienia: od razu najbliższa wyprawa (pon: wt–pt, pt: sob–pon)

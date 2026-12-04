@@ -2,7 +2,6 @@
  "ananas z puszki (mała 230 g)": "zapas",
  "awokado": "świeże",
  "banan": "świeże",
- "brokuł": "świeże",
  "bułka do burgera (mrożona)": "zamrażarka",
  "bułka pełnoziarnista": "świeże",
  "cebula": "zapas",
@@ -67,7 +66,6 @@
  "skyr naturalny": "świeże",
  "sos sojowy": "zapas",
  "szczaw w słoiku": "zapas",
- "szpinak świeży": "świeże",
  "szynka z indyka": "świeże",
  "truskawki mrożone": "zamrażarka",
  "tuńczyk w sosie własnym (puszka 185 g)": "zapas",
@@ -89,5 +87,8 @@
  "szczypiorek": "świeże",
  "imbir": "świeże",
  "papryczka chili": "świeże",
- "ocet": "zapas"
+ "ocet": "zapas",
+ "brokuł mrożony": "zamrażarka",
+ "kalafior mrożony": "zamrażarka",
+ "szpinak mrożony": "zamrażarka"
 }

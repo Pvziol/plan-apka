@@ -1239,6 +1239,80 @@
       prawda(poz.some(p => /potrzebne do:/.test(JSON.stringify(p)) || p.uzycia.length), 'informacja jest');
     } finally { lodowka = sl; odhaczone = so; }
   });
+  await test('Lodówka: ml i g', 'płyny wpisane w ml (sos sojowy z paragonu) odliczają się od przepisów w gramach; stare wpisy w innej jednostce się scalają', async () => {
+    const sl = lodowka, sd = lodData, lset = LS.set, so = odhaczone;
+    try {
+      LS.set = () => {}; lodowka = {}; lodData = {}; odhaczone = {};
+      zmienLodowke('sos sojowy', 'ml', 600); const g = lodowka['sos sojowy'].g; prawda(g > 600 && g < 800 && lodowka['sos sojowy'].ml === undefined, 'sos sojowy przeliczony na g: ' + JSON.stringify(lodowka['sos sojowy']));
+      zmienLodowke('mleko 2%', 'g', 1030); rowne(Math.round(lodowka['mleko 2%'].ml), 1000, 'mleko w gramach → ml');
+      lodowka = { 'sos sojowy': { ml: 600, g: 30 } }; migrujJednostkiLod(); prawda(lodowka['sos sojowy'].g > 700 && lodowka['sos sojowy'].ml === undefined, 'migracja scala jednostki: ' + JSON.stringify(lodowka['sos sojowy']));
+      lodowka = {}; zmienLodowke('sos sojowy', 'ml', 600);
+      const wyb = new Set(dniDostepne().map(x => x.iso)), p = ['świeże', 'zamrażarka', 'zapas'].flatMap(k => zakupyDni(wyb).wynik[k]).find(x => x.produkt === 'sos sojowy');
+      prawda(!p || !p.stanInna, 'lista nie mówi, że sos sojowy jest w innej jednostce');
+    } finally { lodowka = sl; lodData = sd; LS.set = lset; odhaczone = so; }
+  });
+  await test('Zamiana składnika: sensowne zamienniki i teksty kroków', 'brokuł nie zamienia się na koncentrat pomidorowy; po zamianie na kalafior krok mówi „kalafior”, a nie „brokuł”', async () => {
+    const d = [...DB.dania.values()].find(x => x.skladniki.some(i => i.produkt === 'brokuł' && i.ilosc) && x.kroki && x.kroki.some(k => /brokuł/i.test(k))); prawda(d, 'danie z brokułem');
+    const g = garnekSpont(d, 1), i = d.skladniki.find(x => x.produkt === 'brokuł'), kand = kandydatyZamiany(g, i).map(x => x.prod);
+    prawda(!kand.includes('koncentrat pomidorowy') && kand.every(x => klasaZam(x) === klasaZam('brokuł')), 'zamienniki brokułu: ' + kand.join(', ')); prawda(kand.includes('kalafior'), 'kalafior jest zamiennikiem: ' + kand.join(', '));
+    const dz = JSON.parse(JSON.stringify(d)); dz.skladniki.find(x => x.produkt === 'brokuł').zam = { z: 'brokuł', ilosc: 100 }; dz.skladniki.find(x => x.zam).produkt = 'kalafior';
+    const tekst = dz.kroki.find(k => /brokuł/i.test(k)), po = zamienNazwyWKrokach(tekst, { dish: dz }); prawda(/kalafior/i.test(po) && !/brokuł/i.test(po), 'tekst po zamianie: ' + po);
+    rowne(zamienNazwyWKrokach('Kurczaka (350 g) pokrój. Dodaj kurczak.', { dish: { skladniki: [{ zam: { z: 'kurczak' }, produkt: 'wołowina' }] } }), 'Wołowiny (350 g) pokrój. Dodaj wołowina.', 'odmiana: dopełniacz i mianownik');
+    for (const [kl, re] of [['sosy i koncentraty', 'koncentrat pomidorowy'], ['warzywa kapustne', 'kalafior']]) rowne(klasaZam(re), kl, re);
+  });
+  await test('Dopasowanie do opakowań: stała ilość składnika', 'składnik o stałej ilości w daniu (fixQ) ma dokładnie tyle gramów, kalorie dania zostają, reszta składników się zmniejsza', async () => {
+    const sp = plan; try {
+      plan = JSON.parse(JSON.stringify(plan)); const c = cele();
+      const dish = DB.dania.get('zupa-serowa-z-porem-i-mielonym'); prawda(dish, 'brak dania'); const ref = dish.skladniki.find(i => i.produkt === 'ser topiony').ref;
+      plan.dni[0].ob = dish.id; plan.dni[0].ob2 = true; plan.dni[1].ob = null; plan.dni[0].zam = {}; plan.dni[0].fix = undefined;
+      const znajdz = () => oblicz(plan, c).garnki.find(g => g.d === 0 && g.slot === 'ob'), g0 = znajdz(), i0 = g0.dish.skladniki.find(i => i.produkt === 'ser topiony'), a = i0.ilosc * skala(g0, i0);
+      const inny0 = g0.dish.skladniki.find(i => i.produkt === 'ziemniaki' || i.produkt === 'por'), ia0 = inny0.ilosc * skala(g0, inny0);
+      plan.dni[0].fix = { ob: { [ref]: a + 50 } };
+      const g1 = znajdz(), i1 = g1.dish.skladniki.find(i => i.produkt === 'ser topiony'); prawda(Math.abs(i1.ilosc * skala(g1, i1) - (a + 50)) < 0.6, `ser topiony: ${Math.round(i1.ilosc * skala(g1, i1))} g zamiast ${Math.round(a + 50)} g`);
+      prawda(Math.abs(g1.Kreal - g0.Kreal) < 1.5, `kalorie dania: ${Math.round(g0.Kreal)} → ${Math.round(g1.Kreal)}`);
+      const inny1 = g1.dish.skladniki.find(i => i.produkt === inny0.produkt); prawda(inny1.ilosc * skala(g1, inny1) < ia0, 'reszta składników się zmniejszyła'); prawda(g1.P > g0.P - 40, 'białko przeliczone');
+      plan.dni[0].fix = undefined; ustawDanie(0, 'ob', 'pomidorowka-z-ryzem'); prawda(!plan.dni[0].fix, 'zmiana dania kasuje dopasowanie');
+    } finally { plan = sp; }
+  });
+  await test('Reszta po opakowaniu: podpowiedzi', 'reszta po opakowaniu jest wykrywana, da się ją dołożyć do dania (lista pokazuje pełne opakowania) albo zamienić inny składnik w kolejnych dniach', async () => {
+    const sp = plan, sl = lodowka, so = odhaczone, lset = LS.set, ry = rysuj, pt = pokazToast;
+    try {
+      LS.set = () => {}; rysuj = () => {}; pokazToast = () => {}; plan = JSON.parse(JSON.stringify(plan)); lodowka = {}; odhaczone = {};
+      const wyb = new Set([dodajDni(plan.start, 5)]), lista = () => { const z = zakupyDni(wyb); return ['świeże', 'zamrażarka', 'zapas'].flatMap(k => z.wynik[k]); };
+      const pusty = (pula, p) => pula.find(d => !d.skladniki.some(i => i.produkt === p));
+      let znalezione = null;
+      for (const d of DB.pula.ob1) {
+        plan.dni.forEach((day, di) => { day.sn = pusty(DB.pula.sn, 'pieczarki').id; day.k18 = DB.pula.k18[0].id; day.ob = di === 5 ? d.id : null; day.ob2 = false; day.m13 = day.m13.wsp ? { wsp: DB.pula.m13[0].id } : { ona: DB.pula.m13ona[0].id, on: DB.pula.m13on[0].id }; day.dla = {}; day.zam = {}; day.fix = undefined; });
+        const gp = garnkiPlanu(wyb);
+        for (const p of lista()) { const r = resztaDoZuzycia(p, wyb, gp); if (!r) continue; const dol = opcjeDolozenia(p.produkt, r.q, r.u, gp); if (dol.length && dol[0].x.g.dish.id === d.id) { znalezione = { p, r, dol, d }; break; } }
+        if (znalezione) break;
+      }
+      prawda(znalezione, 'jakiś obiad z resztą po opakowaniu, którą da się dołożyć');
+      const { p, r, dol } = znalezione; prawda(r.q > 0 && dol[0].wz <= 0.8, 'reszta: ' + JSON.stringify(r));
+      window._reszta = { prod: p.produkt, dol, zam: [] }; zastosujDolozenie(0);
+      const p2 = lista().find(x => x.produkt === p.produkt); prawda(!p2 || !resztaDoZuzycia(p2, wyb, garnkiPlanu(wyb)), `po dołożeniu ${p.produkt} nie zostaje reszta: ` + (p2 && JSON.stringify(p2.reszta)));
+      // zamiana: kalafior → brokuł w kolejnych dniach
+      const dk = DB.dania.get('krem-z-kalafiora-z-kurczakiem'), dz = Math.min(dzisIdx(), 6); plan.dni[dz].ob = dk.id; plan.dni[dz].ob2 = true; if (dz < 6) plan.dni[dz + 1].ob = null;
+      const wk = new Set([dodajDni(plan.start, dz)]), gk = garnkiPlanu(wk), gg = gk.find(x => x.g.dish.id === dk.id && x.g.slot === 'ob'); prawda(gg, 'garnek kremu z kalafiora');
+      const ik = gg.g.dish.skladniki.find(i => i.produkt === 'kalafior'), q = ik.ilosc * skala(gg.g, ik), zam = opcjeZamiany('brokuł', q, 'g', gk);
+      prawda(zam.some(o => o.x.g.dish.id === dk.id && o.j.produkt === 'kalafior'), 'kalafior → brokuł w opcjach: ' + zam.map(o => o.j.produkt).join(','));
+      window._reszta = { prod: 'brokuł', dol: [], zam }; const iz = zam.findIndex(o => o.x.g.dish.id === dk.id); zastosujZamianeReszty(iz);
+      const g2 = oblicz(plan, cele()).garnki.find(x => x.d === dz && x.slot === 'ob'); prawda(g2.dish.skladniki.some(i => i.produkt === 'brokuł' && i.zam), 'zamiana zastosowana'); prawda(g2.dish.kroki.some(k => /brokuł/i.test(krokPrzeliczony(g2, k))) && !g2.dish.kroki.some(k => /kalafior/i.test(krokPrzeliczony(g2, k))), 'teksty kroków mówią o brokule');
+    } finally { plan = sp; lodowka = sl; odhaczone = so; LS.set = lset; rysuj = ry; pokazToast = pt; }
+  });
+  await test('Zakupy: własne pozycje', 'można dopisać rzeczy spoza przepisów (chusteczki), odhaczyć, usunąć; nie dublują się, są na liście do udostępnienia i na ekranie zakupów', async () => {
+    const sw = zakWlasne, lset = LS.set, ry = rysuj, pt = pokazToast, sl = lodowka;
+    try {
+      LS.set = () => {}; rysuj = () => {}; pokazToast = () => {}; zakWlasne = []; lodowka = {};
+      prawda(dodajZakWlasne('  Chusteczki   higieniczne '), 'dodanie'); prawda(!dodajZakWlasne('chusteczki higieniczne'), 'duplikat odrzucony'); prawda(!dodajZakWlasne('   '), 'pusta nazwa odrzucona'); prawda(dodajZakWlasne('Płyn do naczyń'));
+      rowne(zakWlasne.map(x => x.n), ['Chusteczki higieniczne', 'Płyn do naczyń'], 'oczyszczone nazwy');
+      const h = kartaWlasneZakupy(); prawda(/id="zw-n"/.test(h) && /Płyn do naczyń/.test(h) && /data-zw-dodaj/.test(h), 'karta z polem i pozycjami');
+      zakWlasne[0].ok = true; prawda(/zk-wlasne-w kupione/.test(kartaWlasneZakupy()) && /Usuń kupione \(1\)/.test(kartaWlasneZakupy()), 'kupione wyróżnione');
+      const wyb = new Set(dniDostepne().map(x => x.iso).slice(0, 3)); window._z = zakupyDni(wyb); const tx = tekstListy(); prawda(/INNE/.test(tx) && /Płyn do naczyń/.test(tx) && !/Chusteczki/.test(tx), 'lista do udostępnienia: tylko niekupione');
+      rowne(Object.keys(lodowka).length, 0, 'lodówka nietknięta');
+      zakWlasne = zakWlasne.filter(y => !y.ok); rowne(zakWlasne.length, 1, 'usunięcie kupionych');
+    } finally { zakWlasne = sw; LS.set = lset; rysuj = ry; pokazToast = pt; lodowka = sl; }
+  });
   profil = svProfil; plan = svPlan;
   const ok = wyniki.filter(x => x.ok).length, blad = wyniki.length - ok;
   window.__TESTY = { ok, blad, wyniki };

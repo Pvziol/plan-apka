@@ -1514,3 +1514,16 @@ body::before, body::after { animation: none; filter: none; will-change: auto; }
 .poza-bib { margin-top: 14px; }
 .poza-bib-w { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 0; border-top: 1px solid var(--line); }
 .poza-bib-w small { display: block; font-size: 12px; }
+
+/* ---------- własne pozycje na liście zakupów ---------- */
+.zk-wlasne { margin: 12px 0; }
+.zk-wlasne .zk-sek-gora { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 2px; }
+.zk-wlasne-dodaj { display: flex; gap: 8px; margin-bottom: 6px; }
+.zk-wlasne-dodaj input { flex: 1; min-width: 0; }
+.zk-wlasne-w { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 4px 0; border-top: 1px solid var(--line); }
+.zw-chk { display: flex; align-items: center; gap: 12px; flex: 1; min-width: 0; min-height: 44px; padding: 0; border: 0; background: transparent; box-shadow: none; text-align: left; font-size: 16px; font-weight: 600; }
+.zw-chk .zk-ptak { flex: none; }
+.zw-n { overflow-wrap: anywhere; }
+.zk-wlasne-w.kupione .zw-n { text-decoration: line-through; color: var(--mute); }
+.zk-wlasne-w.kupione .zk-ptak { background: var(--zielony); border-color: var(--zielony); }
+.zk-wlasne-w.kupione .zk-ptak::after { color: #fff; }

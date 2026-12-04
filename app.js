@@ -61,6 +61,7 @@ let profil = LS.get('profil', null);
 let plan = LS.get('plan', null);
 let odhaczone = LS.get('odhaczone', {});
 let ulubOs = LS.get('ulubOs', {});                      // ulubOs[id dania] = { ona: true, on: true }: ulubione osobno dla niej i dla niego, wspólne dla pary
+let pozaBib = LS.get('pozaBib', {});                      // pozaBib[znorm(nazwa)] = { n, k, b, tl, wg }: zapamiętane „coś spoza planu” (porcja jednej osoby), synchronizowane
 let oceny = LS.get('oceny', {});                       // id dania -> 1 (ulubione) lub -1 (ukryte); wspólne dla pary
 let waga = LS.get('waga', { ona: {}, on: {} });        // waga[osoba][RRRR-MM-DD] = kg; wspólne
 let obw = LS.get('obw', { ona: {}, on: {} });          // obw[osoba][RRRR-MM-DD] = { klatka, talia, biodra, ramie, udo } w cm; wspólne
@@ -491,9 +492,10 @@ function uczPak(prod, r, u) {
 const pakProd = prod => { const o = DB.opak[prod]; return o && o.wielkosc > 0 ? { r: o.wielkosc, u: o.jednostka, et: o.rodzaj || 'opak.', w: (pakiety[prod] && pakiety[prod].w) || [o.wielkosc] } : null; };
 const fmtPak = x => String(Math.round(x * 10) / 10).replace('.', ',');
 async function wczytajBaze() {
-  const [dania, dodane, shake, opak] = await Promise.all([
-    wczytaj('dania.json'), wczytaj('dania-dodane.json', []), wczytaj('shake.json'), wczytaj('opakowania.json', {})
+  const [dania, dodane, shake, opak, jedz] = await Promise.all([
+    wczytaj('dania.json'), wczytaj('dania-dodane.json', []), wczytaj('shake.json'), wczytaj('opakowania.json', {}), wczytaj('jedzenie.json', [])
   ]);
+  DB.jedzenie = jedz;
   DB.dania.clear();
   for (const d of dania.concat(dodane, wlasneDania.map(x => JSON.parse(JSON.stringify(x))))) { normalizujPomidory(d); normalizujScalone(d); normalizujOwoce(d); normalizujLyzki(d); normalizujPuszki(d); normalizujNazwy(d); DB.dania.set(d.id, d); }
   const wsz = [...DB.dania.values()];
@@ -1013,7 +1015,7 @@ function wybraneDni() {
 // Lista zakupów na wybrane dni (z obu tygodni). Jeśli danie jest na kilka dni (zupa na 2 dni), kupujesz je w całości — nie trzeba dzielić ani zaglądać w przepisy.
 // Od potrzeb odejmuję lodówkę i dania już zjedzone.
 function zakupyDni(wyb) {
-  const nz = new Map(), inne = new Set(), przyprawy = [], worki = {}, autoUw = {};
+  const nz = new Map(), inne = new Set(), przyprawy = [], worki = {}, autoUw = {}, uzycia = {};   // uzycia[produkt] = w jakich daniach i dniach jest potrzebny
   const dodaj = (produkt, kat, q, u) => {
     if (!nz.has(produkt)) nz.set(produkt, { produkt, kat: kat || 'zapas', il: {} });
     const p = nz.get(produkt); p.il[u] = (p.il[u] || 0) + q;
@@ -1029,15 +1031,16 @@ function zakupyDni(wyb) {
       for (const i of g.dish.skladniki) {
         if (i.ilosc && i.produkt) {
           if (i.zam && i.zam.auto) (autoUw[i.produkt] = autoUw[i.produkt] || new Set()).add(`zamiast ${i.zam.z} w daniu ${g.dish.nazwa} (${i.zam.auto})`);
+          (uzycia[i.produkt] = uzycia[i.produkt] || new Set()).add(`${g.dish.nazwa} (${dzienTxt(dt)})`);
           dodaj(i.produkt, i.kategoria, ileZuzyto(i.ilosc * skala(g, i), i.jednostka, f), i.jednostka);   // tak samo jak przy „zjedzone” i w prognozie: sztuki, kromki i puszki w całości (połówka w dół, min. 1), inaczej lista kupowałaby mniej, niż schodzi z lodówki
           if (stala(i) && f > 0.999) { const nb = g.nF || 1; (worki[i.produkt] = worki[i.produkt] || []).push({ g: Math.round(i.ilosc * nb), dt, dish: g.dish.nazwa, slot: g.slot }); }
         } else inne.add(i.nazwa + ' — ' + g.dish.nazwa);
       }
       (g.dish.przyprawy || []).forEach(x => przyprawy.push(x));
-      if (g.dosypka) { dodaj('odżywka białkowa', 'zapas', DB.dosypka.odzywka * g.dosypka.skala * f, 'g'); dodaj('skyr naturalny', 'świeże', DB.dosypka.skyr * g.dosypka.skala * f, 'g'); }
-      if (g.dodatek) dodaj('skyr naturalny', 'świeże', g.dodatek.g * f, 'g');
+      if (g.dosypka) { for (const pr of ['odżywka białkowa', 'skyr naturalny']) (uzycia[pr] = uzycia[pr] || new Set()).add(`${g.dish.nazwa} (${dzienTxt(dt)})`); dodaj('odżywka białkowa', 'zapas', DB.dosypka.odzywka * g.dosypka.skala * f, 'g'); dodaj('skyr naturalny', 'świeże', DB.dosypka.skyr * g.dosypka.skala * f, 'g'); }
+      if (g.dodatek) { (uzycia['skyr naturalny'] = uzycia['skyr naturalny'] || new Set()).add(`${g.dish.nazwa} (${dzienTxt(dt)})`); dodaj('skyr naturalny', 'świeże', g.dodatek.g * f, 'g'); }
     }
-    t.dni.forEach((day, d) => { if (wyb.has(dodajDni(t.start, d))) OS.forEach(pp => { if (shakeAkt(day, pp)) { dodaj('odżywka białkowa', 'zapas', DB.shake[pp].odzywka_g, 'g'); dodaj('mleko 2%', 'świeże', DB.shake[pp].mleko_ml, 'ml'); } }); });
+    t.dni.forEach((day, d) => { if (wyb.has(dodajDni(t.start, d))) OS.forEach(pp => { if (shakeAkt(day, pp)) { for (const pr of ['odżywka białkowa', 'mleko 2%']) (uzycia[pr] = uzycia[pr] || new Set()).add(`shake po treningu (${dzienTxt(dodajDni(t.start, d))})`); dodaj('odżywka białkowa', 'zapas', DB.shake[pp].odzywka_g, 'g'); dodaj('mleko 2%', 'świeże', DB.shake[pp].mleko_ml, 'ml'); } }); });
   }
   const wynik = { 'świeże': [], 'zapas': [], 'zamrażarka': [], 'masz': [] };
   for (const [prod, a] of nz) {
@@ -1069,7 +1072,7 @@ function zakupyDni(wyb) {
     const kupno = {};
     for (const [u, q] of Object.entries(il)) kupno[u] = kupnoIlosc(prod, u, q);
     const strata = stratyDla(prod, wyb), pomysly = strata ? { strata } : null;      // ostrzeżenie tylko, gdy symulacja zużycia pokazuje realną stratę
-    (wynik[a.kat] || wynik.zapas).push({ produkt: prod, ile: czesci.join(' + '), dop, kupno, stan: stanTxt, stanInna, brakuje: il, ma: masz, potrzebaTxt: potrzeba.map(([u, q]) => fmtStan(q, u)).join(' + '), worki: worki[prod] || null, reszta, pomysly, uwagaAuto: autoUw[prod] ? [...autoUw[prod]].slice(0, 2).join('; ') : '' });
+    (wynik[a.kat] || wynik.zapas).push({ produkt: prod, ile: czesci.join(' + '), dop, kupno, stan: stanTxt, stanInna, brakuje: il, ma: masz, potrzebaTxt: potrzeba.map(([u, q]) => fmtStan(q, u)).join(' + '), worki: worki[prod] || null, uzycia: uzycia[prod] ? [...uzycia[prod]] : [], reszta, pomysly, uwagaAuto: autoUw[prod] ? [...autoUw[prod]].slice(0, 2).join('; ') : '' });
   }
   Object.values(wynik).flat().filter(x => x.pomysly).sort((x, y) => y.pomysly.strata.kosztPaczek - x.pomysly.strata.kosztPaczek).slice(6).forEach(x => { x.pomysly = null; });      // ostrzeżenia tylko przy 6 największych stratach
   Object.values(wynik).forEach(arr => arr.sort((x, y) => x.produkt.localeCompare(y.produkt, 'pl')));
@@ -2369,34 +2372,134 @@ function otworzSesje(pl, se) {
 }
 
 // ---------- jedzenie poza planem ----------
-const POZA_GOTOWE = [['Kawa z mlekiem', 80], ['Batonik', 250], ['Ciastko / drożdżówka', 300], ['Lody', 200], ['Piwo', 200], ['Kieliszek wina', 130], ['Burger z frytkami', 900], ['Pizza (pół)', 700], ['Kebab', 800], ['Obiad w restauracji', 900]];
+// ---------- jedzenie spoza planu: lokalna baza, rozpoznawanie po nazwie, własne pozycje ----------
+// DB.jedzenie (data/jedzenie.json): typowe dania i produkty z kcal i makro na 100 g oraz typową porcją. Wpisana nazwa jest rozpoznawana po słowach
+// („pizza 42 cm”, „serek wiejski 150 g”, „2 jajka”, „pizza 1100 kcal”), a to, co wpiszecie sami, zapamiętuję w pozaBib i podpowiadam następnym razem (synchronizowane między telefonami).
+const pozaPorcja = (e, g) => { const f = g / 100; return { k: Math.round(e.k * f), b: Math.round(e.b * f * 10) / 10, tl: Math.round(e.t * f * 10) / 10, wg: Math.round(e.w * f * 10) / 10 }; };
+const pozaLiczba = s => { const v = parseFloat(String(s == null ? '' : s).replace(/\s/g, '').replace(',', '.')); return isFinite(v) ? v : 0; };
+const pozaR1 = x => Math.round(x * 10) / 10;
+// Ile to było: gramy z tekstu, średnica pizzy, liczba sztuk/porcji, „pół”, wpisane kcal. Bez niczego: typowa porcja pozycji.
+function pozaIle(tekst, e) {
+  const t = znorm(tekst); let g = null, opis = '';
+  const m = t.match(/(\d+(?:[.,]\d+)?)\s?(kg|g|ml|l)\b/);
+  if (m) { g = parseFloat(m[1].replace(',', '.')) * (m[2] === 'kg' || m[2] === 'l' ? 1000 : 1); opis = `${Math.round(g)} g`; }
+  if (g == null && e.pizza) { const c = t.match(/(\d{2})\s?cm/); if (c) { g = Math.round(Math.PI * Math.pow(+c[1] / 2, 2) * 0.62 / 10) * 10; opis = `cała pizza ${c[1]} cm, ok. ${g} g`; } }
+  if (g == null) {
+    const s = t.match(/(\d+(?:[.,]\d+)?)\s?(?:szt|sztuk\w*|porcj\w*|kawalk\w*|plast\w*|kromk\w*)\b/), l = t.match(/^\s*(\d+(?:[.,]\d+)?)\s+[a-z]/);
+    const n = s ? parseFloat(s[1].replace(',', '.')) : (l ? parseFloat(l[1].replace(',', '.')) : null);
+    if (n > 0 && n <= 50) { g = e.g * n; opis = `${String(n).replace('.', ',')} × ${e.p}`; }
+  }
+  if (g == null && /\b(pol|polowa|polowe)\b/.test(t)) { g = e.g / 2; opis = `pół (${e.p})`; }
+  if (g == null) { g = e.g; opis = e.p; }
+  const kc = t.match(/(\d+(?:[.,]\d+)?)\s?kcal/);
+  return { g, opis, kcal: kc ? parseFloat(kc[1].replace(',', '.')) : null };
+}
+// Pozycje pasujące do wpisanego tekstu: najpierw zapamiętane przez Was, potem baza. Każde słowo musi pasować do początku słowa w nazwie albo w słowach kluczowych.
+function szukajJedzenia(tekst) {
+  const q = znorm(String(tekst || '')).replace(/\d+(?:[.,]\d+)?\s?(?:kg|g|ml|l|szt\w*|cm|kcal|porcj\w*)\b/g, ' ').replace(/\b(pol|polowa|polowe|cala|caly|cale)\b/g, ' ');
+  const slowa = q.split(/[^a-z0-9]+/).filter(w => w.length >= 2 && !/^\d+$/.test(w));
+  if (!slowa.length) return [];
+  const out = [];
+  for (const e of Object.values(pozaBib || {})) {
+    const nm = znorm(e.n), tk = nm.split(/[^a-z0-9]+/);
+    if (slowa.every(w => tk.some(x => x.startsWith(w)))) out.push({ zr: 'moje', n: e.n, k: e.k, b: e.b || 0, tl: e.tl || 0, wg: e.wg || 0, sc: nm === slowa.join(' ') ? 0 : 1 });
+  }
+  for (const e of (DB.jedzenie || [])) {
+    const tk = znorm(e.n + ' ' + e.s).split(/[^a-z0-9]+/);
+    if (slowa.every(w => tk.some(x => x.startsWith(w)))) out.push({ zr: 'baza', n: e.n, e, sc: 3 + (znorm(e.n).startsWith(slowa[0]) ? 0 : 1) });
+  }
+  return out.sort((a, b) => a.sc - b.sc || a.n.length - b.n.length || a.n.localeCompare(b.n, 'pl')).slice(0, 8);      // przy remisie krótsza nazwa (zwykle prostszy produkt)
+}
+// Makro porcji jednej osoby dla pozycji r i wpisanego tekstu: { k, b, tl, wg, opis, zr }
+function pozaWybor(r, tekst) {
+  if (r.zr === 'moje') return { k: r.k, b: r.b, tl: r.tl, wg: r.wg, opis: 'zapamiętane przez Was', zr: 'moje' };
+  const il = pozaIle(tekst, r.e); let p = pozaPorcja(r.e, il.g);
+  if (il.kcal && p.k) { const f = il.kcal / p.k; p = { k: Math.round(il.kcal), b: pozaR1(p.b * f), tl: pozaR1(p.tl * f), wg: pozaR1(p.wg * f) }; }
+  return Object.assign(p, { opis: il.opis, zr: 'baza' });
+}
+let pozaRecz = false, pozaSug = [];
+const POZA_POPULARNE = ['Pizza', 'Kebab (bułka lub tortilla)', 'Burger (cheeseburger)', 'Baton czekoladowy', 'Piwo', 'Wino', 'Lody', 'Kawa z mlekiem', 'Obiad w restauracji (średnio)'];
 function oknoPoza() {
   const dz = isoDzis(), d = Math.round((new Date(dz + 'T12:00:00') - new Date(plan.start + 'T12:00:00')) / 864e5);
   if (d < 0 || d > 6) { pokazToast('Na dziś nie ma planu'); return; }
   const day = plan.dni[d], kto = OS.filter(p => !nieob(day, p));
+  pozaRecz = false; pozaSug = [];
   $('#modal-box').innerHTML = `<div class="okno-gora"><h2>Coś spoza planu</h2><button class="btn maly" data-zamknij>Anuluj</button></div>
-    <p class="mute">Wpisz, co to było i ile miało kalorii. Pomniejszę kolejne dzisiejsze posiłki, żeby dzień się zgadzał.</p>
-    <label class="pole"><span>Co to było? (opcjonalnie)</span><input id="poza-n" type="text" autocomplete="off" placeholder="np. pizza z kolegami"></label>
-    <div class="chips">${POZA_GOTOWE.map(([n, k]) => `<button class="chip" data-poza-gotowe="${esc(n)}|${k}">${esc(n)} · ${k}</button>`).join('')}</div>
-    <h3>Kto zjadł?</h3><div class="poza-osoby">${kto.map(p => `<div class="poza-os ${p}"><label class="poza-et"><input type="checkbox" data-poza-os="${p}" ${kto.length === 1 ? 'checked' : ''}><span>${ETY[p]}</span></label><input id="poza-k-${p}" type="text" inputmode="decimal" placeholder="kcal" aria-label="Kalorie ${ETY[p]}"></div>`).join('')}</div>
-    <button class="btn glowny szeroki" data-poza-zapisz="${d}" style="margin-top:14px">Zapisz</button>`;
-  $('#modal').hidden = false;
+    <p class="mute">Wpisz, co to było, a dopiszę kalorie i makro (np. „pizza 42 cm”, „serek wiejski 150 g”, „2 jajka”). Pomniejszę kolejne dzisiejsze posiłki, żeby dzień się zgadzał.</p>
+    <label class="pole"><span>Co to było?</span><input id="poza-n" type="text" autocomplete="off" autocapitalize="off" placeholder="np. pizza 42 cm"></label>
+    <div id="poza-sug" class="poza-sug"></div><p id="poza-info" class="mute poza-info"></p>
+    <h3>Jedna porcja</h3>
+    <div class="poza-makro">${[['k', 'kcal'], ['b', 'białko g'], ['tl', 'tłuszcze g'], ['wg', 'węglowodany g']].map(([id, et]) => `<label class="poza-pole"><span>${et}</span><input id="poza-${id}" data-poza-m type="text" inputmode="decimal" autocomplete="off" aria-label="${et}"></label>`).join('')}</div>
+    <div class="rzad-nag"><h3 style="margin:0">Kto zjadł i ile porcji?</h3><button class="chip" data-poza-podziel>Podziel po równo</button></div><div class="poza-osoby">${kto.map(p => `<div class="poza-os ${p}"><label class="poza-et"><input type="checkbox" data-poza-os="${p}" ${kto.length === 1 ? 'checked' : ''}><span>${ETY[p]}</span></label><input id="poza-x-${p}" data-poza-x type="text" inputmode="decimal" value="1" aria-label="Ile porcji ${ETY[p]}"><span class="mute poza-wyn" id="poza-wyn-${p}"></span></div>`).join('')}</div>
+    <label class="poza-zap"><input type="checkbox" id="poza-zap" checked><span>Zapamiętaj na przyszłość (nazwa i makro)</span></label>
+    <button class="btn glowny szeroki" data-poza-zapisz="${d}" style="margin-top:14px">Zapisz</button>
+    <div id="poza-bib"></div>`;
+  $('#modal').hidden = false; pozaOdswiez(); pozaBibLista();
 }
+// Podpowiedzi i automatyczne uzupełnienie po zmianie nazwy; ręcznie wpisane liczby nie są nadpisywane.
+function pozaOdswiez() {
+  const n = (($('#poza-n') || {}).value || '').trim(), sug = $('#poza-sug'), info = $('#poza-info'); if (!sug) return;
+  if (!n) {
+    const pop = POZA_POPULARNE.map(x => (DB.jedzenie || []).find(e => e.n === x)).filter(Boolean);
+    pozaSug = Object.values(pozaBib || {}).slice(-4).reverse().map(e => ({ zr: 'moje', n: e.n, k: e.k, b: e.b || 0, tl: e.tl || 0, wg: e.wg || 0 })).concat(pop.map(e => ({ zr: 'baza', n: e.n, e })));
+    info.textContent = '';
+  } else {
+    pozaSug = szukajJedzenia(n);
+    if (!pozaSug.length) info.innerHTML = 'Nie znam tego. Wpisz kalorie i makro poniżej, a zapamiętam na przyszłość.';
+    else if (!pozaRecz) { const w = pozaWybor(pozaSug[0], n); pozaUstaw(w); info.innerHTML = `Rozpoznano: <b>${esc(pozaSug[0].n)}</b> · ${esc(w.opis)}${w.zr === 'baza' ? '. To szacunek, popraw liczby, jeśli znasz dokładne.' : '.'}`; if (/^cała/.test(w.opis)) pozaPodziel(); }
+  }
+  sug.innerHTML = pozaSug.map((r, i) => `<button class="chip ${r.zr === 'moje' ? 'poza-moje' : ''}" data-poza-wybierz="${i}">${esc(r.n)}</button>`).join('');
+  pozaPrzelicz();
+}
+// Całość do podziału (np. cała pizza): każdy zaznaczony dostaje równą część porcji.
+function pozaPodziel() {
+  const os = [...document.querySelectorAll('[data-poza-os]')]; if (!os.some(c => c.checked)) os.forEach(c => { c.checked = true; });
+  const c = os.filter(x => x.checked), x = c.length ? Math.round(100 / c.length) / 100 : 1;
+  c.forEach(cb => { const el = $('#poza-x-' + cb.dataset.pozaOs); if (el) el.value = String(x).replace('.', ','); }); pozaPrzelicz();
+}
+function pozaUstaw(w) {
+  for (const [id, v] of [['k', w.k], ['b', w.b], ['tl', w.tl], ['wg', w.wg]]) { const el = $('#poza-' + id); if (el) el.value = v ? String(v).replace('.', ',') : ''; }
+}
+function pozaWybierz(i) {
+  const r = pozaSug[i]; if (!r) return;
+  const n = $('#poza-n'); if (n) n.value = r.n; pozaRecz = false;
+  const w = pozaWybor(r, r.n); pozaUstaw(w);
+  const info = $('#poza-info'); if (info) info.innerHTML = `Rozpoznano: <b>${esc(r.n)}</b> · ${esc(w.opis)}${w.zr === 'baza' ? '. To szacunek, popraw liczby, jeśli znasz dokładne.' : '.'}`;
+  const zazn = [...document.querySelectorAll('[data-poza-os]')]; if (!zazn.some(c => c.checked)) zazn.forEach(c => { c.checked = true; });
+  pozaPrzelicz();
+}
+// Przy każdej osobie: ile to wychodzi (porcja × liczba porcji).
+function pozaPrzelicz() {
+  const k = pozaLiczba(($('#poza-k') || {}).value);
+  for (const p of OS) { const el = $('#poza-wyn-' + p), cb = document.querySelector(`[data-poza-os="${p}"]`); if (!el) continue; const x = pozaLiczba(($('#poza-x-' + p) || {}).value || '1'); el.textContent = cb && cb.checked && k > 0 && x > 0 ? `= ${Math.round(k * x)} kcal` : ''; }
+}
+function pozaBibLista() {
+  const el = $('#poza-bib'); if (!el) return;
+  const l = Object.entries(pozaBib || {}).sort((a, b) => a[1].n.localeCompare(b[1].n, 'pl'));
+  el.innerHTML = l.length ? `<details class="karta poza-bib"><summary>Zapamiętane przez Was <span class="licznik">${l.length}</span></summary>${l.map(([kl, e]) => `<div class="poza-bib-w"><span><b>${esc(e.n)}</b><small class="mute">${pozaOpisMakro(e)}</small></span><button class="link" data-poza-bib-usun="${esc(kl)}">Usuń</button></div>`).join('')}</details>` : '';
+}
+const pozaOpisMakro = e => `${r0(e.k)} kcal${e.b ? ' · B ' + String(e.b).replace('.', ',') + ' g' : ''}${e.tl ? ' · T ' + String(e.tl).replace('.', ',') + ' g' : ''}${e.wg ? ' · W ' + String(e.wg).replace('.', ',') + ' g' : ''}`;
 function zapiszPoza(d) {
   const day = plan.dni[d], nazwa = (($('#poza-n') || {}).value || '').trim() || 'Poza planem', w = oblicz(plan, cele()); let n = 0; const sn = snapStanu();
+  const k = pozaLiczba(($('#poza-k') || {}).value), b = pozaLiczba(($('#poza-b') || {}).value), tl = pozaLiczba(($('#poza-tl') || {}).value), wg = pozaLiczba(($('#poza-wg') || {}).value);
+  if (!(k > 0)) { pokazToast('Wpisz kalorie'); return; }
   for (const p of OS) {
-    const k = liczbaZ((($('#poza-k-' + p) || {}).value || '0')); if (!(k > 0)) continue;
+    const cb = document.querySelector(`[data-poza-os="${p}"]`); if (!cb || !cb.checked) continue;
+    const x = pozaLiczba(($('#poza-x-' + p) || {}).value || '1'); if (!(x > 0)) continue;
     const sl = w.dni[d].sloty.filter(({ g, odgrzewane }) => !odgrzewane && !zuzyte[kluczZ(d, g.slot)] && g.porcje.some(q => q.d === d && q.p === p)).map(({ g }) => g.slot);
-    day.poza = day.poza || {}; (day.poza[p] = day.poza[p] || []).push({ n: nazwa, k: Math.round(k), sl, t: Date.now() }); n++;
+    const e = { n: nazwa, k: Math.round(k * x), sl, t: Date.now() }; if (b) e.b = pozaR1(b * x); if (tl) e.tl = pozaR1(tl * x); if (wg) e.wg = pozaR1(wg * x);
+    day.poza = day.poza || {}; (day.poza[p] = day.poza[p] || []).push(e); n++;
   }
-  if (!n) { pokazToast('Wpisz kalorie'); return; }
-  LS.set('plan', plan); Z([[['dni', d, 'poza'], day.poza]]); zamknijOkno(); otwartyDzien = d; rysuj();
+  if (!n) { pokazToast('Zaznacz, kto jadł'); return; }
+  const zm = [[['dni', d, 'poza'], day.poza]];
+  if (($('#poza-zap') || {}).checked && nazwa !== 'Poza planem' && (pozaRecz || !pozaSug.length)) { const kl = znorm(nazwa); pozaBib[kl] = { n: nazwa, k: Math.round(k), b: pozaR1(b), tl: pozaR1(tl), wg: pozaR1(wg) }; LS.set('pozaBib', pozaBib); zm.push([['pozaBib', kl], pozaBib[kl]]); }
+  LS.set('plan', plan); Z(zm); zamknijOkno(); otwartyDzien = d; rysuj();
   const w2 = oblicz(plan, cele()), braki = OS.filter(p => (day.poza && day.poza[p]) && w.dni[d][p].kcal - w2.dni[d][p].kcal < 0.9 * (day.poza[p][day.poza[p].length - 1].k)).length;
   toastCofnij(braki ? 'Zapisane. Część kalorii zostaje, bo nie wszystkie dzisiejsze dania da się jeszcze pomniejszyć' : 'Zapisane. Kolejne posiłki dziś są mniejsze', sn);
 }
 function pozaLista(day, d) {
   const wp = OS.flatMap(p => ((day.poza && day.poza[p]) || []).map((e, i) => ({ p, e, i }))); if (!wp.length) return '';
-  return `<h2>Poza planem</h2><div class="karta posilki-dnia">${wp.map(({ p, e, i }) => `<div class="pos-wiersz poza-wiersz"><span class="poza-ik ${p}">${ETY[p]}</span><div class="pos-tx"><b>${esc(e.n)}</b><span class="mute">${r0(e.k)} kcal${e.b ? ' · ' + String(e.b).replace('.', ',') + ' g białka' : ''}${(e.sl || []).length ? ' · reszta dnia pomniejszona' : ' · dzień był już zjedzony'}</span></div><button class="pos-pomin" data-poza-usun="${d}|${p}|${i}" aria-label="Usuń wpis">Usuń</button></div>`).join('')}</div>`;
+  return `<h2>Poza planem</h2><div class="karta posilki-dnia">${wp.map(({ p, e, i }) => `<div class="pos-wiersz poza-wiersz"><span class="poza-ik ${p}">${ETY[p]}</span><div class="pos-tx"><b>${esc(e.n)}</b><span class="mute">${pozaOpisMakro(e)}${(e.sl || []).length ? ' · reszta dnia pomniejszona' : ' · dzień był już zjedzony'}</span></div><button class="pos-pomin" data-poza-usun="${d}|${p}|${i}" aria-label="Usuń wpis">Usuń</button></div>`).join('')}</div>`;
 }
 // ---------- dostępność okien ----------
 (function () {
@@ -3420,11 +3523,13 @@ function jajkaTegoDnia(d, slot) {
   const ids = b === 'sn' ? [m.wsp, m.on, ...dl.map(q => q.m13)] : [day.sn, ...dl.map(q => q.sn)];
   return ids.filter(Boolean).some(id => { const x = DB.dania.get(id); return x && skladnikGlowny(x.nazwa) === 'jajka'; });
 }
+// Dzień objęty ostatnimi zakupami (znacznik wyprawy odhaczone.zakTrip = dni, na które kupiliście): jego dań nie zamieniam automatycznie, bo nowe danie nie byłoby w zakupach.
+const dzienKupiony = iso => { const sig = (odhaczone && odhaczone.zakTrip) || (inny && inny.odhaczone && inny.odhaczone.zakTrip) || ''; return String(sig).split(',').includes(iso); };
 // Po ręcznym wyborze obiadu: ten sam (albo bardzo podobny) obiad ułożony losowo w innym dniu tygodnia zamieniam na inny. Dni wybrane ręcznie, zablokowane i zjedzone zostają.
 function przelosujPowtorzone(d) {
   const day = plan.dni[d], x = DB.dania.get(day.ob); if (!x) return null;
   const k = rodzinaDania(x), dni = [];
-  plan.dni.forEach((dd, i) => { if (i === d || !dd.ob || zuzyte[kluczZ(i, 'ob')] || (dd.blok && dd.blok.ob) || (dd.reczne && dd.reczne.ob)) return; const y = DB.dania.get(dd.ob); if (y && rodzinaDania(y) === k) dni.push(i); });
+  plan.dni.forEach((dd, i) => { if (i === d || !dd.ob || dzienKupiony(dodajDni(plan.start, i)) || zuzyte[kluczZ(i, 'ob')] || (dd.blok && dd.blok.ob) || (dd.reczne && dd.reczne.ob)) return; const y = DB.dania.get(dd.ob); if (y && rodzinaDania(y) === k) dni.push(i); });
   if (!dni.length) return null;
   const sn = snapStanu(), opisy = [];
   for (const i of dni) {
@@ -3443,7 +3548,7 @@ function przelosujSniadania(d, slot) {
   const pobierz = dd => slot === 'sn' ? dd.sn : (dd.m13 && !dd.m13.wsp ? dd.m13.on : null);
   const id = pobierz(plan.dni[d]); if (!id) return null;
   const owsianka = x => /^owsianka/.test(x || ''), bokOws = (i, j) => slot === 'sn' && owsianka(id) && Math.abs(i - j) === 1;   // owsianka nie dwa dni po sobie
-  const dni = []; plan.dni.forEach((dd, i) => { if (i !== d && (pobierz(dd) === id || (bokOws(i, d) && owsianka(pobierz(dd)))) && !zuzyte[kluczZ(i, slot)] && !(dd.blok && dd.blok[slot]) && !(dd.reczne && dd.reczne[slot])) dni.push(i); });
+  const dni = []; plan.dni.forEach((dd, i) => { if (i !== d && !dzienKupiony(dodajDni(plan.start, i)) && (pobierz(dd) === id || (bokOws(i, d) && owsianka(pobierz(dd)))) && !zuzyte[kluczZ(i, slot)] && !(dd.blok && dd.blok[slot]) && !(dd.reczne && dd.reczne[slot])) dni.push(i); });
   if (!dni.length) return null;
   const sn = snapStanu(), opisy = [], baza = slot === 'sn' ? pulaSniadan() : DB.pula.m13on;
   for (const i of dni) {
@@ -3484,6 +3589,7 @@ function wybierz(d, slot, id) {
   $('#modal').hidden = true;
   rysuj();
   if (powt) toastCofnij(powt.tekst, powt.sn);
+  else if (zmiana && dzienKupiony(dodajDni(plan.start, d))) pokazToast('Ten dzień był objęty zakupami: lista zakupów dopisze składniki nowego dania, a to, co kupiliście na stare, zostanie w lodówce', null, null, 9000);
 }
 
 // ---------- podpowiedzi: „za mało białka” ----------
@@ -3757,7 +3863,7 @@ function widokZakupy() {
       + l.slice().sort((a, b) => (uk ? (uk.tr[a.produkt] != null ? uk.tr[a.produkt] : uk.sr[kod]) - (uk.tr[b.produkt] != null ? uk.tr[b.produkt] : uk.sr[kod]) : 0) || a.produkt.localeCompare(b.produkt, 'pl')).map(p => {
         const k = klucz(p.produkt), on = false;
         const ci = cmp.info[p.produkt], cenyTxt = ci && Object.keys(ci.c).length > 1 ? Object.entries(ceny[p.produkt] || {}).filter(([sk]) => ci.c[sk] != null).sort((a, b) => cenaX(a[1]) - cenaX(b[1])).map(([sk, v]) => `${sk} ${zl(cenaX(v))}/${jednCeny(v.u)}`).join(' · ') : '';
-        const info = [p.dop, p.stan ? `masz w lodówce ${p.stan}, a potrzeba razem ${p.potrzebaTxt}` : '', p.stanInna ? `w lodówce masz ${p.stanInna}, ale w innej jednostce niż w przepisach, więc tego nie odliczam` : '', cenyTxt ? `taniej: ${cenyTxt}` : '', p.uwagaAuto].filter(Boolean).join(' · ');
+        const info = [p.dop, p.stan ? `masz w lodówce ${p.stan}, a potrzeba razem ${p.potrzebaTxt}` : '', p.stanInna ? `w lodówce masz ${p.stanInna}, ale w innej jednostce niż w przepisach, więc tego nie odliczam` : '', cenyTxt ? `taniej: ${cenyTxt}` : '', p.uwagaAuto, p.uzycia && p.uzycia.length ? 'potrzebne do: ' + p.uzycia.slice(0, 4).join(', ') + (p.uzycia.length > 4 ? ` i ${p.uzycia.length - 4} ${mn(p.uzycia.length - 4, 'innego', 'innych', 'innych')}` : '') : ''].filter(Boolean).join(' · ');
         const mam = `<span class="zk-pozakcje"><button class="zuzyj-btn mam-btn" data-mam="${esc(p.produkt)}">Mam to w domu</button><button class="zuzyj-btn mam-btn" data-brak="${esc(p.produkt)}">Brak w sklepie</button></span>`, zw = p.pomysly ? `<button class="zuzyj-btn" data-zuzyj="${esc(p.produkt)}">Zostanie ok. ${esc(fmtStan(Math.round(p.pomysly.strata.q * 10) / 10, p.pomysly.strata.u))} i się zepsuje. Jak to zużyć? ›</button>` : '';
         return `<label class="zk-poz ${on ? 'kupione' : ''}"><input type="checkbox" data-kup="${esc(k)}" ${on ? 'checked' : ''}><span class="zk-ptak"></span><span class="zk-tx"><b>${esc(p.produkt)}${SEZON[p.produkt] && SEZON[p.produkt].includes(miesiac()) ? ' <i class="sezon-lisc" title="w sezonie" aria-label="w sezonie">sezon</i>' : ''}</b>${info ? `<small>${esc(info)}</small>` : ''}${zw}${mam}</span><span class="zk-ile">${esc(p.ile)}</span></label>`;
       }).join('') + `</div></section>`;
@@ -3906,7 +4012,7 @@ function widokUstawienia(pierwszy) {
     $('#wyczysc').onclick = async () => {
       if (!(await pytaj('Usunąć dane z tego telefonu?', 'Zniknie zapisany plan, odhaczone zakupy i lodówka.' + (window.Sync && window.Sync.kod ? ' Telefon zostanie odłączony od wspólnego planu, u drugiej osoby plan zostaje.' : ''), 'Usuń dane'))) return;
       if (window.Sync && window.Sync.kod) window.Sync.odlacz();
-      ['profil', 'plan', 'odhaczone', 'oceny', 'ulubOs', 'waga', 'obw', 'lodowka', 'zuzyte', 'inny', 'tury', 'zakWlasne', 'zakDni', 'archiwumTyg'].forEach(LS.del); archiwum = {}; profil = plan = inny = null; odhaczone = {}; oceny = {}; ulubOs = {}; waga = { ona: {}, on: {} }; obw = { ona: {}, on: {} }; lodowka = {}; zuzyte = {}; rysuj();
+      ['profil', 'plan', 'odhaczone', 'oceny', 'ulubOs', 'pozaBib', 'waga', 'obw', 'lodowka', 'zuzyte', 'inny', 'tury', 'zakWlasne', 'zakDni', 'archiwumTyg'].forEach(LS.del); archiwum = {}; profil = plan = inny = null; odhaczone = {}; oceny = {}; ulubOs = {}; pozaBib = {}; waga = { ona: {}, on: {} }; obw = { ona: {}, on: {} }; lodowka = {}; zuzyte = {}; rysuj();
     };
   }
 }
@@ -4889,7 +4995,9 @@ document.addEventListener('click', async e => {
   if (t.dataset.dalejWiecej !== undefined) { dalejWiecej = t.dataset.dalejWiecej === '1'; rysuj(); return; }
   if (t.dataset.dopToggle) { dopDzien = !dopDzien; otwartyDzien = otwartyDzien; rysuj(); return; }
   if (t.dataset.blok) { const [dd, sl] = t.dataset.blok.split(':'), day = plan.dni[+dd]; day.blok = day.blok || {}; if (day.blok[sl]) delete day.blok[sl]; else day.blok[sl] = true; LS.set('plan', plan); Z([[['dni', +dd, 'blok'], Object.keys(day.blok).length ? day.blok : undefined]]); otwartyDzien = +dd; rysuj(); pokazToast(day.blok[sl] ? 'Zablokowane: zostanie przy ponownym losowaniu tygodnia' : 'Odblokowane'); return; }
-  if (t.dataset.pozaGotowe) { const [n, k] = t.dataset.pozaGotowe.split('|'); const i = $('#poza-n'); if (i) i.value = n; const zazn = [...document.querySelectorAll('[data-poza-os]')].filter(c => c.checked); (zazn.length ? zazn : [...document.querySelectorAll('[data-poza-os]')]).forEach(c => { c.checked = true; const kk = $('#poza-k-' + c.dataset.pozaOs); if (kk) kk.value = k; }); return; }
+  if (t.dataset.pozaWybierz !== undefined) { pozaWybierz(+t.dataset.pozaWybierz); return; }
+  if (t.dataset.pozaPodziel !== undefined) { pozaPodziel(); return; }
+  if (t.dataset.pozaBibUsun) { const kl = t.dataset.pozaBibUsun; delete pozaBib[kl]; LS.set('pozaBib', pozaBib); Z([[['pozaBib', kl], undefined]]); pozaBibLista(); return; }
   if (t.dataset.pozaZapisz) { zapiszPoza(+t.dataset.pozaZapisz); return; }
   if (t.dataset.pozaUsun) { const [dd, pp, ii] = t.dataset.pozaUsun.split('|'), day = plan.dni[+dd], sn = snapStanu(); (day.poza[pp] || []).splice(+ii, 1); if (!day.poza[pp].length) delete day.poza[pp]; LS.set('plan', plan); Z([[['dni', +dd, 'poza'], Object.keys(day.poza).length ? day.poza : undefined]]); rysuj(); toastCofnij('Wpis usunięty', sn); return; }
   if (t.dataset.swipePozniej) { LS.set('swipeP', isoDzis().slice(0, 7)); rysuj(); return; }
@@ -5109,6 +5217,9 @@ document.addEventListener('click', async e => {
 document.addEventListener('input', e => {
   const t = e.target;
   if (t.id === 'szukaj' && zmienCtx) listaWyboru(t.value);
+  else if (t.id === 'poza-n') { pozaRecz = pozaRecz && !!t.value.trim(); pozaOdswiez(); }
+  else if (t.matches && t.matches('[data-poza-m]')) { pozaRecz = true; pozaPrzelicz(); }
+  else if (t.matches && t.matches('[data-poza-x], [data-poza-os]')) pozaPrzelicz();
   else if (t.id === 'pw-szukaj' && parag) { const i = [...document.querySelectorAll('[data-par-pomin-poz]')][0]; listaProduktowPar(+(i ? i.dataset.parPominPoz : 0), t.value); }
   else if (t.id === 'cena-szukaj') { const q = znorm(t.value.trim()); document.querySelectorAll('.cena-w').forEach(r => { r.hidden = !!q && !r.dataset.nm.includes(q); }); }
   else if (t.id === 'sk-prod' || t.id === 'sk-rozm' || t.id === 'sk-ile') odswiezSkan()
@@ -5164,7 +5275,7 @@ document.addEventListener('change', e => {
 
 // ---------- interfejs dla sync.js ----------
 window.App = {
-  stanDoChmury: () => ({ profil, start: plan.start, dni: dniMapa(), odhaczone, oceny, ulubOs, waga, obw, lodowka, zuzyte, inny: paczkaDoChmury(inny), wyklucz, smaki, korekta, paragony, ceny, mapaPar, pakiety, sesje, wlasneProd, kody, historia, trasa, wlasneDania, lodData, lodMroz, zamiennik }),
+  stanDoChmury: () => ({ profil, start: plan.start, dni: dniMapa(), odhaczone, oceny, ulubOs, pozaBib, waga, obw, lodowka, zuzyte, inny: paczkaDoChmury(inny), wyklucz, smaki, korekta, paragony, ceny, mapaPar, pakiety, sesje, wlasneProd, kody, historia, trasa, wlasneDania, lodData, lodMroz, zamiennik }),
   zdalny(data) {
     archiwizuj(true);   // zanim dane z chmury nadpiszą ten telefon, zapisuję jego tygodnie
     const nowyProfil = data.profil && data.profil.ona && data.profil.on ? data.profil : profil;
@@ -5177,7 +5288,7 @@ window.App = {
     const przed = stabilny({ profil, plan, odhaczone, oceny, waga, obw, lodowka, zuzyte, inny });
     const paragonyPrzed = paragony, cenyPrzed = ceny, mapaParPrzed = mapaPar, pakietyPrzed = pakiety;
     profil = nowyProfil; plan = nowyPlan; odhaczone = noweOdh;
-    oceny = data.oceny || {}; ulubOs = data.ulubOs || {}; zuzyte = data.zuzyte || {}; lodowka = data.lodowka || {}; inny = paczkaZChmury(data.inny);
+    oceny = data.oceny || {}; ulubOs = data.ulubOs || {}; pozaBib = data.pozaBib || {}; zuzyte = data.zuzyte || {}; lodowka = data.lodowka || {}; inny = paczkaZChmury(data.inny);
     wyklucz = { ona: (data.wyklucz && data.wyklucz.ona) || [], on: (data.wyklucz && data.wyklucz.on) || [] }; smaki = data.smaki || {};
     paragony = data.paragony || []; ceny = data.ceny || {}; mapaPar = data.mapaPar || {}; pakiety = data.pakiety || {}; sesje = data.sesje || []; historia = data.historia || []; trasa = data.trasa || {}; wlasneDania = data.wlasneDania || []; lodData = data.lodData || {}; lodMroz = data.lodMroz || {}; zamiennik = data.zamiennik || {}; LS.set('zamiennik', zamiennik); zastosujWlasneDania(); wlasneProd = data.wlasneProd || {}; kody = data.kody || {}; zastosujWlasne(); zastosujPakiety(); migrujPuszki();
     korekta = { ona: Object.assign({ kcal: 0, od: null, hist: [] }, data.korekta && data.korekta.ona), on: Object.assign({ kcal: 0, od: null, hist: [] }, data.korekta && data.korekta.on) };
@@ -5197,7 +5308,7 @@ window.App = {
     if (stabilny({ profil, plan, odhaczone, oceny, waga, obw, lodowka, zuzyte, inny }) === przed && !ekranCzekania) return;   // nic nowego (np. potwierdzenie własnej zmiany)
     LS.set('profil', profil); LS.set('plan', plan); LS.set('odhaczone', odhaczone);
     LS.set('wyklucz', wyklucz); LS.set('smaki', smaki); LS.set('korekta', korekta); LS.set('paragony', paragony); LS.set('ceny', ceny); LS.set('mapaPar', mapaPar); LS.set('pakiety', pakiety); LS.set('sesje', sesje); LS.set('historia', historia); LS.set('trasa', trasa); LS.set('wlasneDania', wlasneDania); LS.set('lodData', lodData); LS.set('lodMroz', lodMroz); LS.set('wlasneProd', wlasneProd); LS.set('kody', kody);
-    LS.set('oceny', oceny); LS.set('ulubOs', ulubOs); LS.set('waga', waga); LS.set('obw', obw); LS.set('lodowka', lodowka); LS.set('zuzyte', zuzyte); LS.set('inny', inny);
+    LS.set('oceny', oceny); LS.set('ulubOs', ulubOs); LS.set('pozaBib', pozaBib); LS.set('waga', waga); LS.set('obw', obw); LS.set('lodowka', lodowka); LS.set('zuzyte', zuzyte); LS.set('inny', inny);
     if (!$('#modal').hidden) { odroczone = true; return; }                        // nie zamykam otwartego przepisu
     if (zakladka === 'ustawienia' && !ekranStartowy && !ekranCzekania) return;    // nie kasuję wypełnianego formularza
     if ((zakladka === 'waga' || zakladka === 'lodowka') && document.activeElement && document.activeElement.matches('input, textarea, select')) return;

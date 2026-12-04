@@ -876,7 +876,7 @@
       if (!rz || rz.uzycia.length < 2) return;
       const klucze = pl.komp.flatMap(c => c.uzycia.map(u => c.prod + '|' + u.wk + '|' + u.id + '|' + u.slot + '|' + u.iso));
       const inneUz = () => planPrepu(jutro, prepH).komp.flatMap(c => c.uzycia.map(u => c.prod + '|' + u.wk + '|' + u.id + '|' + u.slot + '|' + u.iso));
-      prawda(klucze.some(k => inneUz().includes(k)), 'bez sesji to samo jest podpowiadane też jutro (punkt wyjścia testu)');
+      if (!klucze.some(k => inneUz().includes(k))) return;      // punkt wyjścia: bez sesji to samo jest podpowiadane też jutro (w piątek jutro to weekend bez drugiego śniadania jego, więc nie ma czego sprawdzać)
       zapiszSesje(pl);
       prawda(!klucze.some(k => inneUz().includes(k)), 'zaplanowana sesja: te same użycia nie są podpowiadane w innym dniu');
       rowne(planPrepu(od, prepH).komp.map(c => c.prod).sort(), pl.komp.map(c => c.prod).sort(), 'sama sesja pokazuje swoją zawartość');
@@ -1164,6 +1164,80 @@
     const lista = gran.ilosc * skala(g, gran); prawda(Math.abs(+m[1] * (g.porcje.length > 1 ? 2 : 1) - lista) <= 6, `granola: krok ${m[1]} g na słoik, lista ${Math.round(lista)} g razem`);
     const sk = skladnikiKroku(g, d.kroki[ik]).join(' | '); prawda(/granola/.test(sk) && /razem/.test(sk), 'chip granoli: ' + sk);
     const wszystkie = d.kroki.flatMap(k => skladnikiKroku(g, k)).filter(x => /granola/.test(x)); rowne(wszystkie.length, 1, 'granola pokazana raz w całym przepisie');
+  });
+  await test('Poza planem: baza jedzenia', 'lokalna baza typowych dań z makro, rozpoznawanie po nazwie z ilością, średnicą pizzy, sztukami i kcal', async () => {
+    const J = DB.jedzenie; prawda(J && J.length >= 60, 'baza jedzenia: ' + (J && J.length));
+    for (const e of J) { prawda(e.n && e.k > 0 && e.g > 0 && e.p && e.b >= 0 && e.t >= 0 && e.w >= 0, 'pozycja ' + e.n); if (!/piwo|wino|wódka|drink|cola|sok|kawa/i.test(e.n)) prawda(Math.abs(e.b * 4 + e.w * 4 + e.t * 9 - e.k) <= 0.25 * e.k + 10, e.n + ': kcal nie zgadza się z makro'); }
+    const sp = pozaBib; pozaBib = {};
+    try {
+      rowne(szukajJedzenia('serek wiejski')[0].n, 'Serek wiejski'); rowne(szukajJedzenia('kebab')[0].n.slice(0, 5), 'Kebab');
+      let w = pozaWybor(szukajJedzenia('serek wiejski 150 g')[0], 'serek wiejski 150 g'); rowne([w.k, w.b], [150, 18], '150 g serka wiejskiego');
+      w = pozaWybor(szukajJedzenia('pizza 42cm')[0], 'pizza 42cm'); prawda(w.k > 1800 && w.k < 2800 && w.opis.includes('42'), 'cała pizza 42 cm: ' + w.k + ' kcal, ' + w.opis);
+      w = pozaWybor(szukajJedzenia('2 jajka')[0], '2 jajka'); rowne(w.k, Math.round(155 * 110 / 100), '2 jajka');
+      w = pozaWybor(szukajJedzenia('pizza 1100 kcal')[0], 'pizza 1100 kcal'); rowne(w.k, 1100, 'wpisane kcal'); prawda(w.b > 0 && w.tl > 0, 'makro przeskalowane');
+      w = pozaWybor(szukajJedzenia('pół baton')[0], 'pół baton'); prawda(w.k > 0 && w.k < 200, 'pół batona: ' + w.k);
+      rowne(szukajJedzenia('xyzabc'), [], 'nieznane nic nie zwraca');
+      pozaBib = { 'moja pizza': { n: 'Moja pizza 42 cm', k: 1100, b: 30, tl: 60, wg: 120 } };
+      const r = szukajJedzenia('moja piz'); rowne([r[0].zr, r[0].k], ['moje', 1100], 'zapamiętane pierwsze'); rowne(pozaWybor(r[0], 'moja piz').tl, 60);
+    } finally { pozaBib = sp; }
+  });
+  await test('Poza planem: wpis z makro i pamięć', 'okno uzupełnia kcal i makro po nazwie, zapisuje wpis z B/T/W na osobę z mnożnikiem porcji, a własną pozycję zapamiętuje', async () => {
+    const sp = plan, sb = pozaBib, lset = LS.set, ry = rysuj, pt = pokazToast, sz = zuzyte;
+    try {
+      LS.set = () => {}; rysuj = () => {}; pokazToast = () => {}; plan = JSON.parse(JSON.stringify(plan)); pozaBib = {}; zuzyte = {};
+      const dz = Math.round((new Date(isoDzis() + 'T12:00:00') - new Date(plan.start + 'T12:00:00')) / 864e5); if (dz < 0 || dz > 6) return;
+      plan.dni[dz].nb = {}; OS.forEach(p => { if (plan.dni[dz].nb) delete plan.dni[dz].nb[p]; });
+      oknoPoza(); const wpisz = (id, v) => { $('#' + id).value = v; };
+      wpisz('poza-n', 'serek wiejski'); pozaOdswiez(); rowne([$('#poza-k').value, $('#poza-b').value], ['200', '24'], 'serek wiejski uzupełniony po nazwie');
+      document.querySelectorAll('[data-poza-os]').forEach(c => { c.checked = false; }); const pierwsza = document.querySelector('[data-poza-os]'); pierwsza.checked = true; const os = pierwsza.dataset.pozaOs; wpisz('poza-x-' + os, '1,5'); pozaPrzelicz();
+      prawda(/= 300 kcal/.test($('#poza-wyn-' + os).textContent), 'wynik na osobę: ' + $('#poza-wyn-' + os).textContent);
+      zapiszPoza(dz); const e = plan.dni[dz].poza[os].slice(-1)[0]; rowne([e.n, e.k, e.b], ['serek wiejski', 300, 36], 'wpis z mnożnikiem 1,5'); prawda(e.tl > 0 && e.wg >= 0, 'tłuszcze zapisane'); rowne(Object.keys(pozaBib).length, 0, 'wartości z bazy nie trafiają do pamięci');
+      oknoPoza(); wpisz('poza-n', 'moja kolacja u mamy'); pozaOdswiez(); [['k', '850'], ['b', '40'], ['tl', '30'], ['wg', '90']].forEach(([id, v]) => wpisz('poza-' + id, v)); pozaRecz = true;
+      document.querySelectorAll('[data-poza-os]').forEach(c => { c.checked = true; }); zapiszPoza(dz);
+      rowne(OS.every(p => plan.dni[dz].poza[p].slice(-1)[0].k === 850 && plan.dni[dz].poza[p].slice(-1)[0].wg === 90), true, 'oboje dostali wpis z makro');
+      const z = Object.values(pozaBib)[0]; rowne([z.n, z.k, z.b, z.tl, z.wg], ['moja kolacja u mamy', 850, 40, 30, 90], 'własna pozycja zapamiętana');
+      const r = szukajJedzenia('kolacja u'); rowne(r[0] && r[0].zr, 'moje', 'zapamiętana jest podpowiadana');
+      oknoPoza(); wpisz('poza-n', 'kolacja'); pozaOdswiez(); rowne($('#poza-k').value, '850', 'zapamiętana uzupełnia pola'); zamknijOkno();
+    } finally { plan = sp; pozaBib = sb; LS.set = lset; rysuj = ry; pokazToast = pt; zuzyte = sz; const m = $('#modal'); if (m) m.hidden = true; }
+  });
+  await test('Poza planem: podział całości', 'cała pizza o podanej średnicy dzieli się po równo na zaznaczonych, przycisk „Podziel po równo” też', async () => {
+    const sp = plan, sb = pozaBib; try {
+      plan = JSON.parse(JSON.stringify(plan)); pozaBib = {};
+      const dz = Math.round((new Date(isoDzis() + 'T12:00:00') - new Date(plan.start + 'T12:00:00')) / 864e5); if (dz < 0 || dz > 6) return;
+      OS.forEach(pp => { const d = plan.dni[dz]; if (d.nb) delete d.nb[pp]; });
+      oknoPoza(); if (document.querySelectorAll('[data-poza-os]').length < 2) return;
+      $('#poza-n').value = 'pizza 42 cm'; pozaOdswiez();
+      rowne([...document.querySelectorAll('[data-poza-x]')].map(x => x.value), ['0,5', '0,5'], 'po równo między dwoje');
+      prawda(/= 11[34]\d kcal/.test($('#poza-wyn-' + OS[0]).textContent), 'pół pizzy na osobę: ' + $('#poza-wyn-' + OS[0]).textContent);
+      document.querySelectorAll('[data-poza-x]').forEach(x => { x.value = '1'; }); document.querySelectorAll('[data-poza-os]')[1].checked = false; pozaPodziel();
+      rowne($('#poza-x-' + OS[0]).value, '1', 'jedna osoba dostaje całość'); zamknijOkno();
+    } finally { plan = sp; pozaBib = sb; const m = $('#modal'); if (m) m.hidden = true; }
+  });
+  await test('Przelosowanie a zakupy', 'dnia objętego ostatnimi zakupami nie zamieniam automatycznie po ręcznym wyborze (obiad i śniadanie)', async () => {
+    const sp = plan, lset = LS.set, ry = rysuj, pt = pokazToast, sz = zmienCtx, sZ = zuzyte, so = odhaczone;
+    try {
+      LS.set = () => {}; rysuj = () => {}; pokazToast = () => {}; plan = JSON.parse(JSON.stringify(plan)); zuzyte = {}; odhaczone = {};
+      const zap = DB.pula.ob1.filter(x => rodzinaDania(x) === 'zapiekanka'); prawda(zap.length >= 2, 'dwie zapiekanki w puli');
+      const ows = DB.pula.sn.filter(x => /^owsianka/.test(x.id)), inna = DB.pula.sn.find(x => !/^owsianka/.test(x.id) && skladnikGlowny(x.nazwa) !== 'jajka' && !x.tylko_wybor);
+      const reset = () => { plan.dni.forEach(x => { x.reczne = {}; x.blok = {}; x.dla = {}; x.sn = inna.id; }); plan.dni[5].ob = zap[0].id; plan.dni[5].ob2 = false; plan.dni[2].ob = DB.pula.ob1.find(x => rodzinaDania(x) !== 'zapiekanka').id; plan.dni[2].sn = inna.id; plan.dni[3].sn = ows[1].id; odhaczone = {}; };
+      zmienCtx = { start: plan.start, dla: 'oboje' };
+      reset(); odhaczone = { zakTrip: dodajDni(plan.start, 5) }; wybierz(2, 'ob', zap[1].id); rowne(plan.dni[5].ob, zap[0].id, 'sobota objęta zakupami zostaje');
+      { const kom = []; const pt0 = pokazToast; pokazToast = tx => kom.push(tx); reset(); odhaczone = { zakTrip: dodajDni(plan.start, 2) + ',' + dodajDni(plan.start, 5) }; zmienCtx = { start: plan.start, dla: 'oboje' }; wybierz(2, 'ob', zap[1].id); pokazToast = pt0; prawda(kom.some(x => /objęty zakupami/.test(x)), 'ostrzeżenie o zmianie dania po zakupach: ' + kom.join(' | ')); }
+      reset(); odhaczone = { zakTrip: dodajDni(plan.start, 0) + ',' + dodajDni(plan.start, 1) }; zmienCtx = { start: plan.start, dla: 'oboje' }; wybierz(2, 'ob', zap[1].id); prawda(plan.dni[5].ob !== zap[0].id, 'sobota poza zakupami jest zamieniana');
+      reset(); odhaczone = { zakTrip: dodajDni(plan.start, 3) }; zmienCtx = { start: plan.start, dla: 'oboje' }; wybierz(2, 'sn', ows[0].id); rowne(plan.dni[3].sn, ows[1].id, 'owsianka w dniu objętym zakupami zostaje');
+    } finally { plan = sp; LS.set = lset; rysuj = ry; pokazToast = pt; zmienCtx = sz; zuzyte = sZ; odhaczone = so; }
+  });
+  await test('Lista zakupów: skąd pozycja', 'każda pozycja listy pokazuje, w jakich daniach i dniach jest potrzebna, i te dania naprawdę zawierają ten produkt', async () => {
+    const sl = lodowka, so = odhaczone; try {
+      lodowka = {}; odhaczone = {};
+      const wyb = new Set(dniDostepne().map(x => x.iso)), z = zakupyDni(wyb), poz = ['świeże', 'zamrażarka', 'zapas'].flatMap(k => z.wynik[k]); prawda(poz.length > 10, 'lista nie jest pusta');
+      const dania = new Map([...DB.dania.values()].map(d => [d.nazwa, d]));
+      for (const p of poz) {
+        prawda(p.uzycia && p.uzycia.length >= 1, p.produkt + ': brak informacji, do czego potrzebne');
+        for (const u of p.uzycia) { const nazwa = u.replace(/ \([^)]*\)$/, ''), d = dania.get(nazwa); if (!d) { prawda(/shake/.test(nazwa), p.produkt + ': nieznane danie ' + nazwa); continue; } prawda(d.skladniki.some(i => i.produkt === p.produkt) || ['odżywka białkowa', 'skyr naturalny'].includes(p.produkt), `${p.produkt}: „${nazwa}” nie zawiera tego produktu`); }
+      }
+      prawda(poz.some(p => /potrzebne do:/.test(JSON.stringify(p)) || p.uzycia.length), 'informacja jest');
+    } finally { lodowka = sl; odhaczone = so; }
   });
   profil = svProfil; plan = svPlan;
   const ok = wyniki.filter(x => x.ok).length, blad = wyniki.length - ok;

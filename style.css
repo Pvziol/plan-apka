@@ -1497,3 +1497,20 @@ body::before, body::after { animation: none; filter: none; will-change: auto; }
 .wyb-opis { font-size: 12.5px; margin: 6px 0 0; }
 #modal-box .dla-kogo .seg button { white-space: nowrap; }
 @media (max-width: 380px) { #modal-box .dla-kogo { grid-template-columns: 1fr; } #modal-box .dla-kogo > .mute { display: none; } }
+
+/* ---------- jedzenie spoza planu: podpowiedzi, pola makro, zapamiętane ---------- */
+.poza-sug { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 6px; }
+.poza-sug .chip.poza-moje { border-color: var(--zielony); color: var(--zielony); }
+.poza-info { margin: 2px 0 8px; min-height: 1.2em; font-size: 13px; }
+.poza-makro { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 4px; }
+.poza-pole { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.poza-pole span { font-size: 11px; font-weight: 700; color: var(--mute); }
+.poza-pole input { width: 100%; min-width: 0; padding-left: 8px; padding-right: 8px; }
+@media (max-width: 380px) { .poza-makro { grid-template-columns: repeat(2, 1fr); } }
+.poza-os > input[data-poza-x] { flex: none; width: 64px; text-align: center; }
+.poza-wyn { flex: 1; min-width: 0; font-size: 13px; }
+.poza-zap { display: flex; align-items: center; gap: 10px; margin-top: 12px; font-size: 14px; }
+.poza-zap input { width: 22px; height: 22px; accent-color: var(--zielony); flex: none; }
+.poza-bib { margin-top: 14px; }
+.poza-bib-w { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 0; border-top: 1px solid var(--line); }
+.poza-bib-w small { display: block; font-size: 12px; }

@@ -937,6 +937,25 @@
     const og = [...DB.dania.values()].find(x => /\d+ ogórki kiszone/.test((x.kroki || []).join(' '))); const kk = og.kroki.find(k => /\d+ ogórki kiszone/.test(k)), t1 = krokPrzeliczony(garnekSpont(og, 0.4), kk);
     prawda(!/\d+ ogórki kiszone/.test(t1) || /(^|\D)[2-4] ogórki kiszone/.test(t1), 'odmiana ogórków przy małej porcji: ' + t1.slice(0, 100));
   });
+  await test('Przepisy', 'sałatki śniadaniowe mają szynkę z piersi kurczaka zamiast surowego kurczaka: bez mrożonego mięsa, z szynką w krokach i makro z listy', async () => {
+    const sal = [...DB.dania.values()].filter(d => /^drugie/.test(d.typ) && /^Sałatka/.test(d.nazwa) && /kurczak/i.test(d.nazwa));
+    prawda(sal.length >= 5, 'za mało sałatek z kurczakiem: ' + sal.length);
+    for (const d of sal) {
+      const sz = d.skladniki.find(i => i.produkt === 'szynka z piersi kurczaka');
+      prawda(sz && sz.ilosc === 220 && sz.kategoria === 'świeże' && !stala(sz), d.nazwa + ': szynka 220 g w lodówce');
+      prawda(!d.skladniki.some(i => /pierś z kurczaka/.test(i.produkt || '')), d.nazwa + ': został surowy kurczak');
+      prawda(!d.skladniki.some(i => stala(i)), d.nazwa + ': nie ma być worka z zamrażarki');
+      const tekst = d.kroki.join(' ');
+      prawda(/szynk[\wąćęłńóśźż]* z piersi kurczaka \(220 g\)/i.test(tekst) && !/kurczaka \(175 g\)|usmaż/i.test(tekst), d.nazwa + ': kroki o szynce, bez smażenia kurczaka');
+      prawda(d.kroki.every((t, k) => (d.kroki_liczby[k] || []).length >= 0) && d.kroki.length === d.kroki_skl.length && d.kroki.length === d.kroki_liczby.length, d.nazwa + ': tyle samo kroków i wykazów');
+      prawda(d.kroki_skl.flat().some(x => x[0] === sz.ref), d.nazwa + ': szynka w „W tym kroku”');
+      prawda(!/zamrażark/i.test((d.czas || '') + (d.wieczorem || []).join(' ')), d.nazwa + ': bez rozmrażania');
+      const b = d.skladniki.reduce((s, i) => s + (i.bialko || 0), 0); prawda(Math.abs(b - d.razem.bialko) <= 1 && b >= 51 && b <= 59, d.nazwa + ': białko ' + b);
+    }
+    const g = garnekSpont(DB.dania.get('d8-salatka-z-kuskusem-kurczakiem-i-feta'), 1); const t = krokPrzeliczony(g, DB.dania.get('d8-salatka-z-kuskusem-kurczakiem-i-feta').kroki[2]);
+    prawda(/5 g oliwy i 15 g soku/.test(t), 'łyżki na gramy ze spacją: ' + t);
+    rowne(krokiNaGramy('z musztardy, łyżką soku z cytryny'), 'z musztardy, 15 g soku z cytryny', 'spacja po przecinku zostaje');
+  });
   await test('Oceny 1–10', 'ocena dania osobno ona i on, ponowny klik tej samej oceny ją cofa, ulubione = 10, lista wyboru bez grup ulubionych i od najwyżej ocenianych', async () => {
     const sr = rat, so = oceny, lset = LS.set, ry = rysuj, sz = zmienCtx;
     try {

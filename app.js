@@ -616,7 +616,7 @@ function krokiNaGramy(t) {
     const hit = KROK_LYZKI.find(([re]) => re.test(prod));
     if (!v || !hit) return c;
     const g = Math.round(v * (ecz ? hit[2] : hit[1]) * 10) / 10;
-    return `${String(g).replace('.', ',')} g ${prod}`;
+    return `${dod ? '' : sp}${String(g).replace('.', ',')} g ${prod}`;
   });
 }
 const KROK_PRZED = [[/(masł(?:em|o|a))\b/i, 'masło'], [/(ketchup(?:em|u)?)\b/i, 'ketchup'], [/(sezam(?:em|u)?)\b/i, 'sezam'], [/(miod(?:em|u)?|miód|miodem)\b/i, 'miód'], [/(musztard(?:ą|a|y))\b/i, 'musztarda'], [/(dżem(?:em|u)?)\b/i, 'dżem'], [/(chrzan(?:em|u)?)\b/i, 'chrzan'], [/(pesto)\b/i, 'pesto'], [/(kakao)\b/i, 'kakao gorzkie'], [/(skrob[a-ząćęłńóśźż]*)/i, 'skrobia ziemniaczana'], [/(syrop[a-ząćęłńóśźż]*)/i, 'syrop'], [/(koncentrat[a-ząćęłńóśźż]*)/i, 'koncentrat pomidorowy'], [/(ocet|octu|octem)\b/i, 'ocet'], [/(olej[a-ząćęłńóśźż]*|oliw[a-ząćęłńóśźż]*)/i, 'oliwa / olej']];
@@ -1484,7 +1484,7 @@ const klasaZam = prod => { const n = znorm(prod || ''), k = KLASY_ZAM.find(([, r
 let _bezAuto = 0, _autoTyg = null, _autoCache = { sig: '', mapa: {} }, _stratyCache = { sig: '', wynik: null };
 // Ile dni po otwarciu opakowania resztka nadaje się do jedzenia. Brak wpisu = produkt trwały (suche, tłuszcze, słoiki): jego resztka nie jest stratą.
 const OTWARTE_DNI = { 'passata': 5, 'pomidory krojone (puszka)': 4, 'kukurydza konserwowa': 4, 'ciecierzyca z puszki (odsączona)': 4, 'fasola czerwona z puszki (odsączona)': 4, 'ananas z puszki (mała 230 g)': 4,
-  'jogurt naturalny': 6, 'skyr naturalny': 6, 'śmietana 12%': 5, 'serek wiejski': 4, 'twaróg półtłusty': 5, 'feta': 7, 'ser topiony': 10, 'ser żółty': 14, 'szynka z indyka': 4, 'kiełbasa biała': 5, 'łosoś wędzony': 3, 'mleko 2%': 5,
+  'jogurt naturalny': 6, 'skyr naturalny': 6, 'śmietana 12%': 5, 'serek wiejski': 4, 'twaróg półtłusty': 5, 'feta': 7, 'ser topiony': 10, 'ser żółty': 14, 'szynka z indyka': 4, 'szynka z piersi kurczaka': 4, 'kiełbasa biała': 5, 'łosoś wędzony': 3, 'mleko 2%': 5,
   'sałata': 3, 'pieczarki': 4, 'cukinia': 6, 'dynia piżmowa': 7, 'papryka': 7, 'pomidorki koktajlowe': 5, 'ogórek świeży': 5, 'awokado': 3, 'gnocchi': 5, 'rzodkiewka (pęczek)': 5, 'bułka pełnoziarnista': 3, 'bagietka': 2 };
 // Produkty, które w przepisie można podmienić na prawie to samo: produkt → [[zamiennik, tryb]]. „masa” = tyle samo gramów, „kcal” = tyle samo kalorii.
 const ROWNOW = new Map([
@@ -1809,7 +1809,7 @@ const ALIASY = [
   ['jaja', /^jaj(a|ka)\b|^jaja/], ['mleko 2%', /^mleko(?! kokos| owsiane)/], ['jogurt naturalny', /jogurt nat|^jogurt$/], ['skyr naturalny', /skyr/], ['masło orzechowe', /maslo orzech/], ['masło', /^maslo/],
   ['ser topiony', /ser topion|serek topion/], ['serek wiejski', /serek wiejski|twarog wiejski/], ['twaróg półtłusty', /twarog/], ['feta', /\bfeta\b|ser salatk/], ['parmezan', /parmezan|grana padano|pecorino/],
   ['ser żółty', /ser (zolty|gouda|edam|tylz|cheddar|ementaler)|^gouda|^edam|plastry ser|ser w plastrach/], ['śmietana 12%', /^smietana(?!nk)|smietana \d+/],
-  ['ćwiartki z kurczaka', /cwiartk|udka|podudzi|porcja rosolowa|rosolow/], ['wieprzowina mielona', /mielon.*(wieprz|indyk)|(wieprz|indyk).*mielon|mielone? z lopatki|lopatka.*mielon|mielon.*lopatk/], ['kurczak', /piers.*kurcz|filet.*kurcz|kurczak.*(piers|filet)|^kurczak\b|^kurcz\w* |filet.*indyk|piers.*indyk|^indyk\b/],
+  ['szynka z piersi kurczaka', /szynk\w* (z )?(piersi )?(z )?(kurcz|drobi)|(kurcz|drobi)\w* szynk/], ['ćwiartki z kurczaka', /cwiartk|udka|podudzi|porcja rosolowa|rosolow/], ['wieprzowina mielona', /mielon.*(wieprz|indyk)|(wieprz|indyk).*mielon|mielone? z lopatki|lopatka.*mielon|mielon.*lopatk/], ['kurczak', /piers.*kurcz|filet.*kurcz|kurczak.*(piers|filet)|^kurczak\b|^kurcz\w* |filet.*indyk|piers.*indyk|^indyk\b/],
   ['wołowina mielona', /mielon.*wolow|wolow.*mielon/], ['wołowina', /^wolowina\b(?! mielon)|^prega|wolow.*(gulasz|prega|lopatk)/], ['polędwiczka wieprzowa', /poledwi/],
   ['szynka z indyka', /\bszynka\b/], ['kiełbasa biała', /kielbasa bial/], ['łosoś wędzony', /losos wedz|losos.*wedz/], ['łosoś', /^losos|filet.*losos/], ['dorsz', /dorsz/],
   ['tuńczyk w sosie własnym', /tunczyk/], ['ryż', /^ryz\b/], ['kasza gryczana', /kasza gryczan/], ['kasza jaglana', /jaglan|kasza jagl/], ['kasza manna', /\bmanna\b/], ['kasza bulgur', /bulgur/], ['kuskus', /kuskus|couscous/],

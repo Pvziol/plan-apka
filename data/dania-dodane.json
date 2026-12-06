@@ -1632,8 +1632,8 @@
   "kod": "D8",
   "nazwa": "Sałatka z kuskusem, kurczakiem i fetą",
   "dodane": true,
-  "czas": "15 min wieczorem",
-  "sprzet": "miska, patelnia lub airfryer, pojemnik",
+  "czas": "10 min wieczorem",
+  "sprzet": "miska, pojemnik",
   "skladniki": [
    {
     "nazwa": "kuskus",
@@ -1648,15 +1648,15 @@
     "ref": "s0"
    },
    {
-    "nazwa": "pierś z kurczaka",
-    "produkt": "pierś z kurczaka",
-    "ilosc": 175,
+    "nazwa": "szynka z piersi kurczaka",
+    "produkt": "szynka z piersi kurczaka",
+    "ilosc": 220,
     "jednostka": "g",
-    "kcal": 192,
-    "bialko": 41,
+    "kcal": 220,
+    "bialko": 40,
     "grupa": null,
     "uwaga": null,
-    "kategoria": "zamrażarka",
+    "kategoria": "świeże",
     "ref": "s1"
    },
    {
@@ -1724,27 +1724,25 @@
    "papryka słodka, sól, pieprz"
   ],
   "razem": {
-   "kcal": 540,
-   "bialko": 53
+   "kcal": 568,
+   "bialko": 52
   },
   "na_porcje": {
-   "kcal": 540,
-   "bialko": 53
+   "kcal": 568,
+   "bialko": 52
   },
   "tylko_wybor": false,
   "weekend": false,
   "warianty": [],
   "kroki": [
    "WIECZOREM: kuskus (50 g) zalej 80 ml wrzątku ze szczyptą soli, przykryj na 5 min i rozdrobnij widelcem.",
-   "WIECZOREM: kurczaka (175 g) pokrój w paski, dopraw solą, pieprzem i papryką. Usmaż na suchej patelni 6–7 min (albo airfryer 190°C 10 min). Ostudź.",
-   "Ogórka pokrój w kostkę, pomidorki na pół, fetę (30 g) pokrusz.",
-   "Wymieszaj wszystko z ½ łyżki oliwy i łyżką soku z cytryny. Przełóż do pojemnika."
+   "Szynkę z piersi kurczaka (220 g) pokrój w kostkę, ogórka pokrój w kostkę, pomidorki na pół, fetę (30 g) pokrusz.",
+   "Wymieszaj wszystko z ½ łyżki oliwy i łyżką soku z cytryny, dopraw papryką, solą i pieprzem. Przełóż do pojemnika."
   ],
   "odgrzewanie": null,
   "uwaga": null,
   "wieczorem": [
-   "WIECZOREM: kuskus (50 g) zalej 80 ml wrzątku ze szczyptą soli, przykryj na 5 min i rozdrobnij widelcem.",
-   "WIECZOREM: kurczaka (175 g) pokrój w paski, dopraw solą, pieprzem i papryką. Usmaż na suchej patelni 6–7 min (albo airfryer 190°C 10 min). Ostudź."
+   "WIECZOREM: kuskus (50 g) zalej 80 ml wrzątku ze szczyptą soli, przykryj na 5 min i rozdrobnij widelcem."
   ],
   "podzial": {},
   "zrodlo": [
@@ -1766,12 +1764,10 @@
    ],
    [
     [
-     "175 g",
+     "220 g",
      "s1",
      1
-    ]
-   ],
-   [
+    ],
     [
      "30 g",
      "s2",
@@ -1793,9 +1789,7 @@
      "s1",
      1.0,
      0
-    ]
-   ],
-   [
+    ],
     [
      "s2",
      1.0,
@@ -2548,8 +2542,8 @@
   "kod": "D13",
   "nazwa": "Sałatka ryżowa z kurczakiem i kukurydzą",
   "dodane": true,
-  "czas": "20 min wieczorem",
-  "sprzet": "garnek, patelnia lub airfryer, pojemnik",
+  "czas": "15 min wieczorem",
+  "sprzet": "garnek, miska, pojemnik",
   "skladniki": [
    {
     "nazwa": "ryż",
@@ -2564,15 +2558,15 @@
     "ref": "s0"
    },
    {
-    "nazwa": "pierś z kurczaka",
-    "produkt": "pierś z kurczaka",
-    "ilosc": 175,
+    "nazwa": "szynka z piersi kurczaka",
+    "produkt": "szynka z piersi kurczaka",
+    "ilosc": 220,
     "jednostka": "g",
-    "kcal": 193,
+    "kcal": 220,
     "bialko": 40,
     "grupa": null,
     "uwaga": null,
-    "kategoria": "zamrażarka",
+    "kategoria": "świeże",
     "ref": "s1"
    },
    {
@@ -2640,11 +2634,11 @@
    "papryka słodka, sól, pieprz"
   ],
   "razem": {
-   "kcal": 519,
+   "kcal": 546,
    "bialko": 55
   },
   "na_porcje": {
-   "kcal": 519,
+   "kcal": 546,
    "bialko": 55
   },
   "tylko_wybor": false,
@@ -2652,15 +2646,13 @@
   "warianty": [],
   "kroki": [
    "WIECZOREM: ryż (50 g) ugotuj w osolonej wodzie wg opakowania, odcedź i ostudź.",
-   "WIECZOREM: kurczaka (175 g) pokrój w kostkę, dopraw solą, pieprzem i papryką. Usmaż na suchej patelni 6–7 min. Ostudź.",
-   "Paprykę i ser (15 g) pokrój w kostkę, kukurydzę (60 g) odsącz.",
+   "Szynkę z piersi kurczaka (220 g), paprykę i ser (15 g) pokrój w kostkę, kukurydzę (60 g) odsącz.",
    "DRESSING: 50 g skyru z 1 łyżeczką musztardy, solą i pieprzem. Wymieszaj wszystko i przełóż do pojemnika."
   ],
   "odgrzewanie": null,
   "uwaga": null,
   "wieczorem": [
-   "WIECZOREM: ryż (50 g) ugotuj w osolonej wodzie wg opakowania, odcedź i ostudź.",
-   "WIECZOREM: kurczaka (175 g) pokrój w kostkę, dopraw solą, pieprzem i papryką. Usmaż na suchej patelni 6–7 min. Ostudź."
+   "WIECZOREM: ryż (50 g) ugotuj w osolonej wodzie wg opakowania, odcedź i ostudź."
   ],
   "podzial": {},
   "zrodlo": [
@@ -2677,12 +2669,10 @@
    ],
    [
     [
-     "175 g",
+     "220 g",
      "s1",
      1
-    ]
-   ],
-   [
+    ],
     [
      "15 g",
      "s4",
@@ -2717,14 +2707,12 @@
      0
     ],
     [
-     "s3",
+     "s2",
      1.0,
      0
-    ]
-   ],
-   [
+    ],
     [
-     "s2",
+     "s3",
      1.0,
      0
     ],
@@ -14492,8 +14480,8 @@
   "kod": "D22",
   "nazwa": "Sałatka z bulgurem, kurczakiem i fetą",
   "dodane": true,
-  "czas": "20 min wieczorem",
-  "sprzet": "garnek, patelnia lub airfryer, pojemnik",
+  "czas": "15 min wieczorem",
+  "sprzet": "garnek, miska, pojemnik",
   "skladniki": [
    {
     "nazwa": "kasza bulgur",
@@ -14508,15 +14496,15 @@
     "ref": "s0"
    },
    {
-    "nazwa": "pierś z kurczaka",
-    "produkt": "pierś z kurczaka",
-    "ilosc": 175,
+    "nazwa": "szynka z piersi kurczaka",
+    "produkt": "szynka z piersi kurczaka",
+    "ilosc": 220,
     "jednostka": "g",
-    "kcal": 192,
+    "kcal": 220,
     "bialko": 40,
     "grupa": null,
     "uwaga": null,
-    "kategoria": "zamrażarka",
+    "kategoria": "świeże",
     "ref": "s1"
    },
    {
@@ -14608,11 +14596,11 @@
    "papryka słodka, sól, pieprz"
   ],
   "razem": {
-   "kcal": 565,
+   "kcal": 593,
    "bialko": 54
   },
   "na_porcje": {
-   "kcal": 565,
+   "kcal": 593,
    "bialko": 54
   },
   "tylko_wybor": false,
@@ -14620,15 +14608,13 @@
   "warianty": [],
   "kroki": [
    "WIECZOREM: bulgur (50 g) wsyp do 100 ml wrzącej osolonej wody, gotuj pod przykryciem 10–12 min, odstaw na 5 min i rozdrobnij widelcem. Przestudź.",
-   "WIECZOREM: kurczaka (175 g) pokrój w kostkę, dopraw solą, pieprzem i papryką słodką. Usmaż na suchej patelni 6–7 min (albo airfryer 190°C, 10 min). Ostudź.",
-   "Paprykę i ogórka pokrój w kostkę, pomidorki na pół, fetę (30 g) pokrusz.",
-   "Wymieszaj wszystko z ½ łyżki oliwy, sokiem z cytryny i natką. Przełóż do pojemnika."
+   "Szynkę z piersi kurczaka (220 g), paprykę i ogórka pokrój w kostkę, pomidorki na pół, fetę (30 g) pokrusz.",
+   "Wymieszaj wszystko z ½ łyżki oliwy, sokiem z cytryny, natką i szczyptą papryki słodkiej, soli i pieprzu. Przełóż do pojemnika."
   ],
   "odgrzewanie": null,
   "uwaga": null,
   "wieczorem": [
-   "WIECZOREM: bulgur (50 g) wsyp do 100 ml wrzącej osolonej wody, gotuj pod przykryciem 10–12 min, odstaw na 5 min i rozdrobnij widelcem. Przestudź.",
-   "WIECZOREM: kurczaka (175 g) pokrój w kostkę, dopraw solą, pieprzem i papryką słodką. Usmaż na suchej patelni 6–7 min (albo airfryer 190°C, 10 min). Ostudź."
+   "WIECZOREM: bulgur (50 g) wsyp do 100 ml wrzącej osolonej wody, gotuj pod przykryciem 10–12 min, odstaw na 5 min i rozdrobnij widelcem. Przestudź."
   ],
   "podzial": {},
   "zrodlo": [
@@ -14650,12 +14636,10 @@
    ],
    [
     [
-     "175 g",
+     "220 g",
      "s1",
      1
-    ]
-   ],
-   [
+    ],
     [
      "30 g",
      "s4",
@@ -14677,9 +14661,7 @@
      "s1",
      1.0,
      0
-    ]
-   ],
-   [
+    ],
     [
      "s2",
      1.0,
@@ -15145,19 +15127,19 @@
   "kod": "D25",
   "nazwa": "Sałatka z kurczakiem po meksykańsku",
   "dodane": true,
-  "czas": "20 min wieczorem",
-  "sprzet": "patelnia lub airfryer, garnek, pojemnik",
+  "czas": "15 min wieczorem",
+  "sprzet": "garnek, miska, pojemnik",
   "skladniki": [
    {
-    "nazwa": "pierś z kurczaka",
-    "produkt": "pierś z kurczaka",
-    "ilosc": 175,
+    "nazwa": "szynka z piersi kurczaka",
+    "produkt": "szynka z piersi kurczaka",
+    "ilosc": 220,
     "jednostka": "g",
-    "kcal": 192,
+    "kcal": 220,
     "bialko": 40,
     "grupa": null,
     "uwaga": null,
-    "kategoria": "zamrażarka",
+    "kategoria": "świeże",
     "ref": "s0"
    },
    {
@@ -15249,11 +15231,11 @@
    "kmin, papryka wędzona, sól, pieprz"
   ],
   "razem": {
-   "kcal": 539,
+   "kcal": 567,
    "bialko": 56
   },
   "na_porcje": {
-   "kcal": 539,
+   "kcal": 567,
    "bialko": 56
   },
   "tylko_wybor": false,
@@ -15261,15 +15243,13 @@
   "warianty": [],
   "kroki": [
    "WIECZOREM: ryż (40 g) ugotuj w osolonej wodzie wg opakowania, odcedź i ostudź.",
-   "WIECZOREM: kurczaka (175 g) pokrój w kostkę, dopraw kminem, papryką wędzoną, solą i pieprzem. Usmaż na suchej patelni 6–7 min (albo airfryer 190°C, 10 min). Ostudź.",
-   "Fasolę (100 g) i kukurydzę (50 g) odsącz. Paprykę pokrój w kostkę, sałatę porwij.",
-   "SOS: jogurt (60 g) z sokiem z limonki, solą i pieprzem. Wymieszaj wszystko, sos zabierz osobno."
+   "Szynkę z piersi kurczaka (220 g) pokrój w kostkę, fasolę (100 g) i kukurydzę (50 g) odsącz. Paprykę pokrój w kostkę, sałatę porwij.",
+   "SOS: jogurt (60 g) z sokiem z limonki, kminem, papryką wędzoną, solą i pieprzem. Wymieszaj wszystko, sos zabierz osobno."
   ],
   "odgrzewanie": null,
   "uwaga": null,
   "wieczorem": [
-   "WIECZOREM: ryż (40 g) ugotuj w osolonej wodzie wg opakowania, odcedź i ostudź.",
-   "WIECZOREM: kurczaka (175 g) pokrój w kostkę, dopraw kminem, papryką wędzoną, solą i pieprzem. Usmaż na suchej patelni 6–7 min (albo airfryer 190°C, 10 min). Ostudź."
+   "WIECZOREM: ryż (40 g) ugotuj w osolonej wodzie wg opakowania, odcedź i ostudź."
   ],
   "podzial": {},
   "zrodlo": [
@@ -15286,12 +15266,10 @@
    ],
    [
     [
-     "175 g",
+     "220 g",
      "s0",
      1
-    ]
-   ],
-   [
+    ],
     [
      "100 g",
      "s1",
@@ -15324,9 +15302,7 @@
      "s0",
      1.0,
      0
-    ]
-   ],
-   [
+    ],
     [
      "s1",
      1.0,

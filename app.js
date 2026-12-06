@@ -183,9 +183,70 @@ function mapaLiczb(g, tekst) {
   const ik = (g.dish.kroki || []).indexOf(tekst), m = ik >= 0 && g.dish.kroki_liczby ? g.dish.kroki_liczby[ik] : null;
   return m ? m.slice() : null;
 }
+// Liczby sztuk w kroku („3 pory”, „2 marchewki”, „marchew (2)”, „Jabłka (2 szt.)”, „ok. 20 pulpetów”) skalują się razem ze składnikiem z listy, tak samo jak gramy: krok i lista mówią to samo.
+// Wpis: [słowo w tekście, produkt z listy (po znorm), formy: 1 / 2–4 / 5+]; 'mieso' = liczba kawałków z mięsa (pulpety, kotlety).
+const SZT = [
+  [/^marchew(ki|ek)?$/, /^marchew/, ['marchew', 'marchewki', 'marchewek']], [/^pietruszk(ę|a|i|ek)$/, /^pietruszka/, ['pietruszkę', 'pietruszki', 'pietruszek']],
+  [/^ogórk(a|i|ów)$|^ogórek$/, /^ogorek/, ['ogórek', 'ogórki', 'ogórków']], [/^(papryk(a|ę|i)|papryk)$/, /^papryk/, ['paprykę', 'papryki', 'papryk']],
+  [/^cebul(a|ę|e|i)$/, /^cebul/, ['cebulę', 'cebule', 'cebul']], [/^(por|pora|pory|porów)$/, /^por$/, ['pora', 'pory', 'porów']],
+  [/^banan(a|y|ów)?$/, /^banan/, ['banana', 'banany', 'bananów']], [/^tortill(a|ę|e|i)$/, /^tortill/, ['tortillę', 'tortille', 'tortilli']],
+  [/^bułk(a|ę|i|ek)$/, /^bulk/, ['bułkę', 'bułki', 'bułek']], [/^rzodkiew(ka|kę|ki|ek)$/, /^rzodkiew/, ['rzodkiewkę', 'rzodkiewki', 'rzodkiewek']],
+  [/^jabłk(o|a)$/, /^jablk/, ['jabłko', 'jabłka', 'jabłek']], [/^cukini(a|ę|e|i)$/, /^cukini/, ['cukinię', 'cukinie', 'cukinii']],
+  [/^pomidork(i|ów)$/, /^pomidorki/, ['pomidorek', 'pomidorki', 'pomidorków']], [/^chrupkie$/, /^pieczywo chrupkie/, null],
+  [/^kotlet(y|ów)?$/, 'mieso', ['kotlet', 'kotlety', 'kotletów']], [/^kotlecik(i|ów)?$/, 'mieso', ['kotlecik', 'kotleciki', 'kotlecików']],
+  [/^pulpet(y|ów)?$/, 'mieso', ['pulpet', 'pulpety', 'pulpetów']], [/^pulpecik(i|ów)?$/, 'mieso', ['pulpecik', 'pulpeciki', 'pulpecików']],
+  [/^klopsik(i|ów)?$/, 'mieso', ['klopsik', 'klopsiki', 'klopsików']], [/^gołąbk(i|ów)$|^gołąbek$/, 'mieso', ['gołąbek', 'gołąbki', 'gołąbków']]
+];
+const ADJ_SZT = [[/^mał/, ['mały', 'małe', 'małych']], [/^płask/, ['płaski', 'płaskie', 'płaskich']], [/^większ/, ['większy', 'większe', 'większych']], [/^duż/, ['duży', 'duże', 'dużych']], [/^średni/, ['średni', 'średnie', 'średnich']], [/^obran/, ['obrany', 'obrane', 'obranych']]];
+const klasaL = n => n === 1 ? 0 : (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14)) ? 1 : 2;
+const wielkaLit = (z, n) => (z[0] === z[0].toUpperCase() && z[0] !== z[0].toLowerCase() ? n.charAt(0).toUpperCase() + n.slice(1) : n);
+// Współczynnik skali dla wpisu SZT w tym garnku (null, gdy składnika nie ma na liście — np. czosnek jest tylko w przyprawach).
+function sztSkala(g, w, nast) {
+  const orig = i => znorm(i.zam ? i.zam.z : i.produkt);
+  let c;
+  if (w[1] === 'mieso') { c = g.dish.skladniki.filter(i => i.ilosc && i.jednostka === 'g' && /mielon|kurcz|indyk|wolow|wieprz/.test(orig(i))).sort((a, b) => b.ilosc - a.ilosc); }
+  else {
+    c = g.dish.skladniki.filter(i => i.ilosc && (i.zam || i.jednostka === 'szt.') && w[1].test(orig(i)));
+    if (c.length > 1) { const k = /^\s*kiszon/.test(nast || ''); const p = c.filter(i => /kiszon/.test(orig(i)) === k); if (p.length) c = p; }
+  }
+  const i = c[0]; if (!i) return null;
+  return { f: skala(g, i) * (i.zam ? i.ilosc / i.zam.ilosc : 1), mieso: w[1] === 'mieso' };
+}
+function krokSztuki(g, tekst) {
+  if (!g.dish || !g.dish.skladniki || !/\d/.test(tekst)) return tekst;
+  const wpis = s => SZT.find(e => e[0].test(s.toLowerCase()));
+  const licz = (n, mieso) => mieso ? Math.max(1, Math.round(n)) : Math.max(1, Math.ceil(n - 0.5 - 1e-9));
+  const pl = '[\\wąćęłńóśźż]';
+  let out = tekst.replace(new RegExp(`(?<![\\d,.½¼¾/])(\\d+)(\\s+)((?:średni|mał|płask|większ|duż|obran)${pl}*\\s+)?(${pl}+)(\\s+kiszon${pl}*)?`, 'g'), (cale, num, sp, adj, slowo, kisz) => {
+    const w = wpis(slowo); if (!w || !w[2] || /^pomidork/i.test(slowo)) return cale;
+    const s = sztSkala(g, w, kisz); if (!s) return cale;
+    const v = parseInt(num, 10), n = licz(v * s.f, s.mieso); if (n === v) return cale;
+    const k = klasaL(n), noun = w[2][k], a = adj && ADJ_SZT.find(x => x[0].test(adj.trim()));
+    return n + sp + (a ? wielkaLit(adj, a[1][k]) + ' ' : adj || '') + wielkaLit(slowo, noun) + (kisz ? kisz.replace(/kiszon\w*/, ['kiszony', 'kiszone', 'kiszonych'][k]) : '');
+  });
+  out = out.replace(new RegExp(`(${pl}+)(\\s+)\\(((?:ok\\. )?)(\\d+|[½¼¾]|\\d+½)( szt\\.?)?\\)`, 'g'), (cale, slowo, sp, ok, liczba, szt) => {
+    const w = wpis(slowo); if (!w || w[1] === 'mieso') return cale;
+    const s = sztSkala(g, w, ''); if (!s) return cale;
+    const v = /½$/.test(liczba) && liczba.length > 1 ? parseInt(liczba, 10) + .5 : ({ '½': .5, '¼': .25, '¾': .75 }[liczba] || parseInt(liczba, 10)), x = v * s.f;
+    const txt = x < 1 && v < 1 ? ulamek(Math.max(.5, Math.round(x * 2) / 2)) : String(licz(x, false));
+    const n = x < 1 && v < 1 ? Math.max(.5, Math.round(x * 2) / 2) : licz(x, false);
+    const nowe = w[2] && n === 1 && w[2][0] !== slowo.toLowerCase() && !/^(marchew|pora?|cebul|papryk)/i.test(slowo) ? wielkaLit(slowo, w[2][0]) : slowo;
+    return nowe + sp + '(' + ok + txt + (szt || '') + ')';
+  });
+  out = out.replace(/(\d+(?:,\d+)?) (g|ml) \(ok\. (\d+) szt\.\)/g, (cale, q, u, m) => {
+    const v = parseFloat(q.replace(',', '.')), i = g.dish.skladniki.find(x => x.ilosc && x.jednostka === u && x.ilosc === v); if (!i) return cale;
+    return `${q} ${u} (ok. ${Math.max(1, Math.round(m * skala(g, i)))} szt.)`;
+  });
+  out = out.replace(/(?<!\d (?:g|ml) \()ok\. (\d+) (szt\.|sztuk)/g, (cale, m, j) => { const n = Math.max(1, Math.round(m * g.s)); return `ok. ${n} ${j === 'sztuk' ? ['sztuka', 'sztuki', 'sztuk'][klasaL(n)] : j}`; });
+  out = out.replace(/ok\. (\d+) (większych)/g, (cale, m, j) => {
+    const s = sztSkala(g, SZT.find(e => e[1] === 'mieso'), ''); if (!s) return cale;
+    const n = Math.max(1, Math.round(m * s.f)); return `ok. ${n} ${ADJ_SZT[2][1][klasaL(n)]}`;
+  });
+  return out;
+}
 function krokPrzeliczony0(g, tekst) {
   const mp = mapaLiczb(g, tekst);
-  return krokLiczby(g, tekst).replace(/(\d+(?:,\d+)?)(\s?)(kg|ml|g|l)(?![\wąćęłńóśźż°])/g, (cale, liczba, odstep, u) => {
+  return krokLiczby(g, krokSztuki(g, tekst)).replace(/(\d+(?:,\d+)?)(\s?)(kg|ml|g|l)(?![\wąćęłńóśźż°])/g, (cale, liczba, odstep, u) => {
     const v = parseFloat(liczba.replace(',', '.'));
     let sk = g.s;
     if (u === 'g' || u === 'ml') {

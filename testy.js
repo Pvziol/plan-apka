@@ -908,6 +908,35 @@
       lodowka = {}; lodData = {}; lodPusto = {}; zmienLodowke(prod, 'g', 100); rowne(lodData[prod], isoDzis(), 'nowy zakup: data = dziś');
     } finally { lodowka = sl; lodData = sd; lodMroz = sm; lodPusto = sp; LS.set = lset; rysuj = ry; zuzyte = z0; DB.produkty.delete('szynka drobiowa'); }
   });
+  await test('Przepisy', 'liczby sztuk w krokach (pory, marchewki, jabłka, pulpety…) zgadzają się z listą składników przy każdej porcji', async () => {
+    const zle = [], pl = '[\\wąćęłńóśźż]'; let ile = 0;
+    for (const d of DB.dania.values()) {
+      for (const s of [0.5, 0.75, 1, 1.5, 2]) {
+        const g = garnekSpont(d, s);
+        for (const i of d.skladniki) {
+          if (!i.ilosc || i.jednostka !== 'szt.' || i.zam) continue;
+          const e = SZT.find(x => x[1] instanceof RegExp && x[1].test(znorm(i.produkt))); if (!e) continue;
+          const lista = parseInt(fq(i.ilosc * skala(g, i), 'szt.'), 10);
+          for (const k of (d.kroki || []).concat(d.wieczorem || [])) {
+            const t = krokPrzeliczony(g, k);
+            const slowa = txt => [...txt.matchAll(new RegExp(`(?<![\\d,.½¼¾/])(\\d+)\\s+(?:(?:średni|mał|płask|większ|duż|obran)${pl}*\\s+)?(${pl}+)`, 'g'))].filter(m => e[0].test(m[2].toLowerCase()) && !/^pomidork/i.test(m[2])).map(m => +m[1]);
+            const przed = slowa(k).filter(n => n === i.ilosc); if (!przed.length) continue;
+            ile++;
+            const po = slowa(t); if (!po.includes(lista)) zle.push(`${d.id} ×${s}: „${i.produkt}” lista ${lista}, krok „${t.slice(0, 90)}”`);
+          }
+        }
+      }
+    }
+    prawda(ile > 40, 'za mało sprawdzonych miejsc: ' + ile + ' ' + DB.dania.size + ' ' + typeof SZT + ' ' + SZT.length); prawda(!zle.length, zle.slice(0, 5).join(' || '));
+  });
+  await test('Przepisy', 'liczby w nawiasach („marchew (2)”, „Jabłka (2 szt.)”) i po „ok.” skalują się z listą, a przy 1 sztuce nazwa jest w liczbie pojedynczej', async () => {
+    const d = DB.dania.get('zupa-serowa-z-porem-i-mielonym'), g = garnekSpont(d, 0.5), t = d.kroki.map(k => krokPrzeliczony(g, k)).join(' ');
+    prawda(/Pokrój 2 pory/.test(t) || /Pokrój 1 pora/.test(t), 'pory w kroku: ' + t.slice(0, 160)); const lp = fq(3 * 0.5, 'szt.'); prawda(t.includes('Pokrój ' + lp.replace(' szt.', '') + ' '), 'liczba pora zgodna z listą ' + lp);
+    const j = [...DB.dania.values()].find(x => /Jabłka \(2 szt\.\)/.test((x.kroki || []).join(' '))); prawda(j, 'danie z jabłkami');
+    const tj = krokPrzeliczony(garnekSpont(j, 0.5), j.kroki.find(k => /Jabłka \(2 szt\.\)/.test(k))); prawda(/Jabłko \(1 szt\.\)/.test(tj), 'jedno jabłko: ' + tj.slice(0, 60));
+    const og = [...DB.dania.values()].find(x => /\d+ ogórki kiszone/.test((x.kroki || []).join(' '))); const kk = og.kroki.find(k => /\d+ ogórki kiszone/.test(k)), t1 = krokPrzeliczony(garnekSpont(og, 0.4), kk);
+    prawda(!/\d+ ogórki kiszone/.test(t1) || /(^|\D)[2-4] ogórki kiszone/.test(t1), 'odmiana ogórków przy małej porcji: ' + t1.slice(0, 100));
+  });
   await test('Oceny 1–10', 'ocena dania osobno ona i on, ponowny klik tej samej oceny ją cofa, ulubione = 10, lista wyboru bez grup ulubionych i od najwyżej ocenianych', async () => {
     const sr = rat, so = oceny, lset = LS.set, ry = rysuj, sz = zmienCtx;
     try {

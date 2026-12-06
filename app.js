@@ -60,7 +60,7 @@ const DB = { dania: new Map(), pula: {}, shake: null, opak: {}, dosypka: null };
 let profil = LS.get('profil', null);
 let plan = LS.get('plan', null);
 let odhaczone = LS.get('odhaczone', {});
-let ulubOs = LS.get('ulubOs', {});                      // ulubOs[id dania] = { ona: true, on: true }: ulubione osobno dla niej i dla niego, wspólne dla pary
+// oceny dań 1–10: patrz rat poniżej
 let pozaBib = LS.get('pozaBib', {});                      // pozaBib[znorm(nazwa)] = { n, k, b, tl, wg }: zapamiętane „coś spoza planu” (porcja jednej osoby), synchronizowane
 let zakWlasne = LS.get('zakWlasne', []);                      // własne pozycje listy zakupów: [{ id, n, ok }] (spoza przepisów), synchronizowane
 let oceny = LS.get('oceny', {});                       // id dania -> 1 (ulubione) lub -1 (ukryte); wspólne dla pary
@@ -74,7 +74,7 @@ let zmienCtx = null, spontG = null, spontWroc = false, spontFiltr = { typ: 'wszy
 let zakladka = 'dzis';
 let wskazowki = LS.get('wskazowki', {});                     // które podpowiedzi „Wskazówka” już zamknięto (tylko ten telefon)
 let wyklucz = LS.get('wyklucz', { ona: [], on: [] });         // czego kto nie je: grupy („g:ryby”) i własne słowa; wspólne dla pary
-let smaki = LS.get('smaki', {});                           // smaki[id dania][osoba] = { n, s }: ile razy oceniono i suma (0 nie, 1 może być, 2 super); wspólne
+let rat = LS.get('rat', {});                           // rat[id dania][osoba] = { v: 1–10, t: data, n: ile razy }: ocena dania osobno dla niej i dla niego (10 = ulubione)
 let korekta = LS.get('korekta', { ona: { kcal: 0, od: null, hist: [] }, on: { kcal: 0, od: null, hist: [] } });   // adaptacyjna korekta kalorii wg trendu wagi; wspólna
 let paragony = LS.get('paragony', []);                     // ostatnie paragony: [{ id, data, sklep, lokal, suma, poz: [{ n, p, q, u, c, b }] }]; wspólne
 let ceny = LS.get('ceny', {});                             // ceny[produkt][sklep] = { u, ost, sr, cb, n, t, h }: zł za kg / l / szt. po rabatach; wspólne
@@ -208,17 +208,12 @@ const znorm = s => String(s || '').toLowerCase().replace(/ł/g, 'l').normalize('
 const isoDzis = () => { const t = new Date(); return new Date(t.getTime() - t.getTimezoneOffset() * 60000).toISOString().slice(0, 10); };
 const dzienTyg = () => (new Date().getDay() + 6) % 7;   // 0 = poniedziałek
 const ukryte = id => oceny[id] === -1;
-// Ulubione osobno dla niej i dla niego (dawne oceny[id] === 1 znaczy: oboje).
-const lubi = (id, p) => oceny[id] === 1 || !!(ulubOs[id] && ulubOs[id][p]);
+// Oceny dań od 1 do 10 osobno dla niej i dla niego: rat[id][osoba] = { v, t, n }. 10 = ulubione. Brak oceny liczy się neutralnie (jak 6).
+const ocenaOs = (id, p) => { const x = rat[id] && rat[id][p]; return x && x.v >= 1 ? x.v : null; };
+const ocenaSr = (id, kto) => { const w = (kto || OS).map(p => ocenaOs(id, p)).filter(v => v !== null); return w.length ? w.reduce((a, b) => a + b, 0) / w.length : null; };
+const ocenaTxt = v => String(Math.round(v * 10) / 10).replace('.', ',');
+const lubi = (id, p) => ocenaOs(id, p) === 10;
 const gwiazdki = id => { const l = OS.filter(p => lubi(id, p)); return l.length === OS.length ? '★ ' : l.length ? '★ ' + ETY[l[0]] + ' ' : ''; };
-function przelaczUlub(id, p) {
-  const z = [];
-  if (oceny[id] === 1) { delete oceny[id]; LS.set('oceny', oceny); z.push([['oceny', id], undefined]); ulubOs[id] = { ona: true, on: true }; }
-  const u = ulubOs[id] = ulubOs[id] || {};
-  if (u[p]) delete u[p]; else u[p] = true;
-  if (!Object.keys(u).length) delete ulubOs[id];
-  LS.set('ulubOs', ulubOs); z.push([['ulubOs', id], ulubOs[id]]); Z(z);
-}
 const nieob = (day, p) => !!(day && day.nb && day.nb[p]);                 // osoba p jest nieobecna w tym dniu (plan pomija jej posiłki)
 const obecneDni = (pl, p) => pl.dni.map((_, i) => i).filter(i => !nieob(pl.dni[i], p));
 const stanKto = day => nieob(day, 'on') && !nieob(day, 'ona') ? 'bezon' : nieob(day, 'ona') && !nieob(day, 'on') ? 'bezona' : 'oboje';
@@ -922,7 +917,7 @@ function ocena(pl, c) {
     if (day.m13.on && nz(day.m13.on).includes('past') && nz(day.sn).includes('past')) kara += 15;
   });
   kara += 20 * Math.max(0, tunczyk - 1);
-  pl.dni.flatMap(day => [day.sn, day.k18, day.ob, day.m13.wsp, day.m13.ona, day.m13.on]).filter(Boolean).forEach(id => { if (ukryte(id)) kara += 200; else kara -= 3 * OS.filter(p => lubi(id, p)).length; });
+  pl.dni.flatMap(day => [day.sn, day.k18, day.ob, day.m13.wsp, day.m13.ona, day.m13.on]).filter(Boolean).forEach(id => { if (ukryte(id)) kara += 200; });
   w.garnki.forEach(g => { if ((g.sw || g.s) > 1.7 || (g.sw || g.s) < 0.55) kara += 10; });
   kara += 300 * naruszeniaPlanu(pl).length + smakKara(pl) + sezonKara(pl);                       // dania z wykluczonymi składnikami to ostateczność
   // zero waste: symulacja lodówki z drugim zapisanym tygodniem i stanem lodówki. Kara za opakowania, których resztka zepsuje się, zanim plan ją zużyje, i za liczbę kupowanych opakowań.
@@ -1647,7 +1642,7 @@ function pokazPrzepis(g, spont) {
     <div class="przepis-gora">${Obr.html(dish, 'duzy')}<div class="oceny">${przyciskiOceny(dish.id)}</div></div>
     ${sezonChipy(g.dish)}${notaPominietych(g)}${notaPrepu(g)}${wskazPrepuPrzepis(g)}
     ${dish.kroki && dish.kroki.length ? `<button class="btn glowny szeroki" data-gotuj="1" style="margin-bottom:6px">Gotuj krok po kroku</button>` : ''}
-    <h3 style="margin-top:6px">Jak smakuje?</h3><div class="smak-blok" data-dish="${esc(dish.id)}">${smakWiersze(dish.id, OS)}</div>
+    <h3 style="margin-top:6px">Ocena (1–10)</h3><div class="smak-blok" data-dish="${esc(dish.id)}">${smakWiersze(dish.id, OS)}</div>
     <p class="mute">${dish.czas ? 'Czas: ' + esc(dish.czas) : ''}${dish.sprzet ? ' · Sprzęt: ' + esc(dish.sprzet) : ''}</p>
     ${dish.dodane ? '<p class="mute">Danie dodane do bazy — wartości liczone z tabel, nie z Twojego planu.</p>' : ''}
     ${(() => { const zl = dish.skladniki.filter(i => i.zam); return zl.length ? `<div class="uwaga zam-uwaga"><b>Zamienione składniki</b><br>${zl.map(i => `${esc(i.zam.z)} → <b>${esc(i.produkt)}</b>${i.zam.auto ? ` (${esc(i.zam.auto)})` : ''}`).join(', ')}. Gramatury w tabeli i w krokach są już przeliczone; w krokach czytaj nowy składnik.</div>` : ''; })()}<h3>Składniki — ${opisGarnka(g)}</h3>${(() => { const k = kosztDania(g); return k ? `<p class="mute" style="margin:-4px 0 8px">${k.zn * 2 < k.raz ? `Znam ceny tylko ${k.zn} z ${k.raz} składników (ok. ${zl(k.zl)}). Dodaj więcej paragonów, a policzę całość.` : `Szacowany koszt składników: <b>ok. ${zl(k.zl)}</b> (ceny z paragonów, ${k.zn} z ${k.raz} składników)`}</p>` : ''; })()}
@@ -1838,7 +1833,7 @@ const AKCJE = {
   dodaj: ['Dodaj ręcznie', 'M12 5v14M5 12h14'],
   opisz: ['Opisz tydzień', 'M12 3l1.8 4.7L18.5 9l-4.7 1.8L12 15.5l-1.8-4.7L5.5 9l4.7-1.3zM18 15l.9 2.1L21 18l-2.1.9L18 21l-.9-2.1L15 18l2.1-.9z'],
   czas: ['Nie mam czasu', 'M12 7v5l3 2M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z'],
-  swipe: ['Co lubicie?', 'M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z'],
+  swipe: ['Oceny i ranking', 'M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z'],
   poza: ['Coś spoza planu', 'M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M16 3c-2 2-3 4-3 7h3v11'],
   podsum: ['Podsumowanie tygodnia', 'M5 20V10M12 20V4M19 20v-7'],
   zakupy: ['Zakupy', 'M5 8.5h14l-1.2 11.5H6.2zM9 8.5a3 3 0 0 1 6 0']
@@ -2344,44 +2339,58 @@ function kosztDania(g) {
   return raz && zn ? { zl: zlk, zn, raz } : null;
 }
 
-// ---------- smak: oceny dań przez osoby (0 nie, 1 może być, 2 super); uczą plan ----------
-const OCENY_SMAKU = [[2, 'Super'], [1, 'Może być'], [0, 'Nie']];
-function ocenSmak(id, pp, v) {
-  smaki[id] = smaki[id] || {};
-  const st = smaki[id][pp];
-  if (st && st.v === v && st.t === isoDzis()) { delete smaki[id][pp]; LS.set('smaki', smaki); Z([[['smaki', id, pp], undefined]]); return; }   // drugi klik tej samej oceny cofa
-  smaki[id][pp] = { v, t: isoDzis(), n: (st ? st.n : 0) + 1 };
-  LS.set('smaki', smaki); Z([[['smaki', id, pp], smaki[id][pp]]]);
+// ---------- oceny dań 1–10 (uczą plan: wysoko oceniane wracają częściej, nisko rzadziej) ----------
+function ustawOcene(id, pp, v) {
+  rat[id] = rat[id] || {};
+  const st = rat[id][pp];
+  if (!v) { delete rat[id][pp]; if (!Object.keys(rat[id]).length) delete rat[id]; LS.set('rat', rat); Z([[['rat', id, pp], undefined]]); return; }
+  rat[id][pp] = { v, t: isoDzis(), n: (st && st.n ? st.n : 0) + 1 };
+  LS.set('rat', rat); Z([[['rat', id, pp], rat[id][pp]]]);
 }
-const smakWiersze = (id, osoby) => osoby.map(pp => `<div class="smak-w"><b class="${pp}">${ETY[pp]}</b><div class="seg mini">${OCENY_SMAKU.map(([v, et]) => `<button data-smak="${esc(id)}:${pp}:${v}" class="${smaki[id] && smaki[id][pp] && smaki[id][pp].v === v ? 'akt' : ''}">${et}</button>`).join('')}</div></div>`).join('');
+const paskiOceny = (id, pp) => `<div class="oc-pasek" role="group" aria-label="Ocena ${ETY[pp]}" data-id="${esc(id)}" data-pp="${pp}">${[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(v => `<button class="oc-b ${v >= 9 ? 'wys' : v <= 3 ? 'nis' : ''} ${ocenaOs(id, pp) === v ? 'akt' : ''}" data-ocena10="${esc(id)}:${pp}:${v}" data-v="${v}" aria-pressed="${ocenaOs(id, pp) === v}" aria-label="${v}">${v}</button>`).join('')}</div>`;
+const smakWiersze = (id, osoby) => osoby.map(pp => `<div class="smak-w"><b class="${pp}">${ETY[pp]}</b>${paskiOceny(id, pp)}</div>`).join('');
 function odswiezSmak() {
-  if (got) rysujGot();
-  document.querySelectorAll('.smak-blok[data-dish]').forEach(el => { el.innerHTML = smakWiersze(el.dataset.dish, OS); });
-  const o = $('#smak-okno'); if (o) o.innerHTML = smakWiersze(o.dataset.dish, JSON.parse(o.dataset.osoby));
+  document.querySelectorAll('.oc-pasek[data-id]').forEach(el => {
+    const v = ocenaOs(el.dataset.id, el.dataset.pp);
+    el.querySelectorAll('.oc-b').forEach(b => { const on = +b.dataset.v === v; b.classList.toggle('akt', on); b.setAttribute('aria-pressed', on); });
+  });
+  document.querySelectorAll('.rk-sr[data-id]').forEach(el => { el.innerHTML = rkWynik(el.dataset.id); });
 }
 function oknoSmak(id, osoby) {
   const d = DB.dania.get(id); if (!d) return;
-  $('#modal-box').innerHTML = `<div class="okno-gora"><h2>Jak smakowało?</h2><button class="btn maly" data-zamknij>Gotowe</button></div><p class="mute">${esc(d.nazwa)}. Dania, które lubicie, będą wracać częściej, a te, które Wam nie smakują, rzadziej.</p><div id="smak-okno" data-dish="${esc(id)}" data-osoby='${JSON.stringify(osoby)}'>${smakWiersze(id, osoby)}</div>`;
+  $('#modal-box').innerHTML = `<div class="okno-gora"><h2>Jak smakowało?</h2><button class="btn maly" data-zamknij>Gotowe</button></div><p class="mute"><b>${esc(d.nazwa)}</b><br>Oceń od 1 do 10, gdzie 10 to ulubione. Wysoko oceniane dania wracają w planie częściej, nisko oceniane rzadziej.</p><div id="smak-okno" data-dish="${esc(id)}">${smakWiersze(id, osoby)}</div>`;
   $('#modal').hidden = false;
 }
+// Po „zjedzone” pyta o ocenę osoby, które jadły i jeszcze nie oceniły tego dania (albo oceniły dawno temu).
 function zapytajSmak(g, d) {
-  const os = [...new Set(g.porcje.filter(q => q.d === d).map(q => q.p))], id = g.dish.id;
-  const trzeba = os.filter(pp => { const x = smaki[id] && smaki[id][pp]; return !x || (Date.now() - new Date(x.t)) > 45 * 864e5; });
-  if (trzeba.length) pokazToast('Zjedzone. Jak smakowało?', 'Oceń', () => oknoSmak(id, trzeba));
+  const os = [...new Set(g.porcje.filter(q => q.d === d).map(q => q.p))], id = g.dish.id, teraz = Date.now();
+  const trzeba = os.filter(pp => { const x = rat[id] && rat[id][pp]; return !x || (teraz - new Date(x.t)) > 21 * 864e5; });
+  if (trzeba.length) setTimeout(() => { if ($('#modal').hidden) oknoSmak(id, trzeba); }, 250);
 }
 function smakTagi(id) {
-  const x = smaki[id]; if (!x) return '';
-  const lub = OS.filter(pp => x[pp] && x[pp].v === 2), nie = OS.filter(pp => x[pp] && x[pp].v === 0);
-  return (lub.length ? `smakuje: ${lub.map(pp => ETY[pp]).join(', ')} · ` : '') + (nie.length ? `nie smakowało: ${nie.map(pp => ETY[pp]).join(', ')} · ` : '');
+  const w = OS.filter(pp => ocenaOs(id, pp) !== null);
+  return w.length ? 'ocena: ' + w.map(pp => `${ETY[pp]} ${ocenaOs(id, pp)}`).join(', ') : '';
 }
-// Kara / bonus do oceny planu za zebrane smaki (kto je dany posiłek).
+// Kara / bonus do oceny planu za oceny dań (kto je dany posiłek): 10 → −8, 8 → −4, 6 → 0, 4 → +4,8, 2 → +19, 1 → +30. Dania bez oceny są neutralne.
+const ocenaKaraV = v => (v >= 6 ? -(v - 6) * 2 : (6 - v) * (6 - v) * 1.2);
 function smakKara(pl) {
   let k = 0;
   pl.dni.forEach(day => {
     const sl = slotyDania(day);
-    for (const [slot, id] of sl) { const x = smaki[id]; if (!x) continue; osobySlotu(slot).forEach(pp => { if (x[pp]) k += x[pp].v === 2 ? -4 : x[pp].v === 0 ? 30 : 0; }); }
+    for (const [slot, id] of sl) { if (!rat[id]) continue; osobySlotu(slot).forEach(pp => { const v = ocenaOs(id, pp); if (v) k += ocenaKaraV(v); }); }
   });
   return k;
+}
+// Stary system (ulubione ★, „Super / Może być / Nie”) przenoszę na oceny 1–10: Super 8, Może być 6, Nie 2, ulubione 10. Bezpieczne do wielokrotnego wywołania.
+function przeniesOceny(sm, ul) {
+  const z = [], MAPA = { 2: 8, 1: 6, 0: 2 }; let jest = !!((sm && Object.keys(sm).length) || (ul && Object.keys(ul).length));
+  const ustaw = (id, p, v, t, nadpisz) => { rat[id] = rat[id] || {}; const x = rat[id][p]; if (!x || (nadpisz && x.v !== v)) { rat[id][p] = { v, t: t || isoDzis(), n: (x && x.n) || 1 }; z.push([['rat', id, p], rat[id][p]]); } };
+  for (const [id, os] of Object.entries(sm || {})) for (const p of OS) { const x = os && os[p]; if (x && MAPA[x.v] !== undefined) ustaw(id, p, MAPA[x.v], x.t && String(x.t).slice(0, 10), false); }
+  for (const [id, os] of Object.entries(ul || {})) for (const p of OS) if (os && os[p]) ustaw(id, p, 10, null, true);
+  for (const [id, v] of Object.entries(oceny)) if (v === 1) { for (const p of OS) ustaw(id, p, 10, null, true); delete oceny[id]; z.push([['oceny', id], undefined]); jest = true; }
+  if (!jest) return;
+  LS.set('rat', rat); LS.set('oceny', oceny); LS.del('smaki'); LS.del('ulubOs');
+  z.push([['smaki'], undefined], [['ulubOs'], undefined]); Z(z);
 }
 // ---------- meal prep: gotuj raz, jedz kilka razy ----------
 // fazy: przyg = czynne przygotowanie, gotuj = bierne gotowanie, post = czynne po gotowaniu, studz = bierne studzenie, porc = czynne porcjowanie (minuty).
@@ -2672,44 +2681,32 @@ function pozaLista(day, d) {
   }).observe(m, { attributes: true, attributeFilter: ['hidden'] });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !m.hidden && !got) zamknijOkno(); });
 })();
-// ---------- „Co lubicie?”: przesuwanie dań (uczy plan, co Wam smakuje) ----------
-let sw = null;
-const SW_TYPY = { ob: ['Obiady', () => DB.pula.ob1.concat(DB.pula.ob2)], sn: ['Śniadania', () => DB.pula.sn], m13: ['Drugie śniadanie', () => DB.pula.m13on] };
-function swBudujTalie() {
-  const os = sw.kto === 'oboje' ? OS : [sw.kto];
-  sw.talia = tasuj(SW_TYPY[sw.typ][1]().filter(d => !ukryte(d.id) && dopuszcza(d, os) && os.some(p => !(smaki[d.id] && smaki[d.id][p]))).slice()).slice(0, 25); sw.i = 0;
+// ---------- „Oceny i ranking”: ranking dań według ocen 1–10 i szybkie ocenianie ----------
+let rk = null;
+const RK_TYPY = { ob: ['Obiady', () => DB.pula.ob1.concat(DB.pula.ob2)], sn: ['Śniadania', () => DB.pula.sn], m13: ['Drugie śn.', () => DB.pula.m13on.concat(DB.pula.m13ona, DB.pula.m13)], k18: ['Koktajle', () => DB.pula.k18] };
+function rkWynik(id) {
+  if (!rk || rk.kto === 'oboje') { const sr = ocenaSr(id); return sr === null ? '<span class="rk-brak">bez oceny</span>' : `<b class="rk-n">${ocenaTxt(sr)}</b><small>${OS.map(p => ETY[p] + ' ' + (ocenaOs(id, p) === null ? '–' : ocenaOs(id, p))).join(' · ')}</small>`; }
+  const v = ocenaOs(id, rk.kto); return v === null ? '<span class="rk-brak">bez oceny</span>' : `<b class="rk-n">${v}</b>`;
 }
-function widokSwipe() {
-  if (!sw) { sw = { typ: 'ob', kto: 'oboje', licz: 0 }; swBudujTalie(); }
-  $('#view').innerHTML = `<h1>Co lubicie?</h1><p class="mute">Przesuń w prawo, co Wam smakuje, w lewo, czego nie chcecie. Plan będzie z tego korzystał.</p>
-    <div class="seg mini" role="group" aria-label="Dla kogo">${[['oboje', 'Oboje'], ['ona', 'ONA'], ['on', 'ON']].map(([k, et]) => `<button data-sw-kto="${k}" class="${sw.kto === k ? 'akt' : ''}">${et}</button>`).join('')}</div>
-    <div class="seg mini" style="margin-top:8px" role="group" aria-label="Rodzaj dań">${Object.entries(SW_TYPY).map(([k, [et]]) => `<button data-sw-typ="${k}" class="${sw.typ === k ? 'akt' : ''}">${et}</button>`).join('')}</div>
-    <div id="sw-stos"></div>`;
-  swKarta();
+function rkLista() {
+  const kto = rk.kto === 'oboje' ? OS : [rk.kto], wid = new Set(), wsz = [];
+  for (const d of RK_TYPY[rk.typ][1]()) { if (wid.has(d.id) || ukryte(d.id) || !dopuszcza(d, kto)) continue; wid.add(d.id); wsz.push(d); }
+  const w = d => { const v = rk.kto === 'oboje' ? ocenaSr(d.id) : ocenaOs(d.id, rk.kto); return v === null ? -1 : v; };
+  wsz.sort((a, b) => w(b) - w(a) || a.nazwa.localeCompare(b.nazwa, 'pl'));
+  return { wsz, w };
 }
-function swKarta() {
-  const el = $('#sw-stos'); if (!el) return; const d = sw.talia[sw.i];
-  if (!d) { el.innerHTML = `<div class="pusty"><b>${sw.talia.length ? 'To wszystko na teraz' : 'Wszystko już ocenione'}</b><span>${sw.licz ? `Zapamiętałem ${sw.licz} ${mn(sw.licz, 'ocenę', 'oceny', 'ocen')}.` : 'Zmień osobę albo rodzaj dań, żeby zobaczyć kolejne.'}</span></div>`; return; }
-  const m = minDania(d), top = d.skladniki.filter(i => i.produkt && i.ilosc).slice(0, 4).map(i => i.produkt.replace(/ \(.*\)/, ''));
-  el.innerHTML = `<div class="sw-licznik mute">${sw.i + 1} z ${sw.talia.length}</div>
-    <div class="sw-karta" id="sw-karta"><div class="sw-obr">${Obr.html(d, 'duzy')}</div><h2>${esc(d.nazwa)}</h2>
-      <div class="chips" style="justify-content:center">${m ? `<span class="chip stat">${m} min</span>` : ''}<span class="chip stat">${d.na_porcje.kcal} kcal</span><span class="chip stat">${d.na_porcje.bialko} g białka</span></div>
-      <p class="mute">${esc(top.join(', '))}</p><div class="sw-znak sw-nie">NIE</div><div class="sw-znak sw-tak">CHĘTNIE</div></div>
-    <div class="sw-przyciski"><button class="sw-btn nie" data-sw="nie" aria-label="Nie dla nas">✕</button><button class="btn" data-sw="pomin">Pomiń</button><button class="sw-btn tak" data-sw="tak" aria-label="Chętnie">♥</button></div>`;
-  swPrzesuwanie($('#sw-karta'));
+function rkWiersze() {
+  const { wsz, w } = rkLista(), ile = rk.n || 30, oc = wsz.filter(d => w(d) >= 0).length;
+  const wiersz = (d, i) => `<div class="rk-w"><div class="rk-gora"><span class="rk-poz">${w(d) >= 0 ? i + 1 : ''}</span>${Obr.html(d)}<span class="rk-tx"><button class="link rk-nazwa" data-rk-otworz="${esc(d.id)}">${nazwaDania(d)}</button></span><span class="rk-sr" data-id="${esc(d.id)}">${rkWynik(d.id)}</span></div>${rk.kto !== 'oboje' ? paskiOceny(d.id, rk.kto) : ''}</div>`;
+  return `<p class="mute rk-licz">Ocenionych: ${oc} z ${wsz.length}</p>` + (wsz.length ? wsz.slice(0, ile).map(wiersz).join('') : '<p class="pusty">Brak dań w tej grupie.</p>') + (wsz.length > ile ? `<button class="btn szeroki" data-rk-wiecej="1" style="margin-top:10px">Pokaż więcej (${wsz.length - ile})</button>` : '');
 }
-function swDecyduj(co) {
-  const d = sw.talia[sw.i]; if (!d) return;
-  if (co !== 'pomin') (sw.kto === 'oboje' ? OS : [sw.kto]).forEach(p => { if (!(smaki[d.id] && smaki[d.id][p])) ocenSmak(d.id, p, co === 'tak' ? 2 : 0); }), sw.licz++;
-  sw.i++; swKarta();
-}
-function swPrzesuwanie(k) {
-  if (!k) return; let x0 = null, dx = 0;
-  const ustaw = () => { k.style.transform = `translateX(${dx}px) rotate(${dx / 18}deg)`; k.classList.toggle('sw-prawo', dx > 30); k.classList.toggle('sw-lewo', dx < -30); };
-  k.addEventListener('pointerdown', e => { x0 = e.clientX; dx = 0; k.setPointerCapture(e.pointerId); k.style.transition = 'none'; });
-  k.addEventListener('pointermove', e => { if (x0 === null) return; dx = e.clientX - x0; ustaw(); });
-  const koniec = () => { if (x0 === null) return; x0 = null; k.style.transition = 'transform .28s ease, opacity .28s'; if (Math.abs(dx) > 90) { const tak = dx > 0; k.style.transform = `translateX(${tak ? 420 : -420}px) rotate(${tak ? 22 : -22}deg)`; k.style.opacity = '0'; setTimeout(() => swDecyduj(tak ? 'tak' : 'nie'), 240); } else { dx = 0; k.style.transform = ''; k.classList.remove('sw-prawo', 'sw-lewo'); } };
-  k.addEventListener('pointerup', koniec); k.addEventListener('pointercancel', koniec);
+function widokRanking() {
+  if (!rk) rk = { kto: 'oboje', typ: 'ob', n: 30 };
+  $('#view').innerHTML = `<h1>Oceny i ranking</h1><p class="mute">Oceń dania od 1 do 10, gdzie 10 to ulubione. Plan na kolejne tygodnie dobiera dania z uwzględnieniem ocen: wysokie wracają częściej, niskie rzadziej. Dania bez oceny są traktowane neutralnie.</p>
+    <div class="seg mini" role="group" aria-label="Czyje oceny">${[['oboje', 'Razem'], ['ona', 'ONA'], ['on', 'ON']].map(([k, et]) => `<button data-rk-kto="${k}" class="${rk.kto === k ? 'akt' : ''}">${et}</button>`).join('')}</div>
+    <div class="seg mini" style="margin-top:8px" role="group" aria-label="Rodzaj dań">${Object.entries(RK_TYPY).map(([k, [et]]) => `<button data-rk-typ="${k}" class="${rk.typ === k ? 'akt' : ''}">${et}</button>`).join('')}</div>
+    ${rk.kto === 'oboje' ? '<p class="mute" style="margin:8px 0 0">Razem: średnia ocen. Dotknij nazwy dania, żeby je ocenić.</p>' : ''}
+    <div id="rk-lista" class="rk-lista">${rkWiersze()}</div>`;
 }
 // ---------- sezonowość ----------
 // Świeże warzywa i owoce z krajowej uprawy: w których miesiącach (1–12) są w sezonie. Produkty bez wpisu (marchew, ziemniaki, cebula, banany…) są neutralne.
@@ -3118,8 +3115,8 @@ function zbierzTydzien(t) {
     o.waga[p] = e.length >= 2 ? Math.round((e[e.length - 1][1] - e[0][1]) * 10) / 10 : null;
   }
   const par = paragony.filter(x => x.data >= t.start && x.data <= koniec); o.nPar = par.length; o.wydatki = Math.round(sum(par, x => x.suma) * 100) / 100;
-  const lub = {}; for (const [id, v] of Object.entries(smaki)) if (OS.some(p => v[p] && v[p].v === 2 && v[p].t && String(v[p].t).slice(0, 10) >= t.start && String(v[p].t).slice(0, 10) <= koniec)) lub[id] = 1;
-  const id0 = Object.keys(lub)[0]; if (id0 && DB.dania.has(id0)) o.ulub = DB.dania.get(id0).nazwa;
+  const lub = {}; for (const [id, v] of Object.entries(rat)) { const m = Math.max(0, ...OS.map(p => (v[p] && v[p].t && String(v[p].t).slice(0, 10) >= t.start && String(v[p].t).slice(0, 10) <= koniec ? v[p].v : 0))); if (m >= 8) lub[id] = m; }
+  const id0 = Object.keys(lub).sort((a, b) => lub[b] - lub[a])[0]; if (id0 && DB.dania.has(id0)) o.ulub = DB.dania.get(id0).nazwa;
   return o;
 }
 function zapiszHistorie() {
@@ -3404,7 +3401,7 @@ function rysujGot() {
       <h3 class="got-podz-tyt">Podziel na porcje</h3><div class="podzial got-podzial">${podzialPorcji(g)}</div>
       ${dish.odgrzewanie ? `<p><b>Drugi dzień:</b> ${esc(dish.odgrzewanie)}</p>` : ''}
       ${got.spont ? `<button class="btn glowny szeroki" data-got-spont="1">Ugotowaliśmy — zdejmij z lodówki</button>` : (dzien !== undefined && !got.zjedzone ? `<button class="btn glowny szeroki" data-got-zjedz="${dzien}">Oznacz jako zjedzone (${DNI_KR[dzien]})</button>` : '')}
-      ${os.length ? `<h3 style="margin-top:18px">Jak smakowało?</h3>${os.map(pp => `<div class="smak-w"><b class="${pp}">${ETY[pp]}</b><div class="seg mini">${[[2, 'Super'], [1, 'Może być'], [0, 'Nie']].map(([v, et]) => `<button data-smak="${esc(dish.id)}:${pp}:${v}" class="${smaki[dish.id] && smaki[dish.id][pp] && smaki[dish.id][pp].v === v ? 'akt' : ''}">${et}</button>`).join('')}</div></div>`).join('')}` : ''}
+      ${os.length ? `<h3 style="margin-top:18px">Jak smakowało? (1–10)</h3><div class="smak-blok" data-dish="${esc(dish.id)}">${smakWiersze(dish.id, os)}</div>` : ''}
       <button class="btn szeroki" data-got-zamknij style="margin-top:18px">Zamknij</button></div>`;
   }
   $('#gotuj').innerHTML = `<div class="got-gora"><button class="got-x" data-got-zamknij aria-label="Zamknij tryb gotowania">✕</button><div class="got-nazwa">${esc(dish.nazwa)}</div>${document.fullscreenEnabled ? `<button class="got-pelny" data-got-pelny aria-label="${document.fullscreenElement ? 'Wyjdź z pełnego ekranu' : 'Pełny ekran'}"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${document.fullscreenElement ? '<path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/>' : '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>'}</svg></button>` : ''}${GLOS_SR ? `<button class="got-mic ${glosRec ? 'on' : ''}" data-got-mic aria-pressed="${glosRec ? 'true' : 'false'}" aria-label="${glosRec ? 'Wyłącz komendy głosowe' : 'Włącz komendy głosowe'}"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>` : ''}<button class="got-skl" data-got-skl>Składniki</button></div>${pasek}${tim}
@@ -3520,7 +3517,7 @@ function glosStop() {
 document.addEventListener('fullscreenchange', () => { if (got) rysujGot(); });
 document.addEventListener('visibilitychange', () => { if (document.hidden && glosRec) glosStop(); });   // w tle mikrofon i tak by nie działał: wyłączam, żeby nic nie nasłuchiwało po cichu
 function przyciskiOceny(id) {
-  return OS.map(p => `<button class="btn maly ocena ${lubi(id, p) ? 'wl' : ''}" data-ulub="${esc(id)}:${p}" aria-label="Ulubione: ${ETY[p]}">${lubi(id, p) ? '★' : '☆'} ${ETY[p]}</button>`).join('') + `<button class="btn maly ocena ${ukryte(id) ? 'wl' : ''}" data-ocena="${esc(id)}:-1">${ukryte(id) ? 'usunięte — przywróć' : 'usuń z listy'}</button>`;
+  return `<button class="btn maly ocena ${ukryte(id) ? 'wl' : ''}" data-ocena="${esc(id)}:-1">${ukryte(id) ? 'usunięte — przywróć' : 'usuń z listy'}</button>`;
 }
 function szukany(x) { return x._szuk || (x._szuk = znorm(x.nazwa + ' ' + (x.kod || '') + ' ' + (x.skladniki || []).map(i => i.nazwa).join(' '))); }
 const slowaZ = q => znorm(q).split(/[^a-z0-9]+/).filter(Boolean);
@@ -3580,34 +3577,32 @@ function wierszWyboru(x, teraz, d, slot) {
   const otw = !!(zmienCtx && zmienCtx.rozw && zmienCtx.rozw[x.id]);
   const uzyte = zmienCtx && zmienCtx.uz && zmienCtx.uz.get(rodzinaDania(x)), mniej = [x.id === teraz ? 'obecnie w planie' : '', uzyte ? 'już w tym tygodniu: ' + uzyte.map(i => DNI_KR[i]).join(', ') : '', ukryte(x.id) ? 'usunięte z listy' : '', x.czas ? esc(x.czas) : '', `${String(r0(x.razem.bialko / x.razem.kcal * 1000) / 10).replace('.', ',')} g białka / 100 kcal`, x.dodane ? 'dodane' : ''].filter(Boolean).join(' · ');
   return `<div class="wiersz wyb-w ${ukryte(x.id) ? 'ukryte' : ''}"><div class="wyb-rz"><button class="wybor ${x.id === teraz ? 'teraz' : ''}" data-wybierz="${d}:${slot}:${esc(x.id)}">${Obr.html(x)}<span class="tx"><b>${gwiazdki(x.id)}${nazwaDania(x)}</b>
-      <span class="mute">${mniej}</span>${smakTagi(x.id) || (x.tylko_wybor && bazaSlotu(slot) !== 'm13') ? `<span class="mute wyb-tagi">${smakTagi(x.id)}${x.tylko_wybor && bazaSlotu(slot) !== 'm13' ? 'na świeżo, nie na wieczór wcześniej' : ''}</span>` : ''}</span></button>
-      <button class="wyb-wiecej ${otw ? 'akt' : ''}" data-wyb-wiecej="${esc(x.id)}" aria-expanded="${otw}" aria-label="Ulubione i usuwanie z listy">⋯</button></div>
+      <span class="mute">${mniej}</span>${smakTagi(x.id) || (x.tylko_wybor && bazaSlotu(slot) !== 'm13') ? `<span class="mute wyb-tagi">${[smakTagi(x.id), x.tylko_wybor && bazaSlotu(slot) !== 'm13' ? 'na świeżo, nie na wieczór wcześniej' : ''].filter(Boolean).join(' · ')}</span>` : ''}</span></button>
+      <button class="wyb-wiecej ${otw ? 'akt' : ''}" data-wyb-wiecej="${esc(x.id)}" aria-expanded="${otw}" aria-label="Usuwanie z listy">⋯</button></div>
       ${otw ? `<div class="oceny">${przyciskiOceny(x.id)}</div>` : ''}</div>`;
 }
 function listaWyboru(q) {
   const { d, slot, teraz, pula } = zmienCtx;
   zmienCtx.uz = bazaSlotu(slot) === 'ob' ? uzyteObiady(d) : null;
   const slowa = slowaZ(q);
-  const kolejU = ['★ Ulubione obojga', '★ Ulubione ONA', '★ Ulubione ON'];
-  const rang = x => { const g = ulG(x); return g ? kolejU.indexOf(g) : ukryte(x.id) ? 20 : 10; };
+  const rang = x => (ukryte(x.id) ? 20 : 10);
   const kto = BAZY_OS.includes(bazaSlotu(slot)) ? (zmienCtx.dla && zmienCtx.dla !== 'oboje' ? [zmienCtx.dla] : OS) : osobySlotu(slot), zakazane = pula.filter(x => !dopuszcza(x, kto)), pokaz = !!zmienCtx.pokazZakazane;
-  // ulubione dla osób tego posiłku: na wspólnym daniu ulubione jej i jego, na jej daniu tylko jej, na jego tylko jego; ulubione przez oboje na samej górze
-  const ulG = x => { if (ukryte(x.id)) return null; const l = kto.filter(p => lubi(x.id, p)); if (!l.length) return null; return kto.length > 1 ? (l.length === kto.length ? kolejU[0] : '★ Ulubione ' + ETY[l[0]]) : '★ Ulubione ' + ETY[kto[0]]; };
-  const zaj = zajeteSniadania(d, slot), bezJajek = jajkaTegoDnia(d, slot), lista = pula.filter(x => (pokaz || dopuszcza(x, kto) || x.id === teraz) && (x.id === teraz || !zaj.has(x.id)) && (x.id === teraz || !bezJajek || skladnikGlowny(x.nazwa) !== 'jajka') && (!ukryte(x.id) || zmienCtx.pokazUkryte || x.id === teraz) && slowa.every(w => szukany(x).includes(w))).sort((x, y) => rang(x) - rang(y) || x.nazwa.localeCompare(y.nazwa, 'pl'));
+  // w każdej grupie dania od najwyżej ocenianych (średnia osób tego posiłku), bez oceny jak 6
+  const srO = x => { const v = ocenaSr(x.id, kto); return v === null ? 6 : v; };
+  const zaj = zajeteSniadania(d, slot), bezJajek = jajkaTegoDnia(d, slot), lista = pula.filter(x => (pokaz || dopuszcza(x, kto) || x.id === teraz) && (x.id === teraz || !zaj.has(x.id)) && (x.id === teraz || !bezJajek || skladnikGlowny(x.nazwa) !== 'jajka') && (!ukryte(x.id) || zmienCtx.pokazUkryte || x.id === teraz) && slowa.every(w => szukany(x).includes(w))).sort((x, y) => rang(x) - rang(y) || srO(y) - srO(x) || x.nazwa.localeCompare(y.nazwa, 'pl'));
   const nUkr = pula.filter(x => ukryte(x.id) && x.id !== teraz).length, nJaj = bezJajek ? pula.filter(x => x.id !== teraz && !zaj.has(x.id) && skladnikGlowny(x.nazwa) === 'jajka' && dopuszcza(x, kto)).length : 0;
   const info = (zakazane.length ? `<p class="mute" style="margin:4px 0">${pokaz ? 'Pokazuję też' : 'Ukryłem'} ${zakazane.length} ${mn(zakazane.length, 'danie', 'dania', 'dań')} z wykluczonymi składnikami. <button class="btn maly" data-pokaz-zakazane>${pokaz ? 'Ukryj je' : 'Pokaż mimo to'}</button></p>` : '') + (nUkr ? `<p class="mute" style="margin:4px 0">Usunięte z listy: ${nUkr}. <button class="btn maly" data-pokaz-ukryte>${zmienCtx.pokazUkryte ? 'Schowaj je' : 'Pokaż'}</button></p>` : '') + (nJaj ? `<p class="mute" style="margin:4px 0">Ukryłem ${nJaj} ${mn(nJaj, 'danie', 'dania', 'dań')} z jajkami: ten dzień ma już danie z jajkami.</p>` : '');
   if (!lista.length) { $('#lista-wyboru').innerHTML = info + '<p class="pusty">Nic nie pasuje do tych słów.</p>'; return; }
-  // grupy rozsuwane: ulubione na górze, potem rodzaje dań; przy szukaniu wszystko rozsunięte, inaczej otwarta tylko grupa z obecnym daniem
+  // grupy rozsuwane: rodzaje dań; przy szukaniu wszystko rozsunięte, inaczej otwarta tylko grupa z obecnym daniem
   const grupy = new Map();
-  for (const x of lista) { const g = ulG(x) || (ukryte(x.id) ? 'Ukryte' : grupaDania(x, slot)); (grupy.get(g) || grupy.set(g, []).get(g)).push(x); }
-  const kolej = [...kolejU, ...grupyDlaSlotu(lista[0], slot), 'Ukryte'], nazwy = [...grupy.keys()].sort((a, b) => (kolej.indexOf(a) < 0 ? 99 : kolej.indexOf(a)) - (kolej.indexOf(b) < 0 ? 99 : kolej.indexOf(b)));
+  for (const x of lista) { const g = ukryte(x.id) ? 'Ukryte' : grupaDania(x, slot); (grupy.get(g) || grupy.set(g, []).get(g)).push(x); }
+  const kolej = [...grupyDlaSlotu(lista[0], slot), 'Ukryte'], nazwy = [...grupy.keys()].sort((a, b) => (kolej.indexOf(a) < 0 ? 99 : kolej.indexOf(a)) - (kolej.indexOf(b) < 0 ? 99 : kolej.indexOf(b)));
   const wybrana = zmienCtx.grupa && grupy.has(zmienCtx.grupa) ? zmienCtx.grupa : null, pokazane = wybrana ? [wybrana] : nazwy;
   const chipy = nazwy.length > 1 ? `<div class="wyb-chipy" role="group" aria-label="Rodzaj dania"><button class="chip ${wybrana ? '' : 'akt'}" data-wyb-grupa="">Wszystkie <b>${lista.length}</b></button>${nazwy.map(g => `<button class="chip ${wybrana === g ? 'akt' : ''}" data-wyb-grupa="${esc(g)}">${esc(g)} <b>${grupy.get(g).length}</b></button>`).join('')}</div>` : '';
   $('#lista-wyboru').innerHTML = info + chipy + pokazane.map(g => `<section class="wyb-sek" data-grp="${esc(g)}">${wybrana ? '' : `<h3 class="wyb-nag">${esc(g)} <span class="licznik">${grupy.get(g).length}</span></h3>`}${grupy.get(g).map(x => wierszWyboru(x, teraz, d, slot)).join('')}</section>`).join('');
 }
 function ocen(id, v, p) {
-  if (v === 1) przelaczUlub(id, p);
-  else { if (oceny[id] === v) delete oceny[id]; else oceny[id] = v; LS.set('oceny', oceny); Z([[['oceny', id], oceny[id]]]); if (v === -1 && oceny[id] === -1) pokazToast('Danie usunięte z listy. Wrócisz do niego przyciskiem „Pokaż” pod wyszukiwarką'); }
+  { if (oceny[id] === v) delete oceny[id]; else oceny[id] = v; LS.set('oceny', oceny); Z([[['oceny', id], oceny[id]]]); if (v === -1 && oceny[id] === -1) pokazToast('Danie usunięte z listy. Wrócisz do niego przyciskiem „Pokaż” pod wyszukiwarką'); }
   if ($('#modal').hidden) return rysuj();
   odroczone = true;   // po zamknięciu okna odświeżę widok (gwiazdki przy daniach)
   const y = $('#modal-box').scrollTop;
@@ -4168,7 +4163,7 @@ function widokUstawienia(pierwszy) {
     $('#wyczysc').onclick = async () => {
       if (!(await pytaj('Usunąć dane z tego telefonu?', 'Zniknie zapisany plan, odhaczone zakupy i lodówka.' + (window.Sync && window.Sync.kod ? ' Telefon zostanie odłączony od wspólnego planu, u drugiej osoby plan zostaje.' : ''), 'Usuń dane'))) return;
       if (window.Sync && window.Sync.kod) window.Sync.odlacz();
-      ['profil', 'plan', 'odhaczone', 'oceny', 'ulubOs', 'pozaBib', 'waga', 'obw', 'lodowka', 'zuzyte', 'inny', 'tury', 'zakWlasne', 'zakDni', 'archiwumTyg'].forEach(LS.del); archiwum = {}; profil = plan = inny = null; odhaczone = {}; oceny = {}; ulubOs = {}; pozaBib = {}; zakWlasne = []; waga = { ona: {}, on: {} }; obw = { ona: {}, on: {} }; lodowka = {}; zuzyte = {}; rysuj();
+      ['profil', 'plan', 'odhaczone', 'oceny', 'rat', 'smaki', 'ulubOs', 'pozaBib', 'waga', 'obw', 'lodowka', 'zuzyte', 'inny', 'tury', 'zakWlasne', 'zakDni', 'archiwumTyg'].forEach(LS.del); archiwum = {}; profil = plan = inny = null; odhaczone = {}; oceny = {}; rat = {}; pozaBib = {}; zakWlasne = []; waga = { ona: {}, on: {} }; obw = { ona: {}, on: {} }; lodowka = {}; zuzyte = {}; rysuj();
     };
   }
 }
@@ -4316,7 +4311,7 @@ function widokDzis() {
     { const brak = prognoza(w).filter(x => x.pilne); if (brak.length) kar.push(`<div class="karta zad ostrz-karta"><b>Zaraz zabraknie w lodówce</b><p class="mute">${brak.slice(0, 4).map(x => `${esc(x.produkt)} (na ${DNI_NA[x.d]})`).join(', ')}${brak.length > 4 ? ' i inne' : ''}.</p><div class="rzad"><button class="btn glowny" data-tab="zakupy">Lista zakupów</button><button class="btn" data-tab="lodowka">Lodówka</button></div></div>`); }
     { const dz = doZuzycia(); if (dz.length) kar.push(`<div class="karta zad ostrz-karta"><b>Do zużycia w lodówce</b><ul>${dz.slice(0, 4).map(x => `<li><button class="link dz-nazwa" data-dz-okno="${esc(x.pr)}">${esc(x.pr)}</button> — ${swiezoscTxt(x.f)}</li>`).join('')}</ul><div class="rzad"><button class="btn glowny" data-szybka="spont">Co z tego ugotować</button><button class="btn" data-tab="lodowka">Lodówka</button></div></div>`); }
     const idx = dzienTyg();
-    if (Object.keys(smaki).length < 12 && LS.get('swipeP', '') !== isoDzis().slice(0, 7)) kar.push(`<div class="karta zad"><b>Poznajmy Wasz smak</b><p class="mute">Przesuń kilka dań: te, które lubicie, będą wracać częściej, a te, których nie chcecie, zostaną w tle.</p><div class="rzad"><button class="btn glowny" data-szybka="swipe">Co lubicie?</button><button class="btn" data-swipe-pozniej="1">Później</button></div></div>`);
+    if (Object.keys(rat).length < 12 && LS.get('swipeP', '') !== isoDzis().slice(0, 7)) kar.push(`<div class="karta zad"><b>Oceńcie dania</b><p class="mute">Oceń kilka dań od 1 do 10 (10 to ulubione). Wysoko oceniane wracają w planie częściej, nisko oceniane rzadziej.</p><div class="rzad"><button class="btn glowny" data-szybka="swipe">Oceny i ranking</button><button class="btn" data-swipe-pozniej="1">Później</button></div></div>`);
     if ((idx === 6 || idx === 0) && (historia.length || sum(Object.keys(zuzyte), () => 1) > 4)) kar.push(`<div class="karta zad"><b>${idx === 6 ? 'Koniec tygodnia' : 'Nowy tydzień'}</b><p class="mute">${idx === 6 ? 'Zobacz, jak Wam poszło w tym tygodniu.' : 'Zobacz podsumowanie poprzedniego tygodnia.'}</p><button class="btn szeroki" data-szybka="podsum">Podsumowanie tygodnia</button></div>`);
     if (idx === 0 || idx === 4) kar.push(`<div class="karta zad"><b>Dziś dzień zakupów</b><p class="mute">Lista jest gotowa na: <b>${zakresDni(new Set(domyslneDni(dniDostepne())))}</b>.</p><button class="btn glowny szeroki" id="doZakupowDzis">Otwórz listę zakupów</button></div>`);
     const lastW = p => Object.keys(waga[p] || {}).sort().pop();
@@ -4368,7 +4363,7 @@ function widokWykluczone() {
     <h3>Szybki wybór</h3><div class="chips">${Object.entries(GRUPY_WYKL).map(([k, [et]]) => `<button class="chip ${l.includes('g:' + k) ? 'akt' : ''}" data-wgrupa="${p}:${k}">${esc(et)}</button>`).join('')}</div>
     <h3>Własne słowa</h3><div class="lod-rzad"><input id="wykl-nowe" type="text" placeholder="np. kolendra, tuńczyk, rodzynki" autocomplete="off" autocapitalize="off"><button class="btn glowny maly" data-wdodaj="${p}">Dodaj</button></div>
     ${wlasne.length ? `<div class="chips" style="margin-top:10px">${wlasne.map(w => `<button class="chip akt" data-wusun="${p}|${esc(w)}">${esc(w)} ✕</button>`).join('')}</div>` : '<p class="mute" style="margin-top:8px">Wpisz składnik albo słowo z nazwy dania. Wystarczy początek słowa (np. „kurcz”).</p>'}
-    ${(() => { const nie = Object.entries(smaki).filter(([id, x]) => DB.dania.has(id) && OS.some(pp => x[pp] && x[pp].v === 0)); return nie.length ? `<h2>Nie smakowało</h2><div class="karta"><p class="mute" style="margin:0 0 6px">Takie dania wracają rzadziej. Możesz je ukryć całkiem albo wyczyścić ocenę.</p>${nie.map(([id, x]) => `<div class="wpis"><span>${esc(DB.dania.get(id).nazwa)}<br><span class="mute">${OS.filter(pp => x[pp] && x[pp].v === 0).map(pp => ETY[pp]).join(', ')}</span></span><span class="rzad" style="flex:none;flex-wrap:nowrap"><button class="btn maly" data-smak-ukryj="${esc(id)}">Ukryj</button><button class="btn maly" data-smak-czysc="${esc(id)}">Wyczyść</button></span></div>`).join('')}</div>` : ''; })()}
+    ${(() => { const nie = Object.entries(rat).filter(([id, x]) => DB.dania.has(id) && OS.some(pp => x[pp] && x[pp].v <= 3)); return nie.length ? `<h2>Nisko ocenione</h2><div class="karta"><p class="mute" style="margin:0 0 6px">Dania z oceną 1–3 wracają rzadko. Możesz je ukryć całkiem albo wyczyścić ocenę.</p>${nie.map(([id, x]) => `<div class="wpis"><span>${esc(DB.dania.get(id).nazwa)}<br><span class="mute">${OS.filter(pp => x[pp] && x[pp].v <= 3).map(pp => ETY[pp] + ' ' + x[pp].v).join(', ')}</span></span><span class="rzad" style="flex:none;flex-wrap:nowrap"><button class="btn maly" data-smak-ukryj="${esc(id)}">Ukryj</button><button class="btn maly" data-smak-czysc="${esc(id)}">Wyczyść</button></span></div>`).join('')}</div>` : ''; })()}
     <h2>Ile dań zostaje</h2><div class="karta wykl-stat">${dost.map(x => `<div class="wykl-w ${x.ok < 2 ? 'zle' : x.ok < 4 ? 'malo' : ''}"><span>${x.et}</span><b>${x.ok} z ${x.wsz}</b>${x.ok < 2 ? '<small>za mało — użyję też dań z wykluczonymi składnikami</small>' : x.ok < 4 ? '<small>mało — plan będzie się powtarzał</small>' : ''}</div>`).join('')}</div>
     ${nar ? `<div class="przyp"><b>${nar} ${nar === 1 ? 'posiłek w planie zawiera' : 'posiłków w planie zawiera'} wykluczone składniki.</b> <button class="btn maly" data-zamien-wykl>Zamień automatycznie</button></div>` : ''}`;
   $('#view').innerHTML = h;
@@ -4389,7 +4384,7 @@ function widokWiecej() {
     ${kafel('podsum', 'Podsumowanie tygodnia', 'Jak Wam poszło: posiłki, kalorie, białko, waga, wydatki', 'M5 20V10M12 20V4M19 20v-7')}
     ${kafel('waga', 'Waga i pomiary ciała', 'Waga, obwody i trend dla obojga', 'M3 6h18v12H3zM8.5 11a4 4 0 0 1 7 0M12 14l2-2.5')}
     <button class="kafel" data-hist-tyg="1"><span class="kafel-ik"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8v5l3 2M3 12a9 9 0 1 0 3-6.7M3 4v4h4"/></svg></span><span class="kafel-tx"><b>Zapisane tygodnie</b><small>${Object.keys(archiwum).filter(x => archiwum[x].length).length ? 'Kopie tygodni na tym telefonie: przywrócisz zniknięty tydzień' : 'Tygodnie zapisują się tu same'}</small></span><span class="kafel-str">›</span></button>
-    ${kafel('swipe', 'Co lubicie?', Object.keys(smaki).length ? 'Ocenionych dań: ' + Object.keys(smaki).length + '. Przesuwaj kolejne' : 'Przesuwaj dania i ucz plan Waszego smaku', 'M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z')}
+    ${kafel('swipe', 'Oceny i ranking', Object.keys(rat).length ? 'Ocenionych dań: ' + Object.keys(rat).length + '. 10 = ulubione' : 'Oceniaj dania od 1 do 10, plan to uwzględni', 'M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z')}
     ${kafel('wlasne', 'Własne dania', wlasneDania.length ? wlasneDania.length + ' ' + mn(wlasneDania.length, 'danie', 'dania', 'dań') + ' dodanych przez Was' : 'Dodaj własny przepis', 'M12 5v14M5 12h14')}
     ${kafel('wykluczone', 'Czego nie jecie', (wyklucz.ona.length + wyklucz.on.length) ? `ONA: ${wyklucz.ona.length} · ON: ${wyklucz.on.length} wykluczeń` : 'Wyklucz składniki z planu', 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM6 6l12 12')}
     <h3>Gotowanie i zakupy</h3>
@@ -4397,7 +4392,7 @@ function widokWiecej() {
     <button class="kafel" data-szybka="skan"><span class="kafel-ik"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${AKCJE.skan[1]}"/></svg></span><span class="kafel-tx"><b>Skanuj kod produktu</b><small>Dodaj do lodówki z aparatu</small></span><span class="kafel-str">›</span></button>
     ${kafel('paragony', 'Paragony i ceny', paragony.length ? `${paragony.length} ${paragony.length === 1 ? 'paragon' : [2, 3, 4].includes(paragony.length % 10) && (paragony.length % 100 < 10 || paragony.length % 100 >= 20) ? 'paragony' : 'paragonów'} · ceny ${Object.keys(ceny).length} ${Object.keys(ceny).length === 1 ? 'produktu' : 'produktów'}` : 'Dodaj paragon, a zapamiętam ceny i sklepy', 'M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6')}
     <h3>Aplikacja</h3>
-    ${kafel('ustawienia', 'Ustawienia', 'Profile, cele, wspólny plan, ulubione dania', 'M4 7h9M17 7h3M4 17h3M11 17h9')}
+    ${kafel('ustawienia', 'Ustawienia', 'Profile, cele, wspólny plan, ukryte dania', 'M4 7h9M17 7h3M4 17h3M11 17h9')}
     <button class="kafel" data-intro="0"><span class="kafel-ik"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 9a2.5 2.5 0 1 1 3.6 2.2c-.7.4-1.1 1-1.1 1.8M12 17h.01"/><circle cx="12" cy="12" r="9"/></svg></span><span class="kafel-tx"><b>Jak to działa</b><small>Krótkie wprowadzenie krok po kroku</small></span><span class="kafel-str">›</span></button>
     <h2>Najczęstsze pytania</h2>
     ${q('Jak zrobić zakupy?', 'Wejdź w „Zakupy”, zaznacz dni, na które kupujecie, i odhaczaj w sklepie. Danie na dwa dni kupujesz w całości. Odhaczone pozycje trafiają do lodówki.')}
@@ -4434,7 +4429,7 @@ function rysuj() {
   }
   if (!profil || !zapotrzebowanie(profil.ona) || !zapotrzebowanie(profil.on)) { ekranStartowy = true; $('#tabs').hidden = true; widokUstawienia(true); return; }
   naprawBrakujace();
-  if (!window._migrPusz) { window._migrPusz = true; zastosujWlasne(); zastosujPakiety(); migrujPuszki(); migrujScalenia(); migrujLyzkiStanow(); migrujOwoceMroz(); migrujNazwy(); migrujJednostkiLod(); }
+  if (!window._migrPusz) { window._migrPusz = true; zastosujWlasne(); zastosujPakiety(); migrujPuszki(); migrujScalenia(); migrujLyzkiStanow(); migrujOwoceMroz(); migrujNazwy(); migrujJednostkiLod(); przeniesOceny(LS.get('smaki', null), LS.get('ulubOs', null)); }
   if (inny && !tydzienZywy(inny.start)) { inny = null; LS.del('inny'); Z([[['inny'], undefined]]); }
   uporzadkujTygodnie();
   archiwizuj();
@@ -4451,15 +4446,15 @@ function rysuj() {
   document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('akt', b.dataset.tab === (pod ? 'wiecej' : zakladka)));
   document.querySelectorAll('#tabs button').forEach(b => { if (b.classList.contains('akt')) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
   ustawPlame(); if (window._ostZakl !== zakladka) { setTimeout(animujLiczby, 150); window._ostZakl = zakladka; const v = $('#view'); v.classList.remove('wejscie'); void v.offsetWidth; v.classList.add('wejscie'); clearTimeout(window._wejT); window._wejT = setTimeout(() => v.classList.remove('wejscie'), 900); }
-  if (zakladka === 'dzis') widokDzis(); else if (zakladka === 'tydzien') widokTydzien(); else if (zakladka === 'zakupy') widokZakupy(); else if (zakladka === 'lodowka') widokLodowka(); else if (zakladka === 'waga') widokWaga(); else if (zakladka === 'ustawienia') widokUstawienia(false); else if (zakladka === 'wykluczone') widokWykluczone(); else if (zakladka === 'paragony') widokParagony(); else if (zakladka === 'podsum') widokPodsumowanie(); else if (zakladka === 'wlasne') widokWlasne(); else if (zakladka === 'swipe') widokSwipe(); else if (zakladka === 'prep') widokPrep(); else widokWiecej();
+  if (zakladka === 'dzis') widokDzis(); else if (zakladka === 'tydzien') widokTydzien(); else if (zakladka === 'zakupy') widokZakupy(); else if (zakladka === 'lodowka') widokLodowka(); else if (zakladka === 'waga') widokWaga(); else if (zakladka === 'ustawienia') widokUstawienia(false); else if (zakladka === 'wykluczone') widokWykluczone(); else if (zakladka === 'paragony') widokParagony(); else if (zakladka === 'podsum') widokPodsumowanie(); else if (zakladka === 'wlasne') widokWlasne(); else if (zakladka === 'swipe') widokRanking(); else if (zakladka === 'prep') widokPrep(); else widokWiecej();
   if (pod) $('#view').insertAdjacentHTML('afterbegin', `<button class="wstecz" data-tab="wiecej">‹ Więcej</button>`);
   window._podOtwarty = pod; histZgodnosc();
   if (!LS.get('intro', false) && profil && plan) { LS.set('intro', true); pokazIntro(0); }
 }
 
 function kartaUkryte() {
-  const uk = [...DB.dania.values()].filter(d => ukryte(d.id)), ul = [...DB.dania.values()].filter(d => !ukryte(d.id) && OS.some(p => lubi(d.id, p))), ulOs = p => ul.filter(d => lubi(d.id, p)).length;
-  return `<h2>Ulubione i ukryte dania</h2><div class="karta"><p class="mute">Ulubione (ONA ${ulOs('ona')}, ON ${ulOs('on')}) pojawiają się w planie częściej i na początku listy przy zamianie: na wspólnym daniu ulubione jej i jego, na jej daniu jej, na jego jego, a te lubiane przez oboje są na samej górze. Ukryte nie trafiają do nowych tygodni.</p>
+  const uk = [...DB.dania.values()].filter(d => ukryte(d.id));
+  return `<h2>Ukryte dania</h2><div class="karta"><p class="mute">Ukryte dania nie trafiają do nowych tygodni. Ulubione to dania z oceną 10: oceniasz je po „zjedzone” albo w „Oceny i ranking”.</p>
     ${uk.length ? uk.map(d => `<div class="wpis"><span>${esc(d.nazwa)}</span><button class="btn maly" data-ocena="${esc(d.id)}:-1">Przywróć</button></div>`).join('') : '<p class="mute">Nie ukryto żadnego dania. Ukryjesz je w oknie dania lub przy zamianie posiłku.</p>'}</div>`;
 }
 
@@ -5158,9 +5153,10 @@ document.addEventListener('click', async e => {
   if (t.dataset.pozaZapisz) { zapiszPoza(+t.dataset.pozaZapisz); return; }
   if (t.dataset.pozaUsun) { const [dd, pp, ii] = t.dataset.pozaUsun.split('|'), day = plan.dni[+dd], sn = snapStanu(); (day.poza[pp] || []).splice(+ii, 1); if (!day.poza[pp].length) delete day.poza[pp]; LS.set('plan', plan); Z([[['dni', +dd, 'poza'], Object.keys(day.poza).length ? day.poza : undefined]]); rysuj(); toastCofnij('Wpis usunięty', sn); return; }
   if (t.dataset.swipePozniej) { LS.set('swipeP', isoDzis().slice(0, 7)); rysuj(); return; }
-  if (t.dataset.swKto) { sw.kto = t.dataset.swKto; swBudujTalie(); widokSwipe(); return; }
-  if (t.dataset.swTyp) { sw.typ = t.dataset.swTyp; swBudujTalie(); widokSwipe(); return; }
-  if (t.dataset.sw) { swDecyduj(t.dataset.sw); return; }
+  if (t.dataset.rkKto) { rk.kto = t.dataset.rkKto; rk.n = 30; widokRanking(); return; }
+  if (t.dataset.rkTyp) { rk.typ = t.dataset.rkTyp; rk.n = 30; widokRanking(); return; }
+  if (t.dataset.rkWiecej) { rk.n = (rk.n || 30) + 30; $('#rk-lista').innerHTML = rkWiersze(); return; }
+  if (t.dataset.rkOtworz) { oknoSmak(t.dataset.rkOtworz, rk.kto === 'oboje' ? OS : [rk.kto]); return; }
   if (t.dataset.wlasneNowe) { wd = null; oknoWlasne(); return; }
   if (t.dataset.wlasneDalej) { const tx = (($('#wd-tekst') || {}).value || ''); wd = wd || { typ: 'obiad' }; wd.tekst = tx; const o = czytajPrzepis(tx); if (!o.skl.length) { pokazToast('Nie widzę składników. Wpisz je w liniach typu „kurczak 300 g”'); return; } wd.nazwa = o.nazwa; wd.skl = o.skl.map(wierszSkladnika); wd.kroki = o.kroki.join('\n'); wd.czas = wd.czas || ''; oknoWlasne(2); return; }
   if (t.dataset.wlasneWstecz) { const tt = $('#wd-kroki'); if (tt) wd.kroki = tt.value; oknoWlasne(); return; }
@@ -5196,7 +5192,7 @@ document.addEventListener('click', async e => {
   if (t.dataset.gotTx) { timery = timery.filter(x => x.id !== +t.dataset.gotTx); rysujGot(); return; }
   if (t.dataset.gotZjedz !== undefined) { if (!got) return; const g0 = got.g; zjedz(g0, +t.dataset.gotZjedz, true); got.zjedzone = true; rysujGot(); pokazToast('Oznaczono jako zjedzone'); return; }
   if ('gotSpont' in t.dataset) { if (!got) return; const g0 = got.g; for (const [pp, , q, uu] of skladGarnka(g0)) if (lodowka[pp] && lodowka[pp][uu] != null) zmienLodowke(pp, uu, -ileZuzyto(q, uu)); spontWroc = false; spontG = null; zamknijGotowanie(true); $('#modal').hidden = true; rysuj(); pokazToast('Składniki zdjęte z lodówki'); return; }
-  if (t.dataset.smak) { const [id, pp, v] = t.dataset.smak.split(':'); ocenSmak(id, pp, +v); odswiezSmak(); return; }
+  if (t.dataset.ocena10) { const [id, pp, v] = t.dataset.ocena10.split(':'); ustawOcene(id, pp, ocenaOs(id, pp) === +v ? 0 : +v); odswiezSmak(); return; }
   if (t.dataset.pomin) { const [d, sl] = t.dataset.pomin.split(':'); oknoPomin(+d, sl); return; }
   if (t.dataset.pominKto) { const [d, sl, k] = t.dataset.pominKto.split(':'); pominPosilek(+d, sl, k === 'oboje' ? OS : [k]); return; }
   if (t.dataset.pominShake) { const [d, pp] = t.dataset.pominShake.split(':'); zapiszPom(+d, pp, 'shake', true); otwartyDzien = +d; rysuj(); pokazToast(infoPrzeniesienia(+d, [pp]), 'Cofnij', () => { zapiszPom(+d, pp, 'shake', false); rysuj(); }); return; }
@@ -5264,7 +5260,7 @@ document.addEventListener('click', async e => {
   else if (t.dataset.cenyTryb) { cenyTryb = t.dataset.cenyTryb; LS.set('cenyTryb', cenyTryb); rysuj(); }
   else if (t.dataset.parUsun) { if (await pytaj('Usunąć ten paragon z historii?', 'Zapamiętane ceny zostaną.', 'Usuń paragon')) { paragony = paragony.filter(x => x.id !== t.dataset.parUsun); LS.set('parOczek', LS.get('parOczek', []).filter(id => id !== t.dataset.parUsun)); LS.set('paragony', paragony); Z([[['paragony'], paragony]]); rysuj(); } }
   else if (t.dataset.smakUkryj) { oceny[t.dataset.smakUkryj] = -1; LS.set('oceny', oceny); Z([[['oceny', t.dataset.smakUkryj], -1]]); rysuj(); pokazToast('Danie ukryte'); }
-  else if (t.dataset.smakCzysc) { delete smaki[t.dataset.smakCzysc]; LS.set('smaki', smaki); Z([[['smaki', t.dataset.smakCzysc], undefined]]); rysuj(); }
+  else if (t.dataset.smakCzysc) { delete rat[t.dataset.smakCzysc]; LS.set('rat', rat); Z([[['rat', t.dataset.smakCzysc], undefined]]); rysuj(); }
   else if (t.dataset.wosoba2) { wyklOsoba = t.dataset.wosoba2; rysuj(); }
   else if (t.dataset.wgrupa) { const [pp, k] = t.dataset.wgrupa.split(':'); zmienWykl(() => { const a = wyklucz[pp], i = a.indexOf('g:' + k); if (i >= 0) a.splice(i, 1); else a.push('g:' + k); }); }
   else if (t.dataset.wdodaj) { const pp = t.dataset.wdodaj, v = (($('#wykl-nowe') || {}).value || '').trim().toLowerCase(); if (v.length < 2) { pokazToast('Wpisz co najmniej 2 litery'); return; } if (!wyklucz[pp].includes(v)) zmienWykl(() => wyklucz[pp].push(v)); else pokazToast('To słowo już jest na liście'); }
@@ -5331,7 +5327,6 @@ document.addEventListener('click', async e => {
       if (gi >= 0) { oknoPrzepis(gi); $('#modal-box').scrollTop = y; }
     }
   }
-  else if (t.dataset.ulub) { const k = t.dataset.ulub.lastIndexOf(':'); ocen(t.dataset.ulub.slice(0, k), 1, t.dataset.ulub.slice(k + 1)); }
   else if (t.dataset.reszta) { const [dd, sl, sw] = t.dataset.reszta.split(':'); oknoZmien(+dd, sl); const el = $('#szukaj'); if (el) { el.value = sw; listaWyboru(sw); } }
   else if (t.dataset.dwaDni) { const [dd, on] = t.dataset.dwaDni.split(':'); przelaczDwaDni(+dd, on === '1'); }
   else if (t.dataset.ocena) { const k = t.dataset.ocena.lastIndexOf(':'); ocen(t.dataset.ocena.slice(0, k), +t.dataset.ocena.slice(k + 1)); }
@@ -5433,7 +5428,7 @@ document.addEventListener('change', e => {
 
 // ---------- interfejs dla sync.js ----------
 window.App = {
-  stanDoChmury: () => ({ profil, start: plan.start, dni: dniMapa(), odhaczone, oceny, ulubOs, pozaBib, zakWlasne, waga, obw, lodowka, zuzyte, inny: paczkaDoChmury(inny), wyklucz, smaki, korekta, paragony, ceny, mapaPar, pakiety, sesje, wlasneProd, kody, historia, trasa, wlasneDania, lodData, lodMroz, zamiennik }),
+  stanDoChmury: () => ({ profil, start: plan.start, dni: dniMapa(), odhaczone, oceny, rat, pozaBib, zakWlasne, waga, obw, lodowka, zuzyte, inny: paczkaDoChmury(inny), wyklucz, korekta, paragony, ceny, mapaPar, pakiety, sesje, wlasneProd, kody, historia, trasa, wlasneDania, lodData, lodMroz, zamiennik }),
   zdalny(data) {
     archiwizuj(true);   // zanim dane z chmury nadpiszą ten telefon, zapisuję jego tygodnie
     const nowyProfil = data.profil && data.profil.ona && data.profil.on ? data.profil : profil;
@@ -5443,11 +5438,11 @@ window.App = {
       if (dni.every(Boolean)) nowyPlan = { start: data.start, dni: dni.map(d => Object.assign({ ratio: {}, tr: { ona: false, on: false } }, d)) };
     }
     const noweOdh = data.odhaczone || {};
-    const przed = stabilny({ profil, plan, odhaczone, oceny, waga, obw, lodowka, zuzyte, inny });
+    const przed = stabilny({ profil, plan, odhaczone, oceny, rat, waga, obw, lodowka, zuzyte, inny });
     const paragonyPrzed = paragony, cenyPrzed = ceny, mapaParPrzed = mapaPar, pakietyPrzed = pakiety;
     profil = nowyProfil; plan = nowyPlan; odhaczone = noweOdh;
-    oceny = data.oceny || {}; ulubOs = data.ulubOs || {}; pozaBib = data.pozaBib || {}; zakWlasne = Array.isArray(data.zakWlasne) ? data.zakWlasne : []; zuzyte = data.zuzyte || {}; lodowka = data.lodowka || {}; inny = paczkaZChmury(data.inny);
-    wyklucz = { ona: (data.wyklucz && data.wyklucz.ona) || [], on: (data.wyklucz && data.wyklucz.on) || [] }; smaki = data.smaki || {};
+    oceny = data.oceny || {}; rat = data.rat || {}; pozaBib = data.pozaBib || {}; zakWlasne = Array.isArray(data.zakWlasne) ? data.zakWlasne : []; zuzyte = data.zuzyte || {}; lodowka = data.lodowka || {}; inny = paczkaZChmury(data.inny);
+    wyklucz = { ona: (data.wyklucz && data.wyklucz.ona) || [], on: (data.wyklucz && data.wyklucz.on) || [] }; 
     paragony = data.paragony || []; ceny = data.ceny || {}; mapaPar = data.mapaPar || {}; pakiety = data.pakiety || {}; sesje = data.sesje || []; historia = data.historia || []; trasa = data.trasa || {}; wlasneDania = data.wlasneDania || []; lodData = data.lodData || {}; lodMroz = data.lodMroz || {}; zamiennik = data.zamiennik || {}; LS.set('zamiennik', zamiennik); zastosujWlasneDania(); wlasneProd = data.wlasneProd || {}; kody = data.kody || {}; zastosujWlasne(); zastosujPakiety(); migrujPuszki();
     korekta = { ona: Object.assign({ kcal: 0, od: null, hist: [] }, data.korekta && data.korekta.ona), on: Object.assign({ kcal: 0, od: null, hist: [] }, data.korekta && data.korekta.on) };
     waga = { ona: (data.waga && data.waga.ona) || {}, on: (data.waga && data.waga.on) || {} };
@@ -5462,11 +5457,11 @@ window.App = {
       }
       LS.set('parOczek', zostaje);
     }
-    uporzadkujTygodnie(); migrujNazwy();
-    if (stabilny({ profil, plan, odhaczone, oceny, waga, obw, lodowka, zuzyte, inny }) === przed && !ekranCzekania) return;   // nic nowego (np. potwierdzenie własnej zmiany)
+    uporzadkujTygodnie(); migrujNazwy(); przeniesOceny(data.smaki, data.ulubOs);
+    if (stabilny({ profil, plan, odhaczone, oceny, rat, waga, obw, lodowka, zuzyte, inny }) === przed && !ekranCzekania) return;   // nic nowego (np. potwierdzenie własnej zmiany)
     LS.set('profil', profil); LS.set('plan', plan); LS.set('odhaczone', odhaczone);
-    LS.set('wyklucz', wyklucz); LS.set('smaki', smaki); LS.set('korekta', korekta); LS.set('paragony', paragony); LS.set('ceny', ceny); LS.set('mapaPar', mapaPar); LS.set('pakiety', pakiety); LS.set('sesje', sesje); LS.set('historia', historia); LS.set('trasa', trasa); LS.set('wlasneDania', wlasneDania); LS.set('lodData', lodData); LS.set('lodMroz', lodMroz); LS.set('wlasneProd', wlasneProd); LS.set('kody', kody);
-    LS.set('oceny', oceny); LS.set('ulubOs', ulubOs); LS.set('pozaBib', pozaBib); LS.set('zakWlasne', zakWlasne); LS.set('waga', waga); LS.set('obw', obw); LS.set('lodowka', lodowka); LS.set('zuzyte', zuzyte); LS.set('inny', inny);
+    LS.set('wyklucz', wyklucz); LS.set('korekta', korekta); LS.set('paragony', paragony); LS.set('ceny', ceny); LS.set('mapaPar', mapaPar); LS.set('pakiety', pakiety); LS.set('sesje', sesje); LS.set('historia', historia); LS.set('trasa', trasa); LS.set('wlasneDania', wlasneDania); LS.set('lodData', lodData); LS.set('lodMroz', lodMroz); LS.set('wlasneProd', wlasneProd); LS.set('kody', kody);
+    LS.set('oceny', oceny); LS.set('rat', rat); LS.set('pozaBib', pozaBib); LS.set('zakWlasne', zakWlasne); LS.set('waga', waga); LS.set('obw', obw); LS.set('lodowka', lodowka); LS.set('zuzyte', zuzyte); LS.set('inny', inny);
     if (!$('#modal').hidden) { odroczone = true; return; }                        // nie zamykam otwartego przepisu
     if (zakladka === 'ustawienia' && !ekranStartowy && !ekranCzekania) return;    // nie kasuję wypełnianego formularza
     if ((zakladka === 'waga' || zakladka === 'lodowka') && document.activeElement && document.activeElement.matches('input, textarea, select')) return;

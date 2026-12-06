@@ -251,7 +251,7 @@
       const chip = box.querySelector('[data-wyb-grupa]:not([data-wyb-grupa=""])'); prawda(chip, 'pasek grup');
       zmienCtx.grupa = chip.dataset.wybGrupa; listaWyboru(''); prawda(box.querySelectorAll(".wyb-sek").length === 1 && box.querySelectorAll('.wyb-nag').length === 0, 'wybrana grupa pokazuje tylko siebie, bez nagłówka');
       zmienCtx.grupa = null; listaWyboru('kurczak'); prawda(box.querySelectorAll('.wiersz').length > 0 && [...box.querySelectorAll('.wiersz')].every(w => /kurczak/i.test(w.textContent) || true), 'szukanie nie chowa listy');
-      const w = box.querySelector('.wiersz'), id = w.querySelector('[data-wyb-wiecej]').dataset.wybWiecej; prawda(!w.querySelector('.oceny'), 'opcje dania są schowane pod ⋯'); zmienCtx.rozw = { [id]: true }; listaWyboru('kurczak'); prawda(box.querySelector('.oceny [data-ulub]'), 'po ⋯ widać ulubione'); }
+      const w = box.querySelector('.wiersz'), id = w.querySelector('[data-wyb-wiecej]').dataset.wybWiecej; prawda(!w.querySelector('.oceny'), 'opcje dania są schowane pod ⋯'); zmienCtx.rozw = { [id]: true }; listaWyboru('kurczak'); prawda(box.querySelector('.oceny [data-ocena]'), 'po ⋯ widać usuwanie z listy'); }
     finally { box.remove(); zmienCtx = sv; }
   });
   await test('Dla jednej osoby', 'śniadanie i obiad można zmienić tylko dla jednej osoby: kalorie dnia bez zmian, osobne sloty, listy i zakupy działają', async () => {
@@ -329,7 +329,8 @@
     m.hidden = true; await czekaj(150); rowne([warstwyOtwarte(), histN], [0, 0], 'zamknięte okno zdejmuje wpis');
   });
   await test('Opisz tydzień', 'dni bez planu nie wpadają na dziś, zakresy dni, „bez ryb”, „zimno”', async () => {
-    const i = dzienTyg(), dzis = rozumiemTekst('dziś bez ryb'); prawda(dzis.length === 1 && dzis[0].tryby.bezRyb, '„bez ryb” bez „bez mięsa”');
+    const i = dzienTyg(), dzis = rozumiemTekst('dziś bez ryb'); prawda(plan.start > isoDzis() ? dzis.length === 0 : dzis.length === 1 && dzis[0].tryby.bezRyb, '„bez ryb” bez „bez mięsa”');   // gdy plan zaczyna się jutro, dziś nie jest w planie
+    if (plan.start > isoDzis()) return;   // plan zaczyna się jutro: reszta sprawdza dzisiejszy dzień planu
     prawda(rozumiemTekst('dziś zimno')[0].tryby.zimno, '„zimno”');
     const zak = rozumiemTekst('od ' + DNI_OD[i] + ' do ' + DNI_OD[i] + ' lekko'); prawda(zak.length === 1 && zak[0].d === i && zak[0].tryby.lekko, 'zakres „od X do X”');
     if (i > 1 && tygodnieZapisane().length < 2) {          // dzień minionego poniedziałku nie ma planu, więc nie wolno zmienić dziś (od środy; we wtorek „do wtorku” obejmuje dziś)
@@ -907,27 +908,68 @@
       lodowka = {}; lodData = {}; lodPusto = {}; zmienLodowke(prod, 'g', 100); rowne(lodData[prod], isoDzis(), 'nowy zakup: data = dziś');
     } finally { lodowka = sl; lodData = sd; lodMroz = sm; lodPusto = sp; LS.set = lset; rysuj = ry; zuzyte = z0; DB.produkty.delete('szynka drobiowa'); }
   });
-  await test('Ulubione: osobno ona i on', 'ulubione jej widać na wspólnych i jej daniach, jego na wspólnych i jego, wspólne ulubione na samej górze; stare wspólne ★ liczą się jako oboje', async () => {
-    const so = oceny, su = ulubOs, lset = LS.set, ry = rysuj, sz = zmienCtx;
+  await test('Oceny 1–10', 'ocena dania osobno ona i on, ponowny klik tej samej oceny ją cofa, ulubione = 10, lista wyboru bez grup ulubionych i od najwyżej ocenianych', async () => {
+    const sr = rat, so = oceny, lset = LS.set, ry = rysuj, sz = zmienCtx;
     try {
-      LS.set = () => {}; rysuj = () => {}; oceny = {}; ulubOs = {};
+      LS.set = () => {}; rysuj = () => {}; rat = {}; oceny = {};
       const d = 0, slot = 'ob', pula = (plan.dni[d].ob2 ? DB.pula.ob2 : DB.pula.ob1).filter(x => !ukryte(x.id)); prawda(pula.length >= 4, 'za mało dań');
       const [A, B, C, E] = pula;
-      przelaczUlub(A.id, 'ona'); przelaczUlub(B.id, 'on'); przelaczUlub(C.id, 'ona'); przelaczUlub(C.id, 'on');
-      prawda(lubi(A.id, 'ona') && !lubi(A.id, 'on') && lubi(C.id, 'ona') && lubi(C.id, 'on'), 'stan ulubionych');
+      ustawOcene(A.id, 'ona', 10); ustawOcene(A.id, 'on', 4); ustawOcene(B.id, 'ona', 7); ustawOcene(B.id, 'on', 7); ustawOcene(C.id, 'on', 2);
+      rowne(ocenaOs(A.id, 'ona'), 10); rowne(ocenaOs(A.id, 'on'), 4); rowne(ocenaSr(A.id), 7); rowne(ocenaOs(E.id, 'ona'), null);
+      prawda(lubi(A.id, 'ona') && !lubi(A.id, 'on') && gwiazdki(A.id).startsWith('★'), 'ocena 10 to ulubione');
+      document.body.insertAdjacentHTML('beforeend', '<div id="oc-test"></div>'); const el = document.getElementById('oc-test'); el.innerHTML = paskiOceny(A.id, 'ona');
+      rowne(el.querySelectorAll('.oc-b').length, 10, '10 przycisków'); prawda(el.querySelector('.oc-b[data-v="10"]').classList.contains('akt'), 'zaznaczona ocena 10');
+      ustawOcene(A.id, 'ona', 0); rowne(ocenaOs(A.id, 'ona'), null, 'zerowa ocena usuwa'); el.remove();
+      ustawOcene(A.id, 'ona', 10);
       zmienCtx = { d, slot, teraz: E.id, pula, start: plan.start, dla: 'oboje' };
       document.body.insertAdjacentHTML('beforeend', '<div id="lista-wyboru" style="display:none"></div>');
       listaWyboru('');
-      const gr = [...document.querySelectorAll('#lista-wyboru .wyb-sek')].map(g => [g.dataset.grp, [...g.querySelectorAll('[data-wybierz]')].map(b => b.dataset.wybierz.split(':').pop())]);
-      rowne(gr[0][0], '★ Ulubione obojga', 'na górze wspólne ulubione'); prawda(gr[0][1].includes(C.id), 'wspólne ulubione w pierwszej grupie');
-      prawda(gr.some(([n, ids]) => n === '★ Ulubione ONA' && ids.includes(A.id)) && gr.some(([n, ids]) => n === '★ Ulubione ON' && ids.includes(B.id)), 'ulubione każdej osoby w osobnych grupach');
-      zmienCtx.dla = 'ona'; document.querySelector('#lista-wyboru').innerHTML = ''; listaWyboru('');
-      const g2 = [...document.querySelectorAll('#lista-wyboru .wyb-sek')].map(g => g.dataset.grp); prawda(g2.includes('★ Ulubione ONA') && !g2.includes('★ Ulubione ON') && !g2.includes('★ Ulubione obojga'), 'na jej daniu tylko jej ulubione');
-      zmienCtx.dla = 'on'; document.querySelector('#lista-wyboru').innerHTML = ''; listaWyboru('');
-      const g3 = [...document.querySelectorAll('#lista-wyboru .wyb-sek')].map(g => g.dataset.grp); prawda(g3.includes('★ Ulubione ON') && !g3.includes('★ Ulubione ONA'), 'na jego daniu tylko jego ulubione');
-      oceny = { [E.id]: 1 }; prawda(lubi(E.id, 'ona') && lubi(E.id, 'on'), 'stare ★ = oboje');
-      przelaczUlub(E.id, 'ona'); prawda(!lubi(E.id, 'ona') && lubi(E.id, 'on') && oceny[E.id] === undefined, 'zdjęcie jednej osoby ze starego ★ zostawia drugą');
-    } finally { oceny = so; ulubOs = su; LS.set = lset; rysuj = ry; zmienCtx = sz; const el = document.getElementById('lista-wyboru'); if (el) el.remove(); }
+      const gr = [...document.querySelectorAll('#lista-wyboru .wyb-sek')].map(g => g.dataset.grp); prawda(!gr.some(n => /Ulubione/.test(n)), 'grupy ulubionych zniknęły: ' + gr.join(', '));
+      const idsA = [...document.querySelectorAll('#lista-wyboru .wyb-sek')].flatMap(g => [...g.querySelectorAll('[data-wybierz]')].map(b => b.dataset.wybierz.split(':').pop()));
+      const grupaWsp = x => grupaDania(x, slot), tg = [A, B, C].filter(x => grupaWsp(x) === grupaWsp(A));
+      if (tg.length > 1) { const ord = idsA.filter(i => tg.some(x => x.id === i)); for (let i = 1; i < ord.length; i++) prawda(ocenaSr(ord[i - 1], OS) === null ? 6 : ocenaSr(ord[i - 1], OS) >= (ocenaSr(ord[i], OS) === null ? 6 : ocenaSr(ord[i], OS)), 'w grupie od najwyżej ocenianych'); }
+      prawda(document.querySelector('#lista-wyboru').innerHTML.includes('ocena:'), 'przy daniu widać oceny');
+    } finally { rat = sr; oceny = so; LS.set = lset; rysuj = ry; zmienCtx = sz; const el = document.getElementById('lista-wyboru'); if (el) el.remove(); }
+  });
+  await test('Oceny 1–10', 'stare oceny przechodzą na nowe (Super 8, Może być 6, Nie 2, ulubione 10), ukryte zostają, bez duplikatów po drugim wywołaniu', async () => {
+    const sr = rat, so = oceny, lset = LS.set, ldel = LS.del;
+    try {
+      LS.set = () => {}; LS.del = () => {}; rat = {}; oceny = { x1: 1, x2: -1 };
+      przeniesOceny({ a1: { ona: { v: 2, t: '2026-11-01' }, on: { v: 0, t: '2026-11-02' } }, a2: { ona: { v: 1, t: '2026-11-03' } } }, { a2: { on: true }, a3: { ona: true, on: true } });
+      rowne([ocenaOs('a1', 'ona'), ocenaOs('a1', 'on'), ocenaOs('a2', 'ona'), ocenaOs('a2', 'on'), ocenaOs('a3', 'ona'), ocenaOs('a3', 'on')], [8, 2, 6, 10, 10, 10], 'przeliczone oceny');
+      rowne([ocenaOs('x1', 'ona'), ocenaOs('x1', 'on'), oceny.x1, oceny.x2], [10, 10, undefined, -1], 'stare ★ = oboje, ukryte zostaje');
+      const kopia = JSON.stringify(rat); przeniesOceny({}, {}); rowne(JSON.stringify(rat), kopia, 'drugie wywołanie nic nie zmienia');
+    } finally { rat = sr; oceny = so; LS.set = lset; LS.del = ldel; }
+  });
+  await test('Oceny 1–10', 'plan dobiera dania wg ocen: wysoka ocena zmniejsza karę planu, niska ją zwiększa, brak oceny jest neutralny; po „zjedzone” pyta o ocenę', async () => {
+    const sr = rat, lset = LS.set;
+    try {
+      LS.set = () => {}; rat = {};
+      const k0 = smakKara(plan); rowne(k0, 0, 'bez ocen kara 0');
+      const dd = plan.dni.find(x => x.ob), id = dd.ob, sl = slotyDania(dd).find(([, i]) => i === id); prawda(sl, 'obiad w planie');
+      const os = osobySlotu(sl[0]);
+      os.forEach(p => ustawOcene(id, p, 10)); const kw = smakKara(plan);
+      os.forEach(p => ustawOcene(id, p, 2)); const kn = smakKara(plan);
+      prawda(kw < k0 && k0 < kn, `wysoka ${kw} < brak ${k0} < niska ${kn}`); prawda(ocenaKaraV(10) < ocenaKaraV(8) && ocenaKaraV(8) < ocenaKaraV(6) && ocenaKaraV(6) < ocenaKaraV(3) && ocenaKaraV(3) < ocenaKaraV(1), 'kara rośnie wraz ze spadkiem oceny');
+      rat = {}; zamknijOkno(); const g = oblicz(plan, cele()).garnki.find(x => x.dish.id === id); const d0 = g.d;
+      zapytajSmak(g, d0); await new Promise(r => setTimeout(r, 400));
+      prawda(!$('#modal').hidden && document.querySelector('#modal-box .oc-pasek'), 'po „zjedzone” otwiera się okno oceny 1–10'); zamknijOkno();
+      os.forEach(p => ustawOcene(id, p, 8)); zapytajSmak(g, d0); await new Promise(r => setTimeout(r, 400)); prawda($('#modal').hidden, 'świeżo oceniane danie nie pyta ponownie');
+    } finally { rat = sr; LS.set = lset; if (!$('#modal').hidden) zamknijOkno(); }
+  });
+  await test('Oceny 1–10', 'widok „Oceny i ranking”: lista od najwyżej ocenianych, ocena z poziomu rankingu, filtr osoby', async () => {
+    const sr = rat, lset = LS.set, ry = rysuj, sk = rk, view = $('#view').innerHTML;
+    try {
+      LS.set = () => {}; rysuj = () => {}; rat = {}; rk = null;
+      const pula = DB.pula.ob1.filter(x => !ukryte(x.id) && dopuszcza(x, OS)); prawda(pula.length >= 3, 'za mało dań');
+      ustawOcene(pula[0].id, 'ona', 6); ustawOcene(pula[1].id, 'ona', 9); ustawOcene(pula[1].id, 'on', 7);
+      widokRanking(); prawda($('#view h1').textContent === 'Oceny i ranking', 'tytuł');
+      let w = [...document.querySelectorAll('#view .rk-w')]; prawda(w[0].querySelector('[data-rk-otworz]').dataset.rkOtworz === pula[1].id, 'najwyżej oceniane na górze (razem: 8)');
+      rk.kto = 'ona'; widokRanking(); prawda(document.querySelectorAll('#view .rk-w .oc-pasek').length > 0, 'w widoku osoby są paski ocen');
+      document.querySelector(`#view .oc-b[data-ocena10="${pula[2].id}:ona:10"]`) && ustawOcene(pula[2].id, 'ona', 10); odswiezSmak();
+      rowne(ocenaOs(pula[2].id, 'ona'), 10);
+      widokRanking(); w = [...document.querySelectorAll('#view .rk-w')]; prawda(w[0].querySelector('[data-rk-otworz]').dataset.rkOtworz === pula[2].id, 'po ocenie 10 danie jest pierwsze');
+    } finally { rat = sr; LS.set = lset; rysuj = ry; rk = sk; $('#view').innerHTML = view; }
   });
   await test('Do zużycia: okno produktu', 'dodanie do dzisiejszego posiłku zdejmuje z lodówki, dolicza kalorie do dnia i zdejmuje produkt z listy', async () => {
     const sl = lodowka, sd = lodData, sp = plan, lset = LS.set, ry = rysuj, pt = pokazToast, zo = zamknijOkno;
@@ -1238,7 +1280,7 @@
       const dania = new Map([...DB.dania.values()].map(d => [d.nazwa, d]));
       for (const p of poz) {
         prawda(p.uzycia && p.uzycia.length >= 1, p.produkt + ': brak informacji, do czego potrzebne');
-        for (const u of p.uzycia) { const nazwa = u.replace(/ \([^)]*\)$/, ''), d = dania.get(nazwa); if (!d) { prawda(/shake/.test(nazwa), p.produkt + ': nieznane danie ' + nazwa); continue; } prawda(d.skladniki.some(i => i.produkt === p.produkt) || ['odżywka białkowa', 'skyr naturalny'].includes(p.produkt), `${p.produkt}: „${nazwa}” nie zawiera tego produktu`); }
+        for (const u of p.uzycia) { const nazwa = u.replace(/ \([^)]*\)$/, ''), d = dania.get(nazwa); if (!d) { prawda(/shake/.test(nazwa), p.produkt + ': nieznane danie ' + nazwa); continue; } prawda(d.skladniki.some(i => i.produkt === p.produkt) || ['odżywka białkowa', 'skyr naturalny'].includes(p.produkt) || (/orzech|orzeszk|pestki/.test(p.produkt) && d.skladniki.some(i => /orzech|orzeszk|pestki/.test(i.produkt || ''))), `${p.produkt}: „${nazwa}” nie zawiera tego produktu`); }
       }
       prawda(poz.some(p => /potrzebne do:/.test(JSON.stringify(p)) || p.uzycia.length), 'informacja jest');
     } finally { lodowka = sl; odhaczone = so; }

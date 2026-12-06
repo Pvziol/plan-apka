@@ -676,8 +676,6 @@ body.got-otwarte { overflow: hidden; }
 @media (max-width: 359px) { .got-tekst { font-size: 21px; } .got-dol .btn { font-size: 16px; } }
 .smak-w { display: flex; align-items: center; gap: 12px; margin: 8px 0; }
 .smak-w > b { flex: none; width: 44px; font-size: 12px; letter-spacing: .1em; font-weight: 800; }
-.smak-w .seg { flex: 1; margin: 0; }
-.smak-w .seg button { font-size: 13px; padding: 0 4px; }
 .smak-blok { margin-bottom: 4px; }
 
 /* ───────── Adaptacyjne kalorie (v42) ───────── */
@@ -1102,20 +1100,8 @@ button.link { min-height: 44px; padding: 12px 6px; margin: -12px -4px; }
 @media (max-width: 400px) { .wd-w { grid-template-columns: 1fr auto auto; } .wd-w .pos-pomin { grid-column: 1 / -1; justify-self: end; } }
 
 /* v71: Co lubicie? (przesuwanie dań) i sezonowość */
-#sw-stos { margin-top: 12px; text-align: center; }
-.sw-licznik { margin: 4px 0 8px; }
-.sw-karta { position: relative; touch-action: pan-y; user-select: none; padding: 22px 18px 18px; border-radius: 28px; background: var(--szklo); -webkit-backdrop-filter: blur(22px); backdrop-filter: blur(22px); border: 1px solid var(--szklo-brzeg); box-shadow: var(--szklo-cien), 0 24px 40px -18px rgba(0, 0, 0, .35); cursor: grab; }
-.sw-karta h2 { margin: 12px 0 10px; font-size: 22px; line-height: 1.2; }
-.sw-obr .obr.duzy { width: 150px; height: 150px; border-radius: 34px; display: inline-block; }
-.sw-znak { position: absolute; top: 18px; padding: 6px 14px; border-radius: 12px; font-weight: 900; letter-spacing: .08em; opacity: 0; border: 3px solid; transition: opacity .15s; }
-.sw-nie { left: 16px; color: #c2364f; transform: rotate(-12deg); } .sw-tak { right: 16px; color: var(--zielony); transform: rotate(12deg); }
-.sw-karta.sw-prawo .sw-tak, .sw-karta.sw-lewo .sw-nie { opacity: 1; }
-.sw-przyciski { display: flex; justify-content: center; align-items: center; gap: 18px; margin-top: 18px; }
-.sw-btn { width: 72px; height: 72px; border-radius: 50%; border: 0; font-size: 30px; font-weight: 800; box-shadow: var(--szklo-cien), 0 14px 28px -10px rgba(0, 0, 0, .35); background: var(--szklo); transition: transform .3s var(--sprez); }
-.sw-btn.nie { color: #e0556b; } .sw-btn.tak { color: #fff; background: linear-gradient(135deg, var(--zielony), var(--zielony2)); }
 .sezon-chipy { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; } .chip.sezon-tak { color: var(--zielony); border-color: color-mix(in srgb, var(--zielony) 40%, transparent); }
 .sezon-lisc { font-style: normal; font-size: 10.5px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; color: var(--zielony); background: var(--zielony-tlo); padding: 2px 7px; border-radius: 999px; vertical-align: middle; margin-left: 4px; }
-@media (prefers-reduced-motion: reduce) { .sw-karta { transition: none !important; } }
 
 /* v73: blokada dania, trendy, świeżość */
 .btn.blok.akt { background: var(--zielony-tlo); color: var(--zielony); border-color: var(--zielony); }
@@ -1424,7 +1410,6 @@ details.wyb-grp .wiersz { padding: 0 8px; }
 
 /* odznaka „najlepszy” w ciemnym motywie: ciemny tekst na jasnym pomarańczowym tle */
 @media (prefers-color-scheme: dark) { .prep-naj { color: #2a1a05; } }
-@media (prefers-color-scheme: dark) { .sw-nie { color: #ff8aa0; } }
 
 /* nagłówek okna: przycisk „Zamknij” nie jest ściskany przez długi tytuł; nazwa dania w Planie ma wygodny obszar dotyku */
 .okno-gora > .btn { flex: none; white-space: nowrap; }
@@ -1469,7 +1454,7 @@ button.link { background: none; border: 0; box-shadow: none; color: var(--zielon
    dla kilkudziesięciu elementów); zostaje tam, gdzie pod spodem przewija się treść (dolny pasek, okna, komunikaty). Animacje na ekranie pomiarów kończą się po kilku cyklach. */
 body::before, body::after { animation: none; filter: none; will-change: auto; }
 .hero, .hero::before, .hero::after, .hero .obr.duzy, .pusty::before, .prep-radar.tak::before, .btn.glowny::after, .pasek i::after { animation: none; }
-.karta, details.dzien, .kafel, .postep > div, .szybka, .seg, .hero-liczby span, .btn, .chip, .wskazowka, .ps-os, .sw-karta, .got-x, .got-skl, .got-sk-krok, .got-lista, .got-panel, .got-t, .got-mic, .got-pelny { -webkit-backdrop-filter: none; backdrop-filter: none; }
+.karta, details.dzien, .kafel, .postep > div, .szybka, .seg, .hero-liczby span, .btn, .chip, .wskazowka, .ps-os, .got-x, .got-skl, .got-sk-krok, .got-lista, .got-panel, .got-t, .got-mic, .got-pelny { -webkit-backdrop-filter: none; backdrop-filter: none; }
 .cialo-svg .oddech, .cialo-svg .duch, .cialo-svg .cn-poswiata, .cialo-svg .sito.sel .halo, .got-et::before { animation-iteration-count: 3; }
 .cialo-scena.anim .duch { animation-iteration-count: 1, 3; }
 
@@ -1531,3 +1516,27 @@ body::before, body::after { animation: none; filter: none; will-change: auto; }
 .miesc-wory { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 .miesc-wor { padding: 5px 10px; border-radius: 999px; background: var(--on-tlo); color: var(--on); font-size: 13.5px; }
 .miesc-wory > .mute { font-size: 12.5px; }
+
+/* oceny 1–10 */
+.smak-w { flex-wrap: wrap; gap: 6px 12px; }
+.smak-w > b { width: auto; min-width: 44px; }
+.oc-pasek { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 3px; flex: 1 1 100%; width: 100%; }
+.oc-b { min-height: 42px; padding: 0; border-radius: 10px; border: 1px solid var(--line); background: var(--card); font-size: 14px; font-weight: 750; color: var(--ink); box-shadow: none; }
+.oc-b.wys { color: var(--zielony); }
+.oc-b.nis { color: #c2364f; }
+.oc-b.akt { background: var(--zielony); border-color: var(--zielony); color: #fff; }
+.oc-b.akt.nis { background: #c2364f; border-color: #c2364f; }
+@media (prefers-color-scheme: dark) { .oc-b.nis { color: #ff8aa0; } .oc-b.akt.nis { background: #c2364f; color: #fff; } }
+.rk-lista { margin-top: 10px; }
+.rk-licz { margin: 4px 0 6px; font-size: 13px; }
+.rk-w { padding: 10px 0; border-bottom: 1px solid var(--line); }
+.rk-w:last-child { border-bottom: 0; }
+.rk-gora { display: flex; align-items: center; gap: 10px; }
+.rk-poz { flex: none; width: 24px; text-align: right; font-weight: 800; font-size: 13px; color: var(--mute); }
+.rk-tx { flex: 1; min-width: 0; }
+.rk-nazwa { text-align: left; text-decoration: none; color: var(--ink); font-weight: 700; font-size: 15px; line-height: 1.25; overflow-wrap: anywhere; }
+.rk-sr { flex: none; display: flex; flex-direction: column; align-items: flex-end; min-width: 54px; }
+.rk-sr small { font-size: 11px; color: var(--mute); white-space: nowrap; }
+.rk-n { font-size: 20px; font-weight: 850; color: var(--zielony); line-height: 1.1; }
+.rk-brak { font-size: 12px; color: var(--mute); }
+.rk-w .oc-pasek { margin-top: 8px; }

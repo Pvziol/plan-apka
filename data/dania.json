@@ -9197,36 +9197,24 @@
   "kod": null,
   "skladniki": [
    {
-    "nazwa": "twaróg",
-    "produkt": "twaróg półtłusty",
+    "nazwa": "skyr naturalny",
+    "produkt": "skyr naturalny",
     "ilosc": 250.0,
     "jednostka": "g",
-    "kcal": 325,
-    "bialko": 45,
+    "kcal": 156,
+    "bialko": 25,
     "grupa": "SPÓD",
     "uwaga": null,
     "kategoria": "świeże",
     "ref": "s0"
    },
    {
-    "nazwa": "jaja",
-    "produkt": "jaja",
-    "ilosc": 2.0,
-    "jednostka": "szt.",
-    "kcal": 156,
-    "bialko": 13,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "świeże",
-    "ref": "s1"
-   },
-   {
     "nazwa": "mąka",
     "produkt": "mąka pszenna",
-    "ilosc": 60.0,
+    "ilosc": 150.0,
     "jednostka": "g",
-    "kcal": 210,
-    "bialko": 6,
+    "kcal": 525,
+    "bialko": 15,
     "grupa": null,
     "uwaga": null,
     "kategoria": "zapas",
@@ -9334,12 +9322,12 @@
    "oregano, czosnek"
   ],
   "razem": {
-   "kcal": 1397,
-   "bialko": 164
+   "kcal": 1387,
+   "bialko": 140
   },
   "na_porcje": {
-   "kcal": 698,
-   "bialko": 82
+   "kcal": 694,
+   "bialko": 70
   },
   "warianty": [],
   "zrodlo": [
@@ -9347,27 +9335,27 @@
    "plik 3, str. 26"
   ],
   "podzial": {
-   "ona": "połowa · 660 kcal, 74 g białka",
-   "on": "połowa · 660 kcal, 74 g białka",
-   "ona_kcal": 660,
-   "ona_bialko": 74,
-   "on_kcal": 660,
-   "on_bialko": 74
+   "ona": "połowa · 655 kcal, 62 g białka",
+   "on": "połowa · 655 kcal, 62 g białka",
+   "ona_kcal": 655,
+   "ona_bialko": 62,
+   "on_kcal": 655,
+   "on_bialko": 62
   },
-  "nazwa": "Pizza na spodzie proteinowym",
-  "tytul_kcal": 698,
-  "tytul_bialko": 82,
-  "czas": "45 min",
-  "sprzet": "piekarnik, blacha z papierem, blender, patelnia",
+  "nazwa": "Pizza na twardym spodzie ze skyru",
+  "tytul_kcal": 694,
+  "tytul_bialko": 70,
+  "czas": "40 min",
+  "sprzet": "piekarnik, blacha z papierem, miska, wałek, patelnia",
   "wystapienia": [
    "A:sob",
    "B:sob"
   ],
   "kroki": [
-   "Nagrzej piekarnik do 180°C. Blachę wyłóż papierem.",
-   "SPÓD: 250 g twarogu i 2 jaja zblenduj na gładko. Wmieszaj 60 g mąki, ½ łyżeczki proszku do pieczenia, szczyptę soli i ½ łyżeczki oregano.",
-   "Rozsmaruj ciasto na papierze BARDZO CIENKO (3–4 mm) na całej blasze. To Wasz patent na 10/10.",
-   "Piecz spód 15 min, aż się zetnie, a brzegi zrumienią.",
+   "Nagrzej piekarnik do 200°C. Blachę wyłóż papierem.",
+   "SPÓD: 250 g skyru wymieszaj ze 150 g mąki, ½ łyżeczki proszku do pieczenia, szczyptą soli i ½ łyżeczki oregano. Jeśli ciasto jest zbyt suche, dodaj odrobinę wody. Zagnieć na zwarte, twarde ciasto.",
+   "Podsyp blat mąką i rozwałkuj ciasto BARDZO CIENKO (3–4 mm) na całą blachę. Im cieńszy spód, tym bardziej twardy i chrupiący.",
+   "Piecz sam spód 10–12 min, aż stwardnieje, a brzegi się zrumienią.",
    "W tym czasie pokrój kurczaka (350 g) w kostkę 1,5 cm. Dopraw solą, papryką i czosnkiem, obsmaż na suchej patelni z powłoką nieprzywierającą 5–6 min (bez tłuszczu).",
    "Paprykę pokrój w paski, pomidora w plasterki. Ser (20 g) zetrzyj.",
    "SOS: 150 g passaty, szczypta soli, oregano i przeciśnięty ząbek czosnku.",
@@ -9389,7 +9377,7 @@
      1
     ],
     [
-     "60 g",
+     "150 g",
      "s2",
      1
     ]
@@ -9444,11 +9432,6 @@
    [
     [
      "s0",
-     1.0,
-     0
-    ],
-    [
-     "s1",
      1.0,
      0
     ],

@@ -328,6 +328,29 @@
     await czekaj(600); rowne(warstwyOtwarte(), 0, 'na starcie brak warstw (okno: ' + !m.hidden + ', gotowanie: ' + !(document.getElementById('gotuj') || {}).hidden + ', podgląd: ' + !!window._podOtwarty + ')');   // 600 ms: poprzednie testy mogą jeszcze zamykać okno (np. pytanie o ocenę po „zjedzone”) m.hidden = false; await czekaj(60); rowne([warstwyOtwarte(), histN], [1, 1], 'otwarte okno = jeden wpis');
     m.hidden = true; await czekaj(150); rowne([warstwyOtwarte(), histN], [0, 0], 'zamknięte okno zdejmuje wpis');
   });
+  await test('Waga', 'karta „Nowy pomiar”: krok ±, podgląd zmiany względem poprzedniego pomiaru, wybór daty (dziś, wczoraj, inna) i podpis przycisku', async () => {
+    const sw = waga, so = wagaOsoba, sv = wagaWidok, lset = LS.set, ry = rysuj, view = $('#view').innerHTML, sf = wagaSwiezy, sp = profil;
+    try {
+      LS.set = () => {}; rysuj = () => {}; profil = { ona: Object.assign({}, sp.ona, { cel: 'redukcja' }), on: sp.on };
+      const dzis = isoDzis(), tydz = dodajDni(dzis, -7), p = 'ona';
+      waga = { ona: { [dodajDni(dzis, -14)]: 74.0, [tydz]: 73.8 }, on: {} }; wagaOsoba = p; wagaWidok = 'waga';
+      widokWaga();
+      const q = s => document.querySelector(s), dl = () => q('#wdl-' + p).textContent, kl = () => q('#wdl-' + p).className, bt = () => q(`[data-zapisz-wage="${p}"]`).textContent;
+      rowne(q('#wk-' + p).value, '73,8', 'start = ostatni pomiar');
+      prawda(dl().length > 0, 'podgląd jest od razu');
+      krokWagi(p + ':-0.5'); rowne(q('#wk-' + p).value, '73,3'); prawda(/▼ −0,5 kg/.test(dl()) && /dobry/.test(kl()), 'spadek przy redukcji jest dobry: ' + dl() + ' ' + kl());
+      krokWagi(p + ':1'); rowne(q('#wk-' + p).value, '74,3'); prawda(/▲ \+0,5 kg/.test(dl()) && /zly/.test(kl()), 'wzrost przy redukcji jest zły: ' + dl());
+      rowne(bt(), 'Zapisz 74,3 kg', 'przycisk pokazuje wagę');
+      q('#wk-' + p).value = 'abc'; odswiezWpis(p); rowne(bt(), 'Zapisz pomiar'); prawda(/Wpisz wagę/.test(dl()), 'zły tekst: ' + dl());
+      q('#wk-' + p).value = '73,8'; odswiezWpis(p);
+      prawda(/zastąpi zapisany pomiar/.test(dl()) === false, 'dziś nie ma jeszcze pomiaru');
+      document.querySelector(`[data-wdata="${p}:x"]`).click(); odswiezWpis(p); prawda(!q('#wdw-' + p).hidden, '„Inny dzień” pokazuje pole daty');
+      q('#wd-' + p).value = tydz; odswiezWpis(p); prawda(/zastąpi zapisany pomiar \(73,8 kg\)/.test(dl()), 'ten sam dzień: zastąpi, nie doda: ' + dl()); rowne(q('.wpm-data .akt').textContent, 'Inny dzień');
+      zapiszWage(p); rowne(waga[p][tydz], 73.8, 'zapis na wybrany dzień'); rowne(Object.keys(waga[p]).length, 2, 'bez duplikatu'); rowne(wagaSwiezy, tydz, 'puls dla zapisanego dnia');
+      wagaSwiezy = null; waga = { ona: { [tydz]: 73.8 }, on: {} }; widokWaga(); rowne([...document.querySelectorAll('.hist-w')].length, 1); prawda(!!q('.hist-pasek u') && !!q('.hist-x'), 'historia z paskiem i przyciskiem usuwania');
+      wagaWidok = 'waga'; document.querySelector(`[data-wdata="${p}:1"]`).click(); rowne(q('#wd-' + p).value, dodajDni(dzis, -1), 'Wczoraj ustawia datę'); prawda(q('#wdw-' + p).hidden, 'pole daty schowane');
+    } finally { waga = sw; wagaOsoba = so; wagaWidok = sv; LS.set = lset; rysuj = ry; wagaSwiezy = sf; profil = sp; $('#view').innerHTML = view; }
+  });
   await test('Opisz tydzień', 'dni bez planu nie wpadają na dziś, zakresy dni, „bez ryb”, „zimno”', async () => {
     const i = dzienTyg(), dzis = rozumiemTekst('dziś bez ryb'); prawda(plan.start > isoDzis() ? dzis.length === 0 : dzis.length === 1 && dzis[0].tryby.bezRyb, '„bez ryb” bez „bez mięsa”');   // gdy plan zaczyna się jutro, dziś nie jest w planie
     if (plan.start > isoDzis()) return;   // plan zaczyna się jutro: reszta sprawdza dzisiejszy dzień planu

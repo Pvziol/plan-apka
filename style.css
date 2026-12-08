@@ -1541,3 +1541,59 @@ body::before, body::after { animation: none; filter: none; will-change: auto; }
 .rk-n { font-size: 20px; font-weight: 850; color: var(--zielony); line-height: 1.1; }
 .rk-brak { font-size: 12px; color: var(--mute); }
 .rk-w .oc-pasek { margin-top: 8px; }
+
+/* ---------- Waga: karta „Nowy pomiar” i historia ---------- */
+.wpm.ona { --akc: var(--ona); --akc-tlo: var(--ona-tlo); } .wpm.on { --akc: var(--on); --akc-tlo: var(--on-tlo); }
+.hist.ona { --akc: var(--ona); } .hist.on { --akc: var(--on); }
+.wpm { position: relative; overflow: hidden; padding-bottom: 18px; border: 1px solid color-mix(in srgb, var(--akc) 30%, var(--line));
+  background: radial-gradient(130% 80% at 50% -12%, color-mix(in srgb, var(--akc) 22%, transparent), transparent 64%), var(--card); }
+.wpm-nag { display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; }
+.wpm-et { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; font-weight: 800; color: var(--mute); }
+.wpm-kto { font-size: 11px; font-weight: 800; letter-spacing: .1em; padding: 4px 11px; border-radius: 99px; background: var(--akc-tlo); color: var(--akc); }
+.wpm .wpisz { gap: 10px; margin: 8px 0 4px; }
+.wpm .strz { width: 54px; height: 54px; font-size: 30px; color: var(--akc); background: color-mix(in srgb, var(--akc) 12%, var(--card)); border: 1px solid color-mix(in srgb, var(--akc) 30%, var(--line));
+  box-shadow: 0 6px 16px -8px color-mix(in srgb, var(--akc) 60%, transparent); touch-action: manipulation; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; transition: transform .12s, box-shadow .2s; }
+.wpm .strz:active { transform: scale(.9); box-shadow: 0 2px 6px -4px color-mix(in srgb, var(--akc) 60%, transparent); }
+.wpm .wpisz-pole { flex: 1; justify-content: center; padding: 6px 12px 8px; border-radius: 24px; background: color-mix(in srgb, var(--akc) 9%, var(--bg)); border: 1px solid color-mix(in srgb, var(--akc) 22%, var(--line)); box-shadow: inset 0 2px 10px rgba(0, 0, 0, .08); transition: border-color .2s, box-shadow .25s; }
+.wpm .wpisz-pole:focus-within { border-color: var(--akc); box-shadow: 0 0 0 4px color-mix(in srgb, var(--akc) 22%, transparent), inset 0 2px 10px rgba(0, 0, 0, .08); }
+.wpm .wpisz-pole input { width: 118px; min-height: 66px; font-size: 50px; border: 0; background: transparent; font-variant-numeric: tabular-nums; box-shadow: none; }
+.wpm .wpisz-pole input.bump { animation: wbump .26s ease-out; }
+.wpm .wpisz-pole span { font-size: 17px; }
+@keyframes wbump { 0% { transform: scale(1); } 40% { transform: scale(1.09); } 100% { transform: scale(1); } }
+.wpm-delta { min-height: 30px; margin: 8px auto 4px; padding: 5px 12px; border-radius: 99px; width: fit-content; max-width: 100%; text-align: center; font-size: 13px; font-weight: 700; line-height: 1.3; color: var(--mute); background: color-mix(in srgb, var(--mute) 10%, transparent); }
+.wpm-delta.dobry { color: var(--zielony); background: color-mix(in srgb, var(--zielony) 14%, transparent); } .wpm-delta.zly { color: var(--ostrz); background: color-mix(in srgb, var(--ostrz) 16%, transparent); }
+.wpm-szybkie { display: flex; justify-content: center; gap: 8px; margin: 8px 0 12px; }
+.chip-w { min-width: 58px; min-height: 40px; padding: 0 12px; border-radius: 99px; border: 1px solid var(--line); background: var(--card); color: var(--ink); font-weight: 700; font-size: 14px; transition: transform .12s, background .2s; }
+.chip-w:active { transform: scale(.94); background: color-mix(in srgb, var(--akc) 14%, var(--card)); }
+.wpm-data { margin: 0 0 10px; }
+.wpm-data button.akt { background: linear-gradient(135deg, var(--akc), color-mix(in srgb, var(--akc) 70%, #fff)); color: #fff; }
+@media (prefers-color-scheme: dark) { .wpm-data button.akt { color: #14100f; } }
+.wpm-inna { margin: 0 0 12px; }
+.wpm-inna input[type="date"] { text-align: center; }
+.wpm-zapisz { min-height: 56px; font-size: 17px; font-weight: 800; letter-spacing: .01em; transition: transform .12s, box-shadow .25s; }
+.wpm-zapisz:active { transform: scale(.975); }
+.wpm-info { margin: 12px 0 0; text-align: center; font-size: 13px; }
+/* historia */
+.hist-w { display: flex; align-items: center; gap: 12px; padding: 11px 0; }
+.hist-l { flex: none; width: 92px; display: flex; flex-direction: column; min-width: 0; }
+.hist-l .hist-d { flex: none; color: var(--ink); font-weight: 650; font-size: 14px; text-transform: none; }
+.hist-l .hist-d::first-letter { text-transform: uppercase; }
+.hist-l small { color: var(--mute); font-size: 12px; }
+.hist-m { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px; }
+.hist-m b { white-space: nowrap; font-size: 16px; font-variant-numeric: tabular-nums; }
+.hist-pasek { display: block; height: 5px; border-radius: 99px; background: color-mix(in srgb, var(--akc, var(--zielony)) 14%, transparent); overflow: hidden; }
+.hist-pasek u { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, color-mix(in srgb, var(--akc, var(--zielony)) 55%, transparent), var(--akc, var(--zielony))); text-decoration: none; }
+.hist-zm { flex: none; min-width: 56px; text-align: center; padding: 4px 8px; border-radius: 99px; font-size: 12.5px; font-weight: 800; color: var(--mute); background: color-mix(in srgb, var(--mute) 10%, transparent); }
+.hist-zm:empty { background: none; }
+.hist-zm.dobry { background: color-mix(in srgb, var(--zielony) 15%, transparent); } .hist-zm.zly { background: color-mix(in srgb, var(--ostrz) 17%, transparent); }
+.hist-x { flex: none; width: 36px; height: 36px; min-width: 44px; min-height: 44px; margin: -4px -8px -4px -4px; border: 0; background: none; color: var(--mute); opacity: .55; font-size: 14px; border-radius: 50%; }
+.hist-x:active { opacity: 1; background: color-mix(in srgb, var(--ostrz) 16%, transparent); color: var(--ostrz); }
+/* po zapisie: krótkie podświetlenie nowego wiersza i kafelka */
+.hist-w.swiezy { animation: wblysk 1.6s ease-out; border-radius: 14px; }
+.wtile.swiezy { animation: wpuls .9s ease-out; }
+@keyframes wblysk { 0% { background: color-mix(in srgb, var(--zielony) 32%, transparent); box-shadow: 0 0 0 6px color-mix(in srgb, var(--zielony) 20%, transparent); } 100% { background: transparent; box-shadow: 0 0 0 0 transparent; } }
+@keyframes wpuls { 0% { transform: scale(.95); } 45% { transform: scale(1.04); } 100% { transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) { .hist-w.swiezy, .wtile.swiezy, .wpm .wpisz-pole input.bump { animation: none; } }
+@media (max-width: 340px) { .wpm .wpisz-pole input { width: 96px; font-size: 42px; } .wpm .strz { width: 48px; height: 48px; } .hist-l { width: 70px; } .hist-w { gap: 8px; } .hist-zm { min-width: 46px; padding: 4px 6px; } .hist-l .hist-d { font-size: 13px; } }
+.pole[hidden] { display: none; }
+.wpm-plan { margin-top: 6px; line-height: 1.45; }

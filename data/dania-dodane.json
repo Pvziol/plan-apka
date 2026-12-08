@@ -7671,8 +7671,8 @@
   "kod": "D14",
   "nazwa": "Makaron z pesto, kurczakiem i pomidorkami",
   "dodane": true,
-  "czas": "20 min wieczorem",
-  "sprzet": "garnek, patelnia lub airfryer, pojemnik",
+  "czas": "15 min wieczorem",
+  "sprzet": "garnek, miska, pojemnik",
   "skladniki": [
    {
     "nazwa": "makaron pszenny",
@@ -7687,15 +7687,15 @@
     "ref": "s0"
    },
    {
-    "nazwa": "pierś z kurczaka",
-    "produkt": "pierś z kurczaka",
-    "ilosc": 175,
+    "nazwa": "szynka z piersi kurczaka",
+    "produkt": "szynka z piersi kurczaka",
+    "ilosc": 220,
     "jednostka": "g",
-    "kcal": 192,
+    "kcal": 220,
     "bialko": 40,
     "grupa": null,
     "uwaga": null,
-    "kategoria": "zamrażarka",
+    "kategoria": "świeże",
     "ref": "s1"
    },
    {
@@ -7739,11 +7739,11 @@
    "sól, pieprz"
   ],
   "razem": {
-   "kcal": 571,
+   "kcal": 599,
    "bialko": 54
   },
   "na_porcje": {
-   "kcal": 571,
+   "kcal": 599,
    "bialko": 54
   },
   "tylko_wybor": false,
@@ -7751,15 +7751,13 @@
   "warianty": [],
   "kroki": [
    "WIECZOREM: makaron (60 g) ugotuj al dente w osolonej wodzie, odcedź i przepłucz zimną wodą.",
-   "WIECZOREM: kurczaka (175 g) pokrój w paski, dopraw solą i pieprzem. Usmaż na suchej patelni 6–7 min (albo airfryer 190°C, 10 min). Ostudź.",
-   "Pomidorki (8 szt.) przekrój na pół. Wymieszaj makaron z pesto (1½ łyżki), kurczakiem i pomidorkami.",
+   "Szynkę z piersi kurczaka (220 g) pokrój w kostkę, pomidorki (8 szt.) przekrój na pół. Wymieszaj makaron z pesto (1½ łyżki), szynką i pomidorkami.",
    "Przełóż do pojemnika, parmezan (10 g) zetrzyj na wierzch."
   ],
   "odgrzewanie": null,
   "uwaga": null,
   "wieczorem": [
-   "WIECZOREM: makaron (60 g) ugotuj al dente w osolonej wodzie, odcedź i przepłucz zimną wodą.",
-   "WIECZOREM: kurczaka (175 g) pokrój w paski, dopraw solą i pieprzem. Usmaż na suchej patelni 6–7 min (albo airfryer 190°C, 10 min). Ostudź."
+   "WIECZOREM: makaron (60 g) ugotuj al dente w osolonej wodzie, odcedź i przepłucz zimną wodą."
   ],
   "podzial": {},
   "zrodlo": [
@@ -7776,12 +7774,11 @@
    ],
    [
     [
-     "175 g",
+     "220 g",
      "s1",
      1
     ]
    ],
-   [],
    [
     [
      "10 g",
@@ -7803,9 +7800,7 @@
      "s1",
      1.0,
      0
-    ]
-   ],
-   [
+    ],
     [
      "s2",
      1.0,

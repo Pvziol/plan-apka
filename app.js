@@ -174,7 +174,33 @@ function zamienDrobWKrokach(t, g) {
   }
   return out;
 }
-function krokPrzeliczony(g, tekst) { return zamienNazwyWKrokach(zamienDrobWKrokach(krokPrzeliczony0(g, tekst), g), g); }
+// Opisy opakowań w krokach („całe opakowanie”, „cała puszka”, „cały pęczek”) są prawdziwe tylko przy porcji z przepisu. Gdy ilość się zmieniła, zastępuję je tym, ile to opakowania.
+const ulOpak = r => { const q = Math.max(0.25, Math.round(r * 4) / 4), c = Math.floor(q), f = ['', '¼', '½', '¾'][Math.round((q - c) * 4)]; return (c ? c : '') + f; };
+const OPAK = [
+  // [wyrażenie, numer grupy z liczbą, numer grupy z opisem, nowy opis (r = ile razy więcej niż w przepisie, m = dopasowanie w tekście po przeliczeniu)]
+  [/(\d+(?:,\d+)?) g [^.;()]{0,40}?(\(całe opakowanie\))/g, 1, 2, r => `(ok. ${ulOpak(r)} opakowania)`],
+  [/\((\d+(?:,\d+)?) g(, całe opakowanie)\)/g, 1, 2, r => `, ok. ${ulOpak(r)} opakowania`],
+  [/(\d+(?:,\d+)?) g [^.;()]{0,30}?\(połowa opakowania (\d+) g — druga połowa na jutrzejszy obiad/g, 1, 0, (r, m) => `ok. ${ulOpak(r / 2 * 400 / (+m[2] || 400))} opakowania ${m[2]} g — resztę zostaw na jutrzejszy obiad`],
+  [/\((\d+(?:,\d+)?) g — (cała puszka|\d puszki)\)/g, 1, 2, (r, m) => `ok. ${ulOpak(parseFloat(m[1].replace(',', '.')) / 240)} puszki`],
+  [/(\d+) rzodkiewek (\(cały pęczek\))/g, 1, 2, r => `(ok. ${ulOpak(r)} pęczka)`],
+  [/\((\d+(?:,\d+)?) g, (cała paczka)\)/g, 1, 2, r => `ok. ${ulOpak(r)} paczki`],
+  [/(puszkę pomidorów) \((\d+(?:,\d+)?) g\)/g, 2, 1, () => 'pomidory z puszki']
+];
+function opakowaniaWKroku(oryg, wyn) {
+  for (const [re, ni, pi, f] of OPAK) {
+    const mo = [...oryg.matchAll(re)]; if (!mo.length) continue;
+    let k = 0;
+    wyn = wyn.replace(re, (cale, ...gr) => {
+      const m = [cale, ...gr.slice(0, -2)], o = mo[k++]; if (!o) return cale;
+      const r = parseFloat(m[ni].replace(',', '.')) / parseFloat(o[ni].replace(',', '.'));
+      if (!(r > 0) || Math.abs(r - 1) < 0.1 || ulOpak(r) === '1') return cale;
+      const nowy = f(r, m); if (!pi) return cale.replace(/\(połowa opakowania \d+ g — druga połowa na jutrzejszy obiad/, '(' + nowy);
+      return cale.replace(m[pi], nowy);
+    });
+  }
+  return wyn;
+}
+function krokPrzeliczony(g, tekst) { return opakowaniaWKroku(tekst, zamienNazwyWKrokach(zamienDrobWKrokach(krokPrzeliczony0(g, tekst), g), g)); }
 // Wiersz składnika po stałym identyfikatorze (ref) z danych przepisu; przy połączonych wierszach (pomidory, owoce) także po refs.
 const ingPoRef = (g, ref) => g.dish.skladniki.find(i => i.ref === ref || (i.refs && i.refs.includes(ref)));
 // Przypisanie liczb w kroku do składników (dish.kroki_liczby[nr kroku] = [[„70 g”, ref składnika | null, mnożnik], …] w kolejności występowania): każda liczba g/ml skaluje się wg SWOJEGO składnika.
@@ -251,7 +277,8 @@ function krokPrzeliczony0(g, tekst) {
     let sk = g.s;
     if (u === 'g' || u === 'ml') {
       const e = mp && mp.length && mp[0][0] === cale ? mp.shift() : null, ing = e && e[1] ? ingPoRef(g, e[1]) : null;
-      if (ing) sk = skala(g, ing) * (ing.zam ? ing.ilosc / ing.zam.ilosc : 1);       // w kroku liczba składnika z przepisu; przy zamienniku przeliczam na nowy
+      if (e && e[1] === '=') sk = 1;                                                    // „=” zamiast składnika: liczba stała (np. wielkość opakowania „400 g”), nie skaluje się z porcją
+      else if (ing) sk = skala(g, ing) * (ing.zam ? ing.ilosc / ing.zam.ilosc : 1);       // w kroku liczba składnika z przepisu; przy zamienniku przeliczam na nowy
       else if (!e) {
         const pas = g.dish.skladniki.filter(i => i.jednostka === u && (i.ilosc === v || i.ilosc === 2 * v || i.ilosc === 4 * v));
         const zam = g.dish.skladniki.find(i => i.zam && i.jednostka === u && [v, 2 * v, 4 * v].includes(i.zam.ilosc));
@@ -4633,7 +4660,7 @@ function widokWaga() {
   h += `<div class="wtile-rzad">` + OS.map(p => { const x = dane(p); return `<button class="wtile ${p} ${wagaOsoba === p ? 'akt' : ''}${wagaSwiezy && wagaOsoba === p ? ' swiezy' : ''}" data-wosoba="${p}"><b>${ETY[p]}</b>${iskraWagi(x.e)}<span class="duze">${x.ost ? kgTxt(x.ost[1]) + ' kg' : '—'}</span><small class="${x.zm == null ? '' : dobry((profil[p] || {}).cel, x.zm) ? 'dobry' : 'zly'}">${x.zm == null ? 'dodaj pomiary' : (x.zm > 0 ? '▲ +' : x.zm < 0 ? '▼ ' : '') + kgTxt(x.zm) + ' kg od początku'}</small></button>`; }).join('') + `</div>`;
   const p = wagaOsoba, x = dane(p), e = x.e, ost = x.ost, ms = d => new Date(d + 'T12:00:00').getTime();
   h += `<div class="seg waga-seg">${[['waga', 'Waga'], ['cialo', 'Pomiary ciała']].map(([v, et]) => `<button data-wwidok="${v}" class="${wagaWidok === v ? 'akt' : ''}">${et}</button>`).join('')}</div>`;
-  if (wagaWidok === 'cialo') { h += widokCialo(p) + kartaImportHistorii(); $('#view').innerHTML = h; return; }
+  if (wagaWidok === 'cialo') { h += widokCialo(p) + kartaImportHistorii(); $('#view').innerHTML = h; odswiezObw(p); return; }
   h += `<div class="karta wykres-karta ${p}"><div class="rzad-nag"><h3 style="margin:0" class="${p}">${ETY[p]} · trend</h3></div>
     <div class="seg mini" style="margin:10px 0 6px">${[[28, '4 tyg.'], [90, '3 mies.'], [365, 'Rok'], [0, 'Wszystko']].map(([v, et]) => `<button data-wzakres="${v}" class="${wagaZakres === v ? 'akt' : ''}">${et}</button>`).join('')}</div>
     ${wykresWagi(e, p)}`;
@@ -4817,12 +4844,35 @@ function widokCialo(p) {
     ${figuraCialo(p, anim)}${(() => { const du = duchCiala(p); if (!du) return ''; const f = x => new Date(x + 'T12:00:00').toLocaleDateString('pl-PL', { day: 'numeric', month: 'short' }); const z = v => (v > 0 ? '+' : v < 0 ? '−' : '') + cm1(Math.abs(v));
       return `<div class="duch-leg"><span><i class="duch-pkt teraz"></i>Teraz</span><span><i class="duch-pkt"></i>Start${du.od ? ' · ' + f(du.od) : ''}</span></div>${du.dKg != null || du.dCm != null ? `<div class="wstat duch-stat">${du.dKg != null ? `<div><small>Waga od startu</small><b>${z(du.dKg)} kg</b></div>` : ''}${du.dCm != null ? `<div><small>Obwody razem</small><b>${z(du.dCm)} cm</b></div>` : ''}</div>` : ''}`; })()}</div>`;
   h += kartaTrendObw(p);
-  h += `<div class="karta"><h3 style="margin:0 0 10px">Nowy pomiar ciała</h3><p class="mute" style="margin:0 0 10px">Wpisz tylko zmierzone obwody. Reszta zostaje bez zmian.</p>
-    <div class="ob-siatka">${SITY.map(q => { const o = seriaObw(p, q.k), ost = o[o.length - 1]; return `<label class="pole"><span>${q.n} (cm)</span><input type="text" inputmode="decimal" id="ob-${p}-${q.k}" placeholder="${ost ? kgTxt(ost[1]) : 'np. 80'}" autocomplete="off"></label>`; }).join('')}</div>
-    <label class="pole"><span>Data</span><input type="date" id="ob-d-${p}" value="${isoDzis()}" max="${isoDzis()}"></label>
-    <button class="btn glowny szeroki" data-zapisz-obw="${p}">Zapisz pomiary</button></div>`;
-  if (daty.length) h += `<h2>Historia pomiarów</h2><div class="karta hist">` + daty.slice(-8).reverse().map(dd => `<div class="hist-w ob-w"><span class="hist-d">${new Date(dd + 'T12:00:00').toLocaleDateString('pl-PL', { day: 'numeric', month: 'short' })}</span><span class="ob-wart">${SITY.filter(q => obw[p][dd][q.k] != null).map(q => `${q.n} <b>${cm1(obw[p][dd][q.k])}</b>`).join(' · ')}</span><button class="btn maly" data-usun-obw="${p}|${dd}" aria-label="Usuń pomiar">✕</button></div>`).join('') + `</div>`;
+  h += `<div class="karta wpm ${p}"><div class="wpm-nag"><span class="wpm-et">Nowy pomiar ciała</span><span class="wpm-kto">${ETY[p]}</span></div>
+    <p class="mute wpm-opis">Wpisz tylko zmierzone obwody w centymetrach. Reszta zostaje bez zmian.</p>
+    <div class="ob-kafle">${SITY.map(q => { const o = seriaObw(p, q.k), ost = o[o.length - 1]; return `<label class="ob-kafel" data-k="${q.k}"><span class="ob-n">${q.n}</span><span class="ob-pole"><input type="text" inputmode="decimal" id="ob-${p}-${q.k}" placeholder="${ost ? cm1(ost[1]) : '—'}" autocomplete="off" aria-label="${q.n} w cm"><em>cm</em></span><small class="ob-dl" id="obd-${p}-${q.k}">${ost ? 'ostatnio ' + cm1(ost[1]) : 'brak pomiaru'}</small></label>`; }).join('')}</div>
+    <div class="seg mini wpm-data" role="group" aria-label="Data pomiaru"><button data-obdata="${p}:0">Dziś</button><button data-obdata="${p}:1">Wczoraj</button><button data-obdata="${p}:x">Inny dzień</button></div>
+    <label class="pole wpm-inna" id="obw-${p}" hidden><span>Data pomiaru</span><input type="date" id="ob-d-${p}" value="${isoDzis()}" max="${isoDzis()}"></label>
+    <button class="btn glowny szeroki wpm-zapisz" data-zapisz-obw="${p}">Zapisz pomiary</button></div>`;
+  if (daty.length) h += `<h2>Historia pomiarów</h2><div class="karta hist ${p}">` + daty.slice(-8).reverse().map(dd => { const dn = Math.round((new Date(isoDzis() + 'T12:00:00') - new Date(dd + 'T12:00:00')) / 864e5); return `<div class="hist-w ob-w"><div class="hist-l"><span class="hist-d">${new Date(dd + 'T12:00:00').toLocaleDateString('pl-PL', { day: 'numeric', month: 'short' })}</span><small>${dn <= 0 ? 'dziś' : dn === 1 ? 'wczoraj' : dn < 14 ? dn + ' dni temu' : Math.round(dn / 7) + ' tyg. temu'}</small></div><div class="ob-wart">${SITY.filter(q => obw[p][dd][q.k] != null).map(q => `<span class="ob-chip">${q.n} <b>${cm1(obw[p][dd][q.k])}</b></span>`).join('')}</div><button class="hist-x" data-usun-obw="${p}|${dd}" aria-label="Usuń pomiar z ${dd}">✕</button></div>`; }).join('') + `</div>`;
   return h;
+}
+// Formularz obwodów: podgląd zmiany przy każdym polu, przyciski daty i podpis przycisku zapisu.
+function odswiezObw(p) {
+  const di = $('#ob-d-' + p); if (!di) return;
+  const d = di.value || isoDzis(), cel = (profil[p] || {}).cel; let n = 0;
+  for (const q of SITY) {
+    const inp = $(`#ob-${p}-${q.k}`), dl = $(`#obd-${p}-${q.k}`); if (!inp || !dl) continue;
+    const kafel = inp.closest('.ob-kafel'), raw = String(inp.value).trim(), v = parseFloat(raw.replace(',', '.')), ok = v >= 10 && v <= 250;
+    const prev = seriaObw(p, q.k).filter(([k]) => k < d).pop();
+    kafel.classList.toggle('wypelnione', !!raw); kafel.classList.toggle('zle', !!raw && !ok);
+    let tx = prev ? 'ostatnio ' + cm1(prev[1]) : 'brak pomiaru', kl = '';
+    if (raw && !ok) tx = 'wpisz obwód w cm';
+    else if (raw && prev) { const zm = Math.round((v - prev[1]) * 10) / 10; kl = oceniObw(q.k, cel, zm); tx = zm === 0 ? 'bez zmian' : (zm > 0 ? '▲ +' : '▼ −') + cm1(Math.abs(zm)) + ' cm'; }
+    else if (raw) tx = 'pierwszy pomiar';
+    if (ok) n++;
+    dl.textContent = tx; dl.className = 'ob-dl ' + kl;
+  }
+  const bt = document.querySelector(`[data-zapisz-obw="${p}"]`); if (bt) bt.textContent = n ? `Zapisz ${n} ${n === 1 ? 'pomiar' : n < 5 ? 'pomiary' : 'pomiarów'}` : 'Zapisz pomiary';
+  const dzis = isoDzis(), wcz = dodajDni(dzis, -1), w = $('#obw-' + p);
+  document.querySelectorAll(`[data-obdata^="${p}:"]`).forEach(b => b.classList.toggle('akt', b.dataset.obdata === p + ':' + (!w.hidden || (d !== dzis && d !== wcz) ? 'x' : d === dzis ? '0' : '1')));
+  if (d !== dzis && d !== wcz) w.hidden = false;
 }
 function zapiszObw(p) {
   const d = ($('#ob-d-' + p) || {}).value || isoDzis(), nowe = {};
@@ -5495,6 +5545,7 @@ document.addEventListener('click', async e => {
   else if (t.dataset.usunObw) { const [pp, dd] = t.dataset.usunObw.split('|'); if (obw[pp]) { delete obw[pp][dd]; LS.set('obw', obw); Z([[['obw', pp, dd], undefined]]); rysuj(); } }
   else if (t.dataset.wzakres) { wagaZakres = +t.dataset.wzakres; rysuj(); }
   else if (t.dataset.wkstep) krokWagi(t.dataset.wkstep);
+  else if (t.dataset.obdata) { const [pp, dl] = t.dataset.obdata.split(':'), di = $('#ob-d-' + pp); if (di) { if (dl !== 'x') { di.value = dodajDni(isoDzis(), -dl); $('#obw-' + pp).hidden = true; } else $('#obw-' + pp).hidden = false; odswiezObw(pp); if (dl === 'x') try { di.focus(); } catch (er) { /* nic */ } } }
   else if (t.dataset.wdata) { const [pp, dl] = t.dataset.wdata.split(':'), di = $('#wd-' + pp); if (di) { if (dl !== 'x') { di.value = dodajDni(isoDzis(), -dl); $('#wdw-' + pp).hidden = true; } else { $('#wdw-' + pp).hidden = false; } odswiezWpis(pp); if (dl === 'x') try { di.focus(); } catch (er) { /* nic */ } } }
   else if (t.dataset.zapiszWage) zapiszWage(t.dataset.zapiszWage);
   else if (t.dataset.usunWage) { const [pp, dd] = t.dataset.usunWage.split('|'); delete waga[pp][dd]; LS.set('waga', waga); Z([[['waga', pp, dd], undefined]]); rysuj(); }
@@ -5525,6 +5576,7 @@ document.addEventListener('click', async e => {
 document.addEventListener('input', e => {
   const t = e.target;
   if (/^wk-/.test(t.id || '')) odswiezWpis(t.id.slice(3));
+  else if (/^ob-(ona|on)-/.test(t.id || '')) odswiezObw(t.id.split('-')[1]);
   else if (t.id === 'szukaj' && zmienCtx) listaWyboru(t.value);
   else if (t.id === 'poza-n') { pozaRecz = pozaRecz && !!t.value.trim(); pozaOdswiez(); }
   else if (t.matches && t.matches('[data-poza-m]')) { pozaRecz = true; pozaPrzelicz(); }
@@ -5540,6 +5592,7 @@ document.addEventListener('input', e => {
 document.addEventListener('change', e => {
   const t = e.target;
   if (/^wd-/.test(t.id || '')) { odswiezWpis(t.id.slice(3)); return; }
+  if (/^ob-d-/.test(t.id || '')) { odswiezObw(t.id.slice(5)); return; }
   przygotujTydzien(e);
   if (t.dataset.parWl !== undefined && parag) { parag.wiersze[+t.dataset.parWl].wlacz = t.checked; const w = t.closest('.par-w'); if (w) w.classList.toggle('wyl', !t.checked); return; }
   if (t.dataset.parCena !== undefined && parag) { const v = liczbaZ(t.value); if (v >= 0) { const x = parag.w.poz[+t.dataset.parCena]; x.netto = Math.round(v * 100) / 100; parag.w.sumaPoz = Math.round(sum(parag.w.poz, q => q.netto) * 100) / 100; const e = $('#par-sumapoz'); if (e) e.textContent = zl(parag.w.sumaPoz); } return; }

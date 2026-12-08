@@ -359,6 +359,26 @@
       wagaWidok = 'waga'; document.querySelector(`[data-wdata="${p}:1"]`).click(); rowne(q('#wd-' + p).value, dodajDni(dzis, -1), 'Wczoraj ustawia datę'); prawda(q('#wdw-' + p).hidden, 'pole daty schowane');
     } finally { waga = sw; wagaOsoba = so; wagaWidok = sv; LS.set = lset; rysuj = ry; wagaSwiezy = sf; profil = sp; $('#view').innerHTML = view; $('#view').hidden = vh; }
   });
+  await test('Waga', 'formularz „Nowy pomiar ciała”: podgląd zmiany przy każdym obwodzie, licznik na przycisku, wybór daty, zapis tylko wpisanych', async () => {
+    const so = obw, sw = wagaOsoba, sv = wagaWidok, lset = LS.set, ry = rysuj, view = $('#view').innerHTML, vh = $('#view').hidden, sp = profil, sc = cialoSito;
+    try {
+      LS.set = () => {}; rysuj = () => {}; profil = { ona: Object.assign({}, sp.ona, { cel: 'redukcja' }), on: sp.on };
+      const dzis = isoDzis(), p = 'ona', pop = dodajDni(dzis, -10);
+      obw = { ona: { [pop]: { talia: 80, biodra: 100 } }, on: {} }; wagaOsoba = p; wagaWidok = 'cialo'; $('#view').hidden = false; widokWaga();
+      const q = s => document.querySelector(s), wpisz = (k, v) => { q(`#ob-${p}-${k}`).value = v; odswiezObw(p); };
+      rowne(q(`#obd-${p}-talia`).textContent, 'ostatnio 80,0'); rowne(q(`#obd-${p}-klatka`).textContent, 'brak pomiaru');
+      wpisz('talia', '78,5'); prawda(/▼ −1,5 cm/.test(q(`#obd-${p}-talia`).textContent) && /dobry/.test(q(`#obd-${p}-talia`).className), 'talia w dół przy redukcji: ' + q(`#obd-${p}-talia`).textContent);
+      wpisz('biodra', '101'); prawda(/▲ \+1,0 cm/.test(q(`#obd-${p}-biodra`).textContent) && /zly/.test(q(`#obd-${p}-biodra`).className), 'biodra w górę przy redukcji');
+      wpisz('klatka', '95'); rowne(q(`#obd-${p}-klatka`).textContent, 'pierwszy pomiar');
+      rowne(q(`[data-zapisz-obw="${p}"]`).textContent, 'Zapisz 3 pomiary');
+      wpisz('lydka', 'abc'); prawda(q(`#ob-${p}-lydka`).closest('.ob-kafel').classList.contains('zle'), 'zły tekst zaznaczony'); rowne(q(`[data-zapisz-obw="${p}"]`).textContent, 'Zapisz 3 pomiary', 'zły tekst się nie liczy');
+      q(`#ob-${p}-lydka`).value = ''; odswiezObw(p);
+      document.querySelector(`[data-obdata="${p}:1"]`).click(); rowne(q(`#ob-d-${p}`).value, dodajDni(dzis, -1)); prawda(q(`#obw-${p}`).hidden, 'wczoraj chowa pole daty');
+      document.querySelector(`[data-obdata="${p}:x"]`).click(); prawda(!q(`#obw-${p}`).hidden, 'inny dzień pokazuje pole daty'); rowne(q('.wpm-data [data-obdata$=":x"]').classList.contains('akt'), true);
+      q(`#ob-d-${p}`).value = dzis; document.querySelector(`[data-obdata="${p}:0"]`).click();
+      zapiszObw(p); rowne(Object.keys(obw[p][dzis]).sort(), ['biodra', 'klatka', 'talia'], 'zapisane tylko wpisane obwody'); rowne(obw[p][dzis].talia, 78.5);
+    } finally { obw = so; wagaOsoba = sw; wagaWidok = sv; LS.set = lset; rysuj = ry; profil = sp; cialoSito = sc; $('#view').innerHTML = view; $('#view').hidden = vh; }
+  });
   await test('Opisz tydzień', 'dni bez planu nie wpadają na dziś, zakresy dni, „bez ryb”, „zimno”', async () => {
     const i = dzienTyg(), dzis = rozumiemTekst('dziś bez ryb'); prawda(plan.start > isoDzis() ? dzis.length === 0 : dzis.length === 1 && dzis[0].tryby.bezRyb, '„bez ryb” bez „bez mięsa”');   // gdy plan zaczyna się jutro, dziś nie jest w planie
     if (plan.start > isoDzis()) return;   // plan zaczyna się jutro: reszta sprawdza dzisiejszy dzień planu
@@ -987,6 +1007,26 @@
     prawda(/5 g oliwy i 15 g soku/.test(t), 'łyżki na gramy ze spacją: ' + t);
     rowne(krokiNaGramy('z musztardy, łyżką soku z cytryny'), 'z musztardy, 15 g soku z cytryny', 'spacja po przecinku zostaje');
   });
+  await test('Przepisy', 'opisy opakowań w krokach („całe opakowanie”, „cała puszka”, „cały pęczek”) są prawdziwe przy każdej porcji, a wielkość opakowania się nie skaluje', async () => {
+    let n = 0;
+    const lb = x => parseFloat(x.replace(',', '.'));
+    for (const d of DB.dania.values()) for (const s of [0.5, 0.75, 1, 1.5, 2]) {
+      const g = garnekSpont(d, s);
+      d.kroki.forEach(t => {
+        const w = krokPrzeliczony(g, t);
+        const mo = [...t.matchAll(/(\d+(?:,\d+)?) g [^.;()]{0,40}?\(całe opakowanie\)/g)], mw = [...w.matchAll(/(\d+(?:,\d+)?) g [^.;()]{0,40}?\(całe opakowanie\)/g)];
+        mw.forEach((m, k) => { n++; prawda(mo[k] && Math.abs(lb(m[1]) / lb(mo[k][1]) - 1) < 0.101, d.nazwa + ' (x' + s + '): „całe opakowanie” przy ' + m[1] + ' g, a w przepisie ' + (mo[k] || [0, '?'])[1] + ' g'); });
+        const pk = t.match(/opakowania (\d+) g/); if (pk) prawda(w.includes(pk[1] + ' g'), d.nazwa + ' (x' + s + '): wielkość opakowania zmieniła się: ' + w);
+        const pu = [...t.matchAll(/\((\d+) g — cała puszka\)/g)]; pu.forEach(m => { n++; prawda(!/\(\d+ g — cała puszka\)/.test(w) || Math.abs(lb(w.match(/\((\d+) g — cała puszka\)/)[1]) / lb(m[1]) - 1) < 0.101, d.nazwa + ' (x' + s + '): „cała puszka” przy zmienionej ilości'); });
+        const rz = t.match(/(\d+) rzodkiewek \(cały pęczek\)/); if (rz) { const wr = w.match(/(\d+) rzodkiewek \(cały pęczek\)/); n++; prawda(!wr || Math.abs(+wr[1] / +rz[1] - 1) < 0.101, d.nazwa + ' (x' + s + '): „cały pęczek” przy zmienionej liczbie: ' + w); }
+      });
+    }
+    prawda(n >= 15, 'za mało sprawdzonych opisów: ' + n);
+    const k = DB.dania.get('kebab-z-kurczaka-w-bulce-twarogowej'), g15 = garnekSpont(k, 1.5), g1 = garnekSpont(k, 1);
+    prawda(/375 g twarogu \(ok\. 1½ opakowania\)/.test(krokPrzeliczony(g15, k.kroki[1])), 'twaróg x1,5: ' + krokPrzeliczony(g15, k.kroki[1]));
+    prawda(/250 g twarogu \(całe opakowanie\)/.test(krokPrzeliczony(g1, k.kroki[1])), 'twaróg x1 zostaje „całe opakowanie”');
+    prawda(/300 g jogurtu \(ok\. ¾ opakowania 400 g — resztę zostaw na jutrzejszy obiad/.test(krokPrzeliczony(g15, k.kroki[5])), 'jogurt x1,5: ' + krokPrzeliczony(g15, k.kroki[5]));
+  });
   await test('Oceny 1–10', 'ocena dania osobno ona i on, ponowny klik tej samej oceny ją cofa, ulubione = 10, lista wyboru bez grup ulubionych i od najwyżej ocenianych', async () => {
     const sr = rat, so = oceny, lset = LS.set, ry = rysuj, sz = zmienCtx;
     try {
@@ -1277,7 +1317,7 @@
         }
       });
       for (const [r, s] of Object.entries(suma)) prawda(s <= 1.06, `${d.nazwa}: ${r} użyty w ${Math.round(s * 100)}% (powtórzony w kilku krokach)`);
-      d.kroki_liczby.forEach((lk, ni) => lk.forEach(e => { if (e[1]) prawda(ref(e[1]), d.nazwa + ': liczba wskazuje nieistniejący składnik'); }));
+      d.kroki_liczby.forEach((lk, ni) => lk.forEach(e => { if (e[1] && e[1] !== '=') prawda(ref(e[1]), d.nazwa + ': liczba wskazuje nieistniejący składnik'); }));
     }
     prawda(n >= 100, 'sprawdzonych dań: ' + n);
   });

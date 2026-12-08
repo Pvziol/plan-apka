@@ -991,6 +991,7 @@
   await test('Przepisy', 'sałatki śniadaniowe mają szynkę z piersi kurczaka zamiast surowego kurczaka: bez mrożonego mięsa, z szynką w krokach i makro z listy', async () => {
     const sal = [...DB.dania.values()].filter(d => /^drugie/.test(d.typ) && /^Sałatka/.test(d.nazwa) && /kurczak/i.test(d.nazwa));
     prawda(sal.length >= 5, 'za mało sałatek z kurczakiem: ' + sal.length);
+    for (const d of DB.dania.values()) if (/^drugie/.test(d.typ) && !d.wlasne) prawda(!d.skladniki.some(i => /pierś z kurczaka/.test(i.produkt || '')), d.nazwa + ': drugie śniadanie ma mieć szynkę z piersi kurczaka, nie surowego kurczaka');
     for (const d of sal) {
       const sz = d.skladniki.find(i => i.produkt === 'szynka z piersi kurczaka');
       prawda(sz && sz.ilosc === 220 && sz.kategoria === 'świeże' && !stala(sz), d.nazwa + ': szynka 220 g w lodówce');
@@ -1249,7 +1250,10 @@
     const sp = plan, sz = zuzyte;
     try {
       plan = JSON.parse(JSON.stringify(plan)); zuzyte = {};
-      const kur = DB.pula.m13on.filter(x => x.skladniki.some(i => i.produkt === 'kurczak' && stala(i))), nie = DB.pula.m13on.find(x => !x.skladniki.some(i => stala(i)));
+      const nie = DB.pula.m13on.find(x => !x.skladniki.some(i => stala(i)));
+      const mk = nr => { const c = JSON.parse(JSON.stringify(DB.dania.get('d13-salatka-ryzowa-z-kurczakiem-i-kukurydza'))), s = c.skladniki.find(x => x.produkt === 'szynka z piersi kurczaka'); Object.assign(s, { nazwa: 'kurczak', produkt: 'kurczak', ilosc: 175, kcal: 192, bialko: 40, kategoria: 'zamrażarka' }); c.razem = { kcal: c.razem.kcal - 28, bialko: c.razem.bialko }; c.id = 'test-woreczek-' + nr; c.nazwa = 'Test z woreczkiem ' + nr; return c; };
+      for (const nr of [1, 2]) { const c = mk(nr); DB.dania.set(c.id, c); DB.pula.m13on.push(c); }   // drugie śniadania z surowym kurczakiem są teraz na szynce, więc dania z woreczkiem buduję w teście
+      const kur = DB.pula.m13on.filter(x => x.skladniki.some(i => i.produkt === 'kurczak' && stala(i)));
       prawda(kur.length >= 2 && nie, 'dane do testu');
       const d = 1; plan.dni[d].m13 = { ona: plan.dni[d].m13.ona, on: kur[0].id }; plan.dni[d + 1].m13 = { ona: plan.dni[d + 1].m13.ona, on: nie.id };
       plan.dni[d].dla = {}; plan.dni[d + 1].dla = {}; plan.dni[d].ob = null; plan.dni[d].ob2 = false; plan.dni[d - 1].ob2 = false; plan.dni[d + 1].ob = null;
@@ -1258,7 +1262,7 @@
       plan.dni[d + 1].m13.on = kur[1].id; r = resztaWoreczka(d); rowne(r[0].jutro, true, 'jutro to samo mięso'); prawda(!/data-reszta/.test(kartaReszta(d)) && /zużyjesz je całe/.test(kartaReszta(d)), 'bez przycisku, z informacją');
       zuzyte = { [kluczZ(d, 'm13on')]: {} }; rowne(resztaWoreczka(d), [], 'po zjedzeniu nic nie przypominam');
       zuzyte = {}; plan.dni[d].m13.on = nie.id; rowne(resztaWoreczka(d), [], 'bez mięsa z zamrażarki nie ma reszty');
-    } finally { plan = sp; zuzyte = sz; }
+    } finally { plan = sp; zuzyte = sz; for (const nr of [1, 2]) { DB.dania.delete('test-woreczek-' + nr); const k = DB.pula.m13on.findIndex(x => x.id === 'test-woreczek-' + nr); if (k >= 0) DB.pula.m13on.splice(k, 1); } }
   });
   await test('Śniadania: owsianka nie dwa dni po sobie', 'ręczny wybór owsianki zmienia losową owsiankę z sąsiedniego dnia, ale nie ręczną; inne dania obok się nie ruszają', async () => {
     const sp = plan, lset = LS.set, ry = rysuj, pt = pokazToast, sz = zmienCtx, sZ = zuzyte;

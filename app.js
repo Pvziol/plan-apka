@@ -4625,11 +4625,12 @@ function opisTempa(cel, t) {
       : (Math.abs(t) < 0.3 ? 'waga stabilna' : 'waga się zmienia mimo celu „utrzymanie”');
   return `tempo ${t > 0 ? '+' : ''}${z} kg/tydz. — ${o}`;
 }
+let wagaSwiezy = null;   // data właśnie zapisanego pomiaru: podświetla kafelek i wiersz historii (animacja raz)
 function widokWaga() {
   const dobry = (cel, zm) => cel === 'redukcja' ? zm < 0 : cel === 'masa' ? zm > 0 : Math.abs(zm) < 1;
   const dane = p => { const e = Object.entries(waga[p] || {}).sort(), ost = e[e.length - 1], zm = ost && e.length > 1 ? ost[1] - e[0][1] : null; return { e, ost, zm, t: tempoWagi(p) }; };
   let h = `<h1>Waga</h1>` + wskazowka('waga', 'Ważcie się raz w tygodniu, rano, na czczo. Jeden pomiar waha się przez wodę, liczy się trend. To szacunek, nie zalecenie medyczne.');
-  h += `<div class="wtile-rzad">` + OS.map(p => { const x = dane(p); return `<button class="wtile ${p} ${wagaOsoba === p ? 'akt' : ''}" data-wosoba="${p}"><b>${ETY[p]}</b><span class="duze">${x.ost ? kgTxt(x.ost[1]) + ' kg' : '—'}</span><small class="${x.zm == null ? '' : dobry((profil[p] || {}).cel, x.zm) ? 'dobry' : 'zly'}">${x.zm == null ? 'dodaj pomiary' : (x.zm > 0 ? '▲ +' : x.zm < 0 ? '▼ ' : '') + kgTxt(x.zm) + ' kg od początku'}</small></button>`; }).join('') + `</div>`;
+  h += `<div class="wtile-rzad">` + OS.map(p => { const x = dane(p); return `<button class="wtile ${p} ${wagaOsoba === p ? 'akt' : ''}${wagaSwiezy && wagaOsoba === p ? ' swiezy' : ''}" data-wosoba="${p}"><b>${ETY[p]}</b><span class="duze">${x.ost ? kgTxt(x.ost[1]) + ' kg' : '—'}</span><small class="${x.zm == null ? '' : dobry((profil[p] || {}).cel, x.zm) ? 'dobry' : 'zly'}">${x.zm == null ? 'dodaj pomiary' : (x.zm > 0 ? '▲ +' : x.zm < 0 ? '▼ ' : '') + kgTxt(x.zm) + ' kg od początku'}</small></button>`; }).join('') + `</div>`;
   const p = wagaOsoba, x = dane(p), e = x.e, ost = x.ost, ms = d => new Date(d + 'T12:00:00').getTime();
   h += `<div class="seg waga-seg">${[['waga', 'Waga'], ['cialo', 'Pomiary ciała']].map(([v, et]) => `<button data-wwidok="${v}" class="${wagaWidok === v ? 'akt' : ''}">${et}</button>`).join('')}</div>`;
   if (wagaWidok === 'cialo') { h += widokCialo(p) + kartaImportHistorii(); $('#view').innerHTML = h; return; }
@@ -4643,16 +4644,26 @@ function widokWaga() {
   if (x.t !== null) h += `<p class="mute" style="margin:10px 0 0">${esc((t => t.charAt(0).toUpperCase() + t.slice(1))(opisTempa((profil[p] || {}).cel, x.t).replace(/^tempo [^—]*— /, '')))}.</p>`;
   h += `</div>`;
   h += kartaAdaptacyjna(p);
-  const start = ost ? ost[1] : ((profil[p] || {}).waga || 70);
-  h += `<div class="karta"><h3 style="margin:0 0 10px">Nowy pomiar</h3>
-    <div class="wpisz"><button class="strz" data-wkstep="${p}:-0.1" aria-label="Mniej">−</button><label class="wpisz-pole"><input type="text" inputmode="decimal" id="wk-${p}" value="${kgTxt(start)}" aria-label="Waga w kg"><span>kg</span></label><button class="strz" data-wkstep="${p}:0.1" aria-label="Więcej">+</button></div>
-    <label class="pole"><span>Data</span><input type="date" id="wd-${p}" value="${isoDzis()}" max="${isoDzis()}"></label>
-    <button class="btn glowny szeroki" data-zapisz-wage="${p}">Zapisz pomiar</button>`;
-  const cc = cele()[p]; if (ost && cc) h += `<p class="mute" style="margin:12px 0 0">Plan liczy się z ostatniego pomiaru (${kgTxt(ost[1])} kg): cel ${cc.kcal} kcal i ${cc.bMin}–${cc.bMax} g białka dziennie. Po zapisaniu nowej wagi gramatury dań dopasują się same.</p>`;
+  const start = ost ? ost[1] : ((profil[p] || {}).waga || 70), dniOd = ost ? Math.round((ms(isoDzis()) - ms(ost[0])) / 864e5) : null;
+  const kiedy = dniOd == null ? 'pierwszy pomiar' : dniOd <= 0 ? 'dziś' : dniOd === 1 ? 'wczoraj' : dniOd + ' dni temu';
+  h += `<div class="karta wpm ${p}"><div class="wpm-nag"><span class="wpm-et">Nowy pomiar</span><span class="wpm-kto">${ETY[p]}</span></div>
+    <div class="wpisz"><button class="strz" data-wkstep="${p}:-0.1" aria-label="Mniej o 0,1 kg">−</button><label class="wpisz-pole"><input type="text" inputmode="decimal" id="wk-${p}" value="${kgTxt(start)}" aria-label="Waga w kg" autocomplete="off"><span>kg</span></label><button class="strz" data-wkstep="${p}:0.1" aria-label="Więcej o 0,1 kg">+</button></div>
+    <div class="wpm-delta" id="wdl-${p}" aria-live="polite"></div>
+    <div class="wpm-szybkie"><button class="chip-w" data-wkstep="${p}:-0.5">−0,5</button><button class="chip-w" data-wkstep="${p}:-1">−1</button><button class="chip-w" data-wkstep="${p}:1">+1</button><button class="chip-w" data-wkstep="${p}:0.5">+0,5</button></div>
+    <div class="seg mini wpm-data" role="group" aria-label="Data pomiaru"><button data-wdata="${p}:0">Dziś</button><button data-wdata="${p}:1">Wczoraj</button><button data-wdata="${p}:x">Inny dzień</button></div>
+    <label class="pole wpm-inna" id="wdw-${p}" hidden><span>Data pomiaru</span><input type="date" id="wd-${p}" value="${isoDzis()}" max="${isoDzis()}"></label>
+    <button class="btn glowny szeroki wpm-zapisz" data-zapisz-wage="${p}">Zapisz pomiar</button>
+    <p class="mute wpm-info">Ostatni pomiar: ${ost ? kgTxt(ost[1]) + ' kg · ' + kiedy : 'jeszcze nie ma'}.</p>`;
+  const cc = cele()[p]; if (ost && cc) h += `<p class="mute wpm-info wpm-plan">Plan liczy się z ostatniego pomiaru: cel ${cc.kcal} kcal i ${cc.bMin}–${cc.bMax} g białka dziennie. Po zapisaniu nowej wagi gramatury dań dopasują się same.</p>`;
   h += `</div>`;
-  if (e.length) h += `<h2>Historia</h2><div class="karta hist">` + e.slice(-10).reverse().map(([d, v], i, arr) => { const prev = e[e.length - 1 - i - 1], zm = prev ? v - prev[1] : null; return `<div class="hist-w"><span class="hist-d">${new Date(d + 'T12:00:00').toLocaleDateString('pl-PL', { weekday: 'short', day: 'numeric', month: 'short' })}</span><b>${kgTxt(v)} kg</b><span class="hist-zm ${zm == null ? '' : dobry((profil[p] || {}).cel, zm) ? 'dobry' : 'zly'}">${zm == null ? '' : zm === 0 ? '=' : (zm > 0 ? '▲ ' : '▼ ') + kgTxt(Math.abs(zm))}</span><button class="btn maly" data-usun-wage="${p}|${d}" aria-label="Usuń pomiar">✕</button></div>`; }).join('') + `</div>`;
+  if (e.length) {
+    const pokaz = e.slice(-10), wv = pokaz.map(q => q[1]), mn = Math.min(...wv), mx = Math.max(...wv), swiezy = wagaSwiezy; wagaSwiezy = null;
+    h += `<h2>Historia</h2><div class="karta hist ${p}">` + pokaz.slice().reverse().map(([d, v], i) => { const idx = e.length - 1 - i, prev = e[idx - 1], zm = prev ? Math.round((v - prev[1]) * 10) / 10 : null, dn = Math.round((ms(isoDzis()) - ms(d)) / 864e5), kl = zm == null ? '' : dobry((profil[p] || {}).cel, zm) ? 'dobry' : 'zly', sz = mx > mn ? 14 + Math.round(86 * (v - mn) / (mx - mn)) : 60;
+      return `<div class="hist-w${swiezy === d ? ' swiezy' : ''}"><div class="hist-l"><span class="hist-d">${new Date(d + 'T12:00:00').toLocaleDateString('pl-PL', { weekday: 'short', day: 'numeric', month: 'short' })}</span><small>${dn <= 0 ? 'dziś' : dn === 1 ? 'wczoraj' : dn < 14 ? dn + ' dni temu' : Math.round(dn / 7) + ' tyg. temu'}</small></div><div class="hist-m"><b>${kgTxt(v)} kg</b><i class="hist-pasek"><u style="width:${sz}%"></u></i></div><span class="hist-zm ${zm === 0 ? 'rowne' : kl}">${zm == null ? '' : zm === 0 ? '=' : (zm > 0 ? '▲ ' : '▼ ') + kgTxt(Math.abs(zm))}</span><button class="hist-x" data-usun-wage="${p}|${d}" aria-label="Usuń pomiar z ${d}">✕</button></div>`; }).join('') + `</div>`;
+  }
   h += kartaImportHistorii();
   $('#view').innerHTML = h;
+  odswiezWpis(p);
 }
 // ---------- pomiary ciała ----------
 // Obwody w cm. Pozycje i kształt opasek na sylwetce: cx/cy/rx/ry w układzie figury (środek x = 100), strona = po której stronie leży podpis.
@@ -4859,6 +4870,36 @@ function importujHistorie(tekst) {
   pokazToast(`Dodano ${h.waga.length} ${mn(h.waga.length, 'pomiar wagi', 'pomiary wagi', 'pomiarów wagi')}${h.obw.length ? ` i ${h.obw.length} ${mn(h.obw.length, 'obwód', 'obwody', 'obwodów')}` : ''}${h.pominiete ? `, pominąłem ${h.pominiete}` : ''}`);
 }
 const kartaImportHistorii = () => `<details class="faq" style="margin-top:14px"><summary>Wklej poprzednie pomiary</summary><div style="padding:6px 0 4px"><p class="mute" style="margin:0 0 8px">Wklej tekst z arkusza (kolumny: data, osoba „ona”/„on”, waga w kg, opcjonalnie klatka, talia, biodra, ramie lub biceps, udo, lydka w cm; nagłówki mogą mieć końcówkę _cm). Istniejące pomiary z tą samą datą zostaną nadpisane.</p><textarea id="imp-tekst" rows="6" placeholder="data,osoba,waga_kg&#10;2026-01-10,ona,65.0&#10;2026-01-10,on,80.0" style="width:100%;box-sizing:border-box"></textarea><button class="btn szeroki" data-import-hist="1" style="margin-top:8px">Dodaj pomiary</button></div></details>`;
+// Pole „Nowy pomiar”: krok ±, podgląd zmiany względem poprzedniego pomiaru i podpis przycisku.
+function krokWagi(spec) {
+  const [pp, dl] = spec.split(':'), el = $('#wk-' + pp); if (!el) return;
+  const v = parseFloat(String(el.value).replace(',', '.')) || 70;
+  el.value = kgTxt(Math.min(300, Math.max(25, Math.round((v + +dl) * 10) / 10)));
+  el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump');
+  odswiezWpis(pp);
+}
+function odswiezWpis(p) {
+  const inp = $('#wk-' + p), dl = $('#wdl-' + p), bt = document.querySelector(`[data-zapisz-wage="${p}"]`), di = $('#wd-' + p); if (!inp || !dl || !di) return;
+  const v = parseFloat(String(inp.value).replace(',', '.')), ok = v >= 25 && v <= 300, d = di.value || isoDzis(), cel = (profil[p] || {}).cel;
+  const wczesniej = Object.entries(waga[p] || {}).filter(([k]) => k < d).sort().pop(), jest = (waga[p] || {})[d];
+  let tx = '', kl = 'neutral';
+  if (!ok) tx = 'Wpisz wagę w kilogramach, np. 62,4';
+  else if (!wczesniej) tx = 'Pierwszy pomiar w tym dniu lub wcześniej';
+  else { const zm = Math.round((v - wczesniej[1]) * 10) / 10; kl = zm === 0 ? 'neutral' : (cel === 'redukcja' ? zm < 0 : cel === 'masa' ? zm > 0 : Math.abs(zm) < 1) ? 'dobry' : 'zly'; tx = zm === 0 ? 'Bez zmian od poprzedniego pomiaru' : (zm > 0 ? '▲ +' : '▼ −') + kgTxt(Math.abs(zm)) + ' kg od poprzedniego pomiaru'; }
+  if (ok && jest != null) tx += ' · zastąpi zapisany pomiar (' + kgTxt(jest) + ' kg)';
+  dl.className = 'wpm-delta ' + kl; dl.textContent = tx;
+  if (bt) bt.textContent = ok ? `Zapisz ${kgTxt(v)} kg` : 'Zapisz pomiar';
+  const dzis = isoDzis(), wcz = dodajDni(dzis, -1);
+  document.querySelectorAll(`[data-wdata^="${p}:"]`).forEach(b => b.classList.toggle('akt', b.dataset.wdata === p + ':' + (!$('#wdw-' + p).hidden || (d !== dzis && d !== wcz) ? 'x' : d === dzis ? '0' : '1')));
+  if (d !== dzis && d !== wcz) $('#wdw-' + p).hidden = false;
+}
+{   // przytrzymanie „−” / „+” powtarza krok
+  let tm = 0, iv = 0, przyt = false;
+  const stop = () => { clearTimeout(tm); clearInterval(iv); };
+  document.addEventListener('pointerdown', e => { const b = e.target.closest && e.target.closest('.strz[data-wkstep]'); if (!b) return; przyt = false; stop(); tm = setTimeout(() => { przyt = true; iv = setInterval(() => krokWagi(b.dataset.wkstep), 80); }, 420); });
+  ['pointerup', 'pointercancel', 'pointerleave', 'contextmenu'].forEach(n => document.addEventListener(n, stop, true));
+  document.addEventListener('click', e => { if (przyt && e.target.closest && e.target.closest('.strz[data-wkstep]')) { e.stopPropagation(); e.preventDefault(); przyt = false; } }, true);
+}
 function zapiszWage(p) {
   const v = parseFloat(String(($('#wk-' + p) || {}).value).replace(',', '.')), d = ($('#wd-' + p) || {}).value || isoDzis();
   if (!(v >= 25 && v <= 300)) { pokazToast('Wpisz wagę w kilogramach, np. 62,4.'); return; }
@@ -4866,9 +4907,9 @@ function zapiszWage(p) {
   const przed = cele()[p];
   waga[p] = waga[p] || {}; waga[p][d] = w;
   LS.set('waga', waga); Z([[['waga', p, d], w]]);
-  rysuj();
+  wagaSwiezy = d; rysuj();
   const po = cele()[p];
-  pokazToast(przed && po && przed.kcal !== po.kcal ? `Zapisano. Plan przeliczony: ${ETY[p]} ${przed.kcal} → ${po.kcal} kcal` : 'Zapisano pomiar');
+  pokazToast(przed && po && przed.kcal !== po.kcal ? `Zapisano ${kgTxt(w)} kg. Plan przeliczony: ${ETY[p]} ${przed.kcal} → ${po.kcal} kcal` : `Zapisano ${kgTxt(w)} kg`);
   if (korekta[p].auto) { const pr = propozycjaKorekty(p); if (pr.stan === 'propozycja') setTimeout(() => zastosujKorekte(p, pr.delta, true), 600); }
 }
 
@@ -5401,7 +5442,8 @@ document.addEventListener('click', async e => {
   else if (t.dataset.zapiszObw) zapiszObw(t.dataset.zapiszObw);
   else if (t.dataset.usunObw) { const [pp, dd] = t.dataset.usunObw.split('|'); if (obw[pp]) { delete obw[pp][dd]; LS.set('obw', obw); Z([[['obw', pp, dd], undefined]]); rysuj(); } }
   else if (t.dataset.wzakres) { wagaZakres = +t.dataset.wzakres; rysuj(); }
-  else if (t.dataset.wkstep) { const [pp, dl] = t.dataset.wkstep.split(':'), el = $('#wk-' + pp); const v = parseFloat(String(el.value).replace(',', '.')) || 70; el.value = kgTxt(Math.max(25, v + +dl)); }
+  else if (t.dataset.wkstep) krokWagi(t.dataset.wkstep);
+  else if (t.dataset.wdata) { const [pp, dl] = t.dataset.wdata.split(':'), di = $('#wd-' + pp); if (di) { if (dl !== 'x') { di.value = dodajDni(isoDzis(), -dl); $('#wdw-' + pp).hidden = true; } else { $('#wdw-' + pp).hidden = false; } odswiezWpis(pp); if (dl === 'x') try { di.focus(); } catch (er) { /* nic */ } } }
   else if (t.dataset.zapiszWage) zapiszWage(t.dataset.zapiszWage);
   else if (t.dataset.usunWage) { const [pp, dd] = t.dataset.usunWage.split('|'); delete waga[pp][dd]; LS.set('waga', waga); Z([[['waga', pp, dd], undefined]]); rysuj(); }
   else if (t.dataset.wageProfil) { const pp = t.dataset.wageProfil, e = Object.entries(waga[pp] || {}).sort(); if (e.length) { profil[pp].waga = e[e.length - 1][1]; LS.set('profil', profil); Z([[['profil', pp], profil[pp]]]); rysuj(); } }
@@ -5430,7 +5472,8 @@ document.addEventListener('click', async e => {
 });
 document.addEventListener('input', e => {
   const t = e.target;
-  if (t.id === 'szukaj' && zmienCtx) listaWyboru(t.value);
+  if (/^wk-/.test(t.id || '')) odswiezWpis(t.id.slice(3));
+  else if (t.id === 'szukaj' && zmienCtx) listaWyboru(t.value);
   else if (t.id === 'poza-n') { pozaRecz = pozaRecz && !!t.value.trim(); pozaOdswiez(); }
   else if (t.matches && t.matches('[data-poza-m]')) { pozaRecz = true; pozaPrzelicz(); }
   else if (t.matches && t.matches('[data-poza-x], [data-poza-os]')) pozaPrzelicz();
@@ -5444,6 +5487,7 @@ document.addEventListener('input', e => {
 });
 document.addEventListener('change', e => {
   const t = e.target;
+  if (/^wd-/.test(t.id || '')) { odswiezWpis(t.id.slice(3)); return; }
   przygotujTydzien(e);
   if (t.dataset.parWl !== undefined && parag) { parag.wiersze[+t.dataset.parWl].wlacz = t.checked; const w = t.closest('.par-w'); if (w) w.classList.toggle('wyl', !t.checked); return; }
   if (t.dataset.parCena !== undefined && parag) { const v = liczbaZ(t.value); if (v >= 0) { const x = parag.w.poz[+t.dataset.parCena]; x.netto = Math.round(v * 100) / 100; parag.w.sumaPoz = Math.round(sum(parag.w.poz, q => q.netto) * 100) / 100; const e = $('#par-sumapoz'); if (e) e.textContent = zl(parag.w.sumaPoz); } return; }

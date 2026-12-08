@@ -8898,10 +8898,10 @@
    {
     "nazwa": "mąka",
     "produkt": "mąka pszenna",
-    "ilosc": 55.0,
+    "ilosc": 110.0,
     "jednostka": "g",
-    "kcal": 192,
-    "bialko": 6,
+    "kcal": 384,
+    "bialko": 12,
     "grupa": null,
     "uwaga": null,
     "kategoria": "zapas",
@@ -9021,12 +9021,12 @@
    "przyprawa kebab/gyros 2 łyżeczki, czosnek"
   ],
   "razem": {
-   "kcal": 1249,
-   "bialko": 150
+   "kcal": 1441,
+   "bialko": 156
   },
   "na_porcje": {
-   "kcal": 624,
-   "bialko": 75
+   "kcal": 721,
+   "bialko": 78
   },
   "warianty": [],
   "zrodlo": [
@@ -9034,27 +9034,27 @@
    "plik 3, str. 25"
   ],
   "podzial": {
-   "ona": "połowa · 586 kcal, 67 g białka",
-   "on": "połowa · 586 kcal, 67 g białka",
-   "ona_kcal": 586,
-   "ona_bialko": 67,
-   "on_kcal": 586,
-   "on_bialko": 67
+   "ona": "połowa · 682 kcal, 70 g białka",
+   "on": "połowa · 682 kcal, 70 g białka",
+   "ona_kcal": 682,
+   "ona_bialko": 70,
+   "on_kcal": 682,
+   "on_bialko": 70
   },
   "nazwa": "Kebab z kurczaka w bułce twarogowej",
-  "tytul_kcal": 624,
-  "tytul_bialko": 75,
-  "czas": "50 min (w tym 22 min pieczenia)",
+  "tytul_kcal": 721,
+  "tytul_bialko": 78,
+  "czas": "55 min (w tym 28 min pieczenia)",
   "sprzet": "piekarnik, blacha z papierem, blender, grill elektryczny lub patelnia, tarka",
   "wystapienia": [
    "A:sob",
    "B:sob"
   ],
   "kroki": [
-   "Nagrzej piekarnik do 180°C (góra-dół). Blachę wyłóż papierem.",
-   "BUŁKI: 250 g twarogu (całe opakowanie) i 1 jajko zblenduj na gładko (albo bardzo dokładnie rozgnieć widelcem). Wmieszaj 55 g mąki, ½ łyżeczki proszku do pieczenia i szczyptę soli. Ciasto ma być gęste i klejące.",
-   "Mokrymi dłońmi uformuj 4 równe kule (ciasto podziel na 4 równe części). Ułóż na blasze w odstępach i spłaszcz do 2 cm.",
-   "Piecz 20–22 min, aż będą złote. Ostudź 10 min — gorące rozpadają się przy krojeniu.",
+   "Nagrzej piekarnik do 200°C (góra-dół). Blachę wyłóż papierem.",
+   "BUŁKI: 250 g twarogu (całe opakowanie) i 1 jajko zblenduj na gładko (albo bardzo dokładnie rozgnieć widelcem). Wmieszaj 110 g mąki, ½ łyżeczki proszku do pieczenia i szczyptę soli. Zagnieć na zwarte, twarde ciasto, które nie klei się do rąk (jeśli się klei, dosyp trochę mąki).",
+   "Podsypaną mąką dłonią uformuj 4 równe kule (ciasto podziel na 4 równe części). Ułóż na blasze w odstępach i spłaszcz do 1,5 cm.",
+   "Piecz 25–28 min, aż będą złote, a skórka stwardnieje. Ostudź 10 min — gorące rozpadają się przy krojeniu.",
    "MARYNATA (w trakcie pieczenia): kurczaka (350 g) pokrój w paski 1 cm. Wymieszaj z ½ łyżki oleju i 2 łyżeczkami przyprawy kebab/gyros i odstaw na 15 min.",
    "TZATZIKI: 1 ogórka zetrzyj na grubej tarce i MOCNO odciśnij w dłoniach. Wymieszaj z 200 g jogurtu (połowa opakowania 400 g — druga połowa na jutrzejszy obiad, zakręć i do lodówki), 1 przeciśniętym ząbkiem czosnku, 1 łyżką koperku, łyżeczką soku z cytryny i solą.",
    "Kurczaka grilluj 5–6 min na zamkniętym grillu albo smaż 7 min na patelni na mocnym ogniu.",
@@ -9074,7 +9074,7 @@
      1
     ],
     [
-     "55 g",
+     "110 g",
      "s3",
      1
     ]

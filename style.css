@@ -699,7 +699,8 @@ body.got-otwarte { overflow: hidden; }
 h2 + .karta, h2 + .przyp { margin-top: 8px; }
 .okno-gora { padding-bottom: 12px; }
 .przepis-gora { align-items: center; }
-.pole input[type="date"] { min-height: 48px; }
+.pole input[type="date"] { min-height: 48px; display: block; box-sizing: border-box; width: 100%; max-width: 100%; min-width: 0; -webkit-appearance: none; appearance: none; }   /* iPhone: pole daty z natury jest szersze niż karta */
+.pole input[type="date"]::-webkit-date-and-time-value { text-align: center; min-width: 0; }
 .uwaga { border-radius: 16px; }
 select { background-color: var(--bg); }
 

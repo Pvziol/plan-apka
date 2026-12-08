@@ -325,7 +325,7 @@
   });
   await test('Wstecz', 'przycisk „wstecz” zamyka warstwę zamiast wychodzić z aplikacji (liczba wpisów historii = liczba otwartych warstw)', async () => {
     const m = document.getElementById('modal'), czekaj = ms => new Promise(r => setTimeout(r, ms));
-    rowne(warstwyOtwarte(), 0, 'na starcie brak warstw'); m.hidden = false; await czekaj(60); rowne([warstwyOtwarte(), histN], [1, 1], 'otwarte okno = jeden wpis');
+    await czekaj(600); rowne(warstwyOtwarte(), 0, 'na starcie brak warstw (okno: ' + !m.hidden + ', gotowanie: ' + !(document.getElementById('gotuj') || {}).hidden + ', podgląd: ' + !!window._podOtwarty + ')');   // 600 ms: poprzednie testy mogą jeszcze zamykać okno (np. pytanie o ocenę po „zjedzone”) m.hidden = false; await czekaj(60); rowne([warstwyOtwarte(), histN], [1, 1], 'otwarte okno = jeden wpis');
     m.hidden = true; await czekaj(150); rowne([warstwyOtwarte(), histN], [0, 0], 'zamknięte okno zdejmuje wpis');
   });
   await test('Opisz tydzień', 'dni bez planu nie wpadają na dziś, zakresy dni, „bez ryb”, „zimno”', async () => {

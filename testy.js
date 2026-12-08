@@ -329,11 +329,12 @@
     m.hidden = true; await czekaj(150); rowne([warstwyOtwarte(), histN], [0, 0], 'zamknięte okno zdejmuje wpis');
   });
   await test('Waga', 'karta „Nowy pomiar”: krok ±, podgląd zmiany względem poprzedniego pomiaru, wybór daty (dziś, wczoraj, inna) i podpis przycisku', async () => {
-    const sw = waga, so = wagaOsoba, sv = wagaWidok, lset = LS.set, ry = rysuj, view = $('#view').innerHTML, sf = wagaSwiezy, sp = profil;
+    const sw = waga, so = wagaOsoba, sv = wagaWidok, lset = LS.set, ry = rysuj, view = $('#view').innerHTML, sf = wagaSwiezy, sp = profil, vh = $('#view').hidden;
     try {
       LS.set = () => {}; rysuj = () => {}; profil = { ona: Object.assign({}, sp.ona, { cel: 'redukcja' }), on: sp.on };
       const dzis = isoDzis(), tydz = dodajDni(dzis, -7), p = 'ona';
       waga = { ona: { [dodajDni(dzis, -14)]: 74.0, [tydz]: 73.8 }, on: {} }; wagaOsoba = p; wagaWidok = 'waga';
+      $('#view').hidden = false;   // linijka potrzebuje szerokości, żeby ustawić przewinięcie
       widokWaga();
       const q = s => document.querySelector(s), dl = () => q('#wdl-' + p).textContent, kl = () => q('#wdl-' + p).className, bt = () => q(`[data-zapisz-wage="${p}"]`).textContent;
       rowne(q('#wk-' + p).value, '73,8', 'start = ostatni pomiar');
@@ -341,15 +342,22 @@
       krokWagi(p + ':-0.5'); rowne(q('#wk-' + p).value, '73,3'); prawda(/▼ −0,5 kg/.test(dl()) && /dobry/.test(kl()), 'spadek przy redukcji jest dobry: ' + dl() + ' ' + kl());
       krokWagi(p + ':1'); rowne(q('#wk-' + p).value, '74,3'); prawda(/▲ \+0,5 kg/.test(dl()) && /zly/.test(kl()), 'wzrost przy redukcji jest zły: ' + dl());
       rowne(bt(), 'Zapisz 74,3 kg', 'przycisk pokazuje wagę');
+      const ln = q('#wln-' + p); prawda(Math.abs(ln.scrollLeft - (800 + (74.3 - +ln.dataset.base) * 100)) < 2, 'linijka wskazuje wpisaną wagę: ' + ln.scrollLeft + ' baza ' + ln.dataset.base);
+      await new Promise(r => setTimeout(r, 150)); ln.scrollLeft = ln.scrollLeft - 30; ln.dispatchEvent(new Event('scroll'));   // zdarzenie wysyłam sam: w ukrytej karcie przeglądarki przewijanie nie wywołuje go od razu
+      await new Promise(r => setTimeout(r, 50)); rowne(q('#wk-' + p).value, '71,3'.replace('71,3', kgTxt(Math.round((+ln.dataset.base + (Math.round(ln.scrollLeft / 10) - 80) / 10) * 10) / 10)), 'przeciągnięcie linijki zmienia liczbę'); prawda(+q('#wk-' + p).value.replace(',', '.') < 74.3, 'w lewo = mniej');
+      q('#wk-' + p).value = '74,3'; odswiezWpis(p);
       q('#wk-' + p).value = 'abc'; odswiezWpis(p); rowne(bt(), 'Zapisz pomiar'); prawda(/Wpisz wagę/.test(dl()), 'zły tekst: ' + dl());
       q('#wk-' + p).value = '73,8'; odswiezWpis(p);
       prawda(/zastąpi zapisany pomiar/.test(dl()) === false, 'dziś nie ma jeszcze pomiaru');
       document.querySelector(`[data-wdata="${p}:x"]`).click(); odswiezWpis(p); prawda(!q('#wdw-' + p).hidden, '„Inny dzień” pokazuje pole daty');
       q('#wd-' + p).value = tydz; odswiezWpis(p); prawda(/zastąpi zapisany pomiar \(73,8 kg\)/.test(dl()), 'ten sam dzień: zastąpi, nie doda: ' + dl()); rowne(q('.wpm-data .akt').textContent, 'Inny dzień');
       zapiszWage(p); rowne(waga[p][tydz], 73.8, 'zapis na wybrany dzień'); rowne(Object.keys(waga[p]).length, 2, 'bez duplikatu'); rowne(wagaSwiezy, tydz, 'puls dla zapisanego dnia');
+      waga = { ona: { [tydz]: 73.8, [dodajDni(tydz, -7)]: 74, [dodajDni(tydz, -14)]: 74.1, [dodajDni(tydz, -35)]: 75 }, on: {} };
+      prawda(seriaWagi(p) >= 3 && seriaWagi(p) <= 4, 'seria tygodni z rzędu liczy się do przerwy: ' + seriaWagi(p)); rowne(seriaWagi('on'), 0, 'bez pomiarów brak serii');
+      rowne(iskraWagi([['2026-01-01', 70]]), '', 'jeden pomiar bez wykresu'); prawda(/<polyline/.test(iskraWagi([['2026-01-01', 70], ['2026-01-08', 69]])), 'mini wykres od dwóch pomiarów');
       wagaSwiezy = null; waga = { ona: { [tydz]: 73.8 }, on: {} }; widokWaga(); rowne([...document.querySelectorAll('.hist-w')].length, 1); prawda(!!q('.hist-pasek u') && !!q('.hist-x'), 'historia z paskiem i przyciskiem usuwania');
       wagaWidok = 'waga'; document.querySelector(`[data-wdata="${p}:1"]`).click(); rowne(q('#wd-' + p).value, dodajDni(dzis, -1), 'Wczoraj ustawia datę'); prawda(q('#wdw-' + p).hidden, 'pole daty schowane');
-    } finally { waga = sw; wagaOsoba = so; wagaWidok = sv; LS.set = lset; rysuj = ry; wagaSwiezy = sf; profil = sp; $('#view').innerHTML = view; }
+    } finally { waga = sw; wagaOsoba = so; wagaWidok = sv; LS.set = lset; rysuj = ry; wagaSwiezy = sf; profil = sp; $('#view').innerHTML = view; $('#view').hidden = vh; }
   });
   await test('Opisz tydzień', 'dni bez planu nie wpadają na dziś, zakresy dni, „bez ryb”, „zimno”', async () => {
     const i = dzienTyg(), dzis = rozumiemTekst('dziś bez ryb'); prawda(plan.start > isoDzis() ? dzis.length === 0 : dzis.length === 1 && dzis[0].tryby.bezRyb, '„bez ryb” bez „bez mięsa”');   // gdy plan zaczyna się jutro, dziś nie jest w planie

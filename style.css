@@ -1565,7 +1565,7 @@ body::before, body::after { animation: none; filter: none; will-change: auto; }
 .wpm-szybkie { display: flex; justify-content: center; gap: 8px; margin: 8px 0 12px; }
 .chip-w { min-width: 58px; min-height: 40px; padding: 0 12px; border-radius: 99px; border: 1px solid var(--line); background: var(--card); color: var(--ink); font-weight: 700; font-size: 14px; transition: transform .12s, background .2s; }
 .chip-w:active { transform: scale(.94); background: color-mix(in srgb, var(--akc) 14%, var(--card)); }
-.wpm-data { margin: 0 0 10px; }
+.wpm-data { margin: 0 0 14px; }
 .wpm-data button.akt { background: linear-gradient(135deg, var(--akc), color-mix(in srgb, var(--akc) 70%, #fff)); color: #fff; }
 @media (prefers-color-scheme: dark) { .wpm-data button.akt { color: #14100f; } }
 .wpm-inna { margin: 0 0 12px; }
@@ -1597,3 +1597,30 @@ body::before, body::after { animation: none; filter: none; will-change: auto; }
 @media (max-width: 340px) { .wpm .wpisz-pole input { width: 96px; font-size: 42px; } .wpm .strz { width: 48px; height: 48px; } .hist-l { width: 70px; } .hist-w { gap: 8px; } .hist-zm { min-width: 46px; padding: 4px 6px; } .hist-l .hist-d { font-size: 13px; } }
 .pole[hidden] { display: none; }
 .wpm-plan { margin-top: 6px; line-height: 1.45; }
+
+/* Waga: linijka, status, mini wykres na kafelku */
+.wpm-status { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 2px 0 4px; font-size: 13px; color: var(--mute); }
+.wpm-status b { color: var(--ink); font-variant-numeric: tabular-nums; }
+.wpm-chip { flex: none; font-style: normal; font-size: 11.5px; font-weight: 800; letter-spacing: .02em; padding: 4px 10px; border-radius: 99px; }
+.wpm-chip.seria { color: var(--zielony); background: color-mix(in srgb, var(--zielony) 15%, transparent); }
+.wpm-chip.czas { color: var(--ostrz); background: color-mix(in srgb, var(--ostrz) 17%, transparent); animation: wchip 2.2s ease-in-out infinite; }
+@keyframes wchip { 50% { box-shadow: 0 0 0 5px color-mix(in srgb, var(--ostrz) 14%, transparent); } }
+.wpm-ln { position: relative; height: 58px; margin: 6px -6px 0; overflow-x: scroll; overflow-y: hidden; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; scrollbar-width: none; overscroll-behavior-x: contain;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 22%, #000 78%, transparent); mask-image: linear-gradient(90deg, transparent, #000 22%, #000 78%, transparent); cursor: grab; touch-action: pan-x; }
+.wpm-ln::-webkit-scrollbar { display: none; }
+.wpm-ln-in { display: inline-flex; align-items: flex-start; height: 100%; padding: 8px calc(50% - 5px) 0; }
+.wpm-ln-in b { flex: none; position: relative; width: 10px; height: 18px; scroll-snap-align: center; scroll-snap-stop: normal; }
+.wpm-ln-in b::before { content: ""; position: absolute; left: 4px; top: 0; width: 2px; height: 14px; border-radius: 2px; background: color-mix(in srgb, var(--mute) 45%, transparent); }
+.wpm-ln-in b.m::before { height: 22px; background: color-mix(in srgb, var(--mute) 70%, transparent); }
+.wpm-ln-in b.g::before { height: 30px; width: 2.5px; left: 3.75px; background: var(--ink); opacity: .75; }
+.wpm-ln-in b.g::after { content: attr(data-l); position: absolute; top: 34px; left: 50%; transform: translateX(-50%); font-size: 11px; font-weight: 700; color: var(--mute); font-variant-numeric: tabular-nums; }
+.wpm-lnw { position: relative; }
+.wpm-wsk { display: block; position: absolute; left: 50%; top: 2px; margin-left: -7px; width: 0; height: 0; border-left: 7px solid transparent; border-right: 7px solid transparent; border-top: 10px solid var(--akc); filter: drop-shadow(0 2px 4px color-mix(in srgb, var(--akc) 50%, transparent)); pointer-events: none; }
+.wpm-wsk::after { content: ""; position: absolute; left: -1.5px; top: -10px; width: 3px; height: 62px; border-radius: 3px; background: linear-gradient(var(--akc), transparent); opacity: .8; }
+.wpm-ln:active { cursor: grabbing; }
+.wpm-delta { margin-top: 10px; }
+.wtile { position: relative; }
+.wtile-iskra { position: absolute; top: 14px; right: 14px; width: 56px; height: 22px; opacity: .85; }
+.wtile.ona .wtile-iskra { color: var(--ona); } .wtile.on .wtile-iskra { color: var(--on); }
+@media (prefers-reduced-motion: reduce) { .wpm-chip.czas { animation: none; } }
+@media (max-width: 340px) { .wtile-iskra { width: 44px; right: 10px; top: 12px; } }

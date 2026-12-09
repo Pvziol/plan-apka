@@ -77,7 +77,7 @@
  },
  "szynka z indyka": {
   "rodzaj": "opak.",
-  "wielkosc": 100,
+  "wielkosc": 250,
   "jednostka": "g"
  },
  "skyr naturalny": {
@@ -107,7 +107,7 @@
  },
  "kiełbasa biała": {
   "rodzaj": "opak.",
-  "wielkosc": 300,
+  "wielkosc": 500,
   "jednostka": "g"
  },
  "dynia piżmowa": {
@@ -242,7 +242,7 @@
  },
  "orzechy włoskie": {
   "rodzaj": "opak.",
-  "wielkosc": 100,
+  "wielkosc": 200,
   "jednostka": "g"
  },
  "orzeszki ziemne": {

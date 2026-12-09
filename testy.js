@@ -407,6 +407,10 @@
       const z = { wynik: { 'świeże': [{ produkt: 'skyr naturalny', kupno: { g: 500 } }, { produkt: 'jaja', kupno: { 'szt.': 10 } }, { produkt: 'mleko 2%', kupno: { ml: 1000 } }, { produkt: 'śmietana 12%', kupno: { g: 200 } }], 'zamrażarka': [], 'zapas': [], masz: [] } };
       const c = porownajSklepy(z); rowne(c.naj, 'Biedronka', 'porównanie z cen półkowych'); rowne(Math.round(c.razem.Lidl * 100) / 100, Math.round((20 * .5 + 1.1 * 10 + 3.2 * 1 + 10 * .2) * 100) / 100, 'promocja nie zmienia sumy w Lidlu');
       rowne(Math.round(c.razem.Biedronka * 100) / 100, Math.round((22 * .5 + 1.0 * 10 + 3.0 * 1 + 10.5 * .2) * 100) / 100, 'promocja skyru w Biedronce nie obniża jej sumy');
+      rowne(Object.keys(c.rozdz).sort(), ['Biedronka', 'Lidl'], 'pozycje rozdzielone między najtańsze sklepy'); rowne(c.rozdz.Biedronka.poz.sort(), ['jaja', 'mleko 2%'], 'jaja i mleko taniej w Biedronce'); rowne(c.rozdz.Lidl.poz.sort(), ['skyr naturalny', 'śmietana 12%'], 'skyr i śmietana taniej w Lidlu');
+      rowne(Math.round(c.szac * 100) / 100, Math.round((20 * .5 + 1.0 * 10 + 3.0 * 1 + 10 * .2) * 100) / 100, 'szacunek = suma najtańszych cen');
+      { const kh = kartaSklepy(c); prawda(/Szacowany koszt listy/.test(kh) && /Gdzie kupić taniej/.test(kh) && /bez promocji/.test(kh), 'karta kosztu listy'); rowne(c.bez, [], 'wszystkie pozycje mają ceny'); }
+      { const c2 = porownajSklepy({ wynik: { 'świeże': [{ produkt: 'skyr naturalny', kupno: { g: 500 } }, { produkt: 'dżem', kupno: { g: 300 } }], 'zamrażarka': [], 'zapas': [], masz: [] } }); rowne(c2.bez, ['dżem'], 'pozycje bez ceny wyszczególnione'); prawda(/Bez ceny w bazie/.test(kartaSklepy(c2)), 'karta pokazuje brak cen'); }
       const h = kartaPromocje(c); prawda(/skyr naturalny/.test(h) && !/jaja|mleko/.test(h), 'karta promocji tylko z aktywnymi pozycjami z listy'); prawda(/nie są liczone/.test(h), 'informacja, że promocje są osobno');
     } finally { ceny = sc; promocje = sp; }
   });

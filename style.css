@@ -1671,3 +1671,4 @@ body::before, body::after { animation: none; filter: none; will-change: auto; }
 .wyd-szac-kw span { font-size: 17px; color: var(--mute); } .wyd-szac-kw b { font-size: 28px; color: var(--ink); font-variant-numeric: tabular-nums; } .wyd-szac-kw small { color: var(--mute); font-weight: 650; }
 @media (max-width: 340px) { .wyd-kwota { font-size: 44px; } }
 .wyd-wykres { padding-top: 14px; } .wyd-wykres svg { overflow: visible; }
+.sklepy-karta .okazja > b { white-space: nowrap; margin-left: 10px; }

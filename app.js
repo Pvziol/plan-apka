@@ -2071,20 +2071,25 @@ function porownajSklepy(z) {
   const naj = uzyte.length ? uzyte.slice().sort((a, b) => razem[a] - razem[b])[0] : null;
   const znane = poz.filter(x => Object.keys(x.c).length), szac = sum(znane, x => Math.min(...Object.values(x.c)));
   const okazje = wspolne.map(x => { const sorted = uzyte.slice().sort((a, b) => x.c[a] - x.c[b]); return { x, tani: sorted[0], drogi: sorted[sorted.length - 1], roznica: x.c[sorted[sorted.length - 1]] - x.c[sorted[0]] }; }).filter(o => o.roznica >= 0.5).sort((a, b) => b.roznica - a.roznica);
-  return { poz, info, uzyte, wspolne, razem, podzial, naj, szac, znane: znane.length, okazje };
+  const rozdz = {};   // każda pozycja w najtańszym znanym sklepie: rozdz[sklep] = { n, zl, poz: [nazwy] }
+  for (const x of znane) { const e = Object.entries(x.c).sort((a, b) => a[1] - b[1])[0], r = (rozdz[e[0]] = rozdz[e[0]] || { n: 0, zl: 0, poz: [] }); r.n++; r.zl += e[1]; r.poz.push(x.produkt); }
+  const bez = poz.filter(x => !Object.keys(x.c).length).map(x => x.produkt);
+  return { poz, info, uzyte, wspolne, razem, podzial, naj, szac, znane: znane.length, okazje, rozdz, bez };
 }
 function kartaSklepy(c) {
-  if (!c.poz.length || !sklepyZnane().length) return '';
-  const kosztTxt = c.znane ? `<p class="mute" style="margin:0 0 8px">Szacowany koszt listy: <b>ok. ${zl(c.szac)}</b> <span class="mute">(ceny półkowe znane dla ${c.znane} z ${c.poz.length} pozycji, wg najtańszego znanego sklepu)</span></p>` : '';
-  if (!(c.uzyte.length >= 2 && c.wspolne.length >= 3)) return `${c.znane ? kosztTxt.replace('<p class="mute" style="margin:0 0 8px">', '<p class="mute sklepy-info">') : ''}<p class="mute sklepy-info">Gdzie taniej? Gdy w bazie będą ceny tych samych produktów z dwóch sklepów, podpowiem, gdzie wyjdzie taniej.</p>`;
-  let h = `<details class="karta zk-zwin sklepy-karta" open><summary>Gdzie taniej? ${c.naj ? `<span class="licznik">${esc(c.naj)}</span>` : ''}</summary>${kosztTxt}`;
-  if (c.uzyte.length >= 2 && c.wspolne.length >= 3) {
+  if (!c.poz.length || !sklepyZnane().length || !c.znane) return '';
+  const sk = Object.entries(c.rozdz).sort((a, b) => b[1].zl - a[1].zl), por = c.uzyte.length >= 2 && c.wspolne.length >= 3;
+  let h = `<details class="karta zk-zwin sklepy-karta" open><summary>Szacowany koszt listy <span class="licznik">ok. ${zl(c.szac)}</span></summary>`;
+  h += `<p class="mute sklepy-info" style="margin:0 0 8px">Ceny półkowe z bazy, bez promocji, wg najtańszego znanego sklepu. Znam ceny ${c.znane} z ${c.poz.length} pozycji, więc to dolna granica${c.bez.length ? ': reszta dojdzie z kolejnymi paragonami' : ''}.</p>`;
+  h += `<b>Gdzie kupić taniej</b>` + sk.map(([s2, e]) => `<div class="okazja"><span><b>${esc(s2)}</b> · ${e.n} ${mn(e.n, 'pozycja', 'pozycje', 'pozycji')}<br><small class="mute">${esc(e.poz.slice(0, 6).join(', '))}${e.poz.length > 6 ? ' i ' + (e.poz.length - 6) + ' więcej' : ''}</small></span><b>${zl(e.zl)}</b></div>`).join('');
+  if (por) {
     const max = Math.max(...Object.values(c.razem)), min = Math.min(...Object.values(c.razem));
-    h += `<div class="sk-slupki">${c.uzyte.slice().sort((a, b) => c.razem[a] - c.razem[b]).map(s => `<div class="sk-sl ${s === c.naj ? 'naj' : ''}"><span>${esc(s)}</span><div class="pasek"><i style="width:${Math.round(c.razem[s] / max * 100)}%"></i></div><b>${zl(c.razem[s])}</b></div>`).join('')}</div>
-      <p class="mute" style="margin:6px 0">Porównanie na ${c.wspolne.length} produktach, które mają ceny w każdym z tych sklepów. <b>${esc(c.naj)}</b> wychodzi taniej o <b>${zl(max - min)}</b> (${Math.round((max - min) / max * 100)}%).</p>`;
+    h += `<b style="display:block;margin-top:12px">Jeden sklep zamiast dwóch</b><div class="sk-slupki">${c.uzyte.slice().sort((a, b) => c.razem[a] - c.razem[b]).map(s2 => `<div class="sk-sl ${s2 === c.naj ? 'naj' : ''}"><span>${esc(s2)}</span><div class="pasek"><i style="width:${Math.round(c.razem[s2] / max * 100)}%"></i></div><b>${zl(c.razem[s2])}</b></div>`).join('')}</div>
+      <p class="mute" style="margin:6px 0">Porównanie na ${c.wspolne.length} produktach z cenami w obu sklepach: <b>${esc(c.naj)}</b> wychodzi taniej o <b>${zl(max - min)}</b> (${Math.round((max - min) / max * 100)}%).</p>`;
     const zysk = c.razem[c.naj] - c.podzial;
-    if (zysk >= 2 && c.okazje.length) h += `<p class="mute" style="margin:6px 0">Jeśli kupisz każdą rzecz tam, gdzie taniej, zaoszczędzisz jeszcze ok. <b>${zl(zysk)}</b>. Największe różnice:</p>${c.okazje.slice(0, 5).map(o => `<div class="okazja"><span>${esc(o.x.produkt)}</span><span>tanio: <b>${esc(o.tani)}</b> <small>−${zl(o.roznica)}</small></span></div>`).join('')}`;
-  } else h += `<p class="mute" style="margin:0">Za mało wspólnych cen, żeby porównać sklepy (potrzebuję min. 3 produktów z listy z cenami w co najmniej dwóch sklepach). Baza cen rośnie z każdym przekazanym paragonem.</p>`;
+    if (zysk >= 2 && c.okazje.length) h += `<p class="mute" style="margin:6px 0">Kupując każdą rzecz tam, gdzie taniej, zaoszczędzisz jeszcze ok. <b>${zl(zysk)}</b>. Największe różnice:</p>${c.okazje.slice(0, 5).map(o => `<div class="okazja"><span>${esc(o.x.produkt)}</span><span>tanio: <b>${esc(o.tani)}</b> <small>−${zl(o.roznica)}</small></span></div>`).join('')}`;
+  } else if (sk.length === 1 && sklepyZnane().length >= 2) h += `<p class="mute" style="margin:8px 0 0">Porównanie sklepów ruszy, gdy w bazie będzie więcej produktów z listy z cenami w obu sklepach.</p>`;
+  if (c.bez.length) h += `<details class="zk-zwin" style="margin-top:10px"><summary>Bez ceny w bazie <span class="licznik">${c.bez.length}</span></summary><p class="mute" style="margin:6px 0 0">${esc(c.bez.join(', '))}</p></details>`;
   return h + `</details>`;
 }
 function kosztDania(g) {

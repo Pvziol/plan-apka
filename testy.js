@@ -396,6 +396,17 @@
       if (brak) { const z2 = zakupyDni(wybraneDni()), l2 = ['świeże', 'zamrażarka', 'zapas'].flatMap(k => z2.wynik[k]).map(p => p.produkt); prawda(l2.includes('śmietana 12%'), 'braki z „Zaczyna brakować” są na liście zakupów'); }
     } finally { plan = sp; inny = si; odhaczone = so; lodowka = sl; zakDni = sz; }
   });
+  await test('Zakupy', 'zapamiętany wybór dni zakupów nie obejmuje dni, które już minęły (lista w środku tygodnia nie liczy dań z początku tygodnia)', async () => {
+    const sz = zakDni, so = odhaczone, si = inny;
+    try {
+      odhaczone = {}; inny = null; const dzis = isoDzis();
+      zakDni = [dodajDni(dzis, -2), dodajDni(dzis, -1), dzis, dodajDni(dzis, 1)];
+      const w = [...wybraneDni()].sort(); prawda(w.every(x => x >= dzis), 'minione dni zostały w liście: ' + w.join(', '));
+      prawda(w.includes(dzis) || !dniDostepne().some(x => x.iso === dzis), 'dzisiejszy dzień zostaje');
+      zakDni = [dodajDni(dzis, -3), dodajDni(dzis, -2)]; prawda([...wybraneDni()].every(x => x >= dzis), 'sam stary wybór zastępuje propozycja');
+      zakDni = []; rowne(wybraneDni().size, 0, 'pusty wybór użytkownika zostaje pusty');
+    } finally { zakDni = sz; odhaczone = so; inny = si; }
+  });
   await test('Opisz tydzień', 'dni bez planu nie wpadają na dziś, zakresy dni, „bez ryb”, „zimno”', async () => {
     const i = dzienTyg(), dzis = rozumiemTekst('dziś bez ryb'); prawda(plan.start > isoDzis() ? dzis.length === 0 : dzis.length === 1 && dzis[0].tryby.bezRyb, '„bez ryb” bez „bez mięsa”');   // gdy plan zaczyna się jutro, dziś nie jest w planie
     if (plan.start > isoDzis()) return;   // plan zaczyna się jutro: reszta sprawdza dzisiejszy dzień planu
@@ -918,7 +929,7 @@
     try {
       LS.set = () => {}; rysuj = () => {}; zamknijOkno = () => {}; pokazToast = () => {}; plan = JSON.parse(JSON.stringify(plan)); inny = null; zuzyte = {};
       const dni = dniDostepne().map(x => x.iso); zakDni = dni;
-      const w0 = oblicz(plan, cele()), g0 = w0.garnki.find(g => g.dish.skladniki.some(i => i.produkt && i.ilosc && i.jednostka === 'g' && i.kcal > 0 && !/odżywka|skyr|mleko/.test(i.produkt)));
+      const w0 = oblicz(plan, cele()), g0 = w0.garnki.find(g => dodajDni(plan.start, g.d) >= isoDzis() && g.dish.skladniki.some(i => i.produkt && i.ilosc && i.jednostka === 'g' && i.kcal > 0 && !/odżywka|skyr|mleko/.test(i.produkt)));   // dania z minionych dni nie wchodzą już do wyboru dni zakupów
       const i0 = g0.dish.skladniki.find(i => i.produkt && i.ilosc && i.jednostka === 'g' && i.kcal > 0 && !/odżywka|skyr|mleko/.test(i.produkt)), prod = i0.produkt;
       const hity = posilkiZProduktem(prod); prawda(hity.length >= 1, 'składnik znaleziony w posiłkach');
       const kcal0 = oblicz(plan, cele()).dni[g0.d].on.kcal;

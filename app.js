@@ -1992,13 +1992,6 @@ function wydatkiMiesiaca(ym) {
   }
   return { ym, lista, suma: sum(lista, x => x.suma), rabaty: sum(lista, x => x.rabaty || 0), n: lista.length, sklepy, tyg: Object.entries(tyg).sort() };
 }
-// Szacunek kosztu planu tygodnia z cen półkowych (bez promocji, najtańszy znany sklep). Liczy składniki, dla których baza ma cenę; reszta jest dopełniona proporcjonalnie (pokrycie = udział składników z ceną).
-function szacunekTygodnia(t) {
-  const w = oblicz({ start: t.start, dni: t.dni }, cele()); let znane = 0, zn = 0, raz = 0;
-  for (const g of w.garnki) { const k = kosztDania(g); if (k) { znane += k.zl; zn += k.zn; raz += k.raz; } else raz += g.dish.skladniki.filter(i => i.ilosc && i.produkt).length; }
-  const pokrycie = raz ? zn / raz : 0;
-  return { znane, pokrycie, szac: pokrycie > 0 ? znane / pokrycie : 0 };
-}
 // Skrót do wydatków schowany na dole Zakupów (zamiast osobnej opcji w „Więcej”).
 function kartaWydatkiLink() {
   if (!wydatki.length) return '';
@@ -2010,7 +2003,7 @@ function widokWydatki() {
   if (!wydMies || (!mies.includes(wydMies) && wydMies !== teraz)) wydMies = mies.includes(teraz) ? teraz : (mies[mies.length - 1] || teraz);
   const idx = mies.indexOf(wydMies), m = wydatkiMiesiaca(wydMies), poprz = idx > 0 ? wydatkiMiesiaca(mies[idx - 1]) : null;
   const trwa = wydMies === teraz, dzienN = iso => `${+iso.slice(8)}.${iso.slice(5, 7)}`;
-  let h = `<h1>Wydatki</h1>` + wskazowka('wydatki', 'Sumy biorę z paragonów, które przekazujecie do aktualizacji bazy. Szacunek planu liczę z cen półkowych, bez promocji, więc poprawia się z każdym kolejnym paragonem.');
+  let h = `<h1>Wydatki</h1>` + wskazowka('wydatki', 'Sumy biorę z paragonów, które przekazujecie do aktualizacji bazy. Szacunek kosztu listy zakupów jest w Zakupach.');
   h += `<div class="wyd-mies"><button class="strz" data-wyd-mies="-1" aria-label="Poprzedni miesiąc" ${idx <= 0 ? 'disabled' : ''}>‹</button><b>${esc(miesNazwa(wydMies))}</b><button class="strz" data-wyd-mies="1" aria-label="Następny miesiąc" ${idx < 0 || idx >= mies.length - 1 ? 'disabled' : ''}>›</button></div>`;
   if (!m.n) {
     h += `<div class="karta pusta-karta"><b>Brak paragonów w tym miesiącu</b><p class="mute">Prześlijcie paragony do aktualizacji bazy, a pojawią się tu wydatki.</p></div>`;
@@ -2023,17 +2016,6 @@ function widokWydatki() {
     const sk = Object.entries(m.sklepy).sort((a, b) => b[1] - a[1]);
     h += `<div class="karta"><b>Gdzie wydane</b><div class="wyd-sklepy">${sk.map(([n, v], i) => `<i class="s${i % 4}" style="flex:${v}" title="${esc(n)}"></i>`).join('')}</div>${sk.map(([n, v], i) => `<div class="wyd-wiersz"><span><i class="kropka s${i % 4}"></i>${esc(n)}</span><b>${zl(v)}</b><small>${Math.round(v / m.suma * 100)}%</small></div>`).join('')}</div>`;
     if (m.tyg.length > 1) h += `<div class="karta"><b>Tydzień po tygodniu</b><div class="wyd-wykres">${wykresSlupki(m.tyg.map(x => x[1]), m.tyg.map(x => dzienN(x[0])), 'var(--zielony2)', v => Math.round(v))}</div><p class="mute" style="margin:4px 0 0">Tygodnie od poniedziałku; wartość liczy się do dnia paragonu.</p></div>`;
-  }
-  const biez = tygodnieZapisane().find(t => dzis >= t.start && dzis <= dodajDni(t.start, 6));
-  if (biez) {
-    const e = szacunekTygodnia(biez), wt = wydatki.filter(x => x.data >= biez.start && x.data <= dodajDni(biez.start, 6)), wyd = sum(wt, x => x.suma);
-    h += `<div class="karta wyd-szac"><b>Plan tego tygodnia (${dzienN(biez.start)}–${dzienN(dodajDni(biez.start, 6))})</b>`;
-    if (e.pokrycie < 0.2) h += `<p class="mute" style="margin:6px 0 0">Za mało cen w bazie, żeby oszacować koszt planu (znam ${Math.round(e.pokrycie * 100)}% składników). Każdy paragon to poprawia.</p>`;
-    else h += `<div class="wyd-szac-kw"><span>ok. <b>${zl(e.szac)}</b></span><small>bez promocji, ceny półkowe z bazy</small></div>
-      <div class="pasek"><i style="width:${Math.min(100, Math.round(wyd / e.szac * 100))}%"></i></div>
-      <div class="wyd-wiersz"><span>Wydane z paragonów w tym tygodniu</span><b>${zl(wyd)}</b></div>
-      <p class="mute" style="margin:6px 0 0">Szacunek obejmuje składniki z ceną w bazie (${Math.round(e.pokrycie * 100)}%), reszta jest dopełniona proporcjonalnie. Nie liczy niedokończonych opakowań ani rzeczy spoza planu.</p>`;
-    h += `</div>`;
   }
   const m2 = wydatkiMiesiaca(wydMies);
   if (m2.n) h += `<h2>Paragony</h2><div class="karta hist">${m2.lista.slice().reverse().map(x => `<div class="hist-w"><div class="hist-l"><span class="hist-d">${esc(dzienN(x.data))}</span><small>${esc(x.sklep)}</small></div><div class="hist-m"><b>${zl(x.suma)}</b></div>${x.rabaty ? `<span class="hist-zm dobry">−${Math.round(x.rabaty)} zł</span>` : '<span class="hist-zm"></span>'}</div>`).join('')}</div>`;
@@ -2074,23 +2056,32 @@ function porownajSklepy(z) {
   const rozdz = {};   // każda pozycja w najtańszym znanym sklepie: rozdz[sklep] = { n, zl, poz: [nazwy] }
   for (const x of znane) { const e = Object.entries(x.c).sort((a, b) => a[1] - b[1])[0], r = (rozdz[e[0]] = rozdz[e[0]] || { n: 0, zl: 0, poz: [] }); r.n++; r.zl += e[1]; r.poz.push(x.produkt); }
   const bez = poz.filter(x => !Object.keys(x.c).length).map(x => x.produkt);
-  return { poz, info, uzyte, wspolne, razem, podzial, naj, szac, znane: znane.length, okazje, rozdz, bez };
+  const koszty = znane.map(x => Math.min(...Object.values(x.c))).sort((a, b) => a - b), med = koszty.length ? koszty[Math.floor(koszty.length / 2)] : 0;   // pozycje bez ceny wyceniam medianą znanych (orientacyjnie)
+  return { poz, info, uzyte, wspolne, razem, podzial, naj, szac, znane: znane.length, okazje, rozdz, bez, calosc: szac + med * bez.length };
 }
+// Werdykt „gdzie taniej” na produktach z listy, które mają ceny w obu sklepach: różnica mniejsza niż 1 zł albo 3% to „bez różnicy”.
+function werdyktSklepow(c) {
+  if (!(c.uzyte.length >= 2 && c.wspolne.length >= 3)) return null;
+  const s2 = c.uzyte.slice().sort((a, b) => c.razem[a] - c.razem[b]), tani = s2[0], drogi = s2[s2.length - 1], roz = c.razem[drogi] - c.razem[tani], proc = Math.round(roz / c.razem[drogi] * 100);
+  return { tani, drogi, roz, proc, bezRoznicy: roz < 1 || roz / c.razem[drogi] < 0.03, n: c.wspolne.length, zysk: Math.max(0, c.razem[tani] - c.podzial) };
+}
+const wSklepie = n => ({ Lidl: 'Lidlu', Biedronka: 'Biedronce', Kaufland: 'Kauflandzie', Carrefour: 'Carrefourze', 'Żabka': 'Żabce' }[n] || n);   // „w Lidlu”, „w Biedronce”
 function kartaSklepy(c) {
   if (!c.poz.length || !sklepyZnane().length || !c.znane) return '';
-  const sk = Object.entries(c.rozdz).sort((a, b) => b[1].zl - a[1].zl), por = c.uzyte.length >= 2 && c.wspolne.length >= 3;
-  let h = `<details class="karta zk-zwin sklepy-karta" open><summary>Szacowany koszt listy <span class="licznik">ok. ${zl(c.szac)}</span></summary>`;
-  h += `<p class="mute sklepy-info" style="margin:0 0 8px">Ceny półkowe z bazy, bez promocji, wg najtańszego znanego sklepu. Znam ceny ${c.znane} z ${c.poz.length} pozycji, więc to dolna granica${c.bez.length ? ': reszta dojdzie z kolejnymi paragonami' : ''}.</p>`;
-  h += `<b>Gdzie kupić taniej</b>` + sk.map(([s2, e]) => `<div class="okazja"><span><b>${esc(s2)}</b> · ${e.n} ${mn(e.n, 'pozycja', 'pozycje', 'pozycji')}<br><small class="mute">${esc(e.poz.slice(0, 6).join(', '))}${e.poz.length > 6 ? ' i ' + (e.poz.length - 6) + ' więcej' : ''}</small></span><b>${zl(e.zl)}</b></div>`).join('');
-  if (por) {
-    const max = Math.max(...Object.values(c.razem)), min = Math.min(...Object.values(c.razem));
-    h += `<b style="display:block;margin-top:12px">Jeden sklep zamiast dwóch</b><div class="sk-slupki">${c.uzyte.slice().sort((a, b) => c.razem[a] - c.razem[b]).map(s2 => `<div class="sk-sl ${s2 === c.naj ? 'naj' : ''}"><span>${esc(s2)}</span><div class="pasek"><i style="width:${Math.round(c.razem[s2] / max * 100)}%"></i></div><b>${zl(c.razem[s2])}</b></div>`).join('')}</div>
-      <p class="mute" style="margin:6px 0">Porównanie na ${c.wspolne.length} produktach z cenami w obu sklepach: <b>${esc(c.naj)}</b> wychodzi taniej o <b>${zl(max - min)}</b> (${Math.round((max - min) / max * 100)}%).</p>`;
-    const zysk = c.razem[c.naj] - c.podzial;
-    if (zysk >= 2 && c.okazje.length) h += `<p class="mute" style="margin:6px 0">Kupując każdą rzecz tam, gdzie taniej, zaoszczędzisz jeszcze ok. <b>${zl(zysk)}</b>. Największe różnice:</p>${c.okazje.slice(0, 5).map(o => `<div class="okazja"><span>${esc(o.x.produkt)}</span><span>tanio: <b>${esc(o.tani)}</b> <small>−${zl(o.roznica)}</small></span></div>`).join('')}`;
-  } else if (sk.length === 1 && sklepyZnane().length >= 2) h += `<p class="mute" style="margin:8px 0 0">Porównanie sklepów ruszy, gdy w bazie będzie więcej produktów z listy z cenami w obu sklepach.</p>`;
-  if (c.bez.length) h += `<details class="zk-zwin" style="margin-top:10px"><summary>Bez ceny w bazie <span class="licznik">${c.bez.length}</span></summary><p class="mute" style="margin:6px 0 0">${esc(c.bez.join(', '))}</p></details>`;
-  return h + `</details>`;
+  const w = werdyktSklepow(c), sk = Object.entries(c.rozdz).sort((a, b) => b[1].zl - a[1].zl), pokr = Math.round(c.znane / c.poz.length * 100);
+  let h = `<div class="karta sk-hero"><small>Szacowany koszt listy zakupów</small><b class="sk-kw">ok. <span data-licz="${Math.round(c.calosc)}">0</span><i>zł</i></b>
+    <div class="pasek"><i style="width:${pokr}%"></i></div><p class="sk-pokr">Z cen w bazie <b>${zl(c.szac)}</b> (${c.znane} z ${c.poz.length} pozycji)${c.bez.length ? `, reszta wyceniona orientacyjnie (${c.bez.length})` : ''}. Ceny półkowe, bez promocji.</p>`;
+  if (w) {
+    h += w.bezRoznicy
+      ? `<div class="sk-werdykt rowne"><b>Bez różnicy</b><span>${esc(w.tani)} i ${esc(w.drogi)} wychodzą prawie tak samo (różnica ${zl(w.roz)}).</span></div>`
+      : `<div class="sk-werdykt tanio"><b>Taniej w ${esc(wSklepie(w.tani))}</b><span>o ${zl(w.roz)} (${w.proc}%) mniej niż w ${esc(wSklepie(w.drogi))}</span></div>`;
+    h += `<div class="sk-dwa">${c.uzyte.slice().sort((a, b) => c.razem[a] - c.razem[b]).map(s2 => `<div class="${!w.bezRoznicy && s2 === w.tani ? 'naj' : ''}"><small>${esc(s2)}</small><b>${zl(c.razem[s2])}</b>${!w.bezRoznicy && s2 === w.tani ? '<em>taniej</em>' : ''}</div>`).join('')}</div>
+      <p class="sk-pokr">Porównanie na ${w.n} produktach z listy, które mają ceny w obu sklepach.${w.zysk >= 2 ? ` Kupując każdą rzecz tam, gdzie taniej, zaoszczędzisz jeszcze ok. <b>${zl(w.zysk)}</b>.` : ''}</p>`;
+  } else h += `<div class="sk-werdykt brak"><b>Porównanie sklepów jeszcze niedostępne</b><span>Potrzebuję min. 3 produktów z tej listy z cenami w dwóch sklepach. Kolejne paragony to uzupełnią.</span></div>`;
+  h += `</div>`;
+  h += `<details class="karta zk-zwin sklepy-karta"><summary>Gdzie kupić taniej: lista wg sklepów <span class="licznik">${sk.length}</span></summary>` + sk.map(([s2, e]) => `<div class="okazja"><span><b>${esc(s2)}</b> · ${e.n} ${mn(e.n, 'pozycja', 'pozycje', 'pozycji')}<br><small class="mute">${esc(e.poz.join(', '))}</small></span><b>${zl(e.zl)}</b></div>`).join('')
+    + (c.bez.length ? `<p class="mute" style="margin:10px 0 0"><b>Bez ceny w bazie (${c.bez.length}):</b> ${esc(c.bez.join(', '))}</p>` : '') + `</details>`;
+  return h;
 }
 function kosztDania(g) {
   let zlk = 0, zn = 0, raz = 0;

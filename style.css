@@ -1672,3 +1672,19 @@ body::before, body::after { animation: none; filter: none; will-change: auto; }
 @media (max-width: 340px) { .wyd-kwota { font-size: 44px; } }
 .wyd-wykres { padding-top: 14px; } .wyd-wykres svg { overflow: visible; }
 .sklepy-karta .okazja > b { white-space: nowrap; margin-left: 10px; }
+
+/* Lista zakupów: szacunek kosztu i werdykt gdzie taniej */
+.sk-hero { position: relative; overflow: hidden; padding: 16px 16px 14px; border: 1px solid color-mix(in srgb, var(--zielony) 30%, var(--line)); background: radial-gradient(120% 90% at 50% -25%, color-mix(in srgb, var(--zielony) 24%, transparent), transparent 62%), var(--card); }
+.sk-hero > small { display: block; font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--mute); text-align: center; }
+.sk-kw { display: block; text-align: center; margin: 4px 0 8px; font-size: 44px; line-height: 1.05; font-weight: 800; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.sk-kw i { font-style: normal; font-size: 20px; font-weight: 700; color: var(--mute); margin-left: 5px; }
+.sk-pokr { margin: 6px 0 0; font-size: 12.5px; line-height: 1.45; color: var(--mute); text-align: center; } .sk-pokr b { color: var(--ink); }
+.sk-werdykt { display: flex; flex-direction: column; gap: 2px; align-items: center; text-align: center; margin: 12px 0 8px; padding: 10px 14px; border-radius: 18px; background: color-mix(in srgb, var(--mute) 10%, transparent); }
+.sk-werdykt b { font-size: 18px; letter-spacing: -.01em; } .sk-werdykt span { font-size: 13px; color: var(--mute); font-weight: 650; }
+.sk-werdykt.tanio { background: color-mix(in srgb, var(--zielony) 16%, transparent); } .sk-werdykt.tanio b { color: var(--zielony); }
+.sk-werdykt.rowne b { color: var(--ink); }
+.sk-dwa { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.sk-dwa > div { position: relative; text-align: center; padding: 10px 6px; border-radius: 16px; background: color-mix(in srgb, var(--bg) 70%, transparent); border: 1px solid transparent; }
+.sk-dwa > div.naj { border-color: color-mix(in srgb, var(--zielony) 55%, transparent); background: color-mix(in srgb, var(--zielony) 10%, var(--card)); }
+.sk-dwa small { display: block; font-size: 12px; font-weight: 800; color: var(--mute); } .sk-dwa b { display: block; font-size: 20px; font-variant-numeric: tabular-nums; }
+.sk-dwa em { position: absolute; top: -8px; right: 8px; font-style: normal; font-size: 10.5px; font-weight: 800; padding: 2px 8px; border-radius: 99px; background: var(--zielony); color: #08140e; }

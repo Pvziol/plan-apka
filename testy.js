@@ -409,21 +409,21 @@
       rowne(Math.round(c.razem.Biedronka * 100) / 100, Math.round((22 * .5 + 1.0 * 10 + 3.0 * 1 + 10.5 * .2) * 100) / 100, 'promocja skyru w Biedronce nie obniża jej sumy');
       rowne(Object.keys(c.rozdz).sort(), ['Biedronka', 'Lidl'], 'pozycje rozdzielone między najtańsze sklepy'); rowne(c.rozdz.Biedronka.poz.sort(), ['jaja', 'mleko 2%'], 'jaja i mleko taniej w Biedronce'); rowne(c.rozdz.Lidl.poz.sort(), ['skyr naturalny', 'śmietana 12%'], 'skyr i śmietana taniej w Lidlu');
       rowne(Math.round(c.szac * 100) / 100, Math.round((20 * .5 + 1.0 * 10 + 3.0 * 1 + 10 * .2) * 100) / 100, 'szacunek = suma najtańszych cen');
+      { const wv = werdyktSklepow(c); prawda(wv && wv.tani === 'Biedronka' || wv.tani === 'Lidl', 'werdykt wskazuje tańszy sklep'); rowne(wv.bezRoznicy, true, 'różnica 0,10 zł to bez różnicy'); const dr = { ...c, razem: { Lidl: 100, Biedronka: 130 } }; rowne(werdyktSklepow(dr).tani, 'Lidl'); rowne(Math.round(werdyktSklepow(dr).roz), 30); prawda(/Taniej w Lidl/.test(kartaSklepy(dr)) && /sk-werdykt tanio/.test(kartaSklepy(dr)) && /o 30,00 zł \(23%\)/.test(kartaSklepy(dr)), 'karta: taniej w sklepie o kwotę i procent'); }
+      { const same = { ...c, razem: { Lidl: 100, Biedronka: 101.5 } }; const wv = werdyktSklepow(same); rowne(wv.bezRoznicy, true, 'różnica poniżej 3% to bez różnicy'); prawda(/Bez różnicy/.test(kartaSklepy(same)), 'karta: bez różnicy'); }
+      { const c3 = porownajSklepy({ wynik: { 'świeże': [{ produkt: 'skyr naturalny', kupno: { g: 500 } }, { produkt: 'dżem', kupno: { g: 300 } }, { produkt: 'miód', kupno: { g: 300 } }], 'zamrażarka': [], 'zapas': [], masz: [] } }); prawda(c3.calosc > c3.szac, 'pozycje bez ceny wyceniam medianą: ' + c3.calosc + ' vs ' + c3.szac); rowne(werdyktSklepow(c3), null, 'za mało wspólnych cen'); prawda(/Porównanie sklepów jeszcze niedostępne/.test(kartaSklepy(c3)), 'komunikat o braku porównania'); }
       { const kh = kartaSklepy(c); prawda(/Szacowany koszt listy/.test(kh) && /Gdzie kupić taniej/.test(kh) && /bez promocji/.test(kh), 'karta kosztu listy'); rowne(c.bez, [], 'wszystkie pozycje mają ceny'); }
       { const c2 = porownajSklepy({ wynik: { 'świeże': [{ produkt: 'skyr naturalny', kupno: { g: 500 } }, { produkt: 'dżem', kupno: { g: 300 } }], 'zamrażarka': [], 'zapas': [], masz: [] } }); rowne(c2.bez, ['dżem'], 'pozycje bez ceny wyszczególnione'); prawda(/Bez ceny w bazie/.test(kartaSklepy(c2)), 'karta pokazuje brak cen'); }
       const h = kartaPromocje(c); prawda(/skyr naturalny/.test(h) && !/jaja|mleko/.test(h), 'karta promocji tylko z aktywnymi pozycjami z listy'); prawda(/nie są liczone/.test(h), 'informacja, że promocje są osobno');
     } finally { ceny = sc; promocje = sp; }
   });
-  await test('Wydatki', 'sumy miesięczne z paragonów, podział na sklepy i tygodnie, szacunek planu bez promocji i widok z przełączaniem miesięcy', async () => {
+  await test('Wydatki', 'sumy miesięczne z paragonów, podział na sklepy i tygodnie i widok z przełączaniem miesięcy', async () => {
     const sw = wydatki, sm = wydMies, sc = ceny, view = $('#view').innerHTML;
     try {
       wydatki = [{ data: '2026-10-30', sklep: 'Lidl', suma: 100, rabaty: 5 }, { data: '2026-11-02', sklep: 'Lidl', suma: 44.92, rabaty: 0 }, { data: '2026-11-04', sklep: 'Biedronka', suma: 55.08, rabaty: 2 }, { data: '2026-11-13', sklep: 'Lidl', suma: 200, rabaty: 10.5 }];
       const m = wydatkiMiesiaca('2026-11'); rowne([m.n, Math.round(m.suma * 100) / 100, m.rabaty], [3, 300, 12.5], 'suma listopada'); rowne(Object.keys(m.sklepy).sort(), ['Biedronka', 'Lidl']); rowne(m.tyg.map(x => x[0]), ['2026-11-02', '2026-11-09'], 'tygodnie od poniedziałku'); rowne(Math.round(m.tyg[0][1] * 100) / 100, 100);
       rowne(wydMiesiace(), ['2026-10', '2026-11']); rowne(miesNazwa('2026-11'), 'listopad 2026');
-      ceny = {}; const biez = tygodnieZapisane()[0]; let e = szacunekTygodnia(biez); rowne(e.pokrycie, 0, 'bez cen brak szacunku');
-      for (const d of DB.dania.values()) for (const i of d.skladniki) if (i.produkt) ceny[i.produkt] = { Lidl: { u: i.jednostka === 'g' || i.jednostka === 'ml' ? i.jednostka : 'szt.', cb: 10, t: isoDzis(), n: 1 } };
-      e = szacunekTygodnia(biez); prawda(e.pokrycie > 0.5 && e.szac > 0, 'szacunek z cenami: ' + JSON.stringify(e));
-      wydMies = '2026-11'; widokWydatki(); const h = $('#view').innerHTML; prawda(/data-licz="300"/.test(h) && /Wydane w listopadzie/.test(h) && /Gdzie wydane/.test(h) && /Tydzień po tygodniu/.test(h) && /bez promocji/.test(h), 'widok wydatków');
+      wydMies = '2026-11'; widokWydatki(); const h = $('#view').innerHTML; prawda(/data-licz="300"/.test(h) && /Wydane w listopadzie/.test(h) && /Gdzie wydane/.test(h) && /Tydzień po tygodniu/.test(h), 'widok wydatków');
       prawda(/wobec październik/.test(h), 'porównanie z poprzednim miesiącem');
       wydMies = '2026-10'; widokWydatki(); prawda(!/wobec/.test($('#view').innerHTML), 'pierwszy miesiąc bez porównania');
       wydatki = []; wydMies = null; widokWydatki(); prawda(/Brak paragonów/.test($('#view').innerHTML), 'pusty stan');

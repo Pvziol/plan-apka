@@ -1688,3 +1688,38 @@ body::before, body::after { animation: none; filter: none; will-change: auto; }
 .sk-dwa > div.naj { border-color: color-mix(in srgb, var(--zielony) 55%, transparent); background: color-mix(in srgb, var(--zielony) 10%, var(--card)); }
 .sk-dwa small { display: block; font-size: 12px; font-weight: 800; color: var(--mute); } .sk-dwa b { display: block; font-size: 20px; font-variant-numeric: tabular-nums; }
 .sk-dwa em { position: absolute; top: -8px; right: 8px; font-style: normal; font-size: 10.5px; font-weight: 800; padding: 2px 8px; border-radius: 99px; background: var(--zielony); color: #08140e; }
+
+/* Zakupy: ulepszona karta kosztu */
+.sk-stos { display: flex; height: 14px; gap: 3px; margin: 2px 0 8px; border-radius: 99px; overflow: hidden; }
+.sk-stos i { display: block; border-radius: 99px; transform-origin: left; animation: skx .9s cubic-bezier(.2, .7, .2, 1) both; }
+.sk-stos .znane, .sk-leg .znane { background: linear-gradient(90deg, var(--zielony2), color-mix(in srgb, var(--zielony2) 65%, #fff)); }
+.sk-stos .orient, .sk-leg .orient { background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--zielony2) 55%, transparent) 0 5px, color-mix(in srgb, var(--zielony2) 18%, transparent) 5px 10px); }
+.sk-leg { display: flex; flex-direction: column; gap: 4px; margin-top: 2px; }
+.sk-leg > span { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--mute); line-height: 1.35; } .sk-leg b { color: var(--ink); }
+.sk-leg i { flex: none; width: 12px; height: 12px; border-radius: 4px; }
+@keyframes skx { from { transform: scaleX(0); } }
+.sk-werdykt { flex-direction: row; text-align: left; align-items: center; gap: 12px; }
+.sk-werdykt > div { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.sk-ik { flex: none; width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; background: color-mix(in srgb, var(--mute) 16%, transparent); animation: skpop .5s cubic-bezier(.3, 1.6, .5, 1) both; }
+.sk-ik svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.sk-werdykt.tanio .sk-ik { background: var(--zielony); color: #08140e; box-shadow: 0 6px 18px -6px color-mix(in srgb, var(--zielony) 70%, transparent); }
+.sk-werdykt em { font-style: normal; font-weight: 800; color: var(--zielony); }
+@keyframes skpop { from { transform: scale(.4); opacity: 0; } }
+.sk-dwa > div { padding-bottom: 14px; }
+.sk-pas { display: block; height: 6px; margin: 8px 10px 0; border-radius: 99px; background: color-mix(in srgb, var(--mute) 14%, transparent); overflow: hidden; }
+.sk-pas i { display: block; height: 100%; border-radius: 99px; background: color-mix(in srgb, var(--mute) 55%, transparent); transform-origin: left; animation: skx .9s .15s cubic-bezier(.2, .7, .2, 1) both; }
+.sk-dwa .naj .sk-pas i { background: linear-gradient(90deg, var(--zielony2), color-mix(in srgb, var(--zielony2) 65%, #fff)); }
+@media (prefers-reduced-motion: reduce) { .sk-stos i, .sk-pas i, .sk-ik, .wyd-donut .luk, .wyd-pasek i { animation: none; } }
+/* Wydatki: donut i pasek miesięcy */
+.wyd-donut { position: relative; width: 150px; height: 150px; margin: 8px auto 6px; }
+.wyd-donut svg { width: 100%; height: 100%; display: block; }
+.wyd-donut .luk { stroke-linecap: butt; animation: wluk .9s cubic-bezier(.2, .7, .2, 1) both; }
+@keyframes wluk { from { opacity: 0; stroke-width: 4; } }
+.wyd-donut-sr { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; }
+.wyd-donut-sr b { font-size: 26px; line-height: 1; font-variant-numeric: tabular-nums; } .wyd-donut-sr small { font-size: 12px; font-weight: 700; color: var(--mute); }
+.wyd-pasek { display: flex; align-items: flex-end; gap: 8px; height: 84px; margin: 0 0 12px; padding: 0 4px; }
+.wyd-pasek button { flex: 1; min-width: 0; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 4px; border: 0; background: none; padding: 0; color: var(--mute); }
+.wyd-pasek i { display: block; width: 100%; max-width: 38px; border-radius: 10px 10px 4px 4px; background: color-mix(in srgb, var(--mute) 35%, transparent); transform-origin: bottom; animation: wsl .7s cubic-bezier(.2, .7, .2, 1) both; transition: background .2s; }
+.wyd-pasek button.akt i { background: linear-gradient(180deg, color-mix(in srgb, var(--zielony2) 70%, #fff), var(--zielony2)); box-shadow: 0 6px 16px -8px var(--zielony2); }
+.wyd-pasek small { font-size: 11.5px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; } .wyd-pasek button.akt small { color: var(--ink); }
+@keyframes wsl { from { transform: scaleY(.1); } }

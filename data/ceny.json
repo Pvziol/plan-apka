@@ -13,9 +13,9 @@
   "ziemniaki": {
    "Lidl": {
     "u": "g",
-    "cb": 0.99,
-    "t": "2026-12-07",
-    "n": 1
+    "cb": 1.99,
+    "t": "2026-11-13",
+    "n": 3
    },
    "Biedronka": {
     "u": "g",
@@ -37,7 +37,7 @@
     "u": "szt.",
     "cb": 0.3,
     "t": "2026-12-07",
-    "n": 1
+    "n": 2
    }
   },
   "pomarańcze deserowe": {
@@ -127,7 +127,7 @@
     "u": "szt.",
     "cb": 0.36,
     "t": "2026-11-23",
-    "n": 2
+    "n": 3
    }
   },
   "cebula": {
@@ -157,7 +157,7 @@
     "u": "szt.",
     "cb": 3.6,
     "t": "2026-11-23",
-    "n": 2
+    "n": 3
    }
   },
   "banan": {
@@ -195,7 +195,7 @@
     "u": "szt.",
     "cb": 5.99,
     "t": "2026-11-13",
-    "n": 1
+    "n": 2
    }
   },
   "tortilla pełnoziarnista": {
@@ -235,7 +235,7 @@
     "u": "g",
     "cb": 14.36,
     "t": "2026-12-07",
-    "n": 1
+    "n": 2
    }
   },
   "pieczarki": {
@@ -308,6 +308,24 @@
    "od": "2026-11-13",
    "do": "2026-11-13",
    "opis": "kupon Lidl Plus 2,99 zł/kg (data końca nieznana)"
+  },
+  {
+   "produkt": "ziemniaki",
+   "sklep": "Lidl",
+   "cena": 0.99,
+   "u": "g",
+   "od": "2026-12-07",
+   "do": "2026-12-07",
+   "opis": "cena z paragonu 07.12 (data końca nieznana)"
+  },
+  {
+   "produkt": "awokado",
+   "sklep": "Lidl",
+   "cena": 2.99,
+   "u": "szt.",
+   "od": "2026-11-09",
+   "do": "2026-11-09",
+   "opis": "kupon Lidl Plus 1+1 gratis (data końca nieznana)"
   }
  ]
 }

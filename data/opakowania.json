@@ -364,5 +364,10 @@
   "rodzaj": "worek",
   "wielkosc": 1000,
   "jednostka": "g"
+ },
+ "chleb żytni": {
+  "rodzaj": "bochenek",
+  "wielkosc": 10,
+  "jednostka": "krom."
  }
 }

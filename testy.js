@@ -410,6 +410,21 @@
       const h = kartaPromocje(c); prawda(/skyr naturalny/.test(h) && !/jaja|mleko/.test(h), 'karta promocji tylko z aktywnymi pozycjami z listy'); prawda(/nie są liczone/.test(h), 'informacja, że promocje są osobno');
     } finally { ceny = sc; promocje = sp; }
   });
+  await test('Wydatki', 'sumy miesięczne z paragonów, podział na sklepy i tygodnie, szacunek planu bez promocji i widok z przełączaniem miesięcy', async () => {
+    const sw = wydatki, sm = wydMies, sc = ceny, view = $('#view').innerHTML;
+    try {
+      wydatki = [{ data: '2026-10-30', sklep: 'Lidl', suma: 100, rabaty: 5 }, { data: '2026-11-02', sklep: 'Lidl', suma: 44.92, rabaty: 0 }, { data: '2026-11-04', sklep: 'Biedronka', suma: 55.08, rabaty: 2 }, { data: '2026-11-13', sklep: 'Lidl', suma: 200, rabaty: 10.5 }];
+      const m = wydatkiMiesiaca('2026-11'); rowne([m.n, Math.round(m.suma * 100) / 100, m.rabaty], [3, 300, 12.5], 'suma listopada'); rowne(Object.keys(m.sklepy).sort(), ['Biedronka', 'Lidl']); rowne(m.tyg.map(x => x[0]), ['2026-11-02', '2026-11-09'], 'tygodnie od poniedziałku'); rowne(Math.round(m.tyg[0][1] * 100) / 100, 100);
+      rowne(wydMiesiace(), ['2026-10', '2026-11']); rowne(miesNazwa('2026-11'), 'listopad 2026');
+      ceny = {}; const biez = tygodnieZapisane()[0]; let e = szacunekTygodnia(biez); rowne(e.pokrycie, 0, 'bez cen brak szacunku');
+      for (const d of DB.dania.values()) for (const i of d.skladniki) if (i.produkt) ceny[i.produkt] = { Lidl: { u: i.jednostka === 'g' || i.jednostka === 'ml' ? i.jednostka : 'szt.', cb: 10, t: isoDzis(), n: 1 } };
+      e = szacunekTygodnia(biez); prawda(e.pokrycie > 0.5 && e.szac > 0, 'szacunek z cenami: ' + JSON.stringify(e));
+      wydMies = '2026-11'; widokWydatki(); const h = $('#view').innerHTML; prawda(/data-licz="300"/.test(h) && /Wydane w listopadzie/.test(h) && /Gdzie wydane/.test(h) && /Tydzień po tygodniu/.test(h) && /bez promocji/.test(h), 'widok wydatków');
+      prawda(/wobec październik/.test(h), 'porównanie z poprzednim miesiącem');
+      wydMies = '2026-10'; widokWydatki(); prawda(!/wobec/.test($('#view').innerHTML), 'pierwszy miesiąc bez porównania');
+      wydatki = []; wydMies = null; widokWydatki(); prawda(/Brak paragonów/.test($('#view').innerHTML), 'pusty stan');
+    } finally { wydatki = sw; wydMies = sm; ceny = sc; $('#view').innerHTML = view; }
+  });
   await test('Opisz tydzień', 'dni bez planu nie wpadają na dziś, zakresy dni, „bez ryb”, „zimno”', async () => {
     const i = dzienTyg(), dzis = rozumiemTekst('dziś bez ryb'); prawda(plan.start > isoDzis() ? dzis.length === 0 : dzis.length === 1 && dzis[0].tryby.bezRyb, '„bez ryb” bez „bez mięsa”');   // gdy plan zaczyna się jutro, dziś nie jest w planie
     if (plan.start > isoDzis()) return;   // plan zaczyna się jutro: reszta sprawdza dzisiejszy dzień planu

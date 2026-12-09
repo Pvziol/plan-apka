@@ -76,6 +76,7 @@ let wskazowki = LS.get('wskazowki', {});                     // które podpowied
 let wyklucz = LS.get('wyklucz', { ona: [], on: [] });         // czego kto nie je: grupy („g:ryby”) i własne słowa; wspólne dla pary
 let rat = LS.get('rat', {});                           // rat[id dania][osoba] = { v: 1–10, t: data, n: ile razy }: ocena dania osobno dla niej i dla niego (10 = ulubione)
 let korekta = LS.get('korekta', { ona: { kcal: 0, od: null, hist: [] }, on: { kcal: 0, od: null, hist: [] } });   // adaptacyjna korekta kalorii wg trendu wagi; wspólna
+let wydatki = [], wydMies = null;                         // z pliku data/wydatki.json (dopisuje go Claude po każdym paragonie): [{ data, sklep, suma, rabaty }]; suma = zapłacone, rabaty = „zaoszczędzono” z karty sklepu
 let ceny = {}, promocje = [];                         // z pliku data/ceny.json (przygotowuje go Claude z paragonów): ceny[produkt][sklep] = { u, cb, t, n } (zł za kg / l / szt., cena półkowa bez promocji); promocje: [{ produkt, sklep, cena, u, od, do, opis }]
 let mapaPar = LS.get('mapaPar', {});                       // nazwa z paragonu (bez liczb) -> produkt albo '' (pomiń); wspólne
 let kody = LS.get('kody', {});                               // zeskanowane kody kreskowe: kody[ean] = { p: produkt, r: rozmiar opakowania, u }; wspólne
@@ -733,9 +734,10 @@ function uczPak(prod, r, u) {
 const pakProd = prod => { const o = DB.opak[prod]; return o && o.wielkosc > 0 ? { r: o.wielkosc, u: o.jednostka, et: o.rodzaj || 'opak.', w: (pakiety[prod] && pakiety[prod].w) || [o.wielkosc] } : null; };
 const fmtPak = x => String(Math.round(x * 10) / 10).replace('.', ',');
 async function wczytajBaze() {
-  const [dania, dodane, shake, opak, jedz, cenyDane] = await Promise.all([
-    wczytaj('dania.json'), wczytaj('dania-dodane.json', []), wczytaj('shake.json'), wczytaj('opakowania.json', {}), wczytaj('jedzenie.json', []), wczytaj('ceny.json', {})
+  const [dania, dodane, shake, opak, jedz, cenyDane, wydDane] = await Promise.all([
+    wczytaj('dania.json'), wczytaj('dania-dodane.json', []), wczytaj('shake.json'), wczytaj('opakowania.json', {}), wczytaj('jedzenie.json', []), wczytaj('ceny.json', {}), wczytaj('wydatki.json', {})
   ]);
+  wydatki = ((wydDane && wydDane.paragony) || []).filter(x => x && x.data && x.suma > 0);
   ceny = (cenyDane && cenyDane.ceny) || {}; promocje = (cenyDane && cenyDane.promocje) || [];
   DB.jedzenie = jedz;
   DB.dania.clear();
@@ -1976,6 +1978,61 @@ function sugerujNowy(poz) {
   return { nazwa, kat: zgadnijKat(nazwa), u: zgadnijJedn(poz) };
 }
 const mn = (n, a, b, c) => n === 1 ? a : (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20)) ? b : c;   // odmiana: 1 / 2–4 / 5+
+// ---------- wydatki z paragonów i szacunek planu ----------
+const MIES_N = ['styczeń', 'luty', 'marzec', 'kwiecień', 'maj', 'czerwiec', 'lipiec', 'sierpień', 'wrzesień', 'październik', 'listopad', 'grudzień'];
+const MIES_W = ['styczniu', 'lutym', 'marcu', 'kwietniu', 'maju', 'czerwcu', 'lipcu', 'sierpniu', 'wrześniu', 'październiku', 'listopadzie', 'grudniu'];
+const wydMiesiace = () => [...new Set(wydatki.map(x => x.data.slice(0, 7)))].sort();
+const miesNazwa = ym => `${MIES_N[+ym.slice(5) - 1]} ${ym.slice(0, 4)}`;
+// Sumy z paragonów dla miesiąca (ym = RRRR-MM): suma zapłacona, rabaty z karty sklepu, liczba paragonów, podział na sklepy i na tygodnie (od poniedziałku).
+function wydatkiMiesiaca(ym) {
+  const lista = wydatki.filter(x => x.data.startsWith(ym)).sort((a, b) => a.data.localeCompare(b.data)), sklepy = {}, tyg = {};
+  for (const x of lista) {
+    sklepy[x.sklep] = (sklepy[x.sklep] || 0) + x.suma;
+    const t = new Date(x.data + 'T12:00:00'); t.setDate(t.getDate() - ((t.getDay() + 6) % 7)); const k = t.toISOString().slice(0, 10); tyg[k] = (tyg[k] || 0) + x.suma;
+  }
+  return { ym, lista, suma: sum(lista, x => x.suma), rabaty: sum(lista, x => x.rabaty || 0), n: lista.length, sklepy, tyg: Object.entries(tyg).sort() };
+}
+// Szacunek kosztu planu tygodnia z cen półkowych (bez promocji, najtańszy znany sklep). Liczy składniki, dla których baza ma cenę; reszta jest dopełniona proporcjonalnie (pokrycie = udział składników z ceną).
+function szacunekTygodnia(t) {
+  const w = oblicz({ start: t.start, dni: t.dni }, cele()); let znane = 0, zn = 0, raz = 0;
+  for (const g of w.garnki) { const k = kosztDania(g); if (k) { znane += k.zl; zn += k.zn; raz += k.raz; } else raz += g.dish.skladniki.filter(i => i.ilosc && i.produkt).length; }
+  const pokrycie = raz ? zn / raz : 0;
+  return { znane, pokrycie, szac: pokrycie > 0 ? znane / pokrycie : 0 };
+}
+function widokWydatki() {
+  const mies = wydMiesiace(), dzis = isoDzis(), teraz = dzis.slice(0, 7);
+  if (!wydMies || (!mies.includes(wydMies) && wydMies !== teraz)) wydMies = mies.includes(teraz) ? teraz : (mies[mies.length - 1] || teraz);
+  const idx = mies.indexOf(wydMies), m = wydatkiMiesiaca(wydMies), poprz = idx > 0 ? wydatkiMiesiaca(mies[idx - 1]) : null;
+  const trwa = wydMies === teraz, dzienN = iso => `${+iso.slice(8)}.${iso.slice(5, 7)}`;
+  let h = `<h1>Wydatki</h1>` + wskazowka('wydatki', 'Sumy biorę z paragonów, które przekazujecie do aktualizacji bazy. Szacunek planu liczę z cen półkowych, bez promocji, więc poprawia się z każdym kolejnym paragonem.');
+  h += `<div class="wyd-mies"><button class="strz" data-wyd-mies="-1" aria-label="Poprzedni miesiąc" ${idx <= 0 ? 'disabled' : ''}>‹</button><b>${esc(miesNazwa(wydMies))}</b><button class="strz" data-wyd-mies="1" aria-label="Następny miesiąc" ${idx < 0 || idx >= mies.length - 1 ? 'disabled' : ''}>›</button></div>`;
+  if (!m.n) {
+    h += `<div class="karta pusta-karta"><b>Brak paragonów w tym miesiącu</b><p class="mute">Prześlijcie paragony do aktualizacji bazy, a pojawią się tu wydatki.</p></div>`;
+  } else {
+    const sr = m.suma / m.n, ost = m.lista[m.lista.length - 1].data;
+    let por = '';
+    if (poprz && poprz.n) { if (trwa) por = `<span class="wyd-por">${esc(MIES_N[+poprz.ym.slice(5) - 1])} razem: ${zl(poprz.suma)}</span>`; else { const d = Math.round((m.suma - poprz.suma) / poprz.suma * 100); por = `<span class="wyd-por ${d > 5 ? 'wiecej' : d < -5 ? 'mniej' : ''}">${d > 0 ? '▲ +' : d < 0 ? '▼ ' : ''}${d}% wobec ${MIES_N[+poprz.ym.slice(5) - 1]}</span>`; } }
+    h += `<div class="karta wyd-hero"><small>Wydane w ${esc(MIES_W[+wydMies.slice(5) - 1])}${trwa ? ' (do ' + dzienN(ost) + ')' : ''}</small><b class="wyd-kwota"><span data-licz="${Math.round(m.suma)}">0</span><i>zł</i></b>${por}
+      <div class="wyd-stat"><div><b>${m.n}</b><small>${mn(m.n, 'paragon', 'paragony', 'paragonów')}</small></div><div><b>${Math.round(sr)}</b><small>zł średnio</small></div><div><b>${Math.round(m.rabaty)}</b><small>zł rabatów z karty</small></div></div></div>`;
+    const sk = Object.entries(m.sklepy).sort((a, b) => b[1] - a[1]);
+    h += `<div class="karta"><b>Gdzie wydane</b><div class="wyd-sklepy">${sk.map(([n, v], i) => `<i class="s${i % 4}" style="flex:${v}" title="${esc(n)}"></i>`).join('')}</div>${sk.map(([n, v], i) => `<div class="wyd-wiersz"><span><i class="kropka s${i % 4}"></i>${esc(n)}</span><b>${zl(v)}</b><small>${Math.round(v / m.suma * 100)}%</small></div>`).join('')}</div>`;
+    if (m.tyg.length > 1) h += `<div class="karta"><b>Tydzień po tygodniu</b><div class="wyd-wykres">${wykresSlupki(m.tyg.map(x => x[1]), m.tyg.map(x => dzienN(x[0])), 'var(--zielony2)', v => Math.round(v))}</div><p class="mute" style="margin:4px 0 0">Tygodnie od poniedziałku; wartość liczy się do dnia paragonu.</p></div>`;
+  }
+  const biez = tygodnieZapisane().find(t => dzis >= t.start && dzis <= dodajDni(t.start, 6));
+  if (biez) {
+    const e = szacunekTygodnia(biez), wt = wydatki.filter(x => x.data >= biez.start && x.data <= dodajDni(biez.start, 6)), wyd = sum(wt, x => x.suma);
+    h += `<div class="karta wyd-szac"><b>Plan tego tygodnia (${dzienN(biez.start)}–${dzienN(dodajDni(biez.start, 6))})</b>`;
+    if (e.pokrycie < 0.2) h += `<p class="mute" style="margin:6px 0 0">Za mało cen w bazie, żeby oszacować koszt planu (znam ${Math.round(e.pokrycie * 100)}% składników). Każdy paragon to poprawia.</p>`;
+    else h += `<div class="wyd-szac-kw"><span>ok. <b>${zl(e.szac)}</b></span><small>bez promocji, ceny półkowe z bazy</small></div>
+      <div class="pasek"><i style="width:${Math.min(100, Math.round(wyd / e.szac * 100))}%"></i></div>
+      <div class="wyd-wiersz"><span>Wydane z paragonów w tym tygodniu</span><b>${zl(wyd)}</b></div>
+      <p class="mute" style="margin:6px 0 0">Szacunek obejmuje składniki z ceną w bazie (${Math.round(e.pokrycie * 100)}%), reszta jest dopełniona proporcjonalnie. Nie liczy niedokończonych opakowań ani rzeczy spoza planu.</p>`;
+    h += `</div>`;
+  }
+  const m2 = wydatkiMiesiaca(wydMies);
+  if (m2.n) h += `<h2>Paragony</h2><div class="karta hist">${m2.lista.slice().reverse().map(x => `<div class="hist-w"><div class="hist-l"><span class="hist-d">${esc(dzienN(x.data))}</span><small>${esc(x.sklep)}</small></div><div class="hist-m"><b>${zl(x.suma)}</b></div>${x.rabaty ? `<span class="hist-zm dobry">−${Math.round(x.rabaty)} zł</span>` : '<span class="hist-zm"></span>'}</div>`).join('')}</div>`;
+  $('#view').innerHTML = h;
+}
 function widokCeny() {
   const prod = Object.keys(ceny).sort((a, b) => a.localeCompare(b, 'pl')), sk = sklepyZnane(), aktywne = promocjeAktywne();
   let h = `<h1>Ceny i sklepy</h1>` + wskazowka('ceny', 'Ceny i wielkości opakowań pochodzą z Waszych paragonów: przekazujecie je do aktualizacji bazy produktów, a apka tylko z niej korzysta. Porównanie sklepów liczy zwykłe ceny półkowe, a promocje są pokazane osobno.');
@@ -2841,7 +2898,7 @@ function widokPodsumowanie() {
       <p class="ps-ocena">${esc(ocena)}</p></div>
     ${os ? `<div class="ps-osoby">${os}</div>` : ''}
     ${kartyDni(o)}
-    <div class="lod-kafle" style="grid-template-columns:1fr"><div><b>${o.dniZ}</b><small>${mn(o.dniZ, 'dzień', 'dni', 'dni')} z odhaczonym jedzeniem</small></div></div>
+    <div class="lod-kafle"><div><b>${(() => { const wp = wydatki.filter(x => x.data >= o.start && x.data <= dodajDni(o.start, 6)); return wp.length ? Math.round(sum(wp, x => x.suma)) : '—'; })()}</b><small>${(() => { const wp = wydatki.filter(x => x.data >= o.start && x.data <= dodajDni(o.start, 6)); return wp.length ? `zł z ${wp.length} ${mn(wp.length, 'paragonu', 'paragonów', 'paragonów')}` : 'brak paragonów'; })()}</small></div><div><b>${o.dniZ}</b><small>${mn(o.dniZ, 'dzień', 'dni', 'dni')} z odhaczonym jedzeniem</small></div></div>
     ${kartaTrendow(lista)}
     ${o.ulub ? `<div class="karta"><b>Najlepiej smakowało</b><p class="mute" style="margin:4px 0 0">${esc(o.ulub)}</p></div>` : ''}
     <p class="mute" style="margin-top:10px">Średnie liczone tylko z dni, w których zaznaczono jedzenie. Podsumowania minionych tygodni zapisują się same.</p>`;
@@ -4064,7 +4121,7 @@ function widokWiecej() {
   const q = (pyt, odp) => `<details class="faq"><summary>${pyt}</summary><p>${odp}</p></details>`;
   $('#view').innerHTML = `<h1>Więcej</h1>${motywWiersz()}
     <h3>Ty i plan</h3>
-    ${kafel('podsum', 'Podsumowanie tygodnia', 'Jak Wam poszło: posiłki, kalorie, białko, waga', 'M5 20V10M12 20V4M19 20v-7')}
+    ${kafel('podsum', 'Podsumowanie tygodnia', 'Jak Wam poszło: posiłki, kalorie, białko, waga, wydatki', 'M5 20V10M12 20V4M19 20v-7')}
     ${kafel('waga', 'Waga i pomiary ciała', 'Waga, obwody i trend dla obojga', 'M3 6h18v12H3zM8.5 11a4 4 0 0 1 7 0M12 14l2-2.5')}
     <button class="kafel" data-hist-tyg="1"><span class="kafel-ik"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8v5l3 2M3 12a9 9 0 1 0 3-6.7M3 4v4h4"/></svg></span><span class="kafel-tx"><b>Zapisane tygodnie</b><small>${Object.keys(archiwum).filter(x => archiwum[x].length).length ? 'Kopie tygodni na tym telefonie: przywrócisz zniknięty tydzień' : 'Tygodnie zapisują się tu same'}</small></span><span class="kafel-str">›</span></button>
     ${kafel('swipe', 'Oceny i ranking', Object.keys(rat).length ? 'Ocenionych dań: ' + Object.keys(rat).length + '. 10 = ulubione' : 'Oceniaj dania od 1 do 10, plan to uwzględni', 'M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z')}
@@ -4073,6 +4130,7 @@ function widokWiecej() {
     <h3>Gotowanie i zakupy</h3>
     ${kafel('prep', 'Meal prep', 'Ugotuj raz, jedz kilka razy — plan sesji gotowania', 'M5 11h14v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2zM4 8h16M9 5h6')}
     <button class="kafel" data-szybka="skan"><span class="kafel-ik"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${AKCJE.skan[1]}"/></svg></span><span class="kafel-tx"><b>Skanuj kod produktu</b><small>Dodaj do lodówki z aparatu</small></span><span class="kafel-str">›</span></button>
+    ${kafel('wydatki', 'Wydatki', wydatki.length ? `${miesNazwa(wydMiesiace().pop())}: ${zl(wydatkiMiesiaca(wydMiesiace().pop()).suma)}` : 'Ile wydajecie miesięcznie, szacunek planu', 'M3 7h18v12H3zM3 7l2-3h14l2 3M16 13h3')}
     ${kafel('ceny', 'Ceny i sklepy', Object.keys(ceny).length ? `${Object.keys(ceny).length} ${mn(Object.keys(ceny).length, 'produkt', 'produkty', 'produktów')} z cenami · promocje osobno` : 'Ceny z paragonów, gdzie taniej, promocje', 'M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6')}
     <h3>Aplikacja</h3>
     ${kafel('ustawienia', 'Ustawienia', 'Profile, cele, wspólny plan, ukryte dania', 'M4 7h9M17 7h3M4 17h3M11 17h9')}
@@ -4125,11 +4183,11 @@ function rysuj() {
     ulozTydzien();
   }
   $('#tabs').hidden = false;
-  const pod = ['waga', 'ustawienia', 'wykluczone', 'ceny', 'prep', 'podsum', 'wlasne', 'swipe'].includes(zakladka);
+  const pod = ['waga', 'ustawienia', 'wykluczone', 'ceny', 'wydatki', 'prep', 'podsum', 'wlasne', 'swipe'].includes(zakladka);
   document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('akt', b.dataset.tab === (pod ? 'wiecej' : zakladka)));
   document.querySelectorAll('#tabs button').forEach(b => { if (b.classList.contains('akt')) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
   ustawPlame(); if (window._ostZakl !== zakladka) { setTimeout(animujLiczby, 150); window._ostZakl = zakladka; const v = $('#view'); v.classList.remove('wejscie'); void v.offsetWidth; v.classList.add('wejscie'); clearTimeout(window._wejT); window._wejT = setTimeout(() => v.classList.remove('wejscie'), 900); }
-  if (zakladka === 'dzis') widokDzis(); else if (zakladka === 'tydzien') widokTydzien(); else if (zakladka === 'zakupy') widokZakupy(); else if (zakladka === 'lodowka') widokLodowka(); else if (zakladka === 'waga') widokWaga(); else if (zakladka === 'ustawienia') widokUstawienia(false); else if (zakladka === 'wykluczone') widokWykluczone(); else if (zakladka === 'ceny') widokCeny(); else if (zakladka === 'podsum') widokPodsumowanie(); else if (zakladka === 'wlasne') widokWlasne(); else if (zakladka === 'swipe') widokRanking(); else if (zakladka === 'prep') widokPrep(); else widokWiecej();
+  if (zakladka === 'dzis') widokDzis(); else if (zakladka === 'tydzien') widokTydzien(); else if (zakladka === 'zakupy') widokZakupy(); else if (zakladka === 'lodowka') widokLodowka(); else if (zakladka === 'waga') widokWaga(); else if (zakladka === 'ustawienia') widokUstawienia(false); else if (zakladka === 'wykluczone') widokWykluczone(); else if (zakladka === 'ceny') widokCeny(); else if (zakladka === 'wydatki') widokWydatki(); else if (zakladka === 'podsum') widokPodsumowanie(); else if (zakladka === 'wlasne') widokWlasne(); else if (zakladka === 'swipe') widokRanking(); else if (zakladka === 'prep') widokPrep(); else widokWiecej();
   if (pod) $('#view').insertAdjacentHTML('afterbegin', `<button class="wstecz" data-tab="wiecej">‹ Więcej</button>`);
   window._podOtwarty = pod; histZgodnosc();
   if (!LS.get('intro', false) && profil && plan) { LS.set('intro', true); pokazIntro(0); }
@@ -4998,6 +5056,7 @@ document.addEventListener('click', async e => {
   else if (t.dataset.wlasnyUsun) { const n = t.dataset.wlasnyUsun; delete wlasneProd[n]; DB.produkty.delete(n); LS.set('wlasneProd', wlasneProd); Z([[['wlasneProd', n], undefined]]); rysuj(); pokazToast('Produkt usunięty z listy własnych'); }
   else if (t.dataset.smakUkryj) { oceny[t.dataset.smakUkryj] = -1; LS.set('oceny', oceny); Z([[['oceny', t.dataset.smakUkryj], -1]]); rysuj(); pokazToast('Danie ukryte'); }
   else if (t.dataset.smakCzysc) { delete rat[t.dataset.smakCzysc]; LS.set('rat', rat); Z([[['rat', t.dataset.smakCzysc], undefined]]); rysuj(); }
+  else if (t.dataset.wydMies) { const mm = wydMiesiace(), k = mm.indexOf(wydMies) + (+t.dataset.wydMies); if (k >= 0 && k < mm.length) { wydMies = mm[k]; rysuj(); } }
   else if (t.dataset.wosoba2) { wyklOsoba = t.dataset.wosoba2; rysuj(); }
   else if (t.dataset.wgrupa) { const [pp, k] = t.dataset.wgrupa.split(':'); zmienWykl(() => { const a = wyklucz[pp], i = a.indexOf('g:' + k); if (i >= 0) a.splice(i, 1); else a.push('g:' + k); }); }
   else if (t.dataset.wdodaj) { const pp = t.dataset.wdodaj, v = (($('#wykl-nowe') || {}).value || '').trim().toLowerCase(); if (v.length < 2) { pokazToast('Wpisz co najmniej 2 litery'); return; } if (!wyklucz[pp].includes(v)) zmienWykl(() => wyklucz[pp].push(v)); else pokazToast('To słowo już jest na liście'); }

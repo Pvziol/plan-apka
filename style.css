@@ -1644,3 +1644,30 @@ body::before, body::after { animation: none; filter: none; will-change: auto; }
 .ob-chip { font-size: 12px; font-weight: 650; padding: 3px 9px; border-radius: 99px; color: var(--mute); background: color-mix(in srgb, var(--akc, var(--zielony)) 11%, transparent); }
 .ob-chip b { color: var(--ink); font-variant-numeric: tabular-nums; }
 .ob-w { align-items: flex-start; } .ob-w .hist-l { width: 74px; }
+
+/* Wydatki */
+.wyd-mies { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 10px 0 12px; }
+.wyd-mies b { font-size: 18px; text-transform: capitalize; letter-spacing: -.01em; }
+.wyd-hero { position: relative; overflow: hidden; padding: 18px 18px 16px; text-align: center; border: 1px solid color-mix(in srgb, var(--zielony) 30%, var(--line));
+  background: radial-gradient(120% 90% at 50% -20%, color-mix(in srgb, var(--zielony) 26%, transparent), transparent 62%), var(--card); }
+.wyd-hero > small { display: block; font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--mute); }
+.wyd-kwota { display: block; margin: 6px 0 4px; font-size: 54px; line-height: 1.05; font-weight: 800; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.wyd-kwota i { font-style: normal; font-size: 22px; font-weight: 700; color: var(--mute); margin-left: 6px; }
+.wyd-por { display: inline-block; font-size: 12.5px; font-weight: 800; padding: 4px 11px; border-radius: 99px; color: var(--zielony); background: color-mix(in srgb, var(--zielony) 14%, transparent); }
+.wyd-por.wiecej { color: var(--ostrz); background: color-mix(in srgb, var(--ostrz) 16%, transparent); }
+.wyd-stat { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; }
+.wyd-stat > div { background: color-mix(in srgb, var(--bg) 70%, transparent); border-radius: 16px; padding: 10px 6px; min-width: 0; }
+.wyd-stat b { display: block; font-size: 20px; font-variant-numeric: tabular-nums; }
+.wyd-stat small { display: block; font-size: 11.5px; color: var(--mute); font-weight: 650; }
+.wyd-sklepy { display: flex; height: 14px; gap: 3px; margin: 10px 0 12px; border-radius: 99px; overflow: hidden; }
+.wyd-sklepy i { display: block; min-width: 6px; border-radius: 99px; }
+.s0 { background: var(--zielony2); } .s1 { background: var(--on); } .s2 { background: var(--ona); } .s3 { background: var(--ostrz); }
+.wyd-wiersz { display: flex; align-items: center; gap: 10px; padding: 6px 0; }
+.wyd-wiersz > span { flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; }
+.wyd-wiersz b { font-variant-numeric: tabular-nums; } .wyd-wiersz small { width: 38px; text-align: right; color: var(--mute); font-weight: 700; }
+.kropka { display: inline-block; width: 10px; height: 10px; border-radius: 50%; flex: none; }
+.wyd-szac { padding-bottom: 14px; } .wyd-szac .pasek { margin: 8px 0 6px; }
+.wyd-szac-kw { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-top: 6px; flex-wrap: wrap; }
+.wyd-szac-kw span { font-size: 17px; color: var(--mute); } .wyd-szac-kw b { font-size: 28px; color: var(--ink); font-variant-numeric: tabular-nums; } .wyd-szac-kw small { color: var(--mute); font-weight: 650; }
+@media (max-width: 340px) { .wyd-kwota { font-size: 44px; } }
+.wyd-wykres { padding-top: 14px; } .wyd-wykres svg { overflow: visible; }

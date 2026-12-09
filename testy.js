@@ -407,6 +407,17 @@
       zakDni = []; rowne(wybraneDni().size, 0, 'pusty wybór użytkownika zostaje pusty');
     } finally { zakDni = sz; odhaczone = so; inny = si; }
   });
+  await test('Lodówka', 'stan lodówki nie schodzi poniżej zera, niedobór nie „zjada” kolejnego zakupu, cofnięcie „zjedzone” oddaje tylko to, co zeszło, a stare ujemne stany są zerowane', async () => {
+    const sl = lodowka, lset = LS.set, sd = lodData, sz = zuzyte;
+    try {
+      LS.set = () => {}; lodowka = { 'śmietana 12%': { g: 30 } }; lodData = { 'śmietana 12%': isoDzis() };
+      zmienLodowke('śmietana 12%', 'g', -100); rowne(lodowka['śmietana 12%'].g, 0, 'zjedzono więcej niż było: zero, nie minus');
+      zmienLodowke('śmietana 12%', 'g', 200); rowne(lodowka['śmietana 12%'].g, 200, 'kupione 200 g to 200 g w lodówce');
+      lodowka = { 'ketchup': { g: -19 }, 'pesto bazyliowe': { g: -27.4 }, 'mleko 2%': { ml: 500 } }; migrujUjemneStany();
+      rowne([lodowka.ketchup.g, lodowka['pesto bazyliowe'].g, lodowka['mleko 2%'].ml], [0, 0, 500], 'ujemne stany wyzerowane, dodatnie bez zmian');
+      zmienLodowke('ketchup', 'g', 300); rowne(lodowka.ketchup.g, 300, 'po wyzerowaniu zakup dodaje się w całości');
+    } finally { lodowka = sl; LS.set = lset; lodData = sd; zuzyte = sz; }
+  });
   await test('Opisz tydzień', 'dni bez planu nie wpadają na dziś, zakresy dni, „bez ryb”, „zimno”', async () => {
     const i = dzienTyg(), dzis = rozumiemTekst('dziś bez ryb'); prawda(plan.start > isoDzis() ? dzis.length === 0 : dzis.length === 1 && dzis[0].tryby.bezRyb, '„bez ryb” bez „bez mięsa”');   // gdy plan zaczyna się jutro, dziś nie jest w planie
     if (plan.start > isoDzis()) return;   // plan zaczyna się jutro: reszta sprawdza dzisiejszy dzień planu

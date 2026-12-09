@@ -1,0 +1,53 @@
+{
+ "uwaga": "Paragony: suma = zapłacone (z kaucjami), rabaty = zaoszczędzono z karty sklepu. Dopisuje Claude po każdym przekazanym paragonie.",
+ "paragony": [
+  {
+   "data": "2026-11-02",
+   "sklep": "Lidl",
+   "suma": 44.92,
+   "rabaty": 0
+  },
+  {
+   "data": "2026-11-06",
+   "sklep": "Lidl",
+   "suma": 212.89,
+   "rabaty": 23.0
+  },
+  {
+   "data": "2026-11-09",
+   "sklep": "Lidl",
+   "suma": 98.43,
+   "rabaty": 16.0
+  },
+  {
+   "data": "2026-11-13",
+   "sklep": "Lidl",
+   "suma": 371.62,
+   "rabaty": 10.98
+  },
+  {
+   "data": "2026-11-19",
+   "sklep": "Lidl",
+   "suma": 472.56,
+   "rabaty": 51.32
+  },
+  {
+   "data": "2026-11-23",
+   "sklep": "Lidl",
+   "suma": 189.28,
+   "rabaty": 9.54
+  },
+  {
+   "data": "2026-12-04",
+   "sklep": "Biedronka",
+   "suma": 126.11,
+   "rabaty": 2.51
+  },
+  {
+   "data": "2026-12-07",
+   "sklep": "Lidl",
+   "suma": 178.2,
+   "rabaty": 18.11
+  }
+ ]
+}

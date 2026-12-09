@@ -2012,7 +2012,7 @@ function widokWydatki() {
     const sr = m.suma / m.n, ost = m.lista[m.lista.length - 1].data;
     let por = '';
     if (poprz && poprz.n) { if (trwa) por = `<span class="wyd-por">${esc(MIES_N[+poprz.ym.slice(5) - 1])} razem: ${zl(poprz.suma)}</span>`; else { const d = Math.round((m.suma - poprz.suma) / poprz.suma * 100); por = `<span class="wyd-por ${d > 5 ? 'wiecej' : d < -5 ? 'mniej' : ''}">${d > 0 ? '▲ +' : d < 0 ? '▼ ' : ''}${d}% wobec ${MIES_N[+poprz.ym.slice(5) - 1]}</span>`; } }
-    h += `<div class="karta wyd-hero"><small>Wydane w ${esc(MIES_W[+wydMies.slice(5) - 1])}${trwa ? ' (do ' + dzienN(ost) + ')' : ''}</small><b class="wyd-kwota"><span data-licz="${Math.round(m.suma)}">0</span><i>zł</i></b>${por}
+    h += `<div class="karta wyd-hero"><small>Wydane w ${esc(MIES_W[+wydMies.slice(5) - 1])}${trwa ? ' (do ' + dzienN(ost) + ')' : ''}</small><b class="wyd-kwota"><span data-licz="${Math.round(m.suma)}">${Math.round(m.suma)}</span><i>zł</i></b>${por}
       <div class="wyd-stat"><div><b>${m.n}</b><small>${mn(m.n, 'paragon', 'paragony', 'paragonów')}</small></div><div><b>${Math.round(sr)}</b><small>zł średnio</small></div><div><b>${Math.round(m.rabaty)}</b><small>zł rabatów z karty</small></div></div></div>`;
     const sk = Object.entries(m.sklepy).sort((a, b) => b[1] - a[1]), KOL = ['var(--zielony2)', 'var(--on)', 'var(--ona)', 'var(--ostrz)'], R = 42, O = 2 * Math.PI * R;
     let przes = 0; const lukI = sk.map(([n, v], i) => { const d = v / m.suma * O, dl = Math.max(0, d - 2), el = `<circle class="luk" cx="55" cy="55" r="${R}" fill="none" stroke="${KOL[i % 4]}" stroke-width="13" stroke-dasharray="${dl.toFixed(1)} ${(O - dl).toFixed(1)}" stroke-dashoffset="${(-przes).toFixed(1)}" style="animation-delay:${i * 120}ms"><title>${esc(n)}</title></circle>`; przes += d; return el; }).join('');
@@ -2071,7 +2071,7 @@ const wSklepie = n => ({ Lidl: 'Lidlu', Biedronka: 'Biedronce', Kaufland: 'Kaufl
 function kartaSklepy(c) {
   if (!c.poz.length || !sklepyZnane().length || !c.znane) return '';
   const w = werdyktSklepow(c), sk = Object.entries(c.rozdz).sort((a, b) => b[1].zl - a[1].zl), pokr = Math.round(c.znane / c.poz.length * 100);
-  let h = `<div class="karta sk-hero"><small>Szacowany koszt listy zakupów</small><b class="sk-kw">ok. <span data-licz="${Math.round(c.calosc)}">0</span><i>zł</i></b>
+  let h = `<div class="karta sk-hero"><small>Szacowany koszt listy zakupów</small><b class="sk-kw">ok. <span data-licz="${Math.round(c.calosc)}">${Math.round(c.calosc)}</span><i>zł</i></b>
     <div class="sk-stos" role="img" aria-label="Udział cen z bazy w szacunku"><i class="znane" style="flex:${Math.max(0.0001, c.szac)}"></i>${c.bez.length ? `<i class="orient" style="flex:${Math.max(0.0001, c.calosc - c.szac)}"></i>` : ''}</div>
     <div class="sk-leg"><span><i class="znane"></i>z cen w bazie <b>${zl(c.szac)}</b> · ${c.znane} z ${c.poz.length} pozycji (${pokr}%)</span>${c.bez.length ? `<span><i class="orient"></i>orientacyjnie <b>${zl(c.calosc - c.szac)}</b> · ${c.bez.length} bez ceny</span>` : ''}</div><p class="sk-pokr">Ceny półkowe, bez promocji.</p>`;
   if (w) {
@@ -4737,7 +4737,7 @@ function konfetti() {
 function animujLiczby() {
   document.querySelectorAll('[data-licz]').forEach(el => {
     const cel = +el.dataset.licz, t0 = performance.now(), dur = 1100; if (!cel) return;
-    const f = t => { const x = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - x, 3); el.firstChild.nodeValue = Math.round(cel * e); if (x < 1) requestAnimationFrame(f); }; requestAnimationFrame(f);
+    const f = t => { const x = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - x, 3); el.firstChild.nodeValue = Math.round(cel * e); if (x < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); setTimeout(() => { if (el.firstChild) el.firstChild.nodeValue = cel; }, dur + 200);   // gdyby animacja stanęła (karta w tle), zostaje prawdziwa wartość
   });
 }
 function pokazToast(tekst, et, fn, ms) {

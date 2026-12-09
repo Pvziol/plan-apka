@@ -2005,6 +2005,7 @@ function widokWydatki() {
   const trwa = wydMies === teraz, dzienN = iso => `${+iso.slice(8)}.${iso.slice(5, 7)}`;
   let h = `<h1>Wydatki</h1>` + wskazowka('wydatki', 'Sumy biorę z paragonów, które przekazujecie do aktualizacji bazy. Szacunek kosztu listy zakupów jest w Zakupach.');
   h += `<div class="wyd-mies"><button class="strz" data-wyd-mies="-1" aria-label="Poprzedni miesiąc" ${idx <= 0 ? 'disabled' : ''}>‹</button><b>${esc(miesNazwa(wydMies))}</b><button class="strz" data-wyd-mies="1" aria-label="Następny miesiąc" ${idx < 0 || idx >= mies.length - 1 ? 'disabled' : ''}>›</button></div>`;
+  if (mies.length > 1) { const mxM = Math.max(...mies.map(x => wydatkiMiesiaca(x).suma), 1); h += `<div class="wyd-pasek" role="group" aria-label="Miesiące">${mies.map(x => { const v = wydatkiMiesiaca(x).suma; return `<button class="${x === wydMies ? 'akt' : ''}" data-wyd-wybierz="${x}" aria-label="${esc(miesNazwa(x))}: ${zl(v)}"><i style="height:${Math.max(8, Math.round(v / mxM * 100))}%"></i><small>${MIES_N[+x.slice(5) - 1].slice(0, 3)}</small></button>`; }).join('')}</div>`; }
   if (!m.n) {
     h += `<div class="karta pusta-karta"><b>Brak paragonów w tym miesiącu</b><p class="mute">Prześlijcie paragony do aktualizacji bazy, a pojawią się tu wydatki.</p></div>`;
   } else {
@@ -2013,8 +2014,9 @@ function widokWydatki() {
     if (poprz && poprz.n) { if (trwa) por = `<span class="wyd-por">${esc(MIES_N[+poprz.ym.slice(5) - 1])} razem: ${zl(poprz.suma)}</span>`; else { const d = Math.round((m.suma - poprz.suma) / poprz.suma * 100); por = `<span class="wyd-por ${d > 5 ? 'wiecej' : d < -5 ? 'mniej' : ''}">${d > 0 ? '▲ +' : d < 0 ? '▼ ' : ''}${d}% wobec ${MIES_N[+poprz.ym.slice(5) - 1]}</span>`; } }
     h += `<div class="karta wyd-hero"><small>Wydane w ${esc(MIES_W[+wydMies.slice(5) - 1])}${trwa ? ' (do ' + dzienN(ost) + ')' : ''}</small><b class="wyd-kwota"><span data-licz="${Math.round(m.suma)}">0</span><i>zł</i></b>${por}
       <div class="wyd-stat"><div><b>${m.n}</b><small>${mn(m.n, 'paragon', 'paragony', 'paragonów')}</small></div><div><b>${Math.round(sr)}</b><small>zł średnio</small></div><div><b>${Math.round(m.rabaty)}</b><small>zł rabatów z karty</small></div></div></div>`;
-    const sk = Object.entries(m.sklepy).sort((a, b) => b[1] - a[1]);
-    h += `<div class="karta"><b>Gdzie wydane</b><div class="wyd-sklepy">${sk.map(([n, v], i) => `<i class="s${i % 4}" style="flex:${v}" title="${esc(n)}"></i>`).join('')}</div>${sk.map(([n, v], i) => `<div class="wyd-wiersz"><span><i class="kropka s${i % 4}"></i>${esc(n)}</span><b>${zl(v)}</b><small>${Math.round(v / m.suma * 100)}%</small></div>`).join('')}</div>`;
+    const sk = Object.entries(m.sklepy).sort((a, b) => b[1] - a[1]), KOL = ['var(--zielony2)', 'var(--on)', 'var(--ona)', 'var(--ostrz)'], R = 42, O = 2 * Math.PI * R;
+    let przes = 0; const lukI = sk.map(([n, v], i) => { const d = v / m.suma * O, dl = Math.max(0, d - 2), el = `<circle class="luk" cx="55" cy="55" r="${R}" fill="none" stroke="${KOL[i % 4]}" stroke-width="13" stroke-dasharray="${dl.toFixed(1)} ${(O - dl).toFixed(1)}" stroke-dashoffset="${(-przes).toFixed(1)}" style="animation-delay:${i * 120}ms"><title>${esc(n)}</title></circle>`; przes += d; return el; }).join('');
+    h += `<div class="karta"><b>Gdzie wydane</b><div class="wyd-donut"><svg viewBox="0 0 110 110" role="img" aria-label="Podział wydatków na sklepy"><circle cx="55" cy="55" r="${R}" fill="none" stroke="var(--line)" stroke-width="13" opacity=".5"/><g transform="rotate(-90 55 55)">${lukI}</g></svg><div class="wyd-donut-sr"><b>${Math.round(m.suma)}</b><small>zł</small></div></div>${sk.map(([n, v], i) => `<div class="wyd-wiersz"><span><i class="kropka s${i % 4}"></i>${esc(n)}</span><b>${zl(v)}</b><small>${Math.round(v / m.suma * 100)}%</small></div>`).join('')}</div>`;
     if (m.tyg.length > 1) h += `<div class="karta"><b>Tydzień po tygodniu</b><div class="wyd-wykres">${wykresSlupki(m.tyg.map(x => x[1]), m.tyg.map(x => dzienN(x[0])), 'var(--zielony2)', v => Math.round(v))}</div><p class="mute" style="margin:4px 0 0">Tygodnie od poniedziałku; wartość liczy się do dnia paragonu.</p></div>`;
   }
   const m2 = wydatkiMiesiaca(wydMies);
@@ -2070,12 +2072,14 @@ function kartaSklepy(c) {
   if (!c.poz.length || !sklepyZnane().length || !c.znane) return '';
   const w = werdyktSklepow(c), sk = Object.entries(c.rozdz).sort((a, b) => b[1].zl - a[1].zl), pokr = Math.round(c.znane / c.poz.length * 100);
   let h = `<div class="karta sk-hero"><small>Szacowany koszt listy zakupów</small><b class="sk-kw">ok. <span data-licz="${Math.round(c.calosc)}">0</span><i>zł</i></b>
-    <div class="pasek"><i style="width:${pokr}%"></i></div><p class="sk-pokr">Z cen w bazie <b>${zl(c.szac)}</b> (${c.znane} z ${c.poz.length} pozycji)${c.bez.length ? `, reszta wyceniona orientacyjnie (${c.bez.length})` : ''}. Ceny półkowe, bez promocji.</p>`;
+    <div class="sk-stos" role="img" aria-label="Udział cen z bazy w szacunku"><i class="znane" style="flex:${Math.max(0.0001, c.szac)}"></i>${c.bez.length ? `<i class="orient" style="flex:${Math.max(0.0001, c.calosc - c.szac)}"></i>` : ''}</div>
+    <div class="sk-leg"><span><i class="znane"></i>z cen w bazie <b>${zl(c.szac)}</b> · ${c.znane} z ${c.poz.length} pozycji (${pokr}%)</span>${c.bez.length ? `<span><i class="orient"></i>orientacyjnie <b>${zl(c.calosc - c.szac)}</b> · ${c.bez.length} bez ceny</span>` : ''}</div><p class="sk-pokr">Ceny półkowe, bez promocji.</p>`;
   if (w) {
     h += w.bezRoznicy
-      ? `<div class="sk-werdykt rowne"><b>Bez różnicy</b><span>${esc(w.tani)} i ${esc(w.drogi)} wychodzą prawie tak samo (różnica ${zl(w.roz)}).</span></div>`
-      : `<div class="sk-werdykt tanio"><b>Taniej w ${esc(wSklepie(w.tani))}</b><span>o ${zl(w.roz)} (${w.proc}%) mniej niż w ${esc(wSklepie(w.drogi))}</span></div>`;
-    h += `<div class="sk-dwa">${c.uzyte.slice().sort((a, b) => c.razem[a] - c.razem[b]).map(s2 => `<div class="${!w.bezRoznicy && s2 === w.tani ? 'naj' : ''}"><small>${esc(s2)}</small><b>${zl(c.razem[s2])}</b>${!w.bezRoznicy && s2 === w.tani ? '<em>taniej</em>' : ''}</div>`).join('')}</div>
+      ? `<div class="sk-werdykt rowne"><span class="sk-ik" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 9h14M5 15h14"/></svg></span><div><b>Bez różnicy</b><span>${esc(w.tani)} i ${esc(w.drogi)} wychodzą prawie tak samo (różnica ${zl(w.roz)}).</span></div></div>`
+      : `<div class="sk-werdykt tanio"><span class="sk-ik" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span><div><b>Taniej w ${esc(wSklepie(w.tani))}</b><span>o <em>${zl(w.roz)}</em> (${w.proc}%) mniej niż w ${esc(wSklepie(w.drogi))}</span></div></div>`;
+    const mx = Math.max(...Object.values(c.razem));
+    h += `<div class="sk-dwa">${c.uzyte.slice().sort((a, b) => c.razem[a] - c.razem[b]).map(s2 => `<div class="${!w.bezRoznicy && s2 === w.tani ? 'naj' : ''}"><small>${esc(s2)}</small><b>${zl(c.razem[s2])}</b><span class="sk-pas"><i style="width:${Math.round(c.razem[s2] / mx * 100)}%"></i></span>${!w.bezRoznicy && s2 === w.tani ? `<em>−${zl(w.roz)}</em>` : ''}</div>`).join('')}</div>
       <p class="sk-pokr">Porównanie na ${w.n} produktach z listy, które mają ceny w obu sklepach.${w.zysk >= 2 ? ` Kupując każdą rzecz tam, gdzie taniej, zaoszczędzisz jeszcze ok. <b>${zl(w.zysk)}</b>.` : ''}</p>`;
   } else h += `<div class="sk-werdykt brak"><b>Porównanie sklepów jeszcze niedostępne</b><span>Potrzebuję min. 3 produktów z tej listy z cenami w dwóch sklepach. Kolejne paragony to uzupełnią.</span></div>`;
   h += `</div>`;
@@ -5058,6 +5062,7 @@ document.addEventListener('click', async e => {
   else if (t.dataset.wlasnyUsun) { const n = t.dataset.wlasnyUsun; delete wlasneProd[n]; DB.produkty.delete(n); LS.set('wlasneProd', wlasneProd); Z([[['wlasneProd', n], undefined]]); rysuj(); pokazToast('Produkt usunięty z listy własnych'); }
   else if (t.dataset.smakUkryj) { oceny[t.dataset.smakUkryj] = -1; LS.set('oceny', oceny); Z([[['oceny', t.dataset.smakUkryj], -1]]); rysuj(); pokazToast('Danie ukryte'); }
   else if (t.dataset.smakCzysc) { delete rat[t.dataset.smakCzysc]; LS.set('rat', rat); Z([[['rat', t.dataset.smakCzysc], undefined]]); rysuj(); }
+  else if (t.dataset.wydWybierz) { wydMies = t.dataset.wydWybierz; rysuj(); }
   else if (t.dataset.wydMies) { const mm = wydMiesiace(), k = mm.indexOf(wydMies) + (+t.dataset.wydMies); if (k >= 0 && k < mm.length) { wydMies = mm[k]; rysuj(); } }
   else if (t.dataset.wosoba2) { wyklOsoba = t.dataset.wosoba2; rysuj(); }
   else if (t.dataset.wgrupa) { const [pp, k] = t.dataset.wgrupa.split(':'); zmienWykl(() => { const a = wyklucz[pp], i = a.indexOf('g:' + k); if (i >= 0) a.splice(i, 1); else a.push('g:' + k); }); }

@@ -1249,7 +1249,7 @@ function domyslneDni(dost) {
 function wybraneDni() {
   const dost = dniDostepne(), ok = new Set(dost.map(x => x.iso)), dzis = isoDzis();
   const z = zakDni ? zakDni.filter(x => ok.has(x)) : null;
-  if (z && (!z.length || z.some(x => x >= dzis))) return new Set(z);       // własny wybór (też pusty); stary, już miniony wybór zastępuję propozycją
+  if (z && (!z.length || z.some(x => x >= dzis))) return new Set(z.filter(x => x >= dzis));       // własny wybór (też pusty), bez dni, które już minęły (zapamiętany we wtorek wybór „wt–pt” nie ma ciągnąć we środę dań z początku tygodnia); stary, już miniony wybór zastępuję propozycją
   const lista = new Set(domyslneDni(dost)), hz = horyzontBrakow();
   for (const x of dost) if (x.iso >= dzis && x.iso <= hz) lista.add(x.iso);      // także dni od dziś do następnych zakupów: czego brakuje przed nimi (np. śmietany na czwartek), musi być na liście, bo „Zaczyna brakować” liczy do tego samego dnia
   return lista;

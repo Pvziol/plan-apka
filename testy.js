@@ -19,18 +19,10 @@
   // ---------- pliki ----------
   for (const f of ['sw.js', 'app.js', 'obrazki.js', 'testy.js'])
     await test('Pliki', `składnia ${f}`, async () => { new Function(await tekst(f)); });
-  await test('Pliki', 'manifest: nazwa, ikony, udostępnianie', async () => {
+  await test('Pliki', 'manifest: nazwa, ikony', async () => {
     const m = await (await fetch('manifest.json', { cache: 'no-store' })).json();
-    prawda(m.name && m.display === 'standalone' && m.share_target && m.share_target.params.files, 'brak pól manifestu');
+    prawda(m.name && m.display === 'standalone', 'brak pól manifestu'); prawda(!m.share_target, 'udostępnianie paragonów zostało usunięte');
     for (const i of m.icons) prawda((await fetch(i.src)).ok, 'brak ikony ' + i.src);
-  });
-  await test('Pliki', 'service worker: przyjmuje udostępniony plik i tekst (symulacja)', async () => {
-    const kod = await tekst('sw.js'), h = {}, mapa = new Map();
-    const falszywe = { open: async () => ({ keys: async () => [...mapa.keys()].map(k => ({ url: k })), delete: async k => mapa.delete(k.url || k), put: async (k, r) => { mapa.set(typeof k === 'string' ? k : k.url, r); }, match: async k => mapa.get(k) }), keys: async () => [], delete: async () => true };
-    new Function('self', 'caches', kod)({ addEventListener: (n, f) => { h[n] = f; }, location, skipWaiting: () => Promise.resolve(), clients: { claim: () => Promise.resolve() } }, falszywe);
-    const fd = new FormData(); fd.append('paragon', new File(['x'], 'p.pdf', { type: 'application/pdf' })); fd.append('text', 'abc');
-    let resp; await new Promise(res => h.fetch({ request: new Request('./?udostepnione=1', { method: 'POST', body: fd }), respondWith: p => Promise.resolve(p).then(r => { resp = r; res(); }) }));
-    rowne(resp.status, 303, 'status'); prawda(mapa.has('./udostepnione/meta'), 'brak meta');
   });
 
   // ---------- dane dań ----------
@@ -80,15 +72,8 @@
     const sv = wyklucz.ona; wyklucz.ona = ['kurczak']; try { const z = [...DB.dania.values()].find(d => /kurczak/i.test(tkDania(d))); prawda(z && !dopuszcza(z, ['ona']), 'kurczak przeszedł'); } finally { wyklucz.ona = sv; }
   });
 
-  // ---------- paragony ----------
-  await test('Paragony', 'Biedronka JSON: pozycje i suma zgodne', async () => {
-    const j = await (await fetch('testy/paragon-biedronka.json')).json(), w = parsujParagon(JSON.stringify(j));
-    rowne(w.poz.length, 9, 'pozycje'); prawda(w.suma != null && Math.abs(w.sumaPoz - w.suma) < 0.05, `suma ${w.sumaPoz} vs ${w.suma}`); rowne(w.sklep, 'Biedronka');
-  });
-  await test('Paragony', 'Lidl tekst: pozycje, rabaty i suma zgodne', async () => {
-    const w = parsujParagon(await tekst('testy/paragon-lidl.txt')); prawda(w.poz.length >= 10, 'za mało pozycji'); prawda(w.suma != null && Math.abs(w.sumaPoz - w.suma) < 0.05, `suma ${w.sumaPoz} vs ${w.suma}`);
-  });
-  await test('Paragony', 'dopasowanie nazw do produktów', async () => {
+  // ---------- dopasowanie nazw produktów ----------
+  await test('Produkty', 'dopasowanie nazw do produktów (skaner, dodawanie ręczne)', async () => {
     const t = { 'Mleko UHT 3,2%': 'mleko 2%', 'Filet z piersi kurczaka': 'kurczak', 'Banany luz': 'banan', 'Pomidory malinowe': 'pomidorki koktajlowe', 'Pomidorki cherry 250g': 'pomidorki koktajlowe', 'Pomidory krojone w puszce 400g': 'pomidory krojone (puszka)', 'Cebula czerwona': 'cebula', 'Jaja ściółkowe 30szt': 'jaja', 'Ogórki kiszone': 'ogórek kiszony', 'Passata pomidorowa': 'passata' };
     for (const [n, p] of Object.entries(t)) rowne(dopasujProdukt(n).produkt, p, n);
     prawda(dopasujProdukt('Torba T-SHIRT').pomin && dopasujProdukt('Coca Cola 0,5l').pomin, 'nie-jedzenie nie pominięte');
@@ -152,8 +137,8 @@
     try { rowne(swiezosc('jogurt naturalny'), null, 'bez terminu nawet po miesiącu'); rowne(doZuzycia(), [], 'lista „Do zużycia” jest pusta'); } finally { lodowka = svL; lodData = svD; }
   });
   await test('Trendy', 'wykresy z dwóch tygodni', async () => {
-    const mk = (st, z) => ({ start: st, o: { posilkow: 33, zjedzone: z, kcal: { ona: 1300, on: 2800 }, cel: { ona: 1440, on: 3020 }, wydatki: 200 } });
-    const h = kartaTrendow([mk('2026-11-02', 20), mk('2026-11-09', 28)]); prawda((h.match(/<svg/g) || []).length === 3, 'liczba wykresów'); rowne(kartaTrendow([mk('2026-11-02', 20)]), '', 'jeden tydzień to za mało');
+    const mk = (st, z) => ({ start: st, o: { posilkow: 33, zjedzone: z, kcal: { ona: 1300, on: 2800 }, cel: { ona: 1440, on: 3020 } } });
+    const h = kartaTrendow([mk('2026-11-02', 20), mk('2026-11-09', 28)]); prawda((h.match(/<svg/g) || []).length === 2, 'liczba wykresów'); rowne(kartaTrendow([mk('2026-11-02', 20)]), '', 'jeden tydzień to za mało');
   });
   await test('Blokada dania', 'przepis z zablokowanym daniem trafia do nowego planu (logika kopiowania)', async () => {
     const k = kandydat(); k.dni[1].blok = { sn: true }; const stary = k.dni[1].sn;
@@ -198,10 +183,11 @@
     prawda(w1.dni[d].ona.kcal < dzien0, 'pominięty posiłek powinien zmniejszyć sumę dnia');
     const b = bazaDnia(k, c, d, 'ona'); prawda(b && Math.abs(b.kcal - dzien0) < 0.5, 'cel dnia nie jest stały: ' + (b && b.kcal) + ' vs ' + dzien0);
   });
-  await test('Biblioteki', 'OCR i skaner działają z plików lokalnych, bez zewnętrznych serwerów', async () => {
+  await test('Biblioteki', 'skaner działa z pliku lokalnego, bez zewnętrznych serwerów, a po OCR paragonów nie ma śladu', async () => {
     const kod = await tekst('app.js');
     prawda(!/cdn\.jsdelivr\.net|projectnaptha|unpkg\.com|cdnjs/.test(kod), 'w kodzie został adres zewnętrznej biblioteki');
-    for (const f of ['lib/tesseract/tesseract.min.js', 'lib/tesseract/worker.min.js', 'lib/tesseract/tesseract-core-simd-lstm.wasm.js', 'lib/tesseract/tesseract-core-lstm.wasm.js', 'lib/tessdata/pol.traineddata.gz', 'lib/zxing/index.min.js']) { const r = await fetch(f, { method: 'HEAD' }); prawda(r.ok, 'brak pliku ' + f); }
+    for (const f of ['lib/zxing/index.min.js']) { const r = await fetch(f, { method: 'HEAD' }); prawda(r.ok, 'brak ' + f); }
+    prawda(!/tesseract|oknoParagon|parsujParagon/.test(kod), 'w kodzie zostały pozostałości po wczytywaniu paragonów');
     prawda(/biblioteki/.test(await tekst('sw.js')), 'service worker nie trzyma bibliotek');
   });
   await test('Mięso', 'podział kupionej ilości na woreczki wg dni', async () => {
@@ -308,14 +294,10 @@
       prawda(zamienDrobWKrokach('Kurczaka pokrój, usmaż kurczak z piersi z kurczaka.', { dish: { skladniki: [{ zam: { z: 'kurczak' }, produkt: 'indyk' }] } }) === 'Indyka pokrój, usmaż indyk z piersi z indyka.', 'podmiana kurczak → indyk');
     } finally { zamiennik = sz; }
   });
-  await test('Przegląd', 'skróty dni, prognoza bez ujemnych stanów, kolejność ONA/ON, kod dania, własny cel', async () => {
+  await test('Przegląd', 'skróty dni, kolejność ONA/ON, kod dania, własny cel', async () => {
     rowne(DNI_KR[6], 'ndz', 'skrót niedzieli'); rowne([DNI_OD.length, DNI_NA.length], [7, 7]); rowne([DNI_OD[5], DNI_NA[5], DNI_NA[6]], ['soboty', 'sobotę', 'niedzielę']);
     rowne(zakresDni(new Set(['2026-11-21', '2026-11-22'])), 'sob 21.11 – ndz 22.11', 'data w zakresie nie łamie się');
-    const c = cele(), w = oblicz(plan, c), sl = lodowka;
-    try {
-      lodowka = { 'skyr naturalny': { g: 0 } }; const a = prognoza(w).map(x => x.produkt + x.brakuje);
-      lodowka = { 'skyr naturalny': { g: -800 } }; const b = prognoza(w).map(x => x.produkt + x.brakuje); rowne(b, a, 'ujemny stan nie powinien zwiększać braków');
-    } finally { lodowka = sl; }
+    const c = cele();
     const k = JSON.parse(JSON.stringify(kandydat())), d = k.dni.findIndex(x => x.sn); const alt1 = DB.pula.sn.find(x => x.id !== k.dni[d].sn), alt2 = DB.pula.sn.find(x => x.id !== k.dni[d].sn && x.id !== alt1.id);
     k.dni[d].dla = { ona: { sn: alt1.id }, on: {} }; let wo = oblicz(k, c).dni[d].sloty.map(x => x.g.slot).filter(x => /^sn/.test(x));
     prawda(wo.indexOf('sn') >= 0 && wo.indexOf('snona') >= 0, 'oba śniadania powinny być w dniu');
@@ -379,7 +361,7 @@
       zapiszObw(p); rowne(Object.keys(obw[p][dzis]).sort(), ['biodra', 'klatka', 'talia'], 'zapisane tylko wpisane obwody'); rowne(obw[p][dzis].talia, 78.5);
     } finally { obw = so; wagaOsoba = sw; wagaWidok = sv; LS.set = lset; rysuj = ry; profil = sp; cialoSito = sc; $('#view').innerHTML = view; $('#view').hidden = vh; }
   });
-  await test('Zakupy', 'lista zakupów obejmuje dni do następnych zakupów: to, czego lodówka nie pokrywa przed zakupami (np. śmietana na czwartek), jest na liście i w „Zaczyna brakować”', async () => {
+  await test('Zakupy', 'lista zakupów obejmuje dni do następnych zakupów: to, czego lodówka nie pokrywa przed zakupami (np. śmietana na czwartek), jest na liście', async () => {
     const sp = plan, si = inny, so = odhaczone, sl = lodowka, sz = zakDni;
     try {
       odhaczone = {}; inny = null; lodowka = {}; zakDni = null;
@@ -391,9 +373,6 @@
       const wyb = wybraneDni(); prawda(wyb.has(hz), 'dzień ' + hz + ' (koniec horyzontu braków) jest w liście');
       const z = zakupyDni(wyb), nazwy = ['świeże', 'zamrażarka', 'zapas'].flatMap(k => z.wynik[k]).map(p => p.produkt);
       prawda(nazwy.includes('śmietana 12%'), 'śmietana jest na liście: ' + nazwy.join(', '));
-      lodowka = { 'śmietana 12%': { g: 50 } };
-      const pr = prognoza(oblicz(plan, cele())), brak = pr.find(x => x.produkt === 'śmietana 12%');
-      if (brak) { const z2 = zakupyDni(wybraneDni()), l2 = ['świeże', 'zamrażarka', 'zapas'].flatMap(k => z2.wynik[k]).map(p => p.produkt); prawda(l2.includes('śmietana 12%'), 'braki z „Zaczyna brakować” są na liście zakupów'); }
     } finally { plan = sp; inny = si; odhaczone = so; lodowka = sl; zakDni = sz; }
   });
   await test('Zakupy', 'zapamiętany wybór dni zakupów nie obejmuje dni, które już minęły (lista w środku tygodnia nie liczy dań z początku tygodnia)', async () => {
@@ -417,6 +396,19 @@
       rowne([lodowka.ketchup.g, lodowka['pesto bazyliowe'].g, lodowka['mleko 2%'].ml], [0, 0, 500], 'ujemne stany wyzerowane, dodatnie bez zmian');
       zmienLodowke('ketchup', 'g', 300); rowne(lodowka.ketchup.g, 300, 'po wyzerowaniu zakup dodaje się w całości');
     } finally { lodowka = sl; LS.set = lset; lodData = sd; zuzyte = sz; }
+  });
+  await test('Ceny i promocje', 'baza cen z pliku: porównanie sklepów liczy ceny półkowe, promocje są osobno, aktywne tylko w swoich datach', async () => {
+    const sc = ceny, sp = promocje;
+    try {
+      const d = isoDzis(), mk = (cb, u = 'g') => ({ u, cb, t: d, n: 1 });
+      ceny = { 'skyr naturalny': { Lidl: mk(20), Biedronka: mk(22) }, 'jaja': { Lidl: mk(1.1, 'szt.'), Biedronka: mk(1.0, 'szt.') }, 'mleko 2%': { Lidl: mk(3.2, 'ml'), Biedronka: mk(3.0, 'ml') }, 'śmietana 12%': { Lidl: mk(10), Biedronka: mk(10.5) } };
+      promocje = [{ produkt: 'skyr naturalny', sklep: 'Biedronka', cena: 9, u: 'g', od: dodajDni(d, -1), do: dodajDni(d, 2), opis: 'promocja' }, { produkt: 'jaja', sklep: 'Lidl', cena: 0.5, u: 'szt.', od: dodajDni(d, 3), do: dodajDni(d, 9) }, { produkt: 'mleko 2%', sklep: 'Lidl', cena: 2, u: 'ml', od: dodajDni(d, -9), do: dodajDni(d, -2) }];
+      rowne(promocjeAktywne().map(x => x.produkt), ['skyr naturalny'], 'aktywna tylko promocja z dzisiejszą datą');
+      const z = { wynik: { 'świeże': [{ produkt: 'skyr naturalny', kupno: { g: 500 } }, { produkt: 'jaja', kupno: { 'szt.': 10 } }, { produkt: 'mleko 2%', kupno: { ml: 1000 } }, { produkt: 'śmietana 12%', kupno: { g: 200 } }], 'zamrażarka': [], 'zapas': [], masz: [] } };
+      const c = porownajSklepy(z); rowne(c.naj, 'Biedronka', 'porównanie z cen półkowych'); rowne(Math.round(c.razem.Lidl * 100) / 100, Math.round((20 * .5 + 1.1 * 10 + 3.2 * 1 + 10 * .2) * 100) / 100, 'promocja nie zmienia sumy w Lidlu');
+      rowne(Math.round(c.razem.Biedronka * 100) / 100, Math.round((22 * .5 + 1.0 * 10 + 3.0 * 1 + 10.5 * .2) * 100) / 100, 'promocja skyru w Biedronce nie obniża jej sumy');
+      const h = kartaPromocje(c); prawda(/skyr naturalny/.test(h) && !/jaja|mleko/.test(h), 'karta promocji tylko z aktywnymi pozycjami z listy'); prawda(/nie są liczone/.test(h), 'informacja, że promocje są osobno');
+    } finally { ceny = sc; promocje = sp; }
   });
   await test('Opisz tydzień', 'dni bez planu nie wpadają na dziś, zakresy dni, „bez ryb”, „zimno”', async () => {
     const i = dzienTyg(), dzis = rozumiemTekst('dziś bez ryb'); prawda(plan.start > isoDzis() ? dzis.length === 0 : dzis.length === 1 && dzis[0].tryby.bezRyb, '„bez ryb” bez „bez mięsa”');   // gdy plan zaczyna się jutro, dziś nie jest w planie
@@ -678,7 +670,7 @@
       const q = lista().find(x => x.produkt === p.produkt); prawda(q && /777/.test(q.stanInna), 'lodówka w innej jednostce: pozycja zostaje na liście z wyjaśnieniem');
     } finally { lodowka = sl; LS.set = lset; rysuj = ry; pokazToast = pt; window._z = sz; delete window.__cofnij; }
   });
-  await test('Garnek na dwa dni', 'pierwsze „zjedzone” zdejmuje składniki całego garnka, drugi dzień nic nie dolicza, ani prognoza, ani lista zakupów nie liczą go ponownie', async () => {
+  await test('Garnek na dwa dni', 'pierwsze „zjedzone” zdejmuje składniki całego garnka, drugi dzień nic nie dolicza, a lista zakupów nie liczy go ponownie', async () => {
     const sl = lodowka, sz = zuzyte, lset = LS.set, ldel = LS.del;
     try {
       LS.set = () => {}; LS.del = () => {}; zuzyte = {};
@@ -692,7 +684,7 @@
       prawda(po1, 'po pierwszym dniu z lodówki zeszły składniki całego garnka');
       const po1s = stan(); zjedz(g, d2, true); rowne(stan(), po1s, 'drugi dzień (odgrzewanie) nie zdejmuje nic więcej');
       rowne(pozostalo(g), 0, 'garnek ugotowany: nic więcej do kupienia ani liczenia');
-      prawda(!prognoza(w).some(x => x.dish === g.dish.nazwa), 'prognoza nie liczy już ugotowanego garnka');
+      { const dniG = new Set(dniGarnka(g).map(dd => dodajDni(plan.start, dd))), zl2 = zakupyDni(dniG); prawda(!Object.values(zl2.wynik).flat().some(p => (p.uzycia || []).some(u => u.startsWith(g.dish.nazwa))), 'lista zakupów nie liczy już ugotowanego garnka'); }
       zjedz(g, d2, false); zjedz(g, d1, false); rowne(stan(), JSON.stringify(Object.fromEntries(Object.entries(lodowka).map(([p, us]) => [p, Object.fromEntries(Object.entries(us).map(([u]) => [u, 100000]))]))), 'cofnięcie oddaje składniki');
     } finally { lodowka = sl; zuzyte = sz; LS.set = lset; LS.del = ldel; }
   });
@@ -752,7 +744,7 @@
     pa = zPaczki(Array.from({ length: 450 }, (_, i) => [['lodowka', 'p' + i, 'g'], inc(1)])); rowne(pa.map(x => x.length), [200, 200, 50], 'limit 200 pól w paczce');
     rowne(zPaczki([]).length, 0, 'pusty zapis');
   });
-  await test('Zakupy a lodówka: spójność', 'po kupieniu wszystkiego z listy prognoza nie zgłasza braków, a zjadanie tygodnia nie schodzi poniżej zera', async () => {
+  await test('Zakupy a lodówka: spójność', 'po kupieniu wszystkiego z listy lista jest pusta, a zjadanie tygodnia nie schodzi poniżej zera', async () => {
     const sl = lodowka, sz = zuzyte, lset = LS.set, ry = rysuj;
     try {
       LS.set = () => {}; rysuj = () => {}; lodowka = {}; zuzyte = {};
@@ -760,14 +752,13 @@
       if (!dni.some(i => i >= dzis)) return;   // plan testowy jest już w przeszłości: nie ma czego sprawdzać
       const z = zakupyDni(new Set(dni.filter(i => i >= dzis)));
       for (const k of ['świeże', 'zamrażarka', 'zapas']) for (const p of z.wynik[k]) for (const [u, q] of Object.entries(p.kupno)) { lodowka[p.produkt] = lodowka[p.produkt] || {}; lodowka[p.produkt][u] = (lodowka[p.produkt][u] || 0) + q; }
-      const braki = prognoza(oblicz(plan, cele())).map(x => `${x.produkt} ${Math.round(x.brakuje * 10) / 10} ${x.u}`);
-      rowne(braki, [], 'po kupieniu całej listy nic nie powinno brakować');
+      { const z3 = zakupyDni(new Set(dni.filter(i => i >= dzis))), dalej = ['świeże', 'zamrażarka', 'zapas'].flatMap(k => z3.wynik[k]).map(p => `${p.produkt} ${JSON.stringify(p.kupno)}`); rowne(dalej, [], 'po kupieniu całej listy nic nie powinno zostać do kupienia'); }
       const ujemne = [];
       for (let d = dzisIdx(); d < 7; d++) { const w = oblicz(plan, cele()); for (const g of w.garnki) for (const dd of dniGarnka(g)) if (dd === d) zjedz(g, d, true); for (const [p, us] of Object.entries(lodowka)) for (const [u, q] of Object.entries(us)) if (q < -0.01) ujemne.push(p + ' ' + q + ' ' + u); }   // od dziś: wcześniejsze dni nie są w zakupach
       rowne([...new Set(ujemne)], [], 'zjadanie tygodnia nie może schodzić poniżej zera');
     } finally { lodowka = sl; zuzyte = sz; LS.set = lset; rysuj = ry; }
   });
-  await test('Prognoza braków: do następnych zakupów', 'braki liczone tylko do dnia następnych zakupów (znacznik ostatniej wyprawy albo rytm pon/pt), nie do końca tygodnia', async () => {
+  await test('Horyzont zakupów', 'lista sięga do dnia następnych zakupów (znacznik ostatniej wyprawy albo rytm pon/pt), nie do końca tygodnia', async () => {
     const so = odhaczone, si = inny, sl = lodowka;
     try {
       const dzis = isoDzis(), idx = (new Date(dzis + 'T12:00:00').getDay() + 6) % 7;
@@ -776,14 +767,6 @@
       odhaczone = { zakTrip: dodajDni(dzis, -2) }; const rytm = horyzontBrakow();
       rowne(rytm, dodajDni(dzis, idx === 0 ? 0 : idx <= 4 ? 4 - idx : 7 - idx), 'bez wyprawy sięgającej przyszłości: rytm (najbliższy poniedziałek lub piątek)');
       prawda(new Date(rytm + 'T12:00:00').getDay() === 1 || new Date(rytm + 'T12:00:00').getDay() === 5, 'horyzont wypada w poniedziałek albo piątek');
-      // wiele produktów z odrobiną w lodówce: braki pojawią się w różnych dniach
-      lodowka = {}; for (const [p, k] of DB.produkty) lodowka[p] = { [k.u]: 1 };
-      const w = oblicz(plan, cele()), dniPlanu = d => dodajDni(plan.start, d);
-      odhaczone = { zakTrip: dodajDni(dzis, 6) }; inny = null; const pelne = prognoza(w);
-      odhaczone = { zakTrip: dodajDni(dzis, 1) }; const kroto = prognoza(w);
-      prawda(pelne.length > 0, 'przy dalekim horyzoncie są braki');
-      prawda(kroto.every(x => dniPlanu(x.d) <= dodajDni(dzis, 1)), 'przy krótkim horyzoncie braków po tym dniu nie ma');
-      prawda(kroto.length <= pelne.length && (!pelne.some(x => dniPlanu(x.d) > dodajDni(dzis, 1)) || kroto.length < pelne.length), 'krótszy horyzont daje mniej braków');
     } finally { odhaczone = so; inny = si; lodowka = sl; }
   });
   await test('Śniadania na jutro', 'oba jutrzejsze śniadania (pierwsze i drugie) w karcie na Dziś z „Gotuj teraz”, okno ze śniadaniami', async () => {
@@ -866,7 +849,6 @@
       zjedz(g, d1, true); const po1 = zuz(); prawda(po1 > 0, 'pierwszy dzień zdejmuje składniki');
       zjedz(g, d2, true); rowne(zuz(), po1, 'drugi dzień nic nie zdejmuje');
       zjedz(g, d1, false); rowne(zuz(), po1, 'odznaczenie dnia gotowania przy zjedzonym drugim: składniki zostają zdjęte');
-      prawda(!prognoza(oblicz(plan, cele())).some(x => x.dish === g.dish.nazwa), 'garnek nadal ugotowany: prognoza go nie liczy');
       zjedz(g, d2, false); rowne(zuz(), 0, 'po odznaczeniu ostatniego dnia składniki wracają');
     } finally { lodowka = sl; zuzyte = sz; LS.set = lset; }
   });

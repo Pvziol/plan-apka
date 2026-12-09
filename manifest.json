@@ -18,29 +18,5 @@
       "sizes": "512x512",
       "type": "image/png"
     }
-  ],
-  "share_target": {
-    "action": "./?udostepnione=1",
-    "method": "POST",
-    "enctype": "multipart/form-data",
-    "params": {
-      "title": "title",
-      "text": "text",
-      "url": "url",
-      "files": [
-        {
-          "name": "paragon",
-          "accept": [
-            "application/pdf",
-            "image/*",
-            "application/json",
-            "text/plain",
-            ".pdf",
-            ".json",
-            ".txt"
-          ]
-        }
-      ]
-    }
-  }
+  ]
 }

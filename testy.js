@@ -379,6 +379,23 @@
       zapiszObw(p); rowne(Object.keys(obw[p][dzis]).sort(), ['biodra', 'klatka', 'talia'], 'zapisane tylko wpisane obwody'); rowne(obw[p][dzis].talia, 78.5);
     } finally { obw = so; wagaOsoba = sw; wagaWidok = sv; LS.set = lset; rysuj = ry; profil = sp; cialoSito = sc; $('#view').innerHTML = view; $('#view').hidden = vh; }
   });
+  await test('Zakupy', 'lista zakupów obejmuje dni do następnych zakupów: to, czego lodówka nie pokrywa przed zakupami (np. śmietana na czwartek), jest na liście i w „Zaczyna brakować”', async () => {
+    const sp = plan, si = inny, so = odhaczone, sl = lodowka, sz = zakDni;
+    try {
+      odhaczone = {}; inny = null; lodowka = {}; zakDni = null;
+      const dzis = isoDzis(), hz = horyzontBrakow(), p0 = JSON.parse(JSON.stringify(kandydat()));
+      plan = p0; const d = (new Date(hz + 'T12:00:00') - new Date(plan.start + 'T12:00:00')) / 864e5;
+      if (d < 0 || d > 6) return;   // horyzont wypada poza tydzień planu (weekend → poniedziałek): nie ma jak ustawić dania
+      for (const x of plan.dni) { x.sn = null; x.ob = null; x.ob2 = false; x.dla = undefined; x.k18 = null; x.m13 = { ona: null, on: null }; }
+      plan.dni[d].ob = 'pomidorowka-z-ryzem';
+      const wyb = wybraneDni(); prawda(wyb.has(hz), 'dzień ' + hz + ' (koniec horyzontu braków) jest w liście');
+      const z = zakupyDni(wyb), nazwy = ['świeże', 'zamrażarka', 'zapas'].flatMap(k => z.wynik[k]).map(p => p.produkt);
+      prawda(nazwy.includes('śmietana 12%'), 'śmietana jest na liście: ' + nazwy.join(', '));
+      lodowka = { 'śmietana 12%': { g: 50 } };
+      const pr = prognoza(oblicz(plan, cele())), brak = pr.find(x => x.produkt === 'śmietana 12%');
+      if (brak) { const z2 = zakupyDni(wybraneDni()), l2 = ['świeże', 'zamrażarka', 'zapas'].flatMap(k => z2.wynik[k]).map(p => p.produkt); prawda(l2.includes('śmietana 12%'), 'braki z „Zaczyna brakować” są na liście zakupów'); }
+    } finally { plan = sp; inny = si; odhaczone = so; lodowka = sl; zakDni = sz; }
+  });
   await test('Opisz tydzień', 'dni bez planu nie wpadają na dziś, zakresy dni, „bez ryb”, „zimno”', async () => {
     const i = dzienTyg(), dzis = rozumiemTekst('dziś bez ryb'); prawda(plan.start > isoDzis() ? dzis.length === 0 : dzis.length === 1 && dzis[0].tryby.bezRyb, '„bez ryb” bez „bez mięsa”');   // gdy plan zaczyna się jutro, dziś nie jest w planie
     if (plan.start > isoDzis()) return;   // plan zaczyna się jutro: reszta sprawdza dzisiejszy dzień planu

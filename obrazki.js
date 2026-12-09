@@ -118,8 +118,28 @@ const Obr = (() => {
     return `<svg viewBox="0 0 64 64" role="img" aria-label="${(d.nazwa || '').replace(/"/g, '')}" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" rx="14" fill="${tlo}"/><g transform="rotate(${(h0 % 9) - 4} 32 34)">${t}</g>${posyp}${pasek}</svg>`;
   }
   const cache = new Map();
+  // Własne zdjęcia dań: tylko na tym urządzeniu (IndexedDB), zmniejszone do kwadratu 480 px. W pamięci trzymam gotowe adresy data:.
+  const foto = new Map(), BAZA = 'plan-foto';
+  const idb = () => new Promise((ok, err) => { const r = indexedDB.open(BAZA, 1); r.onupgradeneeded = () => r.result.createObjectStore('f'); r.onsuccess = () => ok(r.result); r.onerror = () => err(r.error); });
+  const tx = async (tryb, fn) => { const db = await idb(); return new Promise((ok, err) => { const t = db.transaction('f', tryb), w = fn(t.objectStore('f')); t.oncomplete = () => { db.close(); ok(w && w.result); }; t.onerror = t.onabort = () => { db.close(); err(t.error); }; }); };
+  const zmniejsz = async plik => {
+    const url = URL.createObjectURL(plik);
+    try {
+      const im = new Image(); im.src = url; await im.decode();
+      const bok = Math.min(im.naturalWidth, im.naturalHeight), c = document.createElement('canvas'); c.width = c.height = 480;
+      c.getContext('2d').drawImage(im, (im.naturalWidth - bok) / 2, (im.naturalHeight - bok) / 2, bok, bok, 0, 0, 480, 480);
+      return c.toDataURL('image/jpeg', 0.82);
+    } finally { URL.revokeObjectURL(url); }
+  };
+  const znaczek = (id, kl) => { const u = foto.get(id); return u ? `<img src="${u}" alt="" loading="lazy" decoding="async">` : null; };
   return {
+    foto,
     svg(d) { if (!cache.has(d.id)) cache.set(d.id, rysuj(d)); return cache.get(d.id); },
-    html(d, klasa = '') { return `<span class="obr ${klasa}">${this.svg(d)}</span>`; }
+    wnetrze(d) { return znaczek(d.id) || this.svg(d); },
+    html(d, klasa = '') { return `<span class="obr ${klasa} ${foto.has(d.id) ? 'foto' : ''}" data-obr="${String(d.id).replace(/"/g, '')}">${this.wnetrze(d)}</span>`; },
+    maFoto: id => foto.has(id),
+    async wczytaj() { try { const db = await idb(); await new Promise(ok => { const r = db.transaction('f').objectStore('f').openCursor(); r.onsuccess = () => { const c = r.result; if (c) { foto.set(c.key, c.value); c.continue(); } else ok(); }; r.onerror = ok; }); db.close(); } catch (e) { /* bez IndexedDB zdjęcia po prostu nie działają */ } },
+    async dodaj(id, plik) { const u = await zmniejsz(plik); foto.set(id, u); try { await tx('readwrite', s => s.put(u, id)); } catch (e) { return 'tymczasowo'; } return 'ok'; },
+    async usun(id) { foto.delete(id); try { await tx('readwrite', s => s.delete(id)); } catch (e) { /* nic */ } }
   };
 })();

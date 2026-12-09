@@ -6,7 +6,7 @@
  },
  "jaja": {
   "rodzaj": "opak.",
-  "wielkosc": 10,
+  "wielkosc": 20,
   "jednostka": "szt."
  },
  "jogurt naturalny": {
@@ -81,8 +81,8 @@
   "jednostka": "g"
  },
  "skyr naturalny": {
-  "rodzaj": "kubek",
-  "wielkosc": 150,
+  "rodzaj": "opak.",
+  "wielkosc": 1000,
   "jednostka": "g"
  },
  "ser żółty": {
@@ -358,6 +358,11 @@
  "szynka z piersi kurczaka": {
   "rodzaj": "opak.",
   "wielkosc": 100,
+  "jednostka": "g"
+ },
+ "frytki mrożone": {
+  "rodzaj": "worek",
+  "wielkosc": 1000,
   "jednostka": "g"
  }
 }

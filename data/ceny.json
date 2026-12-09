@@ -1,6 +1,289 @@
 {
- "zaktualizowano": null,
+ "zaktualizowano": "2026-12-07",
  "uwaga": "Ceny półkowe (bez promocji) z paragonów, zł za kg / l / szt. Promocje są osobno.",
- "ceny": {},
- "promocje": []
+ "ceny": {
+  "śmietana 12%": {
+   "Lidl": {
+    "u": "g",
+    "cb": 11.7,
+    "t": "2026-12-07",
+    "n": 2
+   }
+  },
+  "ziemniaki": {
+   "Lidl": {
+    "u": "g",
+    "cb": 0.99,
+    "t": "2026-12-07",
+    "n": 1
+   },
+   "Biedronka": {
+    "u": "g",
+    "cb": 1.99,
+    "t": "2026-12-04",
+    "n": 1
+   }
+  },
+  "imbir": {
+   "Lidl": {
+    "u": "g",
+    "cb": 16.9,
+    "t": "2026-12-07",
+    "n": 1
+   }
+  },
+  "rzodkiewka (pęczek)": {
+   "Lidl": {
+    "u": "szt.",
+    "cb": 0.3,
+    "t": "2026-12-07",
+    "n": 1
+   }
+  },
+  "pomarańcze deserowe": {
+   "Lidl": {
+    "u": "g",
+    "cb": 3.99,
+    "t": "2026-12-07",
+    "n": 1
+   }
+  },
+  "skyr naturalny": {
+   "Biedronka": {
+    "u": "g",
+    "cb": 14.23,
+    "t": "2026-12-04",
+    "n": 1
+   },
+   "Lidl": {
+    "u": "g",
+    "cb": 8.99,
+    "t": "2026-12-07",
+    "n": 1
+   }
+  },
+  "ser topiony": {
+   "Biedronka": {
+    "u": "g",
+    "cb": 28.6,
+    "t": "2026-12-04",
+    "n": 1
+   }
+  },
+  "pesto bazyliowe": {
+   "Biedronka": {
+    "u": "g",
+    "cb": 31.53,
+    "t": "2026-12-04",
+    "n": 1
+   }
+  },
+  "brokuł mrożony": {
+   "Biedronka": {
+    "u": "g",
+    "cb": 11.09,
+    "t": "2026-12-04",
+    "n": 1
+   }
+  },
+  "pomidorki koktajlowe": {
+   "Biedronka": {
+    "u": "szt.",
+    "cb": 0.42,
+    "t": "2026-12-04",
+    "n": 1
+   }
+  },
+  "polędwiczka wieprzowa": {
+   "Biedronka": {
+    "u": "g",
+    "cb": 31.99,
+    "t": "2026-12-04",
+    "n": 1
+   }
+  },
+  "por": {
+   "Biedronka": {
+    "u": "szt.",
+    "cb": 4.99,
+    "t": "2026-12-04",
+    "n": 1
+   },
+   "Lidl": {
+    "u": "szt.",
+    "cb": 4.49,
+    "t": "2026-11-13",
+    "n": 1
+   }
+  },
+  "marchew": {
+   "Biedronka": {
+    "u": "szt.",
+    "cb": 0.31,
+    "t": "2026-12-04",
+    "n": 1
+   },
+   "Lidl": {
+    "u": "szt.",
+    "cb": 0.36,
+    "t": "2026-11-13",
+    "n": 1
+   }
+  },
+  "cebula": {
+   "Biedronka": {
+    "u": "szt.",
+    "cb": 0.4,
+    "t": "2026-12-04",
+    "n": 1
+   }
+  },
+  "papryczka chili": {
+   "Biedronka": {
+    "u": "szt.",
+    "cb": 1.49,
+    "t": "2026-12-04",
+    "n": 1
+   }
+  },
+  "papryka": {
+   "Biedronka": {
+    "u": "szt.",
+    "cb": 4.0,
+    "t": "2026-12-04",
+    "n": 1
+   },
+   "Lidl": {
+    "u": "szt.",
+    "cb": 4.0,
+    "t": "2026-11-13",
+    "n": 1
+   }
+  },
+  "banan": {
+   "Biedronka": {
+    "u": "szt.",
+    "cb": 1.05,
+    "t": "2026-12-04",
+    "n": 1
+   },
+   "Lidl": {
+    "u": "szt.",
+    "cb": 1.05,
+    "t": "2026-11-13",
+    "n": 1
+   }
+  },
+  "jaja": {
+   "Lidl": {
+    "u": "szt.",
+    "cb": 1.25,
+    "t": "2026-12-07",
+    "n": 2
+   }
+  },
+  "ciecierzyca z puszki (odsączona)": {
+   "Lidl": {
+    "u": "g",
+    "cb": 21.85,
+    "t": "2026-11-13",
+    "n": 1
+   }
+  },
+  "awokado": {
+   "Lidl": {
+    "u": "szt.",
+    "cb": 5.99,
+    "t": "2026-11-13",
+    "n": 1
+   }
+  },
+  "tortilla pełnoziarnista": {
+   "Lidl": {
+    "u": "szt.",
+    "cb": 0.8,
+    "t": "2026-11-13",
+    "n": 1
+   }
+  },
+  "ogórek świeży": {
+   "Lidl": {
+    "u": "szt.",
+    "cb": 2.0,
+    "t": "2026-11-13",
+    "n": 1
+   }
+  },
+  "jabłko": {
+   "Lidl": {
+    "u": "szt.",
+    "cb": 0.9,
+    "t": "2026-11-13",
+    "n": 1
+   }
+  },
+  "frytki mrożone": {
+   "Lidl": {
+    "u": "g",
+    "cb": 8.49,
+    "t": "2026-12-07",
+    "n": 1
+   }
+  },
+  "twaróg półtłusty": {
+   "Lidl": {
+    "u": "g",
+    "cb": 14.36,
+    "t": "2026-12-07",
+    "n": 1
+   }
+  }
+ },
+ "promocje": [
+  {
+   "produkt": "pomarańcze deserowe",
+   "sklep": "Lidl",
+   "cena": 2.99,
+   "u": "g",
+   "od": "2026-12-07",
+   "do": "2026-12-07",
+   "opis": "kupon Lidl Plus (data końca nieznana)"
+  },
+  {
+   "produkt": "ziemniaki",
+   "sklep": "Biedronka",
+   "cena": 0.99,
+   "u": "g",
+   "od": "2026-12-04",
+   "do": "2026-12-04",
+   "opis": "−50% (data końca nieznana)"
+  },
+  {
+   "produkt": "banan",
+   "sklep": "Biedronka",
+   "cena": 0.52,
+   "u": "szt.",
+   "od": "2026-12-04",
+   "do": "2026-12-04",
+   "opis": "−50% (data końca nieznana)"
+  },
+  {
+   "produkt": "marchew",
+   "sklep": "Biedronka",
+   "cena": 0.27,
+   "u": "szt.",
+   "od": "2026-12-04",
+   "do": "2026-12-04",
+   "opis": "obniżka (data końca nieznana)"
+  },
+  {
+   "produkt": "banan",
+   "sklep": "Lidl",
+   "cena": 0.45,
+   "u": "szt.",
+   "od": "2026-11-13",
+   "do": "2026-11-13",
+   "opis": "kupon Lidl Plus 2,99 zł/kg (data końca nieznana)"
+  }
+ ]
 }

@@ -126,6 +126,17 @@
     const sv = motyw, il = () => [...document.styleSheets].find(a => /style\.css/.test(a.href || '')).cssRules.length, n = il();
     for (const m of ['ciemny', 'jasny', 'auto']) { motyw = m; zastosujMotyw(); rowne(il(), n, m); } motyw = sv; zastosujMotyw();
   });
+  await test('Zdjęcia', 'własne zdjęcie dania zastępuje ilustrację, przeżywa wczytanie i da się usunąć', async () => {
+    const d = [...DB.dania.values()][0], id = d.id, c = document.createElement('canvas'); c.width = 300; c.height = 200; const g = c.getContext('2d'); g.fillStyle = '#c33'; g.fillRect(0, 0, 300, 200);
+    const plik = await new Promise(ok => c.toBlob(ok, 'image/png')); prawda(!Obr.maFoto(id), 'danie ma już zdjęcie');
+    try {
+      rowne(await Obr.dodaj(id, plik), 'ok', 'zapis do IndexedDB'); prawda(Obr.maFoto(id) && /<img src="data:image\/jpeg/.test(Obr.html(d)) && !/<svg/.test(Obr.html(d)), 'html bez zdjęcia'); prawda(/foto-akcje/.test(przyciskiOceny(id)) && /Zmień zdjęcie/.test(fotoAkcje(id)) && /data-foto-usun/.test(fotoAkcje(id)), 'przyciski zmiany i usunięcia');
+      const im = new Image(); im.src = Obr.foto.get(id); await im.decode(); rowne([im.naturalWidth, im.naturalHeight], [480, 480], 'kwadrat 480 px');
+      Obr.foto.clear(); await Obr.wczytaj(); prawda(Obr.maFoto(id), 'po ponownym wczytaniu zdjęcia nie ma');
+    } finally { await Obr.usun(id); }
+    prawda(!Obr.maFoto(id) && /<svg/.test(Obr.html(d)) && /Dodaj zdjęcie/.test(fotoAkcje(id)) && !/data-foto-usun/.test(fotoAkcje(id)), 'po usunięciu wraca ilustracja');
+    Obr.foto.clear(); await Obr.wczytaj(); prawda(!Obr.maFoto(id), 'usunięte zdjęcie wraca po wczytaniu');
+  });
   await test('Dostępność', 'CSS: cele dotyku 44 px, okno jako dialog, ilustracje z opisem', async () => {
     const css = await tekst('style.css'); prawda(/\.stp[^{]*\{[^}]*min-height: 44px/.test(css), 'brak 44px dla +/−'); prawda(document.getElementById('modal-box').getAttribute('role') === 'dialog', 'okno bez role=dialog');
     prawda(/aria-label/.test(Obr.svg([...DB.dania.values()][0])), 'ilustracja bez opisu');

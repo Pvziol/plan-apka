@@ -1723,3 +1723,11 @@ body::before, body::after { animation: none; filter: none; will-change: auto; }
 .wyd-pasek button.akt i { background: linear-gradient(180deg, color-mix(in srgb, var(--zielony2) 70%, #fff), var(--zielony2)); box-shadow: 0 6px 16px -8px var(--zielony2); }
 .wyd-pasek small { font-size: 11.5px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; } .wyd-pasek button.akt small { color: var(--ink); }
 @keyframes wsl { from { transform: scaleY(.1); } }
+
+/* Własne zdjęcia dań */
+.obr.foto { background: var(--line); }
+.obr img { width: 100%; height: 100%; display: block; object-fit: cover; }
+.foto-akcje { display: inline-flex; flex-wrap: wrap; gap: 6px; }
+.foto-btn { position: relative; cursor: pointer; }
+.przepis-gora .oceny { display: flex; flex-wrap: wrap; gap: 6px; }
+.wyb-w .oceny { display: flex; flex-wrap: wrap; gap: 6px; }

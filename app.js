@@ -3266,8 +3266,24 @@ function glosStop() {
 }
 document.addEventListener('fullscreenchange', () => { if (got) rysujGot(); });
 document.addEventListener('visibilitychange', () => { if (document.hidden && glosRec) glosStop(); });   // w tle mikrofon i tak by nie działał: wyłączam, żeby nic nie nasłuchiwało po cichu
+// Własne zdjęcie dania: pokazuje się zamiast ilustracji (lista wyboru, plan, przepis). Zostaje tylko na tym urządzeniu.
+function fotoAkcje(id) {
+  const ma = Obr.maFoto(id);
+  return `<span class="foto-akcje" data-fid="${esc(id)}"><label class="btn maly foto-btn">${ma ? 'Zmień zdjęcie' : 'Dodaj zdjęcie'}<input type="file" accept="image/*" data-foto="${esc(id)}" hidden></label>${ma ? `<button class="btn maly" data-foto-usun="${esc(id)}">Usuń zdjęcie</button>` : ''}</span>`;
+}
+async function dodajFoto(id, plik) {
+  if (!plik || !/^image\//.test(plik.type || 'image/')) { pokazToast('To nie wygląda na zdjęcie'); return; }
+  try { const w = await Obr.dodaj(id, plik); odswiezFoto(id); pokazToast(w === 'ok' ? 'Zdjęcie dodane. Zostaje na tym telefonie.' : 'Zdjęcie widać teraz, ale nie udało się go zapisać na stałe.'); }
+  catch (e) { pokazToast('Nie udało się wczytać zdjęcia'); }
+}
+function odswiezFoto(id) {
+  const d = DB.dania.get(id); if (!d) return;
+  document.querySelectorAll('.obr[data-obr]').forEach(el => { if (el.dataset.obr === id) { el.innerHTML = Obr.wnetrze(d); el.classList.toggle('foto', Obr.maFoto(id)); } });
+  document.querySelectorAll('.foto-akcje[data-fid]').forEach(el => { if (el.dataset.fid === id) el.outerHTML = fotoAkcje(id); });
+  odroczone = true;
+}
 function przyciskiOceny(id) {
-  return `<button class="btn maly ocena ${ukryte(id) ? 'wl' : ''}" data-ocena="${esc(id)}:-1">${ukryte(id) ? 'usunięte — przywróć' : 'usuń z listy'}</button>`;
+  return fotoAkcje(id) + `<button class="btn maly ocena ${ukryte(id) ? 'wl' : ''}" data-ocena="${esc(id)}:-1">${ukryte(id) ? 'usunięte — przywróć' : 'usuń z listy'}</button>`;
 }
 function szukany(x) { return x._szuk || (x._szuk = znorm(x.nazwa + ' ' + (x.kod || '') + ' ' + (x.skladniki || []).map(i => i.nazwa).join(' '))); }
 const slowaZ = q => znorm(q).split(/[^a-z0-9]+/).filter(Boolean);
@@ -3328,7 +3344,7 @@ function wierszWyboru(x, teraz, d, slot) {
   const uzyte = zmienCtx && zmienCtx.uz && zmienCtx.uz.get(rodzinaDania(x)), mniej = [x.id === teraz ? 'obecnie w planie' : '', uzyte ? 'już w tym tygodniu: ' + uzyte.map(i => DNI_KR[i]).join(', ') : '', ukryte(x.id) ? 'usunięte z listy' : '', x.czas ? esc(x.czas) : '', `${String(r0(x.razem.bialko / x.razem.kcal * 1000) / 10).replace('.', ',')} g białka / 100 kcal`, x.dodane ? 'dodane' : ''].filter(Boolean).join(' · ');
   return `<div class="wiersz wyb-w ${ukryte(x.id) ? 'ukryte' : ''}"><div class="wyb-rz"><button class="wybor ${x.id === teraz ? 'teraz' : ''}" data-wybierz="${d}:${slot}:${esc(x.id)}">${Obr.html(x)}<span class="tx"><b>${gwiazdki(x.id)}${nazwaDania(x)}</b>
       <span class="mute">${mniej}</span>${smakTagi(x.id) || (x.tylko_wybor && bazaSlotu(slot) !== 'm13') ? `<span class="mute wyb-tagi">${[smakTagi(x.id), x.tylko_wybor && bazaSlotu(slot) !== 'm13' ? 'na świeżo, nie na wieczór wcześniej' : ''].filter(Boolean).join(' · ')}</span>` : ''}</span></button>
-      <button class="wyb-wiecej ${otw ? 'akt' : ''}" data-wyb-wiecej="${esc(x.id)}" aria-expanded="${otw}" aria-label="Usuwanie z listy">⋯</button></div>
+      <button class="wyb-wiecej ${otw ? 'akt' : ''}" data-wyb-wiecej="${esc(x.id)}" aria-expanded="${otw}" aria-label="Więcej: zdjęcie i usuwanie z listy">⋯</button></div>
       ${otw ? `<div class="oceny">${przyciskiOceny(x.id)}</div>` : ''}</div>`;
 }
 function listaWyboru(q) {
@@ -4935,6 +4951,7 @@ document.addEventListener('click', async e => {
   if (!t) { if (e.target.id === 'modal') zamknijOkno(); return; }
   if (t.tagName !== 'SUMMARY' && !t.dataset.tab) przygotujTydzien(e);
   if (t.dataset.toast !== undefined) { const f = toastFn; $('#toast').hidden = true; toastFn = null; if (f) f(); return; }
+  if (t.dataset.fotoUsun) { const id = t.dataset.fotoUsun; await Obr.usun(id); odswiezFoto(id); pokazToast('Zdjęcie usunięte, wraca ilustracja'); return; }
   if (t.dataset.zamroz !== undefined) { przelaczMroz(t.dataset.zamroz); rysuj(); return; }
   if (t.dataset.dzOkno !== undefined) { oknoDZ(t.dataset.dzOkno); return; }
   if (t.dataset.dzZam !== undefined) { przelaczMroz(t.dataset.dzZam); zamknijOkno(); rysuj(); return; }
@@ -5185,6 +5202,7 @@ document.addEventListener('input', e => {
 });
 document.addEventListener('change', e => {
   const t = e.target;
+  if (t.dataset && t.dataset.foto) { const f = t.files && t.files[0]; t.value = ''; dodajFoto(t.dataset.foto, f); return; }
   if (/^wd-/.test(t.id || '')) { odswiezWpis(t.id.slice(3)); return; }
   if (/^ob-d-/.test(t.id || '')) { odswiezObw(t.id.slice(5)); return; }
   przygotujTydzien(e);
@@ -5328,6 +5346,7 @@ async function aktualizujApke() {
 (async function start() {
   try { await wczytajBaze(); }
   catch (e) { $('#view').innerHTML = '<p class="pusty">Nie udało się wczytać bazy dań. Sprawdź połączenie i odśwież.</p>'; return; }
+  await Obr.wczytaj();   // własne zdjęcia dań
   rysuj();
   try {
     const ks = window.caches ? (await caches.keys()).filter(k => /^plan-v\d+$/.test(k)).sort((a, b) => parseInt(a.slice(6)) - parseInt(b.slice(6))) : [], w = ks.pop() || '', st = LS.get('wersja', '');

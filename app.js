@@ -1250,7 +1250,9 @@ function wybraneDni() {
   const dost = dniDostepne(), ok = new Set(dost.map(x => x.iso)), dzis = isoDzis();
   const z = zakDni ? zakDni.filter(x => ok.has(x)) : null;
   if (z && (!z.length || z.some(x => x >= dzis))) return new Set(z);       // własny wybór (też pusty); stary, już miniony wybór zastępuję propozycją
-  return new Set(domyslneDni(dost));
+  const lista = new Set(domyslneDni(dost)), hz = horyzontBrakow();
+  for (const x of dost) if (x.iso >= dzis && x.iso <= hz) lista.add(x.iso);      // także dni od dziś do następnych zakupów: czego brakuje przed nimi (np. śmietany na czwartek), musi być na liście, bo „Zaczyna brakować” liczy do tego samego dnia
+  return lista;
 }
 // Lista zakupów na wybrane dni (z obu tygodni). Jeśli danie jest na kilka dni (zupa na 2 dni), kupujesz je w całości — nie trzeba dzielić ani zaglądać w przepisy.
 // Od potrzeb odejmuję lodówkę i dania już zjedzone.
@@ -4082,6 +4084,7 @@ function widokZakupy() {
   }
   h += `</div></details>`;
   h += kartaMiesa();
+  if (zakDni) { const brak = prognoza(oblicz(plan, cele())).filter(x => !wszystkie.some(p => p.produkt === x.produkt)); if (brak.length) h += `<div class="karta zad ostrz-karta"><b>Poza wybranymi dniami zaczyna brakować</b><p class="mute">${brak.slice(0, 6).map(x => `${esc(x.produkt)} (na ${DNI_NA[x.d]})`).join(', ')}. Tego nie ma na liście, bo nie zaznaczyliście tych dni.</p><button class="btn szeroki" id="zakDodajBraki">Dodaj te dni do listy</button></div>`; }
   h += kartaSklepy(cmp);
   h += paskAkcji(['paragon', 'skan']);
   if (!wyb.size) h += `<div class="karta pusta-karta"><b>Zaznacz przynajmniej jeden dzień</b><p class="mute">Kliknij „Zmień dni” powyżej.</p></div>`;
@@ -4401,7 +4404,7 @@ function widokDzis() {
     const idx = dzienTyg();
     if (Object.keys(rat).length < 12 && LS.get('swipeP', '') !== isoDzis().slice(0, 7)) kar.push(`<div class="karta zad"><b>Oceńcie dania</b><p class="mute">Oceń kilka dań od 1 do 10 (10 to ulubione). Wysoko oceniane wracają w planie częściej, nisko oceniane rzadziej.</p><div class="rzad"><button class="btn glowny" data-szybka="swipe">Oceny i ranking</button><button class="btn" data-swipe-pozniej="1">Później</button></div></div>`);
     if ((idx === 6 || idx === 0) && (historia.length || sum(Object.keys(zuzyte), () => 1) > 4)) kar.push(`<div class="karta zad"><b>${idx === 6 ? 'Koniec tygodnia' : 'Nowy tydzień'}</b><p class="mute">${idx === 6 ? 'Zobacz, jak Wam poszło w tym tygodniu.' : 'Zobacz podsumowanie poprzedniego tygodnia.'}</p><button class="btn szeroki" data-szybka="podsum">Podsumowanie tygodnia</button></div>`);
-    if (idx === 0 || idx === 4) kar.push(`<div class="karta zad"><b>Dziś dzień zakupów</b><p class="mute">Lista jest gotowa na: <b>${zakresDni(new Set(domyslneDni(dniDostepne())))}</b>.</p><button class="btn glowny szeroki" id="doZakupowDzis">Otwórz listę zakupów</button></div>`);
+    if (idx === 0 || idx === 4) kar.push(`<div class="karta zad"><b>Dziś dzień zakupów</b><p class="mute">Lista jest gotowa na: <b>${zakresDni(wybraneDni())}</b>.</p><button class="btn glowny szeroki" id="doZakupowDzis">Otwórz listę zakupów</button></div>`);
     const lastW = p => Object.keys(waga[p] || {}).sort().pop();
     if (OS.some(p => !lastW(p) || (new Date(dzis) - new Date(lastW(p))) / 864e5 >= 7)) kar.push(`<div class="karta zad"><b>Czas na ważenie</b><p class="mute">Raz w tygodniu, rano. Wynik pomaga ocenić, czy kalorie są dobre.</p><button class="btn szeroki" data-tab="waga">Zapisz wagę</button></div>`);
     const prop = OS.filter(pp => propozycjaKorekty(pp).stan === 'propozycja'); if (prop.length) kar.push(`<div class="karta zad"><b>Propozycja korekty kalorii</b><p class="mute">Trend wagi sugeruje małą zmianę kalorii dla: ${prop.map(pp => ETY[pp]).join(', ')}.</p><button class="btn szeroki" data-tab="waga">Zobacz w Wadze</button></div>`);
@@ -5481,6 +5484,7 @@ document.addEventListener('click', async e => {
   else if (t.dataset.zakpreset) { zakDni = t.dataset.zakpreset === 'auto' ? null : []; if (zakDni) LS.set('zakDni', zakDni); else LS.del('zakDni'); rysuj(); }
   else if ('nowy' in t.dataset) { if (await pytaj('Ułożyć ten tydzień od nowa?', 'Twoje zamiany w nim przepadną.', 'Ułóż od nowa')) { const sn = snapStanu(); ulozTydzien(plan.start); rysuj(); toastCofnij('Tydzień ułożony od nowa', sn); } }
   else if (t.id === 'doZakupowDzis') { zakDni = null; LS.del('zakDni'); zakOtw = false; zakladka = 'zakupy'; rysuj(); window.scrollTo(0, 0); }   // z przypomnienia: od razu najbliższa wyprawa (pon: wt–pt, pt: sob–pon)
+  else if (t.id === 'zakDodajBraki') { const s = wybraneDni(), dzis = isoDzis(), hz = horyzontBrakow(); dniDostepne().forEach(x => { if (x.iso >= dzis && x.iso <= hz) s.add(x.iso); }); zakDni = [...s].sort(); LS.set('zakDni', zakDni); rysuj(); }
   else if (t.id === 'doZakupow') { zakladka = 'zakupy'; rysuj(); window.scrollTo(0, 0); }
   else if (t.id === 'udostepnij') {
     const tekst = tekstListy();

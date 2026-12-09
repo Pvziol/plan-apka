@@ -76,8 +76,7 @@ let wskazowki = LS.get('wskazowki', {});                     // które podpowied
 let wyklucz = LS.get('wyklucz', { ona: [], on: [] });         // czego kto nie je: grupy („g:ryby”) i własne słowa; wspólne dla pary
 let rat = LS.get('rat', {});                           // rat[id dania][osoba] = { v: 1–10, t: data, n: ile razy }: ocena dania osobno dla niej i dla niego (10 = ulubione)
 let korekta = LS.get('korekta', { ona: { kcal: 0, od: null, hist: [] }, on: { kcal: 0, od: null, hist: [] } });   // adaptacyjna korekta kalorii wg trendu wagi; wspólna
-let paragony = LS.get('paragony', []);                     // ostatnie paragony: [{ id, data, sklep, lokal, suma, poz: [{ n, p, q, u, c, b }] }]; wspólne
-let ceny = LS.get('ceny', {});                             // ceny[produkt][sklep] = { u, ost, sr, cb, n, t, h }: zł za kg / l / szt. po rabatach; wspólne
+let ceny = {}, promocje = [];                         // z pliku data/ceny.json (przygotowuje go Claude z paragonów): ceny[produkt][sklep] = { u, cb, t, n } (zł za kg / l / szt., cena półkowa bez promocji); promocje: [{ produkt, sklep, cena, u, od, do, opis }]
 let mapaPar = LS.get('mapaPar', {});                       // nazwa z paragonu (bez liczb) -> produkt albo '' (pomiń); wspólne
 let kody = LS.get('kody', {});                               // zeskanowane kody kreskowe: kody[ean] = { p: produkt, r: rozmiar opakowania, u }; wspólne
 let wlasneProd = LS.get('wlasneProd', {});                   // produkty dodane z paragonów: wlasneProd[nazwa] = { kat, u }; wspólne
@@ -382,7 +381,6 @@ function migrujScalenia() {
       for (const [u, q] of Object.entries(us)) { const nu = u === 'g' ? 'szt.' : u, nq = u === 'g' ? q / g : (stary === 'pomidor' && u === 'szt.' ? q * 10 : q); lodowka[nowy][nu] = lacz(lodowka[nowy][nu], nq); zm.push([['lodowka', nowy, nu], lodowka[nowy][nu]]); }
       delete lodowka[stary]; zm.push([['lodowka', stary], undefined]); LS.set('lodowka', lodowka);
     }
-    if (ceny[stary]) { delete ceny[stary]; zm.push([['ceny', stary], undefined]); LS.set('ceny', ceny); }
     if (pakiety[stary]) { delete pakiety[stary]; zm.push([['pakiety', stary], undefined]); LS.set('pakiety', pakiety); }
     if (wlasneProd[stary]) { delete wlasneProd[stary]; zm.push([['wlasneProd', stary], undefined]); LS.set('wlasneProd', wlasneProd); }
     for (const [k, v] of Object.entries(mapaPar)) if (v === stary) { mapaPar[k] = nowy; zm.push([['mapaPar', k], nowy]); LS.set('mapaPar', mapaPar); }
@@ -420,7 +418,6 @@ function migrujOwoceMroz() {
     const us = lodowka[stary];
     if (us) { lodowka[OWOCE_MROZ] = lodowka[OWOCE_MROZ] || {}; for (const [u, q] of Object.entries(us)) { lodowka[OWOCE_MROZ][u] = lacz(lodowka[OWOCE_MROZ][u], q); zm.push([['lodowka', OWOCE_MROZ, u], lodowka[OWOCE_MROZ][u]]); } delete lodowka[stary]; zm.push([['lodowka', stary], undefined]); LS.set('lodowka', lodowka); }
     if (lodData && lodData[stary]) { if (!lodData[OWOCE_MROZ] || lodData[stary] > lodData[OWOCE_MROZ]) { lodData[OWOCE_MROZ] = lodData[stary]; zm.push([['lodData', OWOCE_MROZ], lodData[OWOCE_MROZ]]); } delete lodData[stary]; zm.push([['lodData', stary], undefined]); LS.set('lodData', lodData); }
-    if (ceny[stary]) { if (!ceny[OWOCE_MROZ]) { ceny[OWOCE_MROZ] = ceny[stary]; zm.push([['ceny', OWOCE_MROZ], ceny[OWOCE_MROZ]]); } delete ceny[stary]; zm.push([['ceny', stary], undefined]); LS.set('ceny', ceny); }
     if (pakiety[stary]) { if (!pakiety[OWOCE_MROZ]) { pakiety[OWOCE_MROZ] = pakiety[stary]; zm.push([['pakiety', OWOCE_MROZ], pakiety[OWOCE_MROZ]]); } delete pakiety[stary]; zm.push([['pakiety', stary], undefined]); LS.set('pakiety', pakiety); }
     if (wlasneProd[stary]) { delete wlasneProd[stary]; zm.push([['wlasneProd', stary], undefined]); LS.set('wlasneProd', wlasneProd); }
     for (const [k, v] of Object.entries(mapaPar)) if (v === stary) { mapaPar[k] = OWOCE_MROZ; zm.push([['mapaPar', k], OWOCE_MROZ]); LS.set('mapaPar', mapaPar); }
@@ -443,7 +440,6 @@ function migrujNazwy() {
     if (lodData && lodData[stary]) { if (!lodData[nowy] || lodData[stary] > lodData[nowy]) { lodData[nowy] = lodData[stary]; zm.push([['lodData', nowy], lodData[nowy]]); } delete lodData[stary]; zm.push([['lodData', stary], undefined]); LS.set('lodData', lodData); }
     if (lodMroz && lodMroz[stary]) { lodMroz[nowy] = true; zm.push([['lodMroz', nowy], true]); delete lodMroz[stary]; zm.push([['lodMroz', stary], undefined]); LS.set('lodMroz', lodMroz); }
     if (lodPusto && lodPusto[stary]) { lodPusto[nowy] = lodPusto[nowy] || lodPusto[stary]; delete lodPusto[stary]; LS.set('lodPusto', lodPusto); }
-    if (ceny[stary]) { if (!ceny[nowy]) { ceny[nowy] = ceny[stary]; zm.push([['ceny', nowy], ceny[nowy]]); } delete ceny[stary]; zm.push([['ceny', stary], undefined]); LS.set('ceny', ceny); }
     if (pakiety[stary]) { if (!pakiety[nowy]) { pakiety[nowy] = pakiety[stary]; zm.push([['pakiety', nowy], pakiety[nowy]]); } delete pakiety[stary]; zm.push([['pakiety', stary], undefined]); LS.set('pakiety', pakiety); }
     if (wlasneProd[stary]) { delete wlasneProd[stary]; zm.push([['wlasneProd', stary], undefined]); LS.set('wlasneProd', wlasneProd); }
     for (const [k, v] of Object.entries(mapaPar)) if (v === stary) { mapaPar[k] = nowy; zm.push([['mapaPar', k], nowy]); LS.set('mapaPar', mapaPar); }
@@ -737,9 +733,10 @@ function uczPak(prod, r, u) {
 const pakProd = prod => { const o = DB.opak[prod]; return o && o.wielkosc > 0 ? { r: o.wielkosc, u: o.jednostka, et: o.rodzaj || 'opak.', w: (pakiety[prod] && pakiety[prod].w) || [o.wielkosc] } : null; };
 const fmtPak = x => String(Math.round(x * 10) / 10).replace('.', ',');
 async function wczytajBaze() {
-  const [dania, dodane, shake, opak, jedz] = await Promise.all([
-    wczytaj('dania.json'), wczytaj('dania-dodane.json', []), wczytaj('shake.json'), wczytaj('opakowania.json', {}), wczytaj('jedzenie.json', [])
+  const [dania, dodane, shake, opak, jedz, cenyDane] = await Promise.all([
+    wczytaj('dania.json'), wczytaj('dania-dodane.json', []), wczytaj('shake.json'), wczytaj('opakowania.json', {}), wczytaj('jedzenie.json', []), wczytaj('ceny.json', {})
   ]);
+  ceny = (cenyDane && cenyDane.ceny) || {}; promocje = (cenyDane && cenyDane.promocje) || [];
   DB.jedzenie = jedz;
   DB.dania.clear();
   for (const d of dania.concat(dodane, wlasneDania.map(x => JSON.parse(JSON.stringify(x))))) { normalizujPomidory(d); normalizujScalone(d); normalizujOwoce(d); normalizujLyzki(d); normalizujPuszki(d); normalizujNazwy(d); DB.dania.set(d.id, d); }
@@ -1380,7 +1377,7 @@ function kartaDnia(t, c, dzisIso, nawig) {
   const wi = wieczorem(w, d);
   window._wiecz = wi;
   if (wi.length) h += `<div class="wieczor"><b>Wieczorem przygotuj na jutro</b><ul>${wi.map((it, i) => it.t === 'kroki' ? `<li><b>${esc(it.dish)}</b> <button class="link" data-wiecz-got="${i}">Zacznij gotować</button></li>` : `<li>${esc(it.tekst)}</li>`).join('')}</ul></div>`;
-  h += `</div>${tydzDzis ? przypomnieniaDzis(w) : ''}
+  h += `</div>
     <details class="karta tyg-sum"><summary>Cały tydzień ${krotkaData(t.start)}–${krotkaData(dodajDni(t.start, 6))}${znacz ? ` <span class="znaczek">${znacz}</span>` : ''}</summary>
     <div class="cele">${OS.map(p => { const [tt, kl] = stan(sr(p), c[p]); return `<div class="cel ${p}"><b>${ETY[p]}</b><span class="duze">${r0(srK(p))} kcal</span>
       <small>średnio / dzień · cel ${c[p].kcal}</small><small>białko ${r0(sr(p))} g · cel ${c[p].bMin}–${c[p].bMax} g <span class="znak ${kl}">${tt}</span></small>${tt === 'za mało' ? `<button class="btn maly sug" data-sugestie="${p}">Jak poprawić?</button>` : ''}</div>`; }).join('')}</div>
@@ -1459,12 +1456,6 @@ function zjedz(g, d, on) {
     else { for (const [pp, us] of Object.entries(zuzyte[k])) for (const [uu, q] of Object.entries(us)) zmienLodowke(pp, uu, q); delete zuzyte[k]; }
   }
   LS.set('zuzyte', zuzyte); Z([[['zuzyte', k], on ? zuzyte[k] : undefined]]);
-}
-function przypomnieniaDzis(w) {
-  const poz = [];
-  const pr = prognoza(w);
-  if (pr.length) poz.push(`<b>W lodówce zaczyna brakować:</b> ${pr.slice(0, 4).map(x => `${esc(x.produkt)} (na ${DNI_NA[x.d]})`).join(', ')}${pr.length > 4 ? ' i inne' : ''} <button class="btn maly" data-tab="lodowka">Lodówka</button>`);
-  return poz.length ? `<div class="przyp">${poz.map(x => `<div>${x}</div>`).join('')}</div>` : '';
 }
 const mrozDoWyjecia = g => g.dish.skladniki.filter(i => i.kategoria === 'zamrażarka' && i.ilosc && !/mrożon|paluszki|bułka/.test(i.produkt)).map(i => `Wyjmij z zamrażarki do lodówki: ${i.produkt} ${fqS(i, i.ilosc * skala(g, i))} (${g.dish.nazwa})`);
 // Dzień o n dni po dniu d (przez granicę tygodnia: z następnego zapisanego tygodnia).
@@ -1753,92 +1744,10 @@ function pokazPrzepis(g, spont) {
   $('#modal').hidden = false;
 }
 
-// ---------- paragony i ceny ----------
+// ---------- ceny i sklepy (baza z pliku data/ceny.json, przygotowywana z paragonów) ----------
 const liczbaZ = t => parseFloat(String(t).replace(/\s/g, '').replace(',', '.'));
 const zl = v => (Math.round(v * 100) / 100).toFixed(2).replace('.', ',') + ' zł';
 const G_SZT = { banan: 150, 'jabłko': 180, papryka: 200, 'ogórek świeży': 200, cebula: 100, marchew: 90, cukinia: 300, awokado: 200, por: 200, 'pomidorki koktajlowe': 15, 'pietruszka (korzeń)': 80, 'rzodkiewka (pęczek)': 10 };
-// E-paragon w JSON (Moja Biedronka i inne sklepy używające e-paragonu JPK): linie w `body[].sellLine`, nagłówek z nazwą i adresem sklepu w `header`,
-// a pełny dokument także zakodowany w `data` (pozycja[].towar). Nazwy są skrócone i sklejone („PałeczkiKukurGłod60g C”), więc je rozdzielam.
-const htmlNaTekst = h => String(h || '').replace(/<[^>]*>/g, '\n').replace(/&nbsp;/g, ' ').replace(/&quot;/g, '"').replace(/&amp;/g, '&').split('\n').map(x => x.replace(/\s+/g, ' ').trim()).filter(Boolean);
-const czyscNazwe = n => String(n || '').replace(/\s+[A-G]\s*$/, '').replace(/([a-ząćęłńóśźż])([A-ZĄĆĘŁŃÓŚŹŻ])/g, '$1 $2').replace(/([a-ząćęłńóśźż%])(\d)/gi, '$1 $2').replace(/\s+/g, ' ').trim();
-const wielkieZMalych = t => t.toLowerCase().replace(/(^|[\s.-])([a-ząćęłńóśźż])/g, (m, a, b) => a + b.toUpperCase());
-function parsujParagonJson(j) {
-  const out = { sklep: '', lokal: '', data: '', godz: '', suma: null, poz: [], ostrz: [] };
-  let body = Array.isArray(j.body) ? j.body : null, dok = null;
-  try { if (typeof j.data === 'string') { let b = j.data.split('.')[1] || ''; b = b.replace(/-/g, '+').replace(/_/g, '/'); b += '='.repeat((4 - b.length % 4) % 4); dok = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(b), c => c.charCodeAt(0)))).dokument; } } catch (e) { dok = null; }
-  const hl = (Array.isArray(j.header) ? j.header : []).filter(x => x.headerText).flatMap(x => htmlNaTekst(x.headerText.headerTextLines));
-  const hd = (Array.isArray(j.header) ? j.header : []).find(x => x.headerData), podm = hl.join(' ');
-  out.sklep = /lidl/i.test(podm) ? 'Lidl' : /biedronk|jeronimo/i.test(podm) ? 'Biedronka' : /kaufland/i.test(podm) ? 'Kaufland' : /auchan/i.test(podm) ? 'Auchan' : /carrefour/i.test(podm) ? 'Carrefour' : /netto/i.test(podm) ? 'Netto' : /(żabka|zabka)/i.test(podm) ? 'Żabka' : '';
-  if (hl[1]) out.lokal = wielkieZMalych(hl[1]).replace(/\bUl\./, 'ul.');
-  const dt = new Date((hd && hd.headerData && hd.headerData.date) || (dok && dok.paragon && dok.paragon.zakSprzed) || NaN);
-  if (!isNaN(dt)) { out.data = `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`; out.godz = `${String(dt.getHours()).padStart(2, '0')}:${String(dt.getMinutes()).padStart(2, '0')}`; }
-  const dodaj = (nazwa, q, cenaJ, wartosc) => {
-    const ilosc = parseFloat(String(q).replace(',', '.')) || 1, waga = ilosc % 1 !== 0 ? ilosc : null;
-    out.poz.push({ raw: czyscNazwe(nazwa), ilosc: waga ? 1 : ilosc, waga, cenaJ, wartosc, rabaty: [] });
-  };
-  if (body) {
-    for (const x of body) {
-      if (x.sellLine) {
-        const l = x.sellLine;
-        if (l.isStorno) { const i = out.poz.map(q => q.raw).lastIndexOf(czyscNazwe(l.name)); if (i >= 0) out.poz.splice(i, 1); continue; }
-        dodaj(l.name, l.quantity, (l.price || 0) / 100, (l.total != null ? l.total : l.price) / 100);
-      } else if (x.sumInCurrency) out.suma = (x.sumInCurrency.fiscalTotal != null ? x.sumInCurrency.fiscalTotal : x.sumInCurrency.totalWithPacks) / 100;
-      else { const k = Object.keys(x).find(kk => /discount|rabat|opust|promo/i.test(kk)); if (k && out.poz.length) { const o = x[k], kw = [o.value, o.amount, o.total, o.price].find(v => typeof v === 'number'); if (kw) out.poz[out.poz.length - 1].rabaty.push({ et: String(o.name || k), kw: -Math.abs(kw) / 100 }); } }
-    }
-  } else if (dok && dok.paragon && Array.isArray(dok.paragon.pozycja)) {
-    for (const x of dok.paragon.pozycja) if (x.towar) dodaj(x.towar.nazwa, x.towar.ilosc, (x.towar.cena || 0) / 100, (x.towar.brutto || 0) / 100);
-    if (dok.paragon.podsum) out.suma = (dok.paragon.podsum.sumaBrutto || 0) / 100;
-  }
-  if (out.suma == null && dok && dok.paragon && dok.paragon.total) out.suma = dok.paragon.total.zaplZwrot / 100;
-  if (!out.poz.length) return null;
-  out.poz.forEach(x => { x.rabat = sum(x.rabaty, r => r.kw); x.netto = Math.round((x.wartosc + x.rabat) * 100) / 100; });
-  out.sumaPoz = Math.round(sum(out.poz, x => x.netto) * 100) / 100;
-  if (out.suma != null && Math.abs(out.sumaPoz - out.suma) > 0.05) out.ostrz.push(`Suma pozycji (${zl(out.sumaPoz)}) różni się od sumy na paragonie (${zl(out.suma)}). Mogło się nie wczytać kilka linii.`);
-  if (!out.data) out.data = isoDzis();
-  return out;
-}
-// Wklejony tekst paragonu (Lidl Plus / Biedronka / podobne): nazwa w jednej linii, pod nią „1 * 20.99 20.99 C” albo „0,244kg x 6.99 1.71 C”, a rabaty jako linie z ujemną kwotą.
-function parsujParagon(tekst) {
-  const t0 = String(tekst || '').trim();
-  if (t0[0] === '{') { try { const w = parsujParagonJson(JSON.parse(t0)); if (w) return w; } catch (e) { /* nie JSON — czytam jak tekst */ } }
-  const lin = String(tekst || '').replace(/\r/g, '').split('\n').map(l => l.replace(/\s+$/, '').replace(/\t/g, '  '));
-  const pelny = lin.join('\n'), out = { sklep: '', lokal: '', data: '', godz: '', suma: null, poz: [], ostrz: [] };
-  out.sklep = /lidl/i.test(pelny) ? 'Lidl' : /biedronk|jeronimo/i.test(pelny) ? 'Biedronka' : /kaufland/i.test(pelny) ? 'Kaufland' : /auchan/i.test(pelny) ? 'Auchan' : /carrefour/i.test(pelny) ? 'Carrefour' : /netto/i.test(pelny) ? 'Netto' : /(żabka|zabka)/i.test(pelny) ? 'Żabka' : '';
-  let m = pelny.match(/(\d{4})-(\d{2})-(\d{2})/); if (m) out.data = `${m[1]}-${m[2]}-${m[3]}`;
-  else { m = pelny.match(/(\d{2})[.-](\d{2})[.-](\d{4})/); if (m) out.data = `${m[3]}-${m[2]}-${m[1]}`; }
-  m = pelny.match(/\b([01]\d|2[0-3]):([0-5]\d)\b/); if (m) out.godz = m[0];
-  m = pelny.match(/ul\.\s*[^,\n]+(?:,\s*\d{2}-\d{3}\s*[^\n]+)?/i); if (m) out.lokal = m[0].replace(/\s+/g, ' ').trim();
-  const reA = /^\s*(\d+)\s*[*xX×]\s*(\d+[.,]\d{2})\s+(\d+[.,]\d{1,2})\s*([A-G])?\s*$/;
-  const reB = /^\s*(\d+[.,]\d+)\s*(kg|g)?\s*[xX*×]\s*(\d+[.,]\d{2})\s+(\d+[.,]\d{1,2})\s*([A-G])?\s*$/i;
-  const reC = /^(.+?)\s{2,}(\d+(?:[.,]\d+)?)\s*(kg|szt\.?)?\s*[xX*×]\s*(\d+[.,]\d{2})\s+(\d+[.,]\d{1,2})\s*([A-G])?\s*$/i;
-  const reR = /^\s*(.+?)\s+(-\s?\d+[.,]\d{2})\s*$/, reSuma = /^\s*(SUMA\s+PLN|DO\s+ZAPŁATY|RAZEM)\b[^\d-]*(\d+[.,]\d{2})/i;
-  let nazwa = '', ostatnia = null;
-  for (const l of lin) {
-    if (!l.trim()) continue;
-    const ms = l.match(reSuma);
-    if (ms) { out.suma = liczbaZ(ms[2]); break; }
-    let a = l.match(reA), b = !a && l.match(reB), c = !a && !b && l.match(reC);
-    if (a || b || c) {
-      let poz;
-      if (a) poz = { raw: nazwa, ilosc: +a[1], waga: null, cenaJ: liczbaZ(a[2]), wartosc: liczbaZ(a[3]) };
-      else if (b) { const v = liczbaZ(b[1]); poz = /g$/i.test(b[2] || '') && !/kg/i.test(b[2] || '') ? { raw: nazwa, ilosc: 1, waga: v / 1000, cenaJ: liczbaZ(b[3]), wartosc: liczbaZ(b[4]) } : { raw: nazwa, ilosc: 1, waga: v, cenaJ: liczbaZ(b[3]), wartosc: liczbaZ(b[4]) }; }
-      else { const v = liczbaZ(c[2]); poz = /kg/i.test(c[3] || '') || (v % 1 !== 0) ? { raw: c[1].trim(), ilosc: 1, waga: v, cenaJ: liczbaZ(c[4]), wartosc: liczbaZ(c[5]) } : { raw: c[1].trim(), ilosc: v, waga: null, cenaJ: liczbaZ(c[4]), wartosc: liczbaZ(c[5]) }; }
-      poz.raw = (poz.raw || '').trim(); poz.rabaty = []; ostatnia = poz; nazwa = '';
-      if (poz.raw) out.poz.push(poz); else out.ostrz.push('Pozycja bez nazwy (' + zl(poz.wartosc) + ')');
-      continue;
-    }
-    const r = l.match(reR);
-    if (r && ostatnia) { ostatnia.rabaty.push({ et: r[1].trim(), kw: liczbaZ(r[2].replace(/\s/g, '')) }); continue; }
-    if (/^\s*(PTU|Kwota\s|Suma\s|Sprzedaż|NIP|Nr\s|nr\s|Kasa|Kasjer)/i.test(l)) continue;
-    nazwa = l.trim(); ostatnia = null;
-  }
-  out.poz.forEach(x => { x.rabat = sum(x.rabaty, r => r.kw); x.netto = Math.round((x.wartosc + x.rabat) * 100) / 100; });
-  out.sumaPoz = Math.round(sum(out.poz, x => x.netto) * 100) / 100;
-  if (!out.poz.length) out.ostrz.push('Nie rozpoznałem żadnych pozycji. Ten format paragonu może wymagać dopasowania.');
-  else if (out.suma != null && Math.abs(out.sumaPoz - out.suma) > 0.05) out.ostrz.push(`Suma pozycji (${zl(out.sumaPoz)}) różni się od sumy na paragonie (${zl(out.suma)}). Mogło się nie wczytać kilka linii.`);
-  if (!out.data) out.data = isoDzis();
-  return out;
-}
 const NIE_JEDZENIE = /(torba|\bmata\b|pod miski|miski|kubek|szczotk|gabka|zabawk|swieczk|baterie|bateria|cola|pepsi|fanta|sprite|napoj|energy|red bull|monster|black napoj|piwo|\bipa\b|wino|whisk|wodka|vodka|likier|jameson|\bgin\b|\brum\b|lomza|kaucj|torba|reklamow|papier toal|recznik|worki?\b|mydl|plyn|detergent|proszek|tabletk|pielucha|zmywar|czekolad|baton|chips|lody\b|ciastka|wafle|zelki|cukierk|guma do zucia|papieros|gazeta|bilet|doladowanie)/;
 const ALIASY = [
   ['jaja', /^jaj(a|ka)\b|^jaja/], ['mleko 2%', /^mleko(?! kokos| owsiane)/], ['jogurt naturalny', /jogurt nat|^jogurt$/], ['skyr naturalny', /skyr/], ['masło orzechowe', /maslo orzech/], ['masło', /^maslo/],
@@ -1865,7 +1774,6 @@ const kluczPar = raw => nPar(raw).replace(/\b\d+[a-z%]*\b/g, ' ').replace(/\s+/g
 function dopasujProdukt(raw) {
   const n = nPar(raw), k = kluczPar(raw);
   if (mapaPar[k] !== undefined) return mapaPar[k] === '' ? { pomin: true, powod: 'pomijasz tę pozycję' } : { produkt: mapaPar[k], pew: 1, zapamietane: true };
-  const zh = zHistorii(raw); if (zh) return { produkt: zh, pew: 0.8 };       // podobna nazwa z wcześniejszych paragonów
   if (NIE_JEDZENIE.test(n)) return { pomin: true, powod: 'napój, alkohol lub nie jedzenie' };
   for (const [prod, re] of ALIASY) if (re.test(n)) return { produkt: prod, pew: 1 };
   // przybliżenie (tylko podpowiedź do sprawdzenia): pierwsze słowo nazwy z paragonu zaczyna się tak jak słowo nazwy znanego produktu
@@ -1873,33 +1781,7 @@ function dopasujProdukt(raw) {
   if (pierwsze) for (const prod of DB.produkty.keys()) { const tok = znorm(prod).split(/[^a-z0-9]+/).filter(w => w.length >= 4); if (tok.some(t => pierwsze.startsWith(t.slice(0, 5)) && Math.abs(pierwsze.length - t.length) <= 3)) { const sc = 1 / tok.length; if (sc > ns) { ns = sc; naj = prod; } } }
   return naj ? { produkt: naj, pew: 0.5 } : { produkt: null, pew: 0 };
 }
-// Ilość kupiona w jednostce bazowej produktu (g / ml / szt.), z wagi na paragonie albo z rozmiaru w nazwie („30szt”, „540g”, „2l”).
-function ilosciPozycji(poz, prod) {
-  const baza = (DB.produkty.get(prod) || {}).u || 'g', mm = poz.raw.match(/(\d+(?:[.,]\d+)?)\s*(kg|g|ml|l|szt)\b/i);
-  let q = null, u = null;
-  if (poz.waga) { q = poz.waga * 1000; u = 'g'; }
-  else if (mm) { const v = liczbaZ(mm[1]), j = mm[2].toLowerCase(); if (j === 'szt') { q = v * poz.ilosc; u = 'szt.'; } else if (j === 'kg' || j === 'l') { q = v * 1000 * poz.ilosc; u = j === 'kg' ? 'g' : 'ml'; } else { q = v * poz.ilosc; u = j; } }
-  else if (['szt.', 'krom.', 'pusz.'].includes(baza)) { q = poz.ilosc; u = baza; }
-  else if (DB.opak[prod] && DB.opak[prod].jednostka === baza) { q = DB.opak[prod].wielkosc * poz.ilosc; u = baza; }
-  if (q == null) return { q: null, u: baza };
-  let pak = null; if (mm && !poz.waga) { const v = liczbaZ(mm[1]), j = mm[2].toLowerCase(); pak = j === 'szt' ? v : (j === 'kg' || j === 'l') ? v * 1000 : v; }
-  if (/odsączona/.test(prod) && u === 'g') { q = Math.round(q * 0.55 / 10) * 10; if (pak) pak = Math.round(pak * 0.55 / 10) * 10; }   // produkty „odsączone”: waga na puszce to waga z zalewą, w przepisach liczy się po odsączeniu (ok. 55%)
-  if (u === 'g' && baza === 'ml') u = 'ml';
-  if (u === 'ml' && baza === 'g') u = 'g';
-  if (baza === 'szt.' && u === 'g') { q = Math.max(1, Math.round(q / (G_SZT[prod] || 120))); u = 'szt.'; }
-  else if ((baza === 'g' || baza === 'ml') && u === 'szt.') return { q: null, u: baza };
-  else if (u !== baza && ['g', 'ml', 'szt.'].includes(baza)) u = baza;
-  return { q: Math.round(q * 10) / 10, u, pak };
-}
-function zapiszCene(prod, sklep, netto, brutto, q, u, data) {
-  if (!(q > 0) || !(netto > 0)) return;
-  const kg = (u === 'g' || u === 'ml') ? 1000 : 1, e = (ceny[prod] = ceny[prod] || {}), x = (e[sklep] = e[sklep] || { u, n: 0, h: [] });
-  const c = netto / q * kg, cb = brutto / q * kg;
-  x.u = u; x.ost = Math.round(c * 100) / 100; x.cb = Math.round(cb * 100) / 100; x.t = data; x.n = (x.n || 0) + 1;
-  x.h = (x.h || []).concat([[data, x.ost]]).slice(-6); x.sr = Math.round(sum(x.h, y => y[1]) / x.h.length * 100) / 100;
-}
-let cenyTryb = LS.get('cenyTryb', 'polkowe');                // porównania: ceny półkowe (bez rabatów) albo po rabatach z paragonu
-const cenaX = x => cenyTryb === 'rabaty' ? x.ost : (x.cb || x.ost);
+const cenaX = x => x.cb;   // porównania liczą ceny półkowe; promocje są osobno
 const cenaJedn = (prod, sklep) => { const e = ceny[prod] && ceny[prod][sklep]; return e && (Date.now() - new Date(e.t)) / 864e5 <= 180 ? e : null; };
 const jednCeny = u => u === 'g' ? 'kg' : u === 'ml' ? 'l' : 'szt.';
 // koszt zakupu q (g/ml/szt.) w danym sklepie albo w najtańszym znanym
@@ -1921,7 +1803,6 @@ const sklepyZnane = () => [...new Set(Object.values(ceny).flatMap(e => Object.ke
 // ---------- szybkie akcje: najważniejsze funkcje zawsze pod ręką (nie tylko w „Więcej”) ----------
 const AKCJE = {
   skan: ['Skanuj kod', 'M4 7V5a1 1 0 0 1 1-1h2M17 4h2a1 1 0 0 1 1 1v2M20 17v2a1 1 0 0 1-1 1h-2M7 20H5a1 1 0 0 1-1-1v-2M8 8v8M12 8v8M16 8v8'],
-  paragon: ['Dodaj paragon', 'M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6'],
   prep: ['Meal prep', 'M5 11h14v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2zM4 8h16M9 5h6'],
   spont: ['Co ugotować', 'M12 3l1.8 4.7L18.5 9l-4.7 1.8L12 15.5l-1.8-4.7L5.5 9l4.7-1.3z'],
   waga: ['Zważ się', 'M3 6h18v12H3zM8.5 11a4 4 0 0 1 7 0M12 14l2-2.5'],
@@ -1939,7 +1820,7 @@ function szybkaAkcja(k) {
   if (k === 'opisz') { oknoOpisz(); return; }
   if (k === 'poza') { oknoPoza(); return; }
   if (k === 'czas') { const dz = isoDzis(), t = tygodnieZapisane().find(x => dz >= x.start && dz <= dodajDni(x.start, 6)); if (!t) { pokazToast('Na dziś nie ma planu'); return; } oknoDopasuj([{ start: t.start, d: Math.round((new Date(dz + 'T12:00:00') - new Date(t.start + 'T12:00:00')) / 864e5), iso: dz, tryby: { szybko: true } }]); return; }
-  if (k === 'skan') oknoSkaner(); else if (k === 'paragon') oknoParagonWklej(); else if (k === 'spont') oknoSpont(); else if (k === 'dodaj') oknoDodaj('jeden');
+  if (k === 'skan') oknoSkaner(); else if (k === 'spont') oknoSpont(); else if (k === 'dodaj') oknoDodaj('jeden');
   else { zakladka = { prep: 'prep', waga: 'waga', wykl: 'wykluczone', zakupy: 'zakupy', podsum: 'podsum', swipe: 'swipe' }[k]; rysuj(); window.scrollTo(0, 0); }
 }
 // ---------- skaner kodów kreskowych (aparat + Open Food Facts) ----------
@@ -2094,314 +1975,28 @@ function sugerujNowy(poz) {
   const nazwa = n.split(' ').map(w => /^[A-Za-ząćęłńóśźżĄĆĘŁŃÓŚŹŻ]+$/.test(w) ? rozwinSkrot(w.toLowerCase()) : w.toLowerCase()).join(' ');
   return { nazwa, kat: zgadnijKat(nazwa), u: zgadnijJedn(poz) };
 }
-// Czy ta pozycja wygląda jak coś, co już dopasowywałeś na wcześniejszych paragonach (inny zapis nazwy w tym samym sklepie)?
-function zHistorii(raw) {
-  const tok = nPar(raw).replace(/\b\d+[a-z%]*\b/g, ' ').split(' ').filter(w => w.length >= 3); if (tok.length < 2) return null;
-  const zg = (a, b) => a === b || (a.length >= 4 && b.length >= 4 && (a.startsWith(b.slice(0, 4)) || b.startsWith(a.slice(0, 4))));
-  let naj = null, ns = 0;
-  for (const par of paragony) for (const q of par.poz) {
-    if (!q.p) continue; const t2 = nPar(q.n).replace(/\b\d+[a-z%]*\b/g, ' ').split(' ').filter(w => w.length >= 3); if (t2.length < 2) continue;
-    const wsp = tok.filter(a => t2.some(b => zg(a, b))).length, sim = wsp / (tok.length + t2.length - wsp);
-    if (sim > ns) { ns = sim; naj = q.p; }
-  }
-  return ns >= 0.6 ? naj : null;
-}
-let nowyP = null;
-function oknoNowyProdukt(i, nazwaStart) {
-  const x = parag.w.poz[i], sug = sugerujNowy(x);
-  nowyP = { i, nazwa: (nazwaStart || sug.nazwa), kat: sug.kat, u: sug.u };
-  $('#modal-box').innerHTML = `<div class="okno-gora"><h2>Nowy produkt</h2><button class="btn maly" data-par-wroc>Wróć</button></div>
-    <p class="mute">Z paragonu: <b>${esc(x.raw)}</b> · ${esc(opisPozycji(x))}. Zapamiętam ten produkt, jego ceny i opakowanie, a przy następnych paragonach rozpoznam go sam.</p>
-    <label class="pole"><span>Nazwa produktu</span><input id="np-nazwa" type="text" value="${esc(nowyP.nazwa)}" autocomplete="off"></label>
-    <h3>Gdzie go trzymasz?</h3><div class="seg" id="np-kat">${[['świeże', 'Świeże'], ['zamrażarka', 'Mrożone'], ['zapas', 'Zapasy']].map(([k, et]) => `<button data-np-kat="${k}" class="${nowyP.kat === k ? 'akt' : ''}">${et}</button>`).join('')}</div>
-    <label class="pole"><span>Jak liczyć ilość</span><select id="np-u">${[['g', 'w gramach'], ['ml', 'w mililitrach'], ['szt.', 'w sztukach']].map(([u, et]) => `<option value="${u}" ${nowyP.u === u ? 'selected' : ''}>${et}</option>`).join('')}</select></label>
-    <button class="btn glowny szeroki" data-np-dodaj style="margin-top:12px">Dodaj produkt i użyj</button>`;
-  $('#modal').hidden = false;
-}
-
-const _skrypty = {};
-const zaladujSkrypt = url => _skrypty[url] || (_skrypty[url] = new Promise((ok, err) => { const sc = document.createElement('script'); sc.src = url; sc.onload = ok; sc.onerror = () => { delete _skrypty[url]; err(new Error('Nie udało się pobrać modułu rozpoznawania (sprawdź internet).')); }; document.head.appendChild(sc); }));
-// OCR działa z plików w lib/ (bez zewnętrznych serwerów). Ścieżki muszą być bezwzględne: worker ładuje je z kontekstu blob.
-const bezwzgl = p => new URL(p, location.href).href;
-const TESS_URL = 'lib/tesseract/tesseract.min.js', TESS_LANG = bezwzgl('lib/tessdata'), TESS_WORKER = bezwzgl('lib/tesseract/worker.min.js'), TESS_CORE = bezwzgl('lib/tesseract/');
-async function inflateBajty(u8) { return new Uint8Array(await new Response(new Blob([u8]).stream().pipeThrough(new DecompressionStream('deflate'))).arrayBuffer()); }
-function unfilterPng(dane, kol, kan) {
-  const rowLen = kol * kan, rows = Math.floor(dane.length / (rowLen + 1)), out = new Uint8Array(rows * rowLen);
-  for (let y = 0; y < rows; y++) {
-    const f = dane[y * (rowLen + 1)], src = y * (rowLen + 1) + 1, dst = y * rowLen;
-    for (let x = 0; x < rowLen; x++) {
-      const a = x >= kan ? out[dst + x - kan] : 0, b = y ? out[dst - rowLen + x] : 0, c = (x >= kan && y) ? out[dst - rowLen + x - kan] : 0; let v = dane[src + x];
-      if (f === 1) v += a; else if (f === 2) v += b; else if (f === 3) v += (a + b) >> 1; else if (f === 4) { const pp = a + b - c, pa = Math.abs(pp - a), pb = Math.abs(pp - b), pc = Math.abs(pp - c); v += (pa <= pb && pa <= pc) ? a : (pb <= pc ? b : c); }
-      out[dst + x] = v & 255;
-    }
-  }
-  return out;
-}
-// E-paragon z aplikacji sklepu to zwykle PDF zawierający tylko obraz (bez warstwy tekstu): wyciągam obraz z PDF bez dodatkowych bibliotek (Flate / JPEG, z maską przezroczystości).
-async function pdfObrazy(buf) {
-  const u8 = new Uint8Array(buf), txt = new TextDecoder('latin1').decode(u8), obj = {}, re = /(\d+) 0 obj\s*<<([\s\S]*?)>>\s*stream\r?\n/g; let m;
-  while ((m = re.exec(txt))) { const start = m.index + m[0].length, koniec = txt.indexOf('endstream', start); obj[m[1]] = { d: m[2], raw: u8.subarray(start, koniec > 0 ? koniec : u8.length) }; }
-  const liczba = (d, k) => { const x = d.match(new RegExp('/' + k + '\\s+(\\d+)')); return x ? +x[1] : null; };
-  const rozpakuj = async o => {
-    const d = o.d, f = (d.match(/\/Filter\s*\[?\s*\/(\w+)/) || [])[1], w = liczba(d, 'Width'), h = liczba(d, 'Height'); let raw = o.raw;
-    if (raw[raw.length - 1] === 10) raw = raw.subarray(0, raw.length - (raw[raw.length - 2] === 13 ? 2 : 1));
-    if (f === 'DCTDecode') return { jpeg: raw, w, h };
-    if (f === 'FlateDecode' || !f) {
-      const kan = /DeviceRGB/.test(d) ? 3 : /DeviceGray/.test(d) ? 1 : null; if (!kan) return null;
-      let b = f ? await inflateBajty(raw) : raw; const pred = liczba(d, 'Predictor'); if (pred >= 10) b = unfilterPng(b, liczba(d, 'Columns') || w, kan);
-      return { px: b, w, h, kan };
-    }
-    return null;
-  };
-  const wyniki = [], maski = new Set(Object.values(obj).map(o => (o.d.match(/\/SMask\s+(\d+)\s+0\s+R/) || [])[1]).filter(Boolean));
-  for (const [id, o] of Object.entries(obj)) {
-    if (maski.has(id) || !/\/Subtype\s*\/Image/.test(o.d) || /\/ImageMask\s+true/.test(o.d)) continue;
-    const img = await rozpakuj(o); if (!img) continue;
-    if (img.jpeg) { const bm = await createImageBitmap(new Blob([img.jpeg], { type: 'image/jpeg' })), cv = document.createElement('canvas'); cv.width = bm.width; cv.height = bm.height; const cx = cv.getContext('2d'); cx.fillStyle = '#fff'; cx.fillRect(0, 0, cv.width, cv.height); cx.drawImage(bm, 0, 0); wyniki.push(cv); continue; }
-    let alfa = null; const sm = (o.d.match(/\/SMask\s+(\d+)\s+0\s+R/) || [])[1];
-    if (sm && obj[sm]) { const a = await rozpakuj(obj[sm]); if (a && a.kan === 1) alfa = a.px; }
-    const cv = document.createElement('canvas'); cv.width = img.w; cv.height = img.h; const cx = cv.getContext('2d'), dd = cx.createImageData(img.w, img.h), n = img.w * img.h;
-    for (let i = 0; i < n; i++) { const a = alfa ? alfa[i] / 255 : 1; for (let c = 0; c < 3; c++) dd.data[i * 4 + c] = Math.round((img.kan === 3 ? img.px[i * 3 + c] : img.px[i]) * a + 255 * (1 - a)); dd.data[i * 4 + 3] = 255; }
-    cx.putImageData(dd, 0, 0); wyniki.push(cv);
-  }
-  return wyniki;
-}
-let ocrWorker = null, ocrPostep = null;
-// Przycięcie do samego paragonu: jasny prostokąt na ciemniejszym tle (blat, dłoń). Gdy nie da się go pewnie znaleźć, zwraca obraz bez zmian.
-function przytnijDoParagonu(cv) {
-  try {
-    const w0 = 240, k = w0 / cv.width, h0 = Math.max(1, Math.round(cv.height * k)), s = document.createElement('canvas'); s.width = w0; s.height = h0;
-    const x = s.getContext('2d'); x.drawImage(cv, 0, 0, w0, h0); const dd = x.getImageData(0, 0, w0, h0).data, N = w0 * h0, lum = new Float32Array(N), hist = new Uint32Array(256);
-    for (let i = 0; i < N; i++) { const l = 0.299 * dd[i * 4] + 0.587 * dd[i * 4 + 1] + 0.114 * dd[i * 4 + 2]; lum[i] = l; hist[l | 0]++; }
-    let sum = 0; for (let t = 0; t < 256; t++) sum += t * hist[t];
-    let sB = 0, wB = 0, naj = 0, thr = 128; for (let t = 0; t < 256; t++) { wB += hist[t]; if (!wB) continue; const wF = N - wB; if (!wF) break; sB += t * hist[t]; const mB = sB / wB, mF = (sum - sB) / wF, v = wB * wF * (mB - mF) * (mB - mF); if (v > naj) { naj = v; thr = t; } }
-    const kol = new Float32Array(w0), wie = new Float32Array(h0);
-    for (let y = 0; y < h0; y++) for (let xx = 0; xx < w0; xx++) if (lum[y * w0 + xx] > thr) { kol[xx]++; wie[y]++; }
-    const zakres = (arr, n) => { let a1 = -1, b1 = -1; for (let i = 0; i < arr.length; i++) if (arr[i] >= 0.35 * n) { if (a1 < 0) a1 = i; b1 = i; } return [a1, b1]; };
-    const [xa, xb] = zakres(kol, h0), [ya, yb] = zakres(wie, w0);
-    if (xa < 0 || ya < 0 || (xb - xa + 1) * (yb - ya + 1) < 0.22 * N || (xb - xa + 1) * (yb - ya + 1) > 0.94 * N) return cv;
-    const pad = 0.025, X0 = Math.max(0, Math.floor((xa / w0 - pad) * cv.width)), X1 = Math.min(cv.width, Math.ceil(((xb + 1) / w0 + pad) * cv.width)), Y0 = Math.max(0, Math.floor((ya / h0 - pad) * cv.height)), Y1 = Math.min(cv.height, Math.ceil(((yb + 1) / h0 + pad) * cv.height));
-    const o = document.createElement('canvas'); o.width = X1 - X0; o.height = Y1 - Y0; o.getContext('2d').drawImage(cv, X0, Y0, o.width, o.height, 0, 0, o.width, o.height); return o;
-  } catch (e) { return cv; }
-}
-// Binaryzacja adaptacyjna (średnia z okna): ratuje zdjęcia z cieniem i bladym drukiem termicznym.
-function progAdaptacyjny(cv) {
-  const w = cv.width, h = cv.height, im = cv.getContext('2d').getImageData(0, 0, w, h), dd = im.data, g = new Uint8Array(w * h);
-  for (let i = 0; i < w * h; i++) g[i] = (299 * dd[i * 4] + 587 * dd[i * 4 + 1] + 114 * dd[i * 4 + 2]) / 1000;
-  const W1 = w + 1, I = new Uint32Array(W1 * (h + 1));
-  for (let y = 0; y < h; y++) { let rz = 0; for (let x = 0; x < w; x++) { rz += g[y * w + x]; I[(y + 1) * W1 + x + 1] = I[y * W1 + x + 1] + rz; } }
-  const r = Math.max(8, Math.round(Math.min(w, h) / 45));
-  for (let y = 0; y < h; y++) { const y0 = Math.max(0, y - r), y1 = Math.min(h, y + r + 1); for (let x = 0; x < w; x++) { const x0 = Math.max(0, x - r), x1 = Math.min(w, x + r + 1), sr = (I[y1 * W1 + x1] - I[y0 * W1 + x1] - I[y1 * W1 + x0] + I[y0 * W1 + x0]) / ((x1 - x0) * (y1 - y0)), v = g[y * w + x] < sr * 0.9 ? 0 : 255, o = (y * w + x) * 4; dd[o] = dd[o + 1] = dd[o + 2] = v; dd[o + 3] = 255; } }
-  const o = document.createElement('canvas'); o.width = w; o.height = h; o.getContext('2d').putImageData(im, 0, 0); return o;
-}
-function obrocCanvas(cv, kat) {
-  const o = document.createElement('canvas'), q = kat === 90 || kat === 270; o.width = q ? cv.height : cv.width; o.height = q ? cv.width : cv.height;
-  const c = o.getContext('2d'); c.translate(o.width / 2, o.height / 2); c.rotate(kat * Math.PI / 180); c.drawImage(cv, -cv.width / 2, -cv.height / 2); return o;
-}
-// Obraz → skala szarości (drobny druk powiększony do ok. 2600 px, nigdy więcej: za duże płótno wyłącza aplikację na telefonie) → tekst (Tesseract, język polski).
-async function ocrObraz(cv, postep, psm) {
-  const sk = Math.min(2, 2600 / Math.max(cv.width, cv.height)), wi = Math.max(1, Math.round(cv.width * sk)), he = Math.max(1, Math.round(cv.height * sk)), c2 = document.createElement('canvas'); c2.width = wi; c2.height = he;
-  const cx = c2.getContext('2d'); cx.imageSmoothingQuality = 'high'; cx.filter = 'grayscale(1) contrast(1.4)'; cx.drawImage(cv, 0, 0, wi, he);
-  await zaladujSkrypt(TESS_URL);
-  ocrPostep = postep;
-  if (!ocrWorker) ocrWorker = await Tesseract.createWorker('pol', 1, { workerPath: TESS_WORKER, corePath: TESS_CORE, langPath: TESS_LANG, workerBlobURL: false, logger: m => ocrPostep && ocrPostep(m) });
-  await ocrWorker.setParameters({ tessedit_pageseg_mode: String(psm || 6), preserve_interword_spaces: '1' });
-  try { return (await ocrWorker.recognize(c2)).data.text; } finally { c2.width = c2.height = 0; }
-}
-// Czytanie paragonu z kilku prób: przycięty, przycięty z binaryzacją, obrócony o 90° i o 270° (zdjęcia z telefonu bywają bokiem). Wybieram tę, w której parser znajduje najwięcej pozycji.
-async function ocrParagonu(cv, postep) {
-  const ocena = t => { try { const w = parsujParagon(t); return w.poz.length * 10 + (w.suma != null ? 5 : 0); } catch (e) { return 0; } };
-  const baza = przytnijDoParagonu(cv), proby = [['plain', 0, 6], ['adapt', 0, 4], ['plain', 90, 6], ['plain', 270, 6]];
-  let naj = { t: '', s: -1 };
-  for (let i = 0; i < proby.length; i++) {
-    const [tryb, kat, psm] = proby[i]; if (postep) postep({ info: i ? `Próbuję inaczej (${i + 1} z ${proby.length})…` : 'Rozpoznaję tekst…' });
-    let c = kat ? obrocCanvas(baza, kat) : baza; if (tryb === 'adapt') { const a = progAdaptacyjny(c); c = a; }
-    let t = ''; try { t = await ocrObraz(c, postep, psm); } finally { if (c !== baza && c !== cv) c.width = c.height = 0; }
-    const sc = ocena(t); if (sc > naj.s) naj = { t, s: sc };
-    if (sc >= 30) break;
-  }
-  if (baza !== cv) baza.width = baza.height = 0; cv.width = cv.height = 0;
-  return naj.t;
-}
-function oknoPostepu(tekst, proc) {
-  $('#modal-box').innerHTML = `<div class="okno-gora"><h2>Czytam paragon</h2><button class="btn maly" data-zamknij>Anuluj</button></div><p class="pusty" style="padding:26px 0 8px" id="postep-tx">${esc(tekst)}</p><div class="pasek" style="color:var(--zielony);margin:0 0 24px"><i id="postep-pas" style="width:${proc || 8}%"></i></div><p class="mute" style="text-align:center">Za pierwszym razem pobieram moduł rozpoznawania tekstu (kilka MB). Potem działa szybciej.</p>`;
-  $('#modal').hidden = false;
-}
-// Zdjęcie → płótno do 3200 px dłuższego boku, z orientacją EXIF (iPhone zapisuje zdjęcia „na bok”).
-async function obrazZPliku(f) {
-  const url = URL.createObjectURL(f);
-  try {
-    const im = new Image(); im.src = url; await im.decode();
-    const w = im.naturalWidth, h = im.naturalHeight, k = Math.min(1, 3200 / Math.max(w, h)), cv = document.createElement('canvas'); cv.width = Math.round(w * k); cv.height = Math.round(h * k);
-    cv.getContext('2d').drawImage(im, 0, 0, cv.width, cv.height); return cv;
-  } catch (e) {
-    const bm = await createImageBitmap(f, { imageOrientation: 'from-image' }), k = Math.min(1, 3200 / Math.max(bm.width, bm.height)), cv = document.createElement('canvas'); cv.width = Math.round(bm.width * k); cv.height = Math.round(bm.height * k);
-    cv.getContext('2d').drawImage(bm, 0, 0, cv.width, cv.height); if (bm.close) bm.close(); return cv;
-  } finally { URL.revokeObjectURL(url); }
-}
-async function wczytajPlik(f) {
-  const typ = (f.type || '').toLowerCase(), nazwa = (f.name || '').toLowerCase();
-  try {
-    if (/json|text\/plain/.test(typ) || /\.(json|txt)$/.test(nazwa)) { wczytajParagon(await f.text()); return; }
-    oknoPostepu('Otwieram plik…', 5);
-    let obrazy;
-    if (/pdf/.test(typ) || /\.pdf$/.test(nazwa)) { obrazy = await pdfObrazy(await f.arrayBuffer()); if (!obrazy.length) throw new Error('W tym PDF-ie nie znalazłem obrazu paragonu.'); }
-    else if (/^image\//.test(typ)) { obrazy = [await obrazZPliku(f)]; }
-    else throw new Error('Ten typ pliku nie jest obsługiwany. Wybierz PDF, zdjęcie, JSON albo plik tekstowy.');
-    let tekst = '';
-    for (let i = 0; i < obrazy.length; i++) {
-      let info = ''; tekst += (i ? '\n' : '') + await ocrParagonu(obrazy[i], m => { const t = $('#postep-tx'), pa = $('#postep-pas'); if (m.info) info = m.info; if (t) t.textContent = m.info ? m.info : (m.status === 'recognizing text' ? (info || 'Rozpoznaję tekst…') + ' ' : 'Pobieram moduł… ') + Math.round((m.progress || 0) * 100) + '%'; if (pa && m.progress != null) pa.style.width = Math.max(8, Math.round((m.progress || 0) * 100)) + '%'; });
-    }
-    wczytajParagon(tekst, true);
-  } catch (e) { oknoParagonWklej(); pokazToast(e && e.message ? e.message : 'Nie udało się odczytać pliku'); }
-}
-async function schowekParagon() {
-  try {
-    if (navigator.clipboard && navigator.clipboard.read) {
-      const it = await navigator.clipboard.read();
-      for (const x of it) { const im = x.types.find(t => /^image\//.test(t)); if (im) { wczytajPlik(new File([await x.getType(im)], 'schowek', { type: im })); return; } }
-      for (const x of it) if (x.types.includes('text/plain')) { const tx = await (await x.getType('text/plain')).text(); if (tx && tx.length > 20) { const a = $('#par-tekst'); if (a) a.value = tx; wczytajParagon(tx); return; } }
-    } else if (navigator.clipboard && navigator.clipboard.readText) { const tx = await navigator.clipboard.readText(); if (tx && tx.length > 20) { const a = $('#par-tekst'); if (a) a.value = tx; wczytajParagon(tx); return; } }
-    pokazToast('Schowek jest pusty albo nie zawiera paragonu');
-  } catch (e) { pokazToast('Nie mogę odczytać schowka. Użyj „Wybierz plik” albo wklej tekst w pole.'); }
-}
-// Paragon udostępniony z aplikacji sklepu (Android, zainstalowana aplikacja): service worker zapisuje go w pamięci, a ja go tu odczytuję.
-async function przyjmijUdostepnione() {
-  try {
-    const c = await caches.open('udostepnione'), m = await c.match('./udostepnione/meta'); if (!m) return null;
-    const meta = await m.json(), pliki = [];
-    for (const p of meta.pliki) { const r = await c.match(p.klucz); if (r) pliki.push(new File([await r.blob()], p.nazwa || 'paragon', { type: p.typ })); }
-    for (const k of await c.keys()) await c.delete(k);
-    return { tekst: meta.tekst || '', pliki };
-  } catch (e) { return null; }
-}
-async function wczytajUdostepnione() {
-  history.replaceState(null, '', location.pathname);
-  const d = await przyjmijUdostepnione();
-  if (!d) { pokazToast('Nie udało się odebrać udostępnionego paragonu'); return; }
-  zakladka = 'paragony'; rysuj();
-  if (d.pliki.length) wczytajPlik(d.pliki[0]);
-  else if (d.tekst && d.tekst.length > 20) wczytajParagon(d.tekst);
-  else pokazToast('Udostępniono coś, co nie wygląda jak paragon');
-}
-
-let parag = null;
-const SKLEPY_DOM = ['Lidl', 'Biedronka', 'Kaufland', 'Auchan', 'Carrefour', 'Netto', 'Żabka', 'Inny sklep'];
-function oknoParagonWklej() {
-  $('#modal-box').innerHTML = `<div class="okno-gora"><h2>Dodaj paragon</h2><button class="btn maly" data-zamknij>Zamknij</button></div>
-    <p class="mute">Wczytaj paragon: wybierz PDF lub zdjęcie (Lidl, Biedronka i inne), wklej obraz albo tekst ze schowka. Biedronkowy JSON też działa. Zapamiętam ceny produktów i sklep, żeby podpowiadać, gdzie taniej zrobić zakupy.</p>
-    <button class="btn glowny szeroki" id="parSchowek">Wklej ze schowka (obraz lub tekst)</button>
-    <label class="btn szeroki plik-btn" style="margin-top:8px">Wybierz plik (PDF, zdjęcie, JSON)<input type="file" id="par-plik" accept=".pdf,.json,.txt,application/pdf,application/json,text/plain,image/*" hidden></label>
-    <p class="mute" style="margin:8px 0 0"><b>Z Lidla:</b> e-paragon to PDF z obrazem — w aplikacji Lidl wybierz „Udostępnij” i zapisz w Plikach (albo udostępnij do tej aplikacji na Androidzie), a tu wybierz plik. Odczytam go automatycznie.</p>
-    <label class="pole"><span>…albo ręcznie</span><textarea id="par-tekst" rows="8" placeholder="Albo wklej tu tekst lub JSON paragonu"></textarea></label>
-    <button class="btn szeroki" id="parWczytaj">Wczytaj paragon</button>`;
-  $('#modal').hidden = false;
-}
-function wczytajParagon(tekst, ocr) {
-  const w = parsujParagon(tekst);
-  if (!w.poz.length) { if (ocr) { oknoParagonWklej(); const a = $('#par-tekst'); if (a) a.value = tekst; pokazToast('Nie udało się odczytać pozycji. Popraw tekst poniżej albo spróbuj lepszego zdjęcia.'); } else pokazToast(w.ostrz[0] || 'Nie rozpoznałem paragonu'); return; }
-  if (ocr) w.poz.forEach(x => { x.raw = czyscNazwe(x.raw.replace(/\s*[\[\(|{][A-Za-z]?\s*$/, '')); });
-  if (ocr) w.ostrz.unshift('Paragon odczytany automatycznie z obrazu. Sprawdź nazwy i ceny (ceny możesz poprawić dotknięciem).');
-  const sumaP = w.suma != null ? w.suma : w.sumaPoz;
-  const dubel = paragony.some(x => x.data === w.data && Math.abs(x.suma - sumaP) < 0.01 && (!w.sklep || x.sklep === w.sklep));
-  const wiersze = w.poz.map((x, i) => { const d = dopasujProdukt(x.raw), prod = d.produkt || '', il = prod ? ilosciPozycji(x, prod) : { q: null, u: 'g' }; return { i, produkt: prod, pomin: !!d.pomin, powod: d.powod || '', pew: d.pew || 0, q: il.q, u: il.u, wlacz: !d.pomin && !!prod && (d.pew || 0) >= 1 && il.q > 0, zmieniony: false, pak: il.pak || null }; });
-  const juzOdh = Object.keys(Object.assign({}, inny && inny.odhaczone, odhaczone)).filter(k => k.startsWith('zak|')).map(k => k.slice(4));
-  parag = { w, wiersze, sklep: w.sklep, data: w.data, lod: !juzOdh.length, juzOdh, dubel };
-  oknoParagon();
-}
-const opisPozycji = x => (x.waga ? `${String(Math.round(x.waga * 1000) / 1000).replace('.', ',')} kg × ${zl(x.cenaJ)}/kg` : `${x.ilosc} × ${zl(x.cenaJ)}`) + (x.rabat ? ` · rabat −${zl(-x.rabat).replace('-', '')}` : '');
-function oknoParagon() {
-  const { w, wiersze } = parag;
-  const wiersz = r => { const x = w.poz[r.i];
-    return `<div class="par-w ${r.wlacz ? '' : 'wyl'}"><label class="par-wl"><input type="checkbox" data-par-wl="${r.i}" ${r.wlacz ? 'checked' : ''}><span class="zk-ptak"></span></label>
-      <div class="par-tx"><b>${esc(x.raw)}</b><small>${esc(opisPozycji(x))}</small>
-      <button class="par-prod ${r.produkt ? '' : 'brak'}" data-par-prod="${r.i}">${r.produkt ? '→ ' + esc(r.produkt) + (r.pew < 1 ? ' (sprawdź)' : '') : 'Wybierz produkt'}</button>${r.produkt ? '' : ` <button class="par-prod nowy" data-par-nowy-formularz="${r.i}">＋ Nowy produkt</button>`}
-      ${r.produkt ? `${r.pak && r.q > 0 ? `<small class="par-pak">${fmtPak(r.q / r.pak)} × opakowanie ${r.pak} ${r.u} (zapamiętam rozmiar)</small>` : ''}<div class="par-q"><input type="text" inputmode="decimal" data-par-q="${r.i}" value="${r.q == null ? '' : String(r.q).replace('.', ',')}" placeholder="ile?" aria-label="Ilość"><select data-par-u="${r.i}">${['g', 'ml', 'szt.', 'krom.', 'pusz.'].map(u => `<option ${r.u === u ? 'selected' : ''}>${u}</option>`).join('')}</select></div>` : ''}</div>
-      <input class="par-cena" type="text" inputmode="decimal" data-par-cena="${r.i}" value="${String(x.netto.toFixed(2)).replace('.', ',')}" aria-label="Cena po rabatach"></div>`; };
-  const doSpr = wiersze.filter(r => !r.pomin && (!r.produkt || r.pew < 1 || !(r.q > 0))), rozp = wiersze.filter(r => !r.pomin && r.produkt && r.pew >= 1 && r.q > 0), pom = wiersze.filter(r => r.pomin);
-  const sklepy = SKLEPY_DOM.includes(parag.sklep) || !parag.sklep ? SKLEPY_DOM : [parag.sklep].concat(SKLEPY_DOM);
-  $('#modal-box').innerHTML = `<div class="okno-gora"><h2>Sprawdź paragon</h2><button class="btn maly" data-zamknij>Anuluj</button></div>
-    ${parag.dubel ? '<div class="uwaga">Ten paragon wygląda na już dodany (ta sama data, sklep i suma).</div>' : ''}
-    ${w.ostrz.map(o => `<div class="uwaga">${esc(o)}</div>`).join('')}
-    <div class="dwa"><label class="pole"><span>Sklep</span><select id="par-sklep">${!parag.sklep ? '<option value="">— wybierz —</option>' : ''}${sklepy.map(k => `<option ${parag.sklep === k ? 'selected' : ''}>${esc(k)}</option>`).join('')}</select></label>
-    <label class="pole"><span>Data</span><input type="date" id="par-data" value="${esc(parag.data)}" max="${isoDzis()}"></label></div>
-    <p class="mute" style="margin:0 0 6px">${w.lokal ? esc(w.lokal) + ' · ' : ''}Suma paragonu: <b>${zl(w.suma != null ? w.suma : w.sumaPoz)}</b> · suma pozycji: <b id="par-sumapoz">${zl(w.sumaPoz)}</b> · rozpoznano ${rozp.length + doSpr.length} pozycji do sprawdzenia i zapisania, ${pom.length} pominiętych</p>
-    ${doSpr.length ? `<h3>Do sprawdzenia (${doSpr.length})</h3>${doSpr.map(wiersz).join('')}` : ''}
-    ${rozp.length ? `<h3>Rozpoznane (${rozp.length})</h3>${rozp.map(wiersz).join('')}` : ''}
-    ${pom.length ? `<details class="faq"><summary>Pominięte (${pom.length}) — napoje, alkohol, nie jedzenie</summary><div style="padding-bottom:10px">${pom.map(r => `<div class="par-pom"><span>${esc(w.poz[r.i].raw)}<br><span class="mute">${esc(r.powod)}</span></span><button class="btn maly" data-par-prod="${r.i}">Zmień</button></div>`).join('')}</div></details>` : ''}
-    <label class="adapt-auto" style="margin:14px 0 4px"><input type="checkbox" id="par-lod" ${parag.lod ? 'checked' : ''}><span>Dopisz kupione produkty do lodówki${parag.juzOdh.length ? ' (na liście zakupów masz już odhaczone pozycje, więc domyślnie nie dopisuję, żeby ich nie zdublować)' : ''}</span></label>
-    <button class="btn glowny szeroki" id="parZapisz" style="margin-top:12px">Zapisz paragon i ceny</button>`;
-  $('#modal').hidden = false;
-}
-function oknoWyborProduktu(i, q) {
-  const x = parag.w.poz[i];
-  $('#modal-box').innerHTML = `<div class="okno-gora"><h2>Co to za produkt?</h2><button class="btn maly" data-par-wroc>Wróć</button></div>
-    <p class="mute"><b>${esc(x.raw)}</b> · ${esc(opisPozycji(x))}</p>
-    <label class="pole"><span>Szukaj w produktach apki</span><input id="pw-szukaj" type="search" autocomplete="off" placeholder="np. ser, szynka" value="${esc(q || '')}"></label>
-    <div id="pw-lista"></div>`;
-  $('#modal').hidden = false; listaProduktowPar(i, q || '');
-}
-function listaProduktowPar(i, q) {
-  const zn = znorm(q.trim()), lista = [...DB.produkty.keys()].filter(k => !zn || znorm(k).includes(zn)).sort((a, b) => a.localeCompare(b, 'pl')).slice(0, 60);
-  $('#pw-lista').innerHTML = `<button class="btn szeroki" data-par-pomin-poz="${i}" style="margin-bottom:8px">Pomiń tę pozycję (nie jedzenie / poza planem)</button>`
-    + (q.trim().length >= 2 && !lista.some(k => znorm(k) === zn) ? `<button class="btn glowny szeroki" data-par-nowy-prod="${i}|${esc(q.trim())}" style="margin-bottom:8px">＋ Nowy produkt: „${esc(q.trim())}”</button>` : '')
-    + (() => {
-      const wiersz = k => `<button class="wybor" data-par-wybrany="${i}|${esc(k)}" style="margin:6px 0"><span class="tx"><b>${esc(k)}</b><span class="mute">${esc((DB.produkty.get(k) || {}).u || '')}</span></span></button>`;
-      let podobne = [];
-      if (!zn) {
-        const sl = znorm(parag.w.poz[i].raw).split(/[^a-z0-9]+/).filter(w => w.length >= 4).map(w => w.slice(0, 4));
-        podobne = [...DB.produkty.keys()].map(k => { const nk = znorm(k); return [k, sl.filter(w => nk.includes(w)).length]; }).filter(x => x[1] > 0).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'pl')).slice(0, 5).map(x => x[0]);
-      }
-      return (podobne.length ? `<h3>Najbardziej podobne</h3>${podobne.map(wiersz).join('')}<h3>Wszystkie produkty</h3>` : '') + lista.map(wiersz).join('');
-    })();
-}
-async function zapiszParagon() {
-  try { await zapiszParagonCore(); } catch (e) { console.error(e); pokazToast('Nie udało się zapisać paragonu: ' + (e && e.message ? e.message : e)); }
-}
-async function zapiszParagonCore() {
-  const { w, wiersze } = parag, sklep = ($('#par-sklep') || {}).value || parag.sklep, data = ($('#par-data') || {}).value || parag.data;
-  if (!sklep) { pokazToast('Wybierz sklep'); return; }
-  if (parag.dubel && !(await pytaj('Ten paragon wygląda na już dodany', 'Dodać go jeszcze raz?', 'Dodaj jeszcze raz', false))) return;
-  const lod = !!($('#par-lod') || {}).checked, poz = []; let nCen = 0, nLod = 0;
-  for (const r of wiersze) {
-    const x = w.poz[r.i], k = kluczPar(x.raw);
-    if (r.pomin) { if (r.zmieniony) mapaPar[k] = ''; continue; }
-    if (!r.produkt || !r.wlacz) continue;
-    if (r.zmieniony || r.pew < 1) mapaPar[k] = r.produkt;
-    if (!DB.produkty.has(r.produkt)) dodajWlasnyProdukt(r.produkt, zgadnijKat(r.produkt), r.u || 'g');
-    if (r.pak && r.u && !x.waga) uczPak(r.produkt, r.pak, r.u);
-    if (r.q > 0) { if (x.waga) zapiszCene(r.produkt, sklep, x.netto, x.wartosc, x.waga * 1000, 'g', data); else zapiszCene(r.produkt, sklep, x.netto, x.wartosc, r.q, r.u, data); nCen++; if (lod) { zmienLodowke(r.produkt, r.u, r.q); nLod++; } }
-    poz.push({ n: x.raw, p: r.produkt, q: r.q || 0, u: r.u, c: x.netto, b: x.wartosc });
-  }
-  paragony.unshift({ id: Date.now().toString(36), data, sklep, lokal: w.lokal || '', suma: w.suma != null ? w.suma : w.sumaPoz, poz });
-  paragony = paragony.slice(0, 40);
-  LS.set('parOczek', [paragony[0].id].concat(LS.get('parOczek', [])).slice(0, 20));   // do potwierdzenia przez wspólny plan (patrz zdalny)
-  LS.set('paragony', paragony); LS.set('ceny', ceny); LS.set('mapaPar', mapaPar); LS.set('pakiety', pakiety);
-  parag = null; $('#modal').hidden = true;
-  try { Z([[['paragony'], paragony], [['ceny'], ceny], [['mapaPar'], mapaPar], [['pakiety'], pakiety]]); } catch (e) { console.error(e); pokazToast('Paragon zapisany na tym telefonie, ale nie wysłał się do wspólnego planu'); }
-  rysuj();
-  pokazToast(`Zapisano paragon z ${sklep}: ${nCen} ${mn(nCen, 'cena', 'ceny', 'cen')}${nLod ? `, ${nLod} ${mn(nLod, 'produkt', 'produkty', 'produktów')} w lodówce` : ''}`);
-}
 const mn = (n, a, b, c) => n === 1 ? a : (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20)) ? b : c;   // odmiana: 1 / 2–4 / 5+
-function widokParagony() {
-  const teraz = isoDzis().slice(0, 7), mies = paragony.filter(x => x.data.startsWith(teraz)), sumaM = sum(mies, x => x.suma);
-  const wSkl = {}; paragony.forEach(x => { const e = (wSkl[x.sklep] = wSkl[x.sklep] || { n: 0, suma: 0 }); e.n++; e.suma += x.suma; });
-  let h = `<h1>Paragony i ceny</h1>` + wskazowka('paragony', 'Dodaj paragon po zakupach: wybierz PDF lub zdjęcie albo wklej go ze schowka. Zapamiętam ceny i sklep, a na liście zakupów podpowiem, gdzie wyjdzie taniej.');
-  h += `<div class="lod-kafle"><div><b>${zl(sumaM).replace(' zł', '')}</b><small>zł wydane w tym miesiącu</small></div><div><b>${paragony.length}</b><small>${mn(paragony.length, 'zapisany paragon', 'zapisane paragony', 'zapisanych paragonów')}</small></div></div>
-    <button class="btn glowny szeroki" data-par-nowy>＋ Dodaj paragon</button>`;
-  if (Object.keys(wSkl).length) h += `<div class="chips" style="margin-top:12px">${Object.entries(wSkl).map(([k, e]) => `<span class="chip stat">${esc(k)} · ${e.n}× · ${zl(e.suma)}</span>`).join('')}</div>`;
-  h += `<h2>Ostatnie paragony</h2>` + (paragony.length ? paragony.map(x => `<details class="karta par-karta"><summary><span><b>${esc(x.sklep)}</b><small>${new Date(x.data + 'T12:00:00').toLocaleDateString('pl-PL', { day: 'numeric', month: 'long' })} · ${x.poz.length} ${mn(x.poz.length, 'pozycja', 'pozycje', 'pozycji')}</small></span><b>${zl(x.suma)}</b></summary>
-      ${x.poz.map(q => `<div class="par-pw"><span>${esc(q.n)}${q.p ? `<br><span class="mute">→ ${esc(q.p)}${q.q ? ' · ' + String(q.q).replace('.', ',') + ' ' + esc(q.u) : ''}</span>` : ''}</span><b>${zl(q.c)}</b></div>`).join('')}
-      <button class="btn maly" data-par-usun="${esc(x.id)}" style="margin:10px 0 14px">Usuń paragon</button></details>`).join('') : '<div class="karta pusta-karta"><b>Brak paragonów</b><p class="mute">Dodaj pierwszy, a apka zacznie pamiętać ceny.</p></div>');
+function widokCeny() {
+  const prod = Object.keys(ceny).sort((a, b) => a.localeCompare(b, 'pl')), sk = sklepyZnane(), aktywne = promocjeAktywne();
+  let h = `<h1>Ceny i sklepy</h1>` + wskazowka('ceny', 'Ceny i wielkości opakowań pochodzą z Waszych paragonów: przekazujecie je do aktualizacji bazy produktów, a apka tylko z niej korzysta. Porównanie sklepów liczy zwykłe ceny półkowe, a promocje są pokazane osobno.');
+  h += `<div class="lod-kafle"><div><b>${prod.length}</b><small>${mn(prod.length, 'produkt z ceną', 'produkty z cenami', 'produktów z cenami')}</small></div><div><b>${sk.length}</b><small>${mn(sk.length, 'sklep', 'sklepy', 'sklepów')}</small></div></div>`;
+  h += `<h2>Promocje (${aktywne.length})</h2>` + (aktywne.length ? `<div class="karta">${aktywne.map(x => `<div class="par-pw"><span><b>${esc(x.produkt)}</b><br><span class="mute">${esc(x.sklep)}${x.opis ? ' · ' + esc(x.opis) : ''}${x.do ? ' · do ' + new Date(x.do + 'T12:00:00').toLocaleDateString('pl-PL', { day: 'numeric', month: 'numeric' }) : ''}</span></span><b>${zl(x.cena)}/${jednCeny(x.u)}</b></div>`).join('')}</div>` : '<div class="karta pusta-karta"><p class="mute">Brak aktualnych promocji w bazie. Promocje nie wpływają na porównanie sklepów.</p></div>');
   const wl = Object.entries(wlasneProd).sort((a, b) => a[0].localeCompare(b[0], 'pl'));
-  if (wl.length) h += `<h2>Moje produkty (${wl.length})</h2><div class="karta"><p class="mute" style="margin:0 0 6px">Dodane z paragonów. Dotknij kategorii, żeby ją zmienić.</p>${wl.map(([n, x]) => `<div class="wpis"><span>${esc(n)}<br><span class="mute">${esc(x.u)}</span></span><span class="rzad" style="flex:none;flex-wrap:nowrap"><button class="chip" data-wlasny-kat="${esc(n)}">${x.kat === 'zamrażarka' ? 'Mrożone' : x.kat === 'zapas' ? 'Zapasy' : 'Świeże'}</button><button class="chip" data-wlasny-usun="${esc(n)}" aria-label="Usuń">✕</button></span></div>`).join('')}</div>`;
-  const prod = Object.keys(ceny).sort((a, b) => a.localeCompare(b, 'pl'));
+  if (wl.length) h += `<h2>Moje produkty (${wl.length})</h2><div class="karta"><p class="mute" style="margin:0 0 6px">Dodane przez Was (np. ze skanera). Dotknij kategorii, żeby ją zmienić.</p>${wl.map(([n, x]) => `<div class="wpis"><span>${esc(n)}<br><span class="mute">${esc(x.u)}</span></span><span class="rzad" style="flex:none;flex-wrap:nowrap"><button class="chip" data-wlasny-kat="${esc(n)}">${x.kat === 'zamrażarka' ? 'Mrożone' : x.kat === 'zapas' ? 'Zapasy' : 'Świeże'}</button><button class="chip" data-wlasny-usun="${esc(n)}" aria-label="Usuń">✕</button></span></div>`).join('')}</div>`;
   h += `<h2>Ceny produktów (${prod.length})</h2>`;
-  if (prod.length) h += `<div class="lod-filtr"><div class="lod-rzad"><input id="cena-szukaj" type="search" placeholder="Szukaj produktu…" autocomplete="off"></div></div><div class="karta ceny-karta">${prod.slice(0, 300).map(pr => { const e = ceny[pr], naj = Math.min(...Object.values(e).map(v => cenaX(v))); return `<div class="cena-w" data-nm="${esc(znorm(pr))}"><b>${esc(pr)}</b><div class="cena-sk">${Object.entries(e).map(([sk, v]) => `<span class="${cenaX(v) === naj && Object.keys(e).length > 1 ? 'naj' : ''}">${esc(sk)}: <b>${zl(cenaX(v))}</b>/${jednCeny(v.u)}${v.ost !== v.cb && v.cb ? `<small>po rabatach ${zl(v.ost)}</small>` : ''}<small>${new Date(v.t + 'T12:00:00').toLocaleDateString('pl-PL', { day: 'numeric', month: 'numeric' })}</small></span>`).join('')}</div></div>`; }).join('')}</div>`;
-  else h += `<div class="karta pusta-karta"><p class="mute">Ceny pojawią się po dodaniu pierwszego paragonu.</p></div>`;
+  if (prod.length) h += `<div class="lod-filtr"><div class="lod-rzad"><input id="cena-szukaj" type="search" placeholder="Szukaj produktu…" autocomplete="off"></div></div><div class="karta ceny-karta">${prod.slice(0, 400).map(pr => { const e = ceny[pr], naj = Math.min(...Object.values(e).map(v => cenaX(v))); return `<div class="cena-w" data-nm="${esc(znorm(pr))}"><b>${esc(pr)}</b><div class="cena-sk">${Object.entries(e).map(([k, v]) => `<span class="${cenaX(v) === naj && Object.keys(e).length > 1 ? 'naj' : ''}">${esc(k)} ${zl(cenaX(v))}/${jednCeny(v.u)}</span>`).join('')}</div></div>`; }).join('')}</div>`;
+  else h += `<div class="karta pusta-karta"><b>Baza cen jest jeszcze pusta</b><p class="mute">Prześlijcie paragony do aktualizacji bazy, a pojawią się tu ceny w poszczególnych sklepach.</p></div>`;
   $('#view').innerHTML = h;
 }
-// Porównanie sklepów dla listy zakupów (ceny z paragonów, do 180 dni wstecz).
+// Promocje z bazy, które trwają dziś (bez dat: zawsze). Nie są cenami do porównania sklepów.
+function promocjeAktywne() { const d = isoDzis(); return promocje.filter(x => x && x.produkt && x.cena > 0 && (!x.od || x.od <= d) && (!x.do || x.do >= d)); }
+// Promocje dla pozycji z listy zakupów (osobno od porównania: promocja nie zawsze jest ceną, po której kupisz).
+function kartaPromocje(c) {
+  const nazwy = new Set((c.poz || []).map(p => p.produkt)), l = promocjeAktywne().filter(x => nazwy.has(x.produkt));
+  if (!l.length) return '';
+  return `<details class="karta zk-zwin" open><summary>Promocje na liście <span class="licznik">${l.length}</span></summary>${l.map(x => `<div class="zk-masz"><span><b>${esc(x.produkt)}</b> <span class="mute">${esc(x.sklep)}${x.opis ? ' · ' + esc(x.opis) : ''}${x.do ? ' · do ' + new Date(x.do + 'T12:00:00').toLocaleDateString('pl-PL', { day: 'numeric', month: 'numeric' }) : ''}</span></span><b>${zl(x.cena)}/${jednCeny(x.u)}</b></div>`).join('')}<p class="mute" style="margin:6px 0 0">Promocje nie są liczone w porównaniu sklepów.</p></details>`;
+}
+// Porównanie sklepów dla listy zakupów (ceny półkowe z bazy, do 180 dni wstecz; bez promocji).
 function porownajSklepy(z) {
   const poz = ['świeże', 'zamrażarka', 'zapas'].flatMap(k => z.wynik[k]).map(p => { const u = Object.keys(p.kupno || {})[0]; return u ? { produkt: p.produkt, q: p.kupno[u], u } : null; }).filter(Boolean);
   const sk = sklepyZnane(), info = {};
@@ -2417,16 +2012,16 @@ function porownajSklepy(z) {
 }
 function kartaSklepy(c) {
   if (!c.poz.length || !sklepyZnane().length) return '';
-  const kosztTxt = c.znane ? `<p class="mute" style="margin:0 0 8px">Szacowany koszt listy: <b>ok. ${zl(c.szac)}</b> <span class="mute">(ceny znane dla ${c.znane} z ${c.poz.length} pozycji, wg najtańszego znanego sklepu)</span></p>` : '';
-  if (!(c.uzyte.length >= 2 && c.wspolne.length >= 3)) return `${c.znane ? kosztTxt.replace('<p class="mute" style="margin:0 0 8px">', '<p class="mute sklepy-info">') : ''}<p class="mute sklepy-info">Gdzie taniej? Po kilku paragonach z tymi samymi produktami w dwóch sklepach podpowiem, gdzie wyjdzie taniej.</p>`;
-  let h = `<details class="karta zk-zwin sklepy-karta" open><summary>Gdzie taniej? ${c.naj ? `<span class="licznik">${esc(c.naj)}</span>` : ''}</summary><div class="seg mini" style="margin:0 0 10px"><button data-ceny-tryb="polkowe" class="${cenyTryb === 'rabaty' ? '' : 'akt'}">Ceny półkowe</button><button data-ceny-tryb="rabaty" class="${cenyTryb === 'rabaty' ? 'akt' : ''}">Po rabatach</button></div>${kosztTxt}`;
+  const kosztTxt = c.znane ? `<p class="mute" style="margin:0 0 8px">Szacowany koszt listy: <b>ok. ${zl(c.szac)}</b> <span class="mute">(ceny półkowe znane dla ${c.znane} z ${c.poz.length} pozycji, wg najtańszego znanego sklepu)</span></p>` : '';
+  if (!(c.uzyte.length >= 2 && c.wspolne.length >= 3)) return `${c.znane ? kosztTxt.replace('<p class="mute" style="margin:0 0 8px">', '<p class="mute sklepy-info">') : ''}<p class="mute sklepy-info">Gdzie taniej? Gdy w bazie będą ceny tych samych produktów z dwóch sklepów, podpowiem, gdzie wyjdzie taniej.</p>`;
+  let h = `<details class="karta zk-zwin sklepy-karta" open><summary>Gdzie taniej? ${c.naj ? `<span class="licznik">${esc(c.naj)}</span>` : ''}</summary>${kosztTxt}`;
   if (c.uzyte.length >= 2 && c.wspolne.length >= 3) {
     const max = Math.max(...Object.values(c.razem)), min = Math.min(...Object.values(c.razem));
     h += `<div class="sk-slupki">${c.uzyte.slice().sort((a, b) => c.razem[a] - c.razem[b]).map(s => `<div class="sk-sl ${s === c.naj ? 'naj' : ''}"><span>${esc(s)}</span><div class="pasek"><i style="width:${Math.round(c.razem[s] / max * 100)}%"></i></div><b>${zl(c.razem[s])}</b></div>`).join('')}</div>
       <p class="mute" style="margin:6px 0">Porównanie na ${c.wspolne.length} produktach, które mają ceny w każdym z tych sklepów. <b>${esc(c.naj)}</b> wychodzi taniej o <b>${zl(max - min)}</b> (${Math.round((max - min) / max * 100)}%).</p>`;
     const zysk = c.razem[c.naj] - c.podzial;
     if (zysk >= 2 && c.okazje.length) h += `<p class="mute" style="margin:6px 0">Jeśli kupisz każdą rzecz tam, gdzie taniej, zaoszczędzisz jeszcze ok. <b>${zl(zysk)}</b>. Największe różnice:</p>${c.okazje.slice(0, 5).map(o => `<div class="okazja"><span>${esc(o.x.produkt)}</span><span>tanio: <b>${esc(o.tani)}</b> <small>−${zl(o.roznica)}</small></span></div>`).join('')}`;
-  } else h += `<p class="mute" style="margin:0">Za mało wspólnych cen, żeby porównać sklepy (potrzebuję min. 3 produktów z listy z cenami w co najmniej dwóch sklepach). Dodaj więcej paragonów.</p>`;
+  } else h += `<p class="mute" style="margin:0">Za mało wspólnych cen, żeby porównać sklepy (potrzebuję min. 3 produktów z listy z cenami w co najmniej dwóch sklepach). Baza cen rośnie z każdym przekazanym paragonem.</p>`;
   return h + `</details>`;
 }
 function kosztDania(g) {
@@ -2923,12 +2518,11 @@ zastosujMotyw();
 // Apka uczy się kolejności, w jakiej odhaczacie produkty w sklepie (osobno dla każdego sklepu), i układa następną listę w tej kolejności. Bez gazetek i bez usług zewnętrznych.
 function sklepAktywny() {
   if (sklepZak) return sklepZak;
-  const l = {}; paragony.forEach(x => { l[x.sklep] = (l[x.sklep] || 0) + 1; });
-  const naj = Object.entries(l).sort((a, b) => b[1] - a[1])[0];
-  return naj ? naj[0] : 'Mój sklep';
+  const z = sklepyZnane();
+  return z.length ? z[0] : 'Mój sklep';
 }
 function sklepyDoWyboru() {
-  const l = []; paragony.forEach(x => { if (x.sklep && !l.includes(x.sklep)) l.push(x.sklep); });
+  const l = sklepyZnane().slice();
   Object.keys(trasa).forEach(k => { if (!l.includes(k)) l.push(k); });
   const a = sklepAktywny(); if (!l.includes(a)) l.push(a);
   return l.slice(0, 5);
@@ -3160,10 +2754,9 @@ function wykresLinie(serie, et, fmt) {
 function kartaTrendow(lista) {
   const dane = lista.slice(-8).map(x => ({ et: (d => `${new Date(d + 'T12:00:00').getDate()}.${String(new Date(d + 'T12:00:00').getMonth() + 1).padStart(2, '0')}`)(x.start), o: x.o || zbierzTydzien(x.t) })).filter(x => x.o.posilkow);
   if (dane.length < 2) return '';
-  const et = dane.map(x => x.et), proc = dane.map(x => Math.round(x.o.zjedzone / x.o.posilkow * 100)), kc = p => dane.map(x => x.o.kcal[p] != null && x.o.cel[p] ? Math.round(x.o.kcal[p] / x.o.cel[p] * 100) : null), wyd = dane.map(x => x.o.wydatki || 0);
+  const et = dane.map(x => x.et), proc = dane.map(x => Math.round(x.o.zjedzone / x.o.posilkow * 100)), kc = p => dane.map(x => x.o.kcal[p] != null && x.o.cel[p] ? Math.round(x.o.kcal[p] / x.o.cel[p] * 100) : null);
   return `<h2>Trendy</h2><div class="karta"><b>Zjedzone posiłki (% planu)</b>${wykresSlupki(proc, et, 'var(--zielony2)', v => v + '%')}</div>
-    <div class="karta"><b>Kalorie względem celu (%)</b><div class="wykres-leg"><span class="ona">ONA</span><span class="on">ON</span></div>${wykresLinie([{ w: kc('ona'), kolor: 'var(--ona)' }, { w: kc('on'), kolor: 'var(--on)' }], et, v => v + '%')}</div>
-    ${wyd.some(v => v > 0) ? `<div class="karta"><b>Wydatki z paragonów (zł)</b>${wykresSlupki(wyd, et, 'var(--on)', v => Math.round(v))}</div>` : ''}`;
+    <div class="karta"><b>Kalorie względem celu (%)</b><div class="wykres-leg"><span class="ona">ONA</span><span class="on">ON</span></div>${wykresLinie([{ w: kc('ona'), kolor: 'var(--ona)' }, { w: kc('on'), kolor: 'var(--on)' }], et, v => v + '%')}</div>`;
 }
 // Słupki dzień po dniu: wysokość = zjedzone, kreska = cel dnia, kolor = czy w celu. klucz: 'kcal' albo 'b' (białko).
 function wykresTydzien(o, p, klucz) {
@@ -3185,10 +2778,10 @@ function kartyDni(o) {
   return `<h2>Dzień po dniu</h2>${pas}${osoby}`;
 }
 // ---------- podsumowanie tygodnia ----------
-// Co się faktycznie stało w tygodniu: ile posiłków zjedzonych, średnio kcal i białka (tylko z dni z odhaczonym jedzeniem), zmiana wagi, wydatki z paragonów, ulubione danie.
+// Co się faktycznie stało w tygodniu: ile posiłków zjedzonych, średnio kcal i białka (tylko z dni z odhaczonym jedzeniem), zmiana wagi, ulubione danie.
 function zbierzTydzien(t) {
   const c = cele(), w = oblicz({ start: t.start, dni: t.dni }, c), zj = (d, g) => !!t.zuz[kluczZ(d, g.slot, t.start)];
-  const koniec = dodajDni(t.start, 6), o = { start: t.start, posilkow: 0, zjedzone: 0, dniZ: 0, kcal: {}, b: {}, cel: {}, bCel: {}, waga: {}, wydatki: 0, nPar: 0, ulub: null };
+  const koniec = dodajDni(t.start, 6), o = { start: t.start, posilkow: 0, zjedzone: 0, dniZ: 0, kcal: {}, b: {}, cel: {}, bCel: {}, waga: {}, ulub: null };
   OS.forEach(p => { o.kcal[p] = []; o.b[p] = []; o.cel[p] = []; o.bCel[p] = []; });
   o.dni = w.dni.map(x => ({ z: 0, n: x.sloty.length, kcal: {}, b: {}, cel: {}, bc: {} }));
   w.dni.forEach((x, d) => {
@@ -3210,7 +2803,6 @@ function zbierzTydzien(t) {
     const e = Object.entries(waga[p] || {}).filter(([d]) => d >= dodajDni(t.start, -3) && d <= dodajDni(koniec, 3)).sort();
     o.waga[p] = e.length >= 2 ? Math.round((e[e.length - 1][1] - e[0][1]) * 10) / 10 : null;
   }
-  const par = paragony.filter(x => x.data >= t.start && x.data <= koniec); o.nPar = par.length; o.wydatki = Math.round(sum(par, x => x.suma) * 100) / 100;
   const lub = {}; for (const [id, v] of Object.entries(rat)) { const m = Math.max(0, ...OS.map(p => (v[p] && v[p].t && String(v[p].t).slice(0, 10) >= t.start && String(v[p].t).slice(0, 10) <= koniec ? v[p].v : 0))); if (m >= 8) lub[id] = m; }
   const id0 = Object.keys(lub).sort((a, b) => lub[b] - lub[a])[0]; if (id0 && DB.dania.has(id0)) o.ulub = DB.dania.get(id0).nazwa;
   return o;
@@ -3249,7 +2841,7 @@ function widokPodsumowanie() {
       <p class="ps-ocena">${esc(ocena)}</p></div>
     ${os ? `<div class="ps-osoby">${os}</div>` : ''}
     ${kartyDni(o)}
-    <div class="lod-kafle"><div><b>${o.nPar ? zl(o.wydatki).replace(' zł', '') : '—'}</b><small>${o.nPar ? `zł z ${o.nPar} ${mn(o.nPar, 'paragonu', 'paragonów', 'paragonów')}` : 'brak paragonów'}</small></div><div><b>${o.dniZ}</b><small>${mn(o.dniZ, 'dzień', 'dni', 'dni')} z odhaczonym jedzeniem</small></div></div>
+    <div class="lod-kafle" style="grid-template-columns:1fr"><div><b>${o.dniZ}</b><small>${mn(o.dniZ, 'dzień', 'dni', 'dni')} z odhaczonym jedzeniem</small></div></div>
     ${kartaTrendow(lista)}
     ${o.ulub ? `<div class="karta"><b>Najlepiej smakowało</b><p class="mute" style="margin:4px 0 0">${esc(o.ulub)}</p></div>` : ''}
     <p class="mute" style="margin-top:10px">Średnie liczone tylko z dni, w których zaznaczono jedzenie. Podsumowania minionych tygodni zapisują się same.</p>`;
@@ -3507,7 +3099,6 @@ function rysujGot() {
 }
 document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target && e.target.id === 'dop-tekst') oknoDopasuj(rozumiemTekst(e.target.value)); });
 document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target && e.target.id === 'zw-n') { e.preventDefault(); if (dodajZakWlasne(e.target.value)) { rysuj(); if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); } } });
-document.addEventListener('paste', e => { if (e.target && e.target.id === 'par-tekst' && e.clipboardData && e.clipboardData.files && e.clipboardData.files.length) { e.preventDefault(); wczytajPlik(e.clipboardData.files[0]); return; } if (e.target && e.target.id === 'par-tekst') setTimeout(() => { const v = e.target.value; if (v && v.length > 40) wczytajParagon(v); }, 30); });
 document.addEventListener('keydown', e => { if (!got) return; if (e.key === 'ArrowRight') gotIdz(got.i + 1); else if (e.key === 'ArrowLeft') gotIdz(got.i - 1); else if (e.key === 'Escape') zamknijGotowanie(); });
 (function () {   // przesunięcie palcem: w lewo = dalej, w prawo = wstecz
   let x0 = null, y0 = null;
@@ -4053,16 +3644,14 @@ function zapiszMam() {
   pokazToast(`${pr}: w lodówce ${fmtStan(v, u)}`);
 }
 // Rytm zakupów: poniedziałek (na wt–pt) i piątek (na sob–pon). Poza tymi dniami lista się nie wyświetla: lodówka ma wystarczyć do następnych zakupów,
-// a braki przed nimi pokazuje „Zaczyna brakować”. Przyciskiem można pokazać listę mimo to (na ten dzień).
+// Przyciskiem można pokazać listę mimo to (na ten dzień).
 const dzienZakupow = () => { const i = (new Date(isoDzis() + 'T12:00:00').getDay() + 6) % 7; return i === 0 || i === 4; };
 const ticksWyprawy = () => Object.entries(Object.assign({}, inny && inny.odhaczone, odhaczone)).filter(([k, v]) => k.startsWith('zak|') && v && typeof v === 'object');
 function widokZakupyBramka() {
   const dzis = isoDzis(), idx = (new Date(dzis + 'T12:00:00').getDay() + 6) % 7, iso = dodajDni(dzis, idx <= 4 ? 4 - idx : 7 - idx), pt = new Date(iso + 'T12:00:00').getDay() === 5;
-  const br = prognoza(oblicz(plan, cele()));
-  let h = `<h1>Zakupy</h1><div class="karta zk-bramka"><b>Następne zakupy: ${pt ? 'piątek' : 'poniedziałek'} ${krotkaData(iso)}</b><p class="mute">Lista na ${pt ? 'sobotę–poniedziałek' : 'wtorek–piątek'} pojawi się w ten dzień. ${br.length ? '' : 'Do tego czasu lodówka wystarcza, nic nie trzeba dokupować.'}</p>`;
-  if (br.length) h += `<p><b>Zanim pójdziesz na zakupy, zaczyna brakować:</b></p>${br.slice(0, 8).map(x => `<div class="zk-masz"><b>${esc(x.produkt)}</b><span class="mute">brakuje ${esc(fmtStan(x.brakuje, x.u))} · od ${DNI_OD[x.d]}</span></div>`).join('')}`;
+  let h = `<h1>Zakupy</h1><div class="karta zk-bramka"><b>Następne zakupy: ${pt ? 'piątek' : 'poniedziałek'} ${krotkaData(iso)}</b><p class="mute">Lista na ${pt ? 'sobotę–poniedziałek' : 'wtorek–piątek'} pojawi się w ten dzień.</p>`;
   h += `<button class="btn szeroki" id="zakPokaz" style="margin-top:12px">Pokaż listę zakupów mimo to</button></div>`;
-  h += kartaWlasneZakupy() + kartaMiesa() + paskAkcji(['paragon', 'skan']);
+  h += kartaWlasneZakupy() + kartaMiesa() + paskAkcji(['skan']);
   $('#view').innerHTML = h;
 }
 function widokZakupy() {
@@ -4090,9 +3679,9 @@ function widokZakupy() {
   }
   h += `</div></details>`;
   h += kartaMiesa();
-  if (zakDni) { const brak = prognoza(oblicz(plan, cele())).filter(x => !wszystkie.some(p => p.produkt === x.produkt)); if (brak.length) h += `<div class="karta zad ostrz-karta"><b>Poza wybranymi dniami zaczyna brakować</b><p class="mute">${brak.slice(0, 6).map(x => `${esc(x.produkt)} (na ${DNI_NA[x.d]})`).join(', ')}. Tego nie ma na liście, bo nie zaznaczyliście tych dni.</p><button class="btn szeroki" id="zakDodajBraki">Dodaj te dni do listy</button></div>`; }
   h += kartaSklepy(cmp);
-  h += paskAkcji(['paragon', 'skan']);
+  h += kartaPromocje(cmp);
+  h += paskAkcji(['skan']);
   if (!wyb.size) h += `<div class="karta pusta-karta"><b>Zaznacz przynajmniej jeden dzień</b><p class="mute">Kliknij „Zmień dni” powyżej.</p></div>`;
   else if (!razemPoz) h += `<div class="karta pusta-karta"><b>${kupione ? 'Zakupy zrobione' : 'Nic do kupienia'}</b><p class="mute">${kupione ? 'Wszystko z listy jest już w lodówce.' : 'Lodówka pokrywa wybrane dni.'}</p></div>`;
   if (wszystkie.some(p => resztaDoZuzycia(p, wyb, gp))) h += `<button class="btn szeroki" id="dopasujOpak" style="margin:8px 0">Dopasuj przepisy do pełnych opakowań</button>`;
@@ -4123,7 +3712,7 @@ function widokZakupy() {
   h += kartaWlasneZakupy();
   h += `<div class="zk-akcje">`;
   if (wszystkie.length) h += `<button class="btn glowny szeroki" id="kupWszystko">Kupione wszystko — dopisz do lodówki</button>`;
-  h += `<button class="btn" data-par-nowy>Dodaj paragon z tych zakupów</button><div class="rzad"><button class="btn" id="udostepnij">Udostępnij listę</button>${Object.keys(Object.assign({}, inny && inny.odhaczone, odhaczone)).some(k => k.startsWith('zak|')) ? `<button class="btn" id="odznaczWszystko">Odznacz wszystko</button>` : ''}</div></div>`;
+  h += `<div class="rzad"><button class="btn" id="udostepnij">Udostępnij listę</button>${Object.keys(Object.assign({}, inny && inny.odhaczone, odhaczone)).some(k => k.startsWith('zak|')) ? `<button class="btn" id="odznaczWszystko">Odznacz wszystko</button>` : ''}</div></div>`;
   $('#view').innerHTML = h;
   window._z = z;
 }
@@ -4385,7 +3974,7 @@ function widokDzis() {
     const zjed = p => sum(sloty.filter(({ g }) => zjedz_(g)), ({ g }) => sum(g.porcje.filter(q => q.d === d && q.p === p), q => q.kcal + (g.dosypka && p === 'on' ? g.dosypka.kcal : 0)));
     const zjedB = p => sum(sloty.filter(({ g }) => zjedz_(g)), ({ g }) => sum(g.porcje.filter(q => q.d === d && q.p === p), q => q.b + (g.dosypka && p === 'on' ? g.dosypka.b : 0)));
     o += `<div class="postep">${OS.filter(p => !nieob(day, p)).map(p => { const baza = bazaDnia(plan, c, d, p), cel = baza ? baza.kcal : x[p].kcal, bCel = baza ? baza.b : x[p].b, z = zjed(p) + pozaKcal(day, p), pr = cel ? Math.round(z / cel * 100) : 0; return `<div class="${p}"><div class="kolo ${pr > 100 ? 'ponad' : ''}" style="--d:${(Math.min(100, pr) * 1.1938).toFixed(1)}"><svg viewBox="0 0 44 44" aria-hidden="true"><circle class="t" r="19" cx="22" cy="22"/><circle class="w" r="19" cx="22" cy="22"/></svg><span><span data-licz="${pr}">${pr}</span><small>%</small></span></div><div class="kolo-tx"><b>${ETY[p]}</b><span>${r0(z)} <em>/ ${r0(cel)} kcal</em></span><small>białko <span class="bbk">${r0(zjedB(p))}</span> <span class="nb">/ ${r0(bCel)} g</span></small></div></div>`; }).join('')}</div>`;
-    o += paskAkcji(['czas', 'poza', 'skan', 'paragon', 'spont', 'waga']);
+    o += paskAkcji(['czas', 'poza', 'skan', 'spont', 'waga']);
     o += kartaPrepDzis(dzis);
     // lista posiłków
     o += `<h2>Dzisiejsze posiłki</h2><div class="karta posilki-dnia">` + sloty.map(({ g, odgrzewane }) => {
@@ -4401,11 +3990,9 @@ function widokDzis() {
     if (sh.length) o += `<div class="karta"><b>Po treningu · shake</b><p class="mute">${sh.map(p => `${ETY[p]}: odżywka ${DB.shake[p].odzywka_g} g + mleko ${DB.shake[p].mleko_ml} ml`).join(' · ')}</p></div>`;
     // co dalej
     const wi = wieczorem(w, d), kar = [];
-    { const maOdh = Object.keys(Object.assign({}, inny && inny.odhaczone, odhaczone)).some(k => k.startsWith('zak|')), raz = Object.values(lodowka).reduce((a, us) => a + Object.keys(us).length, 0);
-      if (maOdh && !paragony.some(x => x.data >= dodajDni(dzis, -2))) kar.push(`<div class="karta zad"><b>Masz paragon z zakupów?</b><p class="mute">Wklej go, a zapamiętam ceny i sklep, żeby podpowiadać, gdzie taniej.</p><button class="btn szeroki" data-szybka="paragon">Dodaj paragon</button></div>`);
-      else if (!raz) kar.push(`<div class="karta zad"><b>Lodówka jest pusta</b><p class="mute">Zeskanuj kody produktów albo dodaj paragon, a apka będzie liczyć, co jeszcze masz.</p><div class="rzad"><button class="btn glowny" data-szybka="skan">Skanuj kod</button><button class="btn" data-szybka="paragon">Dodaj paragon</button></div></div>`); }
+    { const raz = Object.values(lodowka).reduce((a, us) => a + Object.keys(us).length, 0);
+      if (!raz) kar.push(`<div class="karta zad"><b>Lodówka jest pusta</b><p class="mute">Zeskanuj kody produktów albo dodaj je ręcznie, a apka będzie liczyć, co jeszcze masz.</p><div class="rzad"><button class="btn glowny" data-szybka="skan">Skanuj kod</button><button class="btn" data-szybka="dodaj">Dodaj ręcznie</button></div></div>`); }
     { const r = kartaReszta(d, w, true); if (r) kar.push(r); }
-    { const brak = prognoza(w).filter(x => x.pilne); if (brak.length) kar.push(`<div class="karta zad ostrz-karta"><b>Zaraz zabraknie w lodówce</b><p class="mute">${brak.slice(0, 4).map(x => `${esc(x.produkt)} (na ${DNI_NA[x.d]})`).join(', ')}${brak.length > 4 ? ' i inne' : ''}.</p><div class="rzad"><button class="btn glowny" data-tab="zakupy">Lista zakupów</button><button class="btn" data-tab="lodowka">Lodówka</button></div></div>`); }
     { const dz = doZuzycia(); if (dz.length) kar.push(`<div class="karta zad ostrz-karta"><b>Do zużycia w lodówce</b><ul>${dz.slice(0, 4).map(x => `<li><button class="link dz-nazwa" data-dz-okno="${esc(x.pr)}">${esc(x.pr)}</button> — ${swiezoscTxt(x.f)}</li>`).join('')}</ul><div class="rzad"><button class="btn glowny" data-szybka="spont">Co z tego ugotować</button><button class="btn" data-tab="lodowka">Lodówka</button></div></div>`); }
     const idx = dzienTyg();
     if (Object.keys(rat).length < 12 && LS.get('swipeP', '') !== isoDzis().slice(0, 7)) kar.push(`<div class="karta zad"><b>Oceńcie dania</b><p class="mute">Oceń kilka dań od 1 do 10 (10 to ulubione). Wysoko oceniane wracają w planie częściej, nisko oceniane rzadziej.</p><div class="rzad"><button class="btn glowny" data-szybka="swipe">Oceny i ranking</button><button class="btn" data-swipe-pozniej="1">Później</button></div></div>`);
@@ -4414,9 +4001,8 @@ function widokDzis() {
     const lastW = p => Object.keys(waga[p] || {}).sort().pop();
     if (OS.some(p => !lastW(p) || (new Date(dzis) - new Date(lastW(p))) / 864e5 >= 7)) kar.push(`<div class="karta zad"><b>Czas na ważenie</b><p class="mute">Raz w tygodniu, rano. Wynik pomaga ocenić, czy kalorie są dobre.</p><button class="btn szeroki" data-tab="waga">Zapisz wagę</button></div>`);
     const prop = OS.filter(pp => propozycjaKorekty(pp).stan === 'propozycja'); if (prop.length) kar.push(`<div class="karta zad"><b>Propozycja korekty kalorii</b><p class="mute">Trend wagi sugeruje małą zmianę kalorii dla: ${prop.map(pp => ETY[pp]).join(', ')}.</p><button class="btn szeroki" data-tab="waga">Zobacz w Wadze</button></div>`);
-    const pr = przypomnieniaDzis(w); if (pr) kar.push(pr);
-    const PRIO = [['Do zużycia', 1], ['Zaraz zabraknie', 1], ['zaczyna brakować', 2], ['Wieczorem przygotuj', 2], ['Masz paragon', 3], ['Lodówka jest pusta', 3], ['dzień zakupów', 3], ['Czas na ważenie', 4], ['Propozycja korekty', 4], ['Koniec tygodnia', 5], ['Nowy tydzień', 5], ['Poznajmy Wasz smak', 6]], prio = k => (PRIO.find(([tt]) => k.includes(tt)) || [0, 4])[1];
-    let kk = kar.slice(); if (kk.some(x => x.includes('Zaraz zabraknie'))) kk = kk.filter(x => !x.includes('W lodówce zaczyna brakować'));   // jedna informacja o brakach, nie dwie
+    const PRIO = [['Do zużycia', 1], ['Wieczorem przygotuj', 2], ['Lodówka jest pusta', 3], ['dzień zakupów', 3], ['Czas na ważenie', 4], ['Propozycja korekty', 4], ['Koniec tygodnia', 5], ['Nowy tydzień', 5], ['Poznajmy Wasz smak', 6]], prio = k => (PRIO.find(([tt]) => k.includes(tt)) || [0, 4])[1];
+    let kk = kar.slice();
     kk.sort((a, b) => prio(a) - prio(b)); const pokaz = kk.slice(0, 3), reszta = kk.slice(3);
     return o + (kk.length ? `<h2>Co dalej</h2>${pokaz.join('')}${reszta.length ? (dalejWiecej ? reszta.join('') + '<button class="btn szeroki" data-dalej-wiecej="0">Zwiń podpowiedzi</button>' : `<button class="btn szeroki" data-dalej-wiecej="1">Więcej podpowiedzi (${reszta.length})</button>`) : ''}` : '') + `<button class="btn szeroki" data-tab="tydzien" style="margin-top:12px">Cały plan</button></div></section>`;
   });
@@ -4478,7 +4064,7 @@ function widokWiecej() {
   const q = (pyt, odp) => `<details class="faq"><summary>${pyt}</summary><p>${odp}</p></details>`;
   $('#view').innerHTML = `<h1>Więcej</h1>${motywWiersz()}
     <h3>Ty i plan</h3>
-    ${kafel('podsum', 'Podsumowanie tygodnia', 'Jak Wam poszło: posiłki, kalorie, białko, waga, wydatki', 'M5 20V10M12 20V4M19 20v-7')}
+    ${kafel('podsum', 'Podsumowanie tygodnia', 'Jak Wam poszło: posiłki, kalorie, białko, waga', 'M5 20V10M12 20V4M19 20v-7')}
     ${kafel('waga', 'Waga i pomiary ciała', 'Waga, obwody i trend dla obojga', 'M3 6h18v12H3zM8.5 11a4 4 0 0 1 7 0M12 14l2-2.5')}
     <button class="kafel" data-hist-tyg="1"><span class="kafel-ik"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8v5l3 2M3 12a9 9 0 1 0 3-6.7M3 4v4h4"/></svg></span><span class="kafel-tx"><b>Zapisane tygodnie</b><small>${Object.keys(archiwum).filter(x => archiwum[x].length).length ? 'Kopie tygodni na tym telefonie: przywrócisz zniknięty tydzień' : 'Tygodnie zapisują się tu same'}</small></span><span class="kafel-str">›</span></button>
     ${kafel('swipe', 'Oceny i ranking', Object.keys(rat).length ? 'Ocenionych dań: ' + Object.keys(rat).length + '. 10 = ulubione' : 'Oceniaj dania od 1 do 10, plan to uwzględni', 'M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z')}
@@ -4487,7 +4073,7 @@ function widokWiecej() {
     <h3>Gotowanie i zakupy</h3>
     ${kafel('prep', 'Meal prep', 'Ugotuj raz, jedz kilka razy — plan sesji gotowania', 'M5 11h14v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2zM4 8h16M9 5h6')}
     <button class="kafel" data-szybka="skan"><span class="kafel-ik"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${AKCJE.skan[1]}"/></svg></span><span class="kafel-tx"><b>Skanuj kod produktu</b><small>Dodaj do lodówki z aparatu</small></span><span class="kafel-str">›</span></button>
-    ${kafel('paragony', 'Paragony i ceny', paragony.length ? `${paragony.length} ${paragony.length === 1 ? 'paragon' : [2, 3, 4].includes(paragony.length % 10) && (paragony.length % 100 < 10 || paragony.length % 100 >= 20) ? 'paragony' : 'paragonów'} · ceny ${Object.keys(ceny).length} ${Object.keys(ceny).length === 1 ? 'produktu' : 'produktów'}` : 'Dodaj paragon, a zapamiętam ceny i sklepy', 'M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6')}
+    ${kafel('ceny', 'Ceny i sklepy', Object.keys(ceny).length ? `${Object.keys(ceny).length} ${mn(Object.keys(ceny).length, 'produkt', 'produkty', 'produktów')} z cenami · promocje osobno` : 'Ceny z paragonów, gdzie taniej, promocje', 'M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6')}
     <h3>Aplikacja</h3>
     ${kafel('ustawienia', 'Ustawienia', 'Profile, cele, wspólny plan, ukryte dania', 'M4 7h9M17 7h3M4 17h3M11 17h9')}
     <button class="kafel" data-intro="0"><span class="kafel-ik"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 9a2.5 2.5 0 1 1 3.6 2.2c-.7.4-1.1 1-1.1 1.8M12 17h.01"/><circle cx="12" cy="12" r="9"/></svg></span><span class="kafel-tx"><b>Jak to działa</b><small>Krótkie wprowadzenie krok po kroku</small></span><span class="kafel-str">›</span></button>
@@ -4539,11 +4125,11 @@ function rysuj() {
     ulozTydzien();
   }
   $('#tabs').hidden = false;
-  const pod = ['waga', 'ustawienia', 'wykluczone', 'paragony', 'prep', 'podsum', 'wlasne', 'swipe'].includes(zakladka);
+  const pod = ['waga', 'ustawienia', 'wykluczone', 'ceny', 'prep', 'podsum', 'wlasne', 'swipe'].includes(zakladka);
   document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('akt', b.dataset.tab === (pod ? 'wiecej' : zakladka)));
   document.querySelectorAll('#tabs button').forEach(b => { if (b.classList.contains('akt')) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
   ustawPlame(); if (window._ostZakl !== zakladka) { setTimeout(animujLiczby, 150); window._ostZakl = zakladka; const v = $('#view'); v.classList.remove('wejscie'); void v.offsetWidth; v.classList.add('wejscie'); clearTimeout(window._wejT); window._wejT = setTimeout(() => v.classList.remove('wejscie'), 900); }
-  if (zakladka === 'dzis') widokDzis(); else if (zakladka === 'tydzien') widokTydzien(); else if (zakladka === 'zakupy') widokZakupy(); else if (zakladka === 'lodowka') widokLodowka(); else if (zakladka === 'waga') widokWaga(); else if (zakladka === 'ustawienia') widokUstawienia(false); else if (zakladka === 'wykluczone') widokWykluczone(); else if (zakladka === 'paragony') widokParagony(); else if (zakladka === 'podsum') widokPodsumowanie(); else if (zakladka === 'wlasne') widokWlasne(); else if (zakladka === 'swipe') widokRanking(); else if (zakladka === 'prep') widokPrep(); else widokWiecej();
+  if (zakladka === 'dzis') widokDzis(); else if (zakladka === 'tydzien') widokTydzien(); else if (zakladka === 'zakupy') widokZakupy(); else if (zakladka === 'lodowka') widokLodowka(); else if (zakladka === 'waga') widokWaga(); else if (zakladka === 'ustawienia') widokUstawienia(false); else if (zakladka === 'wykluczone') widokWykluczone(); else if (zakladka === 'ceny') widokCeny(); else if (zakladka === 'podsum') widokPodsumowanie(); else if (zakladka === 'wlasne') widokWlasne(); else if (zakladka === 'swipe') widokRanking(); else if (zakladka === 'prep') widokPrep(); else widokWiecej();
   if (pod) $('#view').insertAdjacentHTML('afterbegin', `<button class="wstecz" data-tab="wiecej">‹ Więcej</button>`);
   window._podOtwarty = pod; histZgodnosc();
   if (!LS.get('intro', false) && profil && plan) { LS.set('intro', true); pokazIntro(0); }
@@ -5046,38 +4632,13 @@ function skladGarnka(g) {
   if (g.dodatek) out.push(['skyr naturalny', 'świeże', g.dodatek.g, 'g']);
   return out;
 }
-// Prognoza: odejmuję od stanu lodówki kolejne niezjedzone posiłki tygodnia i szukam, gdzie czegoś zabraknie.
-// Do kiedy lodówka ma wystarczyć: do dnia następnych zakupów (wtedy braki uzupełnicie), a nie do końca tygodnia. Jeśli ostatnia wyprawa objęła dni do X (znaczniki „kupione”), to do X;
+// Do kiedy sięga lista zakupów: do dnia następnych zakupów (wtedy braki uzupełnicie), a nie do końca tygodnia. Jeśli ostatnia wyprawa objęła dni do X (znaczniki „kupione”), to do X;
 // inaczej wg rytmu: zakupy w poniedziałek (na wt–pt) i w piątek (na sob–pon), czyli do najbliższego poniedziałku albo piątku.
 function horyzontBrakow() {
   const dzis = isoDzis(), idx = (new Date(dzis + 'T12:00:00').getDay() + 6) % 7;
   const sig = (odhaczone && odhaczone.zakTrip) || (inny && inny.odhaczone && inny.odhaczone.zakTrip);
   if (sig) { const ost = String(sig).split(',').sort().pop(); if (ost && ost >= dzis) return ost; }
   return dodajDni(dzis, idx === 0 ? 0 : idx <= 4 ? 4 - idx : 7 - idx);
-}
-function prognoza(w) {
-  const t = new Date(); t.setHours(12, 0, 0, 0);
-  const od = Math.round((t - dataDnia(0)) / 864e5);
-  if (od > 6) return [];
-  const stan = {}, pierwszy = {}, kolej = ['sn', 'snona', 'snon', 'm13', 'm13ona', 'm13on', 'm13xona', 'm13xon', 'ob', 'obona', 'obon', 'k18', 'k18ona', 'k18on'];
-  for (const [p, us] of Object.entries(lodowka)) for (const [u, q] of Object.entries(us)) stan[p + '|' + u] = Math.max(0, q);
-  const od0 = Math.max(od, 0), horyzont = horyzontBrakow(), wieczZrobione = (LS.get('wieczOk', {}) || {})[isoDzis()] || [];
-  const wiersze = [];
-  for (const g of w.garnki) {
-    const dniG = dniGarnka(g); if (dniG.some(dd => zuzyte[kluczZ(dd, g.slot)])) continue;   // garnek już ugotowany: składniki zeszły z lodówki, drugi dzień to odgrzewanie
-    const przyszle = dniG.filter(dd => dd >= od0 && dodajDni(plan.start, dd) <= horyzont); if (przyszle.length && przyszle[0] === od0 + 1 && przyszle.length === 1 && wieczZrobione.includes(jutroKlucz(g))) continue;   // jutrzejsze śniadanie już zrobione wieczorem: składniki zużyte
-    if (przyszle.length) wiersze.push([g, przyszle[0], sum(przyszle, dd => udzialDnia(g, dd))]);
-  }
-  wiersze.sort((a, b) => a[1] - b[1] || kolej.indexOf(a[0].slot) - kolej.indexOf(b[0].slot));
-  for (const [g, dd, f] of wiersze) {
-    for (const [p, , q, u] of skladGarnka(g)) {
-      const k = p + '|' + u;
-      if (!(k in stan)) continue;                        // śledzę tylko to, co jest w lodówce
-      stan[k] -= ileZuzyto(q, u, f);
-      if (stan[k] < -((u === 'g' || u === 'ml') ? 10 : 0.5) && !pierwszy[k]) pierwszy[k] = { d: dd, dish: g.dish.nazwa };
-    }
-  }
-  return Object.entries(pierwszy).map(([k, x]) => { const [p, u] = k.split('|'); return { produkt: p, u, brakuje: -stan[k], d: x.d, dish: x.dish, pilne: x.d <= od0 + 1 }; }).sort((a, b) => a.d - b.d);
 }
 let lodKat = 'wszystko', lodSzukaj = '', dodU = 'g', dodAuto = '', toastFn = null, toastT = null;
 const KROK_LOD = u => (u === 'g' || u === 'ml') ? 50 : 1;
@@ -5123,16 +4684,14 @@ function filtrujLodowke() {
   const brak = $('#lod-brak'); if (brak) brak.hidden = !q || [...document.querySelectorAll('.stan2')].some(r => !r.hidden);
 }
 function widokLodowka() {
-  const w = oblicz(plan, cele()), pr = prognoza(w), niskie = new Map(pr.map(x => [x.produkt, x]));
   const katNazwa = { 'świeże': 'Świeże', 'zamrażarka': 'Mrożone', 'zapas': 'Zapasy' }, grupy = { 'świeże': new Map(), 'zamrażarka': new Map(), 'zapas': new Map() };
   for (const [pp, us] of Object.entries(lodowka)) { const jed = Object.entries(us); if (!jed.length) continue; const k = lodMroz[pp] ? 'zamrażarka' : (DB.produkty.get(pp) || {}).kat; grupy[k in grupy ? k : 'zapas'].set(pp, jed); }
   const razem = Object.values(grupy).reduce((a, m) => a + m.size, 0);
   let h = `<h1>Lodówka</h1>` + wskazowka('lodowka', 'Lodówka liczy się sama: zakupy ją dopisują, a „zjedzone” odejmuje. Przyciskami − i + poprawisz ilość, a „＋ Dodaj” wpisze nowe produkty.');
-  h += `<div class="lod-kafle"><div><b>${razem}</b><small>${mn(razem, 'produkt w domu', 'produkty w domu', 'produktów w domu')}</small></div><div class="${pr.length ? 'ostrz' : ''}"><b>${pr.length}</b><small>${pr.length === 1 ? 'zaczyna brakować' : 'zaczynają brakować'}</small></div></div>
+  h += `<div class="lod-kafle" style="grid-template-columns:1fr"><div><b>${razem}</b><small>${mn(razem, 'produkt w domu', 'produkty w domu', 'produktów w domu')}</small></div></div>
     <div class="rzad" style="margin:10px 0"><button class="btn glowny" data-szybka="skan">Skanuj kod</button><button class="btn" data-szybka="dodaj">＋ Dodaj ręcznie</button></div>
     <button class="spont-cta" id="spont"><span class="spont-ik"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9l-4.7 1.8L12 15.5l-1.8-4.7L5.5 9l4.7-1.3zM18 15l.9 2.1L21 18l-2.1.9L18 21l-.9-2.1L15 18l2.1-.9z"/></svg></span><span class="spont-tx"><b>Co ugotować z tego, co mamy?</b><small>Spontaniczne gotowanie z Waszej lodówki</small></span><span class="spont-str">›</span></button>`;
   { const zp = zapasPrepu(isoDzis()); if (zp.zapas.length) h += `<div class="karta prep-radar tak"><div class="prep-r-gora"><span class="prep-r-ik"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11h14v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2zM4 8h16M9 5h6"/></svg></span><div><b>Ugotowane na zapas</b><small>z sesji meal prep, w pojemnikach</small></div></div>${zp.html}</div>`; }
-  if (pr.length) h += `<h2>Zaczyna brakować</h2><div class="alerty">${pr.map(x => `<button class="alert ${x.pilne ? 'pilne' : ''}" data-popraw="${esc(x.produkt)}|${esc(x.u)}"><b>${esc(x.produkt)}</b><span>brakuje ${fmtStan(x.brakuje, x.u)}</span><small>od: ${esc(x.dish)} · ${DNI[x.d].toLowerCase()}</small><em>Popraw ilość ›</em></button>`).join('')}</div><button class="btn szeroki" id="doZakupow" style="margin-top:10px">Otwórz listę zakupów</button><p class="mute">Kliknij kartę, jeśli ilość w lodówce się nie zgadza — poprawisz ją od razu. Prognoza zakłada, że jecie według planu i zaznaczacie „zjedzone”.</p>`;
   h += `<h2>W lodówce</h2><div class="lod-filtr"><div class="lod-rzad"><input id="lod-szukaj" type="search" placeholder="Szukaj w lodówce…" autocomplete="off" value="${esc(lodSzukaj)}"><button class="btn glowny maly" data-dodaj>＋ Dodaj</button></div>
     <div class="seg mini">${[['wszystko', 'Wszystko'], ['świeże', 'Świeże'], ['zamrażarka', 'Mrożone'], ['zapas', 'Zapasy']].map(([k, et]) => `<button data-lodkat="${k}" class="${lodKat === k ? 'akt' : ''}">${et}</button>`).join('')}</div></div>`;
   const kontrolka = (pp, u, q) => q < 0.5
@@ -5142,8 +4701,8 @@ function widokLodowka() {
   for (const k of ['świeże', 'zamrażarka', 'zapas']) {
     if (lodKat !== 'wszystko' && lodKat !== k) continue;
     const l = [...grupy[k].entries()].sort((a, b) => a[0].localeCompare(b[0], 'pl')); if (!l.length) continue; ile += l.length;
-    h += `<div class="lod-grupa"><h3>${katNazwa[k]} · ${l.length}</h3><div class="karta">${l.map(([pp, jed]) => { const n = niskie.get(pp); return `<div class="stan2 ${n ? 'nisko' : ''}" data-nm="${esc(znorm(pp))}"><span class="stan-ik k-${k === 'zamrażarka' ? 'zam' : k === 'zapas' ? 'zap' : 'swi'}">${esc(pp.charAt(0).toUpperCase())}</span>
-      <div class="stan-nm"><b>${esc(pp)}</b>${(() => { const f = swiezosc(pp); return f ? `<small class="swiez ${f.pilne ? 'pilne' : ''}">kupione ${f.wiek === 0 ? 'dziś' : f.wiek + ' ' + mn(f.wiek, 'dzień', 'dni', 'dni') + ' temu'} · ${swiezoscTxt(f)}</small>` : ''; })()}${n ? `<small class="ostrz-txt">kończy się · od ${DNI_OD[n.d]}</small>` : ''}${lodMroz[pp] ? `<small class="swiez">w zamrażarce · <button class="link" data-zamroz="${esc(pp)}">Rozmroź</button></small>` : ((DB.produkty.get(pp) || {}).kat === 'świeże' && jed.some(([, q]) => q >= 0.5) ? `<small class="swiez"><button class="link" data-zamroz="${esc(pp)}">Zamroź</button></small>` : '')}${(() => { const pk = pakProd(pp), jp = pk && jed.find(([u]) => u === pk.u); if (!pk || !jp) return ''; return `<small class="pak-info">${jp[1] >= 0.5 ? `≈ ${fmtPak(jp[1] / pk.r)} × ${esc(pk.et)} ${pk.r} ${esc(pk.u)} · ` : ''}<button class="link" data-stpak="${esc(pp)}|${esc(pk.u)}|${pk.r}">＋ opak.</button></small>`; })()}</div>
+    h += `<div class="lod-grupa"><h3>${katNazwa[k]} · ${l.length}</h3><div class="karta">${l.map(([pp, jed]) => { return `<div class="stan2" data-nm="${esc(znorm(pp))}"><span class="stan-ik k-${k === 'zamrażarka' ? 'zam' : k === 'zapas' ? 'zap' : 'swi'}">${esc(pp.charAt(0).toUpperCase())}</span>
+      <div class="stan-nm"><b>${esc(pp)}</b>${(() => { const f = swiezosc(pp); return f ? `<small class="swiez ${f.pilne ? 'pilne' : ''}">kupione ${f.wiek === 0 ? 'dziś' : f.wiek + ' ' + mn(f.wiek, 'dzień', 'dni', 'dni') + ' temu'} · ${swiezoscTxt(f)}</small>` : ''; })()}${lodMroz[pp] ? `<small class="swiez">w zamrażarce · <button class="link" data-zamroz="${esc(pp)}">Rozmroź</button></small>` : ((DB.produkty.get(pp) || {}).kat === 'świeże' && jed.some(([, q]) => q >= 0.5) ? `<small class="swiez"><button class="link" data-zamroz="${esc(pp)}">Zamroź</button></small>` : '')}${(() => { const pk = pakProd(pp), jp = pk && jed.find(([u]) => u === pk.u); if (!pk || !jp) return ''; return `<small class="pak-info">${jp[1] >= 0.5 ? `≈ ${fmtPak(jp[1] / pk.r)} × ${esc(pk.et)} ${pk.r} ${esc(pk.u)} · ` : ''}<button class="link" data-stpak="${esc(pp)}|${esc(pk.u)}|${pk.r}">＋ opak.</button></small>`; })()}</div>
       <div class="stan-kol">${jed.sort((a, b) => a[0].localeCompare(b[0])).map(([u, q]) => kontrolka(pp, u, q)).join('')}</div></div>`; }).join('')}</div></div>`;
   }
   h += `<div class="karta pusta-karta" id="lod-brak" hidden><b>Nic nie pasuje</b><p class="mute">Spróbuj innego słowa albo dodaj ten produkt przyciskiem „＋ Dodaj”.</p></div>`;
@@ -5166,27 +4725,6 @@ function oknoDodaj(tryb) {
     <textarea id="szybkie-tekst" rows="6" placeholder="kurczak 500 g&#10;jajka 6&#10;ryż"></textarea><button class="btn glowny szeroki" id="szybkie">Dodaj wszystko</button>`);
   $('#modal').hidden = false;
   if (tryb === 'jeden') { odswiezDodawanie(); setTimeout(() => { const i = $('#dod-p'); if (i) i.focus(); }, 60); }
-}
-// Korekta ilości z karty „zaczyna brakować”: gdy apka źle liczy (zły wpis, coś dokupione poza listą), wpisujesz, ile faktycznie jest.
-function oknoPopraw(pp, uu) {
-  const cur = (lodowka[pp] || {})[uu] || 0, x = prognoza(oblicz(plan, cele())).find(y => y.produkt === pp && y.u === uu);
-  $('#modal-box').innerHTML = `<div class="okno-gora"><h2>Popraw ilość: ${esc(pp)}</h2><button class="btn maly" data-zamknij>Zamknij</button></div>
-    <p class="mute">${x ? `Wg planu zabraknie ${fmtStan(x.brakuje, uu)}, najpierw przy: ${esc(x.dish)} (${DNI[x.d].toLowerCase()}). ` : ''}Apka myśli, że masz <b>${fmtStan(Math.max(0, cur), uu)}</b>. Jeśli to nieprawda, wpisz, ile masz naprawdę.</p>
-    <div class="wpisz"><button class="strz" data-pop-step="${KROK_LOD(uu) * -1}" aria-label="Mniej">−</button><label class="wpisz-pole"><input type="text" inputmode="decimal" id="pop-q" value="${String(Math.max(0, Math.round(cur * 10) / 10)).replace('.', ',')}" aria-label="Ile masz"><span>${esc(uu)}</span></label><button class="strz" data-pop-step="${KROK_LOD(uu)}" aria-label="Więcej">+</button></div>
-    <input type="hidden" id="pop-p" value="${esc(pp)}"><input type="hidden" id="pop-u" value="${esc(uu)}">
-    <button class="btn glowny szeroki" id="popZapisz">Zapisz ilość</button>
-    <div class="rzad" style="margin-top:8px"><button class="btn" id="popZero">Nie mam wcale</button><button class="btn" data-zamknij>Zostaw bez zmian</button></div>`;
-  $('#modal').hidden = false;
-  setTimeout(() => { const i = $('#pop-q'); if (i) { i.focus(); i.select(); } }, 60);
-}
-function zapiszPoprawke(zero) {
-  const pp = $('#pop-p').value, uu = $('#pop-u').value, cur = (lodowka[pp] || {})[uu] || 0;
-  const v = zero ? 0 : parseFloat(String($('#pop-q').value).replace(',', '.'));
-  if (!(v >= 0)) { pokazToast('Wpisz ilość, np. 300'); return; }
-  zmienLodowke(pp, uu, v - cur);
-  if (v === 0 && lodowka[pp] && Math.abs(lodowka[pp][uu] || 0) < 0.01) { delete lodowka[pp][uu]; if (!Object.keys(lodowka[pp]).length) delete lodowka[pp]; LS.set('lodowka', lodowka); Z([[['lodowka', pp, uu], undefined]]); }
-  $('#modal').hidden = true; rysuj();
-  pokazToast(v === 0 ? `Usunięto z lodówki: ${pp}` : `Poprawiono: ${pp} ${fmtStan(v, uu)}`);
 }
 function odswiezDodawanie() {
   const wpis = ($('#dod-p') || {}).value || '', zn = znorm(wpis.trim()), nazwa = [...DB.produkty.keys()].find(k => znorm(k) === zn) || wpis.trim();
@@ -5456,23 +4994,8 @@ document.addEventListener('click', async e => {
     LS.set('plan', plan); Z([[['dni', +d, 'nb'], day.nb]]); otwartyDzien = +d; rysuj();
   }
   else if (t.dataset.pdzien !== undefined) { if (t.dataset.pdzien) { const [st, d] = t.dataset.pdzien.split(':'); otwartyTyg = st; otwartyDzien = +d; rysuj(); } }
-  else if ('parNowy' in t.dataset) oknoParagonWklej()
-  else if (t.id === 'parSchowek') { schowekParagon(); }
-  else if (false) { (navigator.clipboard && navigator.clipboard.readText ? navigator.clipboard.readText() : Promise.reject()).then(tx => { if (!tx || tx.length < 20) { pokazToast('Schowek jest pusty lub za krótki'); return; } const a = $('#par-tekst'); if (a) a.value = tx; wczytajParagon(tx); }).catch(() => pokazToast('Nie mogę odczytać schowka — wklej tekst ręcznie w pole poniżej')); }
-  else if (t.id === 'parWczytaj') wczytajParagon(($('#par-tekst') || {}).value || '')
-  else if (t.dataset.parProd !== undefined) oknoWyborProduktu(+t.dataset.parProd)
-  else if ('parWroc' in t.dataset) oknoParagon()
-  else if (t.dataset.parWybrany) { const [i, ...pr] = t.dataset.parWybrany.split('|'), r = parag.wiersze[+i], prod = pr.join('|'); Object.assign(r, { produkt: prod, pomin: false, wlacz: true, pew: 1, zmieniony: true }); const il = ilosciPozycji(parag.w.poz[+i], prod); r.q = il.q; r.u = il.u; r.pak = il.pak || null; oknoParagon(); }
-  else if (t.dataset.parNowyProd) { const [i, ...pr] = t.dataset.parNowyProd.split('|'); oknoNowyProdukt(+i, pr.join('|').toLowerCase()); }
-  else if (t.dataset.parNowyFormularz !== undefined) oknoNowyProdukt(+t.dataset.parNowyFormularz)
-  else if (t.dataset.npKat) { nowyP.kat = t.dataset.npKat; document.querySelectorAll('[data-np-kat]').forEach(b => b.classList.toggle('akt', b.dataset.npKat === nowyP.kat)); }
-  else if ('npDodaj' in t.dataset) { const nazwa = (($('#np-nazwa') || {}).value || '').trim(); if (nazwa.length < 2) { pokazToast('Wpisz nazwę produktu'); return; } const prod = dodajWlasnyProdukt(nazwa, nowyP.kat, ($('#np-u') || {}).value || nowyP.u), r = parag.wiersze[nowyP.i]; Object.assign(r, { produkt: prod, pomin: false, wlacz: true, pew: 1, zmieniony: true }); const il = ilosciPozycji(parag.w.poz[nowyP.i], prod); r.q = il.q; r.u = il.u; r.pak = il.pak || null; nowyP = null; oknoParagon(); pokazToast(`Dodano produkt: ${prod}`); }
   else if (t.dataset.wlasnyKat) { const n = t.dataset.wlasnyKat, ord = ['świeże', 'zamrażarka', 'zapas'], x = wlasneProd[n]; if (x) { x.kat = ord[(ord.indexOf(x.kat) + 1) % 3]; DB.produkty.set(n, { kat: x.kat, u: x.u }); LS.set('wlasneProd', wlasneProd); Z([[['wlasneProd', n], x]]); rysuj(); } }
   else if (t.dataset.wlasnyUsun) { const n = t.dataset.wlasnyUsun; delete wlasneProd[n]; DB.produkty.delete(n); LS.set('wlasneProd', wlasneProd); Z([[['wlasneProd', n], undefined]]); rysuj(); pokazToast('Produkt usunięty z listy własnych'); }
-  else if (t.dataset.parPominPoz) { const r = parag.wiersze[+t.dataset.parPominPoz]; Object.assign(r, { pomin: true, wlacz: false, powod: 'pomijasz tę pozycję', zmieniony: true }); oknoParagon(); }
-  else if (t.id === 'parZapisz') zapiszParagon()
-  else if (t.dataset.cenyTryb) { cenyTryb = t.dataset.cenyTryb; LS.set('cenyTryb', cenyTryb); rysuj(); }
-  else if (t.dataset.parUsun) { if (await pytaj('Usunąć ten paragon z historii?', 'Zapamiętane ceny zostaną.', 'Usuń paragon')) { paragony = paragony.filter(x => x.id !== t.dataset.parUsun); LS.set('parOczek', LS.get('parOczek', []).filter(id => id !== t.dataset.parUsun)); LS.set('paragony', paragony); Z([[['paragony'], paragony]]); rysuj(); } }
   else if (t.dataset.smakUkryj) { oceny[t.dataset.smakUkryj] = -1; LS.set('oceny', oceny); Z([[['oceny', t.dataset.smakUkryj], -1]]); rysuj(); pokazToast('Danie ukryte'); }
   else if (t.dataset.smakCzysc) { delete rat[t.dataset.smakCzysc]; LS.set('rat', rat); Z([[['rat', t.dataset.smakCzysc], undefined]]); rysuj(); }
   else if (t.dataset.wosoba2) { wyklOsoba = t.dataset.wosoba2; rysuj(); }
@@ -5491,7 +5014,6 @@ document.addEventListener('click', async e => {
   else if (t.dataset.zakpreset) { zakDni = t.dataset.zakpreset === 'auto' ? null : []; if (zakDni) LS.set('zakDni', zakDni); else LS.del('zakDni'); rysuj(); }
   else if ('nowy' in t.dataset) { if (await pytaj('Ułożyć ten tydzień od nowa?', 'Twoje zamiany w nim przepadną.', 'Ułóż od nowa')) { const sn = snapStanu(); ulozTydzien(plan.start); rysuj(); toastCofnij('Tydzień ułożony od nowa', sn); } }
   else if (t.id === 'doZakupowDzis') { zakDni = null; LS.del('zakDni'); zakOtw = false; zakladka = 'zakupy'; rysuj(); window.scrollTo(0, 0); }   // z przypomnienia: od razu najbliższa wyprawa (pon: wt–pt, pt: sob–pon)
-  else if (t.id === 'zakDodajBraki') { const s = wybraneDni(), dzis = isoDzis(), hz = horyzontBrakow(); dniDostepne().forEach(x => { if (x.iso >= dzis && x.iso <= hz) s.add(x.iso); }); zakDni = [...s].sort(); LS.set('zakDni', zakDni); rysuj(); }
   else if (t.id === 'doZakupow') { zakladka = 'zakupy'; rysuj(); window.scrollTo(0, 0); }
   else if (t.id === 'udostepnij') {
     const tekst = tekstListy();
@@ -5562,10 +5084,6 @@ document.addEventListener('click', async e => {
   else if (t.dataset.usunWage) { const [pp, dd] = t.dataset.usunWage.split('|'); delete waga[pp][dd]; LS.set('waga', waga); Z([[['waga', pp, dd], undefined]]); rysuj(); }
   else if (t.dataset.wageProfil) { const pp = t.dataset.wageProfil, e = Object.entries(waga[pp] || {}).sort(); if (e.length) { profil[pp].waga = e[e.length - 1][1]; LS.set('profil', profil); Z([[['profil', pp], profil[pp]]]); rysuj(); } }
   else if (t.dataset.lodkat) { lodKat = t.dataset.lodkat; rysuj(); }
-  else if (t.dataset.popraw) { const [pp, uu] = t.dataset.popraw.split('|'); oknoPopraw(pp, uu); }
-  else if (t.dataset.popStep) { const el = $('#pop-q'), v = parseFloat(String(el.value).replace(',', '.')) || 0; el.value = String(Math.max(0, Math.round((v + +t.dataset.popStep) * 10) / 10)).replace('.', ','); }
-  else if (t.id === 'popZapisz') zapiszPoprawke(false)
-  else if (t.id === 'popZero') zapiszPoprawke(true)
   else if ('dodaj' in t.dataset) oknoDodaj('jeden')
   else if (t.dataset.dodtryb) oknoDodaj(t.dataset.dodtryb)
   else if (t.dataset.dodu) { dodU = t.dataset.dodu; odswiezDodawanie(); }
@@ -5592,7 +5110,6 @@ document.addEventListener('input', e => {
   else if (t.id === 'poza-n') { pozaRecz = pozaRecz && !!t.value.trim(); pozaOdswiez(); }
   else if (t.matches && t.matches('[data-poza-m]')) { pozaRecz = true; pozaPrzelicz(); }
   else if (t.matches && t.matches('[data-poza-x], [data-poza-os]')) pozaPrzelicz();
-  else if (t.id === 'pw-szukaj' && parag) { const i = [...document.querySelectorAll('[data-par-pomin-poz]')][0]; listaProduktowPar(+(i ? i.dataset.parPominPoz : 0), t.value); }
   else if (t.id === 'cena-szukaj') { const q = znorm(t.value.trim()); document.querySelectorAll('.cena-w').forEach(r => { r.hidden = !!q && !r.dataset.nm.includes(q); }); }
   else if (t.id === 'sk-prod' || t.id === 'sk-rozm' || t.id === 'sk-ile') odswiezSkan()
   else if (t.id === 'lod-szukaj') { lodSzukaj = t.value; filtrujLodowke(); }
@@ -5605,16 +5122,9 @@ document.addEventListener('change', e => {
   if (/^wd-/.test(t.id || '')) { odswiezWpis(t.id.slice(3)); return; }
   if (/^ob-d-/.test(t.id || '')) { odswiezObw(t.id.slice(5)); return; }
   przygotujTydzien(e);
-  if (t.dataset.parWl !== undefined && parag) { parag.wiersze[+t.dataset.parWl].wlacz = t.checked; const w = t.closest('.par-w'); if (w) w.classList.toggle('wyl', !t.checked); return; }
-  if (t.dataset.parCena !== undefined && parag) { const v = liczbaZ(t.value); if (v >= 0) { const x = parag.w.poz[+t.dataset.parCena]; x.netto = Math.round(v * 100) / 100; parag.w.sumaPoz = Math.round(sum(parag.w.poz, q => q.netto) * 100) / 100; const e = $('#par-sumapoz'); if (e) e.textContent = zl(parag.w.sumaPoz); } return; }
   if (t.dataset.wdK !== undefined) { wd.skl[+t.dataset.wdK].kcal = liczbaZ(t.value) || 0; wd.skl[+t.dataset.wdK].znane = true; wdSuma(); return; }
   if (t.dataset.wdB !== undefined) { wd.skl[+t.dataset.wdB].bialko = liczbaZ(t.value) || 0; wdSuma(); return; }
   if (t.id === 'wd-typ') { wd.typ = t.value; wdSuma(); return; }
-  if (t.id === 'par-plik' && t.files && t.files[0]) { const f = t.files[0]; t.value = ''; wczytajPlik(f); return; }
-  if (t.dataset.parQ !== undefined && parag) { const v = liczbaZ(t.value), r = parag.wiersze[+t.dataset.parQ]; r.q = v > 0 ? v : null; if (r.q && r.produkt) { r.wlacz = true; r.pew = 1; r.zmieniony = true; } const w = t.closest('.par-w'); if (w) { w.classList.toggle('wyl', !r.wlacz); const c = w.querySelector('[data-par-wl]'); if (c) c.checked = r.wlacz; } return; }
-  if (t.dataset.parU !== undefined && parag) { parag.wiersze[+t.dataset.parU].u = t.value; return; }
-  if (t.id === 'par-sklep' && parag) { parag.sklep = t.value; return; }
-  if (t.id === 'par-data' && parag) { parag.data = t.value; return; }
   if (t.id === 'sk-u') { odswiezSkan(); return; }
   if (t.dataset.korAuto) { korekta[t.dataset.korAuto].auto = t.checked; LS.set('korekta', korekta); Z([[['korekta', t.dataset.korAuto], korekta[t.dataset.korAuto]]]); return; }
   if (t.dataset.gotOdh !== undefined && got) { got.odhacz[t.dataset.gotOdh] = t.checked; const w = t.closest('.got-sk'); if (w) w.classList.toggle('ok', t.checked); return; }
@@ -5649,7 +5159,7 @@ document.addEventListener('change', e => {
 
 // ---------- interfejs dla sync.js ----------
 window.App = {
-  stanDoChmury: () => ({ profil, start: plan.start, dni: dniMapa(), odhaczone, oceny, rat, pozaBib, zakWlasne, waga, obw, lodowka, zuzyte, inny: paczkaDoChmury(inny), wyklucz, korekta, paragony, ceny, mapaPar, pakiety, sesje, wlasneProd, kody, historia, trasa, wlasneDania, lodData, lodMroz, zamiennik }),
+  stanDoChmury: () => ({ profil, start: plan.start, dni: dniMapa(), odhaczone, oceny, rat, pozaBib, zakWlasne, waga, obw, lodowka, zuzyte, inny: paczkaDoChmury(inny), wyklucz, korekta, mapaPar, pakiety, sesje, wlasneProd, kody, historia, trasa, wlasneDania, lodData, lodMroz, zamiennik }),
   zdalny(data) {
     archiwizuj(true);   // zanim dane z chmury nadpiszą ten telefon, zapisuję jego tygodnie
     const nowyProfil = data.profil && data.profil.ona && data.profil.on ? data.profil : profil;
@@ -5660,28 +5170,17 @@ window.App = {
     }
     const noweOdh = data.odhaczone || {};
     const przed = stabilny({ profil, plan, odhaczone, oceny, rat, waga, obw, lodowka, zuzyte, inny });
-    const paragonyPrzed = paragony, cenyPrzed = ceny, mapaParPrzed = mapaPar, pakietyPrzed = pakiety;
     profil = nowyProfil; plan = nowyPlan; odhaczone = noweOdh;
     oceny = data.oceny || {}; rat = data.rat || {}; pozaBib = data.pozaBib || {}; zakWlasne = Array.isArray(data.zakWlasne) ? data.zakWlasne : []; zuzyte = data.zuzyte || {}; lodowka = data.lodowka || {}; inny = paczkaZChmury(data.inny);
     wyklucz = { ona: (data.wyklucz && data.wyklucz.ona) || [], on: (data.wyklucz && data.wyklucz.on) || [] }; 
-    paragony = data.paragony || []; ceny = data.ceny || {}; mapaPar = data.mapaPar || {}; pakiety = data.pakiety || {}; sesje = data.sesje || []; historia = data.historia || []; trasa = data.trasa || {}; wlasneDania = data.wlasneDania || []; lodData = data.lodData || {}; lodMroz = data.lodMroz || {}; zamiennik = data.zamiennik || {}; LS.set('zamiennik', zamiennik); zastosujWlasneDania(); wlasneProd = data.wlasneProd || {}; kody = data.kody || {}; zastosujWlasne(); zastosujPakiety(); migrujPuszki();
+    mapaPar = data.mapaPar || {}; pakiety = data.pakiety || {}; sesje = data.sesje || []; historia = data.historia || []; trasa = data.trasa || {}; wlasneDania = data.wlasneDania || []; lodData = data.lodData || {}; lodMroz = data.lodMroz || {}; zamiennik = data.zamiennik || {}; LS.set('zamiennik', zamiennik); zastosujWlasneDania(); wlasneProd = data.wlasneProd || {}; kody = data.kody || {}; zastosujWlasne(); zastosujPakiety(); migrujPuszki();
     korekta = { ona: Object.assign({ kcal: 0, od: null, hist: [] }, data.korekta && data.korekta.ona), on: Object.assign({ kcal: 0, od: null, hist: [] }, data.korekta && data.korekta.on) };
     waga = { ona: (data.waga && data.waga.ona) || {}, on: (data.waga && data.waga.on) || {} };
     obw = { ona: (data.obw && data.obw.ona) || {}, on: (data.obw && data.obw.on) || {} };
-    {   // paragon zapisany na tym telefonie, a jeszcze niewidoczny we wspólnym planie, zostaje (razem z cenami) i jest wysyłany ponownie
-      const oczek = LS.get('parOczek', []), ids = new Set(paragony.map(x => x.id)), zostaje = oczek.filter(id => !ids.has(id) && paragonyPrzed.some(x => x.id === id));
-      if (zostaje.length) {
-        zostaje.slice().reverse().forEach(id => paragony.unshift(paragonyPrzed.find(x => x.id === id)));
-        paragony = paragony.slice(0, 40); ceny = cenyPrzed; mapaPar = Object.assign({}, mapaPar, mapaParPrzed); pakiety = Object.assign({}, pakiety, pakietyPrzed);
-        LS.set('paragony', paragony); LS.set('ceny', ceny); LS.set('mapaPar', mapaPar); LS.set('pakiety', pakiety);
-        Z([[['paragony'], paragony], [['ceny'], ceny], [['mapaPar'], mapaPar], [['pakiety'], pakiety]]);
-      }
-      LS.set('parOczek', zostaje);
-    }
     uporzadkujTygodnie(); migrujNazwy(); migrujUjemneStany(); przeniesOceny(data.smaki, data.ulubOs);
     if (stabilny({ profil, plan, odhaczone, oceny, rat, waga, obw, lodowka, zuzyte, inny }) === przed && !ekranCzekania) return;   // nic nowego (np. potwierdzenie własnej zmiany)
     LS.set('profil', profil); LS.set('plan', plan); LS.set('odhaczone', odhaczone);
-    LS.set('wyklucz', wyklucz); LS.set('korekta', korekta); LS.set('paragony', paragony); LS.set('ceny', ceny); LS.set('mapaPar', mapaPar); LS.set('pakiety', pakiety); LS.set('sesje', sesje); LS.set('historia', historia); LS.set('trasa', trasa); LS.set('wlasneDania', wlasneDania); LS.set('lodData', lodData); LS.set('lodMroz', lodMroz); LS.set('wlasneProd', wlasneProd); LS.set('kody', kody);
+    LS.set('wyklucz', wyklucz); LS.set('korekta', korekta); LS.set('mapaPar', mapaPar); LS.set('pakiety', pakiety); LS.set('sesje', sesje); LS.set('historia', historia); LS.set('trasa', trasa); LS.set('wlasneDania', wlasneDania); LS.set('lodData', lodData); LS.set('lodMroz', lodMroz); LS.set('wlasneProd', wlasneProd); LS.set('kody', kody);
     LS.set('oceny', oceny); LS.set('rat', rat); LS.set('pozaBib', pozaBib); LS.set('zakWlasne', zakWlasne); LS.set('waga', waga); LS.set('obw', obw); LS.set('lodowka', lodowka); LS.set('zuzyte', zuzyte); LS.set('inny', inny);
     if (!$('#modal').hidden) { odroczone = true; return; }                        // nie zamykam otwartego przepisu
     if (zakladka === 'ustawienia' && !ekranStartowy && !ekranCzekania) return;    // nie kasuję wypełnianego formularza
@@ -5768,7 +5267,6 @@ async function aktualizujApke() {
     const ks = window.caches ? (await caches.keys()).filter(k => /^plan-v\d+$/.test(k)).sort((a, b) => parseInt(a.slice(6)) - parseInt(b.slice(6))) : [], w = ks.pop() || '', st = LS.get('wersja', '');
     window._wersja = w; if (w) { if (st && st !== w) pokazToast('Zaktualizowano aplikację do wersji ' + w.replace('plan-', '') + '.'); LS.set('wersja', w); }
   } catch (e) { /* nic */ }
-  if (/[?&]udostepnione\b/.test(location.search)) wczytajUdostepnione();
   if ('serviceWorker' in navigator && location.protocol !== 'file:') {
     // Aplikacja z ekranu głównego jest tylko wznawiana, nie ładowana od nowa — dlatego sama sprawdzam aktualizacje przy powrocie do niej.
     const mialKontroler = !!navigator.serviceWorker.controller;

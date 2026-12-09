@@ -423,6 +423,9 @@
       prawda(/wobec październik/.test(h), 'porównanie z poprzednim miesiącem');
       wydMies = '2026-10'; widokWydatki(); prawda(!/wobec/.test($('#view').innerHTML), 'pierwszy miesiąc bez porównania');
       wydatki = []; wydMies = null; widokWydatki(); prawda(/Brak paragonów/.test($('#view').innerHTML), 'pusty stan');
+      wydatki = [{ data: '2026-11-02', sklep: 'Lidl', suma: 44.92, rabaty: 0 }]; prawda(/data-tab="wydatki"/.test(kartaWydatkiLink()) && /listopad: 44,92 zł/.test(kartaWydatkiLink()), 'skrót do wydatków w Zakupach');
+      { const z0 = zakladka, ps = plan; try { zakladka = 'zakupy'; LS.set('zakPokaz', isoDzis()); widokZakupy(); prawda(/data-tab="wydatki"/.test($('#view').innerHTML), 'Zakupy mają skrót do wydatków'); zakladka = 'wiecej'; widokWiecej(); prawda(!/data-tab="wydatki"/.test($('#view').innerHTML), 'w Więcej nie ma osobnej opcji wydatków'); } finally { zakladka = z0; plan = ps; } }
+      wydatki = []; prawda(kartaWydatkiLink() === '', 'bez paragonów brak skrótu');
     } finally { wydatki = sw; wydMies = sm; ceny = sc; $('#view').innerHTML = view; }
   });
   await test('Opisz tydzień', 'dni bez planu nie wpadają na dziś, zakresy dni, „bez ryb”, „zimno”', async () => {

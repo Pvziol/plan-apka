@@ -1999,6 +1999,12 @@ function szacunekTygodnia(t) {
   const pokrycie = raz ? zn / raz : 0;
   return { znane, pokrycie, szac: pokrycie > 0 ? znane / pokrycie : 0 };
 }
+// Skrót do wydatków schowany na dole Zakupów (zamiast osobnej opcji w „Więcej”).
+function kartaWydatkiLink() {
+  if (!wydatki.length) return '';
+  const ym = wydMiesiace().pop(), m = wydatkiMiesiaca(ym);
+  return `<button class="kafel wyd-link" data-tab="wydatki"><span class="kafel-ik"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18v12H3zM3 7l2-3h14l2 3M16 13h3"/></svg></span><span class="kafel-tx"><b>Wydatki</b><small>${esc(MIES_N[+ym.slice(5) - 1])}: ${zl(m.suma)} · ${m.n} ${mn(m.n, 'paragon', 'paragony', 'paragonów')}</small></span><span class="kafel-str">›</span></button>`;
+}
 function widokWydatki() {
   const mies = wydMiesiace(), dzis = isoDzis(), teraz = dzis.slice(0, 7);
   if (!wydMies || (!mies.includes(wydMies) && wydMies !== teraz)) wydMies = mies.includes(teraz) ? teraz : (mies[mies.length - 1] || teraz);
@@ -3708,7 +3714,7 @@ function widokZakupyBramka() {
   const dzis = isoDzis(), idx = (new Date(dzis + 'T12:00:00').getDay() + 6) % 7, iso = dodajDni(dzis, idx <= 4 ? 4 - idx : 7 - idx), pt = new Date(iso + 'T12:00:00').getDay() === 5;
   let h = `<h1>Zakupy</h1><div class="karta zk-bramka"><b>Następne zakupy: ${pt ? 'piątek' : 'poniedziałek'} ${krotkaData(iso)}</b><p class="mute">Lista na ${pt ? 'sobotę–poniedziałek' : 'wtorek–piątek'} pojawi się w ten dzień.</p>`;
   h += `<button class="btn szeroki" id="zakPokaz" style="margin-top:12px">Pokaż listę zakupów mimo to</button></div>`;
-  h += kartaWlasneZakupy() + kartaMiesa() + paskAkcji(['skan']);
+  h += kartaWlasneZakupy() + kartaMiesa() + paskAkcji(['skan']) + kartaWydatkiLink();
   $('#view').innerHTML = h;
 }
 function widokZakupy() {
@@ -3770,6 +3776,7 @@ function widokZakupy() {
   h += `<div class="zk-akcje">`;
   if (wszystkie.length) h += `<button class="btn glowny szeroki" id="kupWszystko">Kupione wszystko — dopisz do lodówki</button>`;
   h += `<div class="rzad"><button class="btn" id="udostepnij">Udostępnij listę</button>${Object.keys(Object.assign({}, inny && inny.odhaczone, odhaczone)).some(k => k.startsWith('zak|')) ? `<button class="btn" id="odznaczWszystko">Odznacz wszystko</button>` : ''}</div></div>`;
+  h += kartaWydatkiLink();
   $('#view').innerHTML = h;
   window._z = z;
 }
@@ -4130,7 +4137,6 @@ function widokWiecej() {
     <h3>Gotowanie i zakupy</h3>
     ${kafel('prep', 'Meal prep', 'Ugotuj raz, jedz kilka razy — plan sesji gotowania', 'M5 11h14v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2zM4 8h16M9 5h6')}
     <button class="kafel" data-szybka="skan"><span class="kafel-ik"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${AKCJE.skan[1]}"/></svg></span><span class="kafel-tx"><b>Skanuj kod produktu</b><small>Dodaj do lodówki z aparatu</small></span><span class="kafel-str">›</span></button>
-    ${kafel('wydatki', 'Wydatki', wydatki.length ? `${miesNazwa(wydMiesiace().pop())}: ${zl(wydatkiMiesiaca(wydMiesiace().pop()).suma)}` : 'Ile wydajecie miesięcznie, szacunek planu', 'M3 7h18v12H3zM3 7l2-3h14l2 3M16 13h3')}
     ${kafel('ceny', 'Ceny i sklepy', Object.keys(ceny).length ? `${Object.keys(ceny).length} ${mn(Object.keys(ceny).length, 'produkt', 'produkty', 'produktów')} z cenami · promocje osobno` : 'Ceny z paragonów, gdzie taniej, promocje', 'M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6')}
     <h3>Aplikacja</h3>
     ${kafel('ustawienia', 'Ustawienia', 'Profile, cele, wspólny plan, ukryte dania', 'M4 7h9M17 7h3M4 17h3M11 17h9')}
@@ -4184,11 +4190,11 @@ function rysuj() {
   }
   $('#tabs').hidden = false;
   const pod = ['waga', 'ustawienia', 'wykluczone', 'ceny', 'wydatki', 'prep', 'podsum', 'wlasne', 'swipe'].includes(zakladka);
-  document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('akt', b.dataset.tab === (pod ? 'wiecej' : zakladka)));
+  document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('akt', b.dataset.tab === (zakladka === 'wydatki' ? 'zakupy' : pod ? 'wiecej' : zakladka)));   // wydatki są schowane w Zakupach
   document.querySelectorAll('#tabs button').forEach(b => { if (b.classList.contains('akt')) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
   ustawPlame(); if (window._ostZakl !== zakladka) { setTimeout(animujLiczby, 150); window._ostZakl = zakladka; const v = $('#view'); v.classList.remove('wejscie'); void v.offsetWidth; v.classList.add('wejscie'); clearTimeout(window._wejT); window._wejT = setTimeout(() => v.classList.remove('wejscie'), 900); }
   if (zakladka === 'dzis') widokDzis(); else if (zakladka === 'tydzien') widokTydzien(); else if (zakladka === 'zakupy') widokZakupy(); else if (zakladka === 'lodowka') widokLodowka(); else if (zakladka === 'waga') widokWaga(); else if (zakladka === 'ustawienia') widokUstawienia(false); else if (zakladka === 'wykluczone') widokWykluczone(); else if (zakladka === 'ceny') widokCeny(); else if (zakladka === 'wydatki') widokWydatki(); else if (zakladka === 'podsum') widokPodsumowanie(); else if (zakladka === 'wlasne') widokWlasne(); else if (zakladka === 'swipe') widokRanking(); else if (zakladka === 'prep') widokPrep(); else widokWiecej();
-  if (pod) $('#view').insertAdjacentHTML('afterbegin', `<button class="wstecz" data-tab="wiecej">‹ Więcej</button>`);
+  if (pod) $('#view').insertAdjacentHTML('afterbegin', `<button class="wstecz" data-tab="${zakladka === 'wydatki' ? 'zakupy' : 'wiecej'}">${zakladka === 'wydatki' ? '‹ Zakupy' : '‹ Więcej'}</button>`);
   window._podOtwarty = pod; histZgodnosc();
   if (!LS.get('intro', false) && profil && plan) { LS.set('intro', true); pokazIntro(0); }
 }

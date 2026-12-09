@@ -683,6 +683,12 @@ function normalizujPuszki(d) {
   }
 }
 // Stare wpisy lodówki „tuńczyk (puszka 185 g)” w puszkach przeliczam na gramy (wartości ustawiam, nie dodaję — dwa telefony dadzą ten sam wynik).
+// Ujemny stan lodówki (zjedzono więcej, niż było wpisane) zeruję: nie jest długiem do spłacenia kolejnym zakupem.
+function migrujUjemneStany() {
+  const zm = [];
+  for (const [p, us] of Object.entries(lodowka)) for (const [u, q] of Object.entries(us || {})) if (typeof q === 'number' && q < 0) { lodowka[p][u] = 0; zm.push([['lodowka', p, u], 0]); }
+  if (zm.length) { LS.set('lodowka', lodowka); Z(zm); }
+}
 function migrujPuszki() {
   const zm = [];
   for (const [k, us] of Object.entries(lodowka)) if (us && us['pusz.'] != null && /puszka\s+\d+\s*g/i.test(k)) {
@@ -1441,8 +1447,8 @@ function zjedz(g, d, on) {
     { const zmA = []; for (const i of g.dish.skladniki) if (i.zam && i.zam.auto && plan.dni[g.d]) { const dz = plan.dni[g.d]; dz.zam = dz.zam || {}; dz.zam[g.slot] = dz.zam[g.slot] || {}; if (dz.zam[g.slot][i.zam.z] === undefined) { dz.zam[g.slot][i.zam.z] = i.produkt; zmA.push([['dni', g.d, 'zam', g.slot, i.zam.z], i.produkt]); } } if (zmA.length) { LS.set('plan', plan); Z(zmA); } }
     const juz = dniGarnka(g).some(dd => dd !== d && zuzyte[kluczZ(dd, g.slot)]), f = juz ? 0 : sum(dniGarnka(g), dd => udzialDnia(g, dd)), odj = {};   // cały garnek za pierwszym razem; odgrzewany drugi dzień nic już nie zdejmuje
     if (f > 0) for (const [pp, , q, uu] of skladGarnka(g)) if (lodowka[pp] && lodowka[pp][uu] != null) {
-      const x = ileZuzyto(q, uu, f);
-      zmienLodowke(pp, uu, -x); (odj[pp] = odj[pp] || {})[uu] = Math.round(((odj[pp][uu] || 0) + x) * 100) / 100;
+      const x = ileZuzyto(q, uu, f), zdjete = Math.min(x, Math.max(0, lodowka[pp][uu]));   // zapamiętuję tylko to, co naprawdę zeszło z lodówki, żeby cofnięcie „zjedzone” nie dorzucało więcej
+      zmienLodowke(pp, uu, -x); (odj[pp] = odj[pp] || {})[uu] = Math.round(((odj[pp][uu] || 0) + zdjete) * 100) / 100;
     }
     zuzyte[k] = odj;
   } else {
@@ -4520,7 +4526,7 @@ function rysuj() {
   }
   if (!profil || !zapotrzebowanie(profil.ona) || !zapotrzebowanie(profil.on)) { ekranStartowy = true; $('#tabs').hidden = true; widokUstawienia(true); return; }
   naprawBrakujace();
-  if (!window._migrPusz) { window._migrPusz = true; zastosujWlasne(); zastosujPakiety(); migrujPuszki(); migrujScalenia(); migrujLyzkiStanow(); migrujOwoceMroz(); migrujNazwy(); migrujJednostkiLod(); przeniesOceny(LS.get('smaki', null), LS.get('ulubOs', null)); }
+  if (!window._migrPusz) { window._migrPusz = true; zastosujWlasne(); zastosujPakiety(); migrujPuszki(); migrujUjemneStany(); migrujScalenia(); migrujLyzkiStanow(); migrujOwoceMroz(); migrujNazwy(); migrujJednostkiLod(); przeniesOceny(LS.get('smaki', null), LS.get('ulubOs', null)); }
   if (inny && !tydzienZywy(inny.start)) { inny = null; LS.del('inny'); Z([[['inny'], undefined]]); }
   uporzadkujTygodnie();
   archiwizuj();
@@ -5026,9 +5032,10 @@ function zmienLodowke(p, u, delta) {
   if (!delta) return;
   lodowka[p] = lodowka[p] || {};
   const bylo = sum(Object.values(lodowka[p]), v => v);
-  lodowka[p][u] = Math.round(((lodowka[p][u] || 0) + delta) * 100) / 100;
+  const stary = lodowka[p][u] || 0, nowy = Math.max(0, Math.round((Math.max(0, stary) + delta) * 100) / 100);   // lodówka nie schodzi poniżej zera, a niedobór nie jest „długiem”: kolejny zakup nie spłaca go z kupionych rzeczy (kupione 200 g śmietany mają dać 200 g, a nie 99 g)
+  lodowka[p][u] = nowy;
   LS.set('lodowka', lodowka);
-  Z([[['lodowka', p, u], { __inc: delta }]]);   // przyrost, nie wartość: dwa telefony dodają się do siebie
+  Z([[['lodowka', p, u], { __inc: Math.round((nowy - stary) * 100) / 100 }]]);   // przyrost (faktyczna zmiana), nie wartość: dwa telefony dodają się do siebie
   if (delta > 0 && (bylo < 0.5 || !lodData[p])) { const pu = lodPusto[p]; lodData[p] = (!lodData[p] && pu && pu.t === isoDzis() && pu.d) ? pu.d : isoDzis(); if (pu) { delete lodPusto[p]; LS.set('lodPusto', lodPusto); } LS.set('lodData', lodData); Z([[['lodData', p], lodData[p]]]); }   // cofnięcie „zjedzone” tego samego dnia nie zeruje daty zakupu   // data zakupu: od niej liczę świeżość
   else if (delta < 0 && lodData[p] && sum(Object.values(lodowka[p]), v => v) < 0.5) { lodPusto[p] = { d: lodData[p], t: isoDzis() }; LS.set('lodPusto', lodPusto); if (lodMroz[p]) { delete lodMroz[p]; LS.set('lodMroz', lodMroz); Z([[['lodMroz', p], undefined]]); } delete lodData[p]; LS.set('lodData', lodData); Z([[['lodData', p], undefined]]); }
 }
@@ -5671,7 +5678,7 @@ window.App = {
       }
       LS.set('parOczek', zostaje);
     }
-    uporzadkujTygodnie(); migrujNazwy(); przeniesOceny(data.smaki, data.ulubOs);
+    uporzadkujTygodnie(); migrujNazwy(); migrujUjemneStany(); przeniesOceny(data.smaki, data.ulubOs);
     if (stabilny({ profil, plan, odhaczone, oceny, rat, waga, obw, lodowka, zuzyte, inny }) === przed && !ekranCzekania) return;   // nic nowego (np. potwierdzenie własnej zmiany)
     LS.set('profil', profil); LS.set('plan', plan); LS.set('odhaczone', odhaczone);
     LS.set('wyklucz', wyklucz); LS.set('korekta', korekta); LS.set('paragony', paragony); LS.set('ceny', ceny); LS.set('mapaPar', mapaPar); LS.set('pakiety', pakiety); LS.set('sesje', sesje); LS.set('historia', historia); LS.set('trasa', trasa); LS.set('wlasneDania', wlasneDania); LS.set('lodData', lodData); LS.set('lodMroz', lodMroz); LS.set('wlasneProd', wlasneProd); LS.set('kody', kody);

@@ -681,9 +681,11 @@ function normalizujPuszki(d) {
 }
 // Stare wpisy lodówki „tuńczyk (puszka 185 g)” w puszkach przeliczam na gramy (wartości ustawiam, nie dodaję — dwa telefony dadzą ten sam wynik).
 // Ujemny stan lodówki (zjedzono więcej, niż było wpisane) zeruję: nie jest długiem do spłacenia kolejnym zakupem.
+// Resztka, którą traktuję jako zjedzoną: poniżej 10 g / 10 ml (w sztukach tylko błędy zaokrągleń).
+const RESZTKA = u => (u === 'g' || u === 'ml') ? 10 : 0.01;
 function migrujUjemneStany() {
   const zm = [];
-  for (const [p, us] of Object.entries(lodowka)) for (const [u, q] of Object.entries(us || {})) if (typeof q === 'number' && q < 0) { lodowka[p][u] = 0; zm.push([['lodowka', p, u], 0]); }
+  for (const [p, us] of Object.entries(lodowka)) for (const [u, q] of Object.entries(us || {})) if (typeof q === 'number' && (q < 0 || (q > 0 && q < RESZTKA(u)))) { lodowka[p][u] = 0; zm.push([['lodowka', p, u], 0]); }   // wartości ustawiam (nie przyrost), więc dwa telefony dają ten sam wynik
   if (zm.length) { LS.set('lodowka', lodowka); Z(zm); }
 }
 function migrujPuszki() {
@@ -3808,12 +3810,13 @@ function zkLiczniki() {
 // znaczniki znikają, a kupione rzeczy zostają w lodówce. Inaczej stare znaczniki udawałyby, że nowe zakupy już zrobione, i „Kupione wszystko” pomijałoby je.
 const zakSig = wyb => [...wyb].sort().join(',');
 function zakNowaWyprawa(wyb) {
-  const sig = zakSig(wyb), zm = [];
+  const sig = zakSig(wyb), zm = [], dzien = (odhaczone && odhaczone.zakDzien) || (inny && inny.odhaczone && inny.odhaczone.zakDzien) || '';
   const czysc = (M, sciezka) => {   // sygnatura wyprawy (M.zakTrip) leży razem ze znacznikami, więc jest wspólna dla obu telefonów
     if (!M) return;
     const kl = Object.keys(M).filter(k => k.startsWith('zak|')); if (!kl.length || M.zakTrip === sig) return;
+    if (dzien && dzien >= isoDzis()) return;   // dzisiejsze odhaczenia zostają, nawet gdy drugi telefon ma inaczej wybrane dni (inaczej kupione rzeczy uciekały z listy do „Masz już w lodówce”)
     for (const k of kl) { delete M[k]; zm.push([[...sciezka, k], undefined]); }
-    if (M.zakTrip !== undefined) { delete M.zakTrip; zm.push([[...sciezka, 'zakTrip'], undefined]); }
+    for (const p of ['zakTrip', 'zakDzien']) if (M[p] !== undefined) { delete M[p]; zm.push([[...sciezka, p], undefined]); }
   };
   czysc(odhaczone, ['odhaczone']); if (inny) czysc(inny.odhaczone, ['inny', 'odhaczone']);
   if (zm.length) { LS.set('odhaczone', odhaczone); if (inny) LS.set('inny', inny); Z(zm); }
@@ -3827,6 +3830,7 @@ function odhaczKup(k, on, swiezo) {
     if (prev && !poz) return;   // nic już nie trzeba kupować
     for (const [u, q] of Object.entries(kup)) zmienLodowke(prod, u, q);
     odhaczone[k] = Object.assign({}, prev && typeof prev === 'object' ? prev : {}, Object.fromEntries(Object.entries(kup).map(([u, q]) => [u, ((prev && prev[u]) || 0) + q])));
+    if (odhaczone.zakDzien !== isoDzis()) { odhaczone.zakDzien = isoDzis(); Z([[['odhaczone', 'zakDzien'], odhaczone.zakDzien]]); }   // dzień wyprawy: tego dnia znaczniki nie znikają
     if (window._z && window._z.wyb && odhaczone.zakTrip !== zakSig(window._z.wyb)) { odhaczone.zakTrip = zakSig(window._z.wyb); Z([[['odhaczone', 'zakTrip'], odhaczone.zakTrip]]); }   // do jakich dni jest ta wyprawa
   } else {
     if (!prev) return;
@@ -4698,7 +4702,8 @@ function zmienLodowke(p, u, delta) {
   if (!delta) return;
   lodowka[p] = lodowka[p] || {};
   const bylo = sum(Object.values(lodowka[p]), v => v);
-  const stary = lodowka[p][u] || 0, nowy = Math.max(0, Math.round((Math.max(0, stary) + delta) * 100) / 100);   // lodówka nie schodzi poniżej zera, a niedobór nie jest „długiem”: kolejny zakup nie spłaca go z kupionych rzeczy (kupione 200 g śmietany mają dać 200 g, a nie 99 g)
+  const stary = lodowka[p][u] || 0; let nowy = Math.max(0, Math.round((Math.max(0, stary) + delta) * 100) / 100);
+  if (delta < 0 && nowy > 0 && nowy < RESZTKA(u)) nowy = 0;   // po zużyciu zostało kilka gramów: to już zjedzone (nie da się mieć 3 g produktu)   // lodówka nie schodzi poniżej zera, a niedobór nie jest „długiem”: kolejny zakup nie spłaca go z kupionych rzeczy (kupione 200 g śmietany mają dać 200 g, a nie 99 g)
   lodowka[p][u] = nowy;
   LS.set('lodowka', lodowka);
   Z([[['lodowka', p, u], { __inc: Math.round((nowy - stary) * 100) / 100 }]]);   // przyrost (faktyczna zmiana), nie wartość: dwa telefony dodają się do siebie

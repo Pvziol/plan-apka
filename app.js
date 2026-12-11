@@ -3727,6 +3727,20 @@ function zapiszMam() {
 // Rytm zakupów: poniedziałek (na wt–pt) i piątek (na sob–pon). Poza tymi dniami lista się nie wyświetla: lodówka ma wystarczyć do następnych zakupów,
 // Przyciskiem można pokazać listę mimo to (na ten dzień).
 const dzienZakupow = () => { const i = (new Date(isoDzis() + 'T12:00:00').getDay() + 6) % 7; return i === 0 || i === 4; };
+// Odhaczenie na liście zakupów to tylko zaznaczenie („wzięte do koszyka”): lista zostaje cała, dopóki sami nie dopiszecie zakupów do lodówki.
+// Zaznaczenia leżą w odhaczone['zakp|produkt'] = data (wspólne dla obu telefonów); starsze niż wczoraj się nie liczą.
+const kluczZazn = prod => 'zakp|' + prod;
+const zaznaczone = prod => { const v = odhaczone[kluczZazn(prod)]; return !!v && String(v) >= dodajDni(isoDzis(), -1); };
+function zaznacz(prod, on) {
+  const k = kluczZazn(prod);
+  if (on) odhaczone[k] = isoDzis(); else delete odhaczone[k];
+  LS.set('odhaczone', odhaczone); Z([[['odhaczone', k], on ? odhaczone[k] : undefined]]);
+}
+function usunStareZazn() {
+  const zm = [], graf = dodajDni(isoDzis(), -1);
+  for (const k of Object.keys(odhaczone)) if (k.startsWith('zakp|') && !(String(odhaczone[k]) >= graf)) { delete odhaczone[k]; zm.push([['odhaczone', k], undefined]); }
+  if (zm.length) { LS.set('odhaczone', odhaczone); Z(zm); }
+}
 const ticksWyprawy = () => Object.entries(Object.assign({}, inny && inny.odhaczone, odhaczone)).filter(([k, v]) => k.startsWith('zak|') && v && typeof v === 'object');
 function widokZakupyBramka() {
   const dzis = isoDzis(), idx = (new Date(dzis + 'T12:00:00').getDay() + 6) % 7, iso = dodajDni(dzis, idx <= 4 ? 4 - idx : 7 - idx), pt = new Date(iso + 'T12:00:00').getDay() === 5;
@@ -3742,10 +3756,11 @@ function widokZakupy() {
   const z = zakupyDni(wyb), gp = garnkiPlanu(wyb);
   const klucz = kluczKup, wszystkie = ['świeże', 'zamrażarka', 'zapas'].flatMap(k => z.wynik[k]);
   const kupioneWyprawa = ticksWyprawy(), nazwyKupione = new Set(kupioneWyprawa.map(([k]) => k.slice(4)));
-  const razemPoz = wszystkie.length, kupione = kupioneWyprawa.length, lacznie = razemPoz + kupione, cmp = porownajSklepy(z);
-  let h = `<h1>Zakupy</h1>${wskazowka('zakupy', 'Zaznacz dni, na które kupujecie — lista sama się policzy i jest ułożona jak w sklepie. Odhaczone pozycje trafiają do lodówki i spadają na koniec działu.')}`;
+  usunStareZazn();
+  const razemPoz = wszystkie.length, kupione = kupioneWyprawa.length, zazn = wszystkie.filter(p => zaznaczone(p.produkt)).length, lacznie = razemPoz + kupione, cmp = porownajSklepy(z);
+  let h = `<h1>Zakupy</h1>${wskazowka('zakupy', 'Zaznacz dni, na które kupujecie — lista sama się policzy i jest ułożona jak w sklepie. Odhaczone pozycje zostają na liście i spadają na koniec działu. Do lodówki trafiają dopiero po przycisku „Dopisz do lodówki” na dole, więc lista nie znika, dopóki sami o tym nie zdecydujecie.')}`;
   h += `<details class="zk-hero" data-zakdni ${zakOtw || !wyb.size ? 'open' : ''}><summary><span class="wd-tx"><small>Zakupy na</small><b>${zakresDni(wyb)}</b></span><span class="wd-zmien">Zmień dni</span>
-    <span class="zk-prog"><span class="pasek"><i id="zkPasek" style="width:${lacznie ? Math.round(kupione / lacznie * 100) : 0}%"></i></span><small id="zkLicz" data-kb="${kupione}">${lacznie ? `Kupione ${kupione} z ${lacznie}` : 'Brak pozycji'}</small></span></summary><div class="zk-wybor">
+    <span class="zk-prog"><span class="pasek"><i id="zkPasek" style="width:${lacznie ? Math.round((kupione + zazn) / lacznie * 100) : 0}%"></i></span><small id="zkLicz" data-kb="${kupione}">${lacznie ? `Kupione ${kupione + zazn} z ${lacznie}` : 'Brak pozycji'}</small></span></summary><div class="zk-wybor">
     <div class="rzad-nag"><h3 style="margin:0">Na które dni kupujecie?</h3><span class="chips"><button class="chip" data-zakpreset="auto">Najbliższe zakupy</button><button class="chip" data-zakpreset="zero">Wyczyść</button></span></div>
     <p class="mute" style="margin:6px 0 4px">Kliknij dni, na które robicie zakupy. Danie na kilka dni (np. zupa na 2 dni) kupujesz w całości. Dni „bez niego / bez niej” z planu są uwzględnione.</p>`;
   for (const t of tygodnieZapisane()) {
@@ -3774,10 +3789,10 @@ function widokZakupy() {
   const dzialyKol = uk ? uk.dzialy.map(k => DZIALY.find(d => d[0] === k)) : DZIALY;
   for (const [kod, nazwa, ikona] of dzialyKol) {
     const l = wDzial[kod]; if (!l || !l.length) continue;
-    const kup = 0;
+    const kup = l.filter(p => zaznaczone(p.produkt)).length;
     h += `<section class="zk-sek"><div class="zk-sek-gora"><span class="zk-ik"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ikona}"/></svg></span><b>${nazwa}</b><em data-licznik>${kup}/${l.length}</em></div><div class="karta zk-karta">`
-      + l.slice().sort((a, b) => (uk ? (uk.tr[a.produkt] != null ? uk.tr[a.produkt] : uk.sr[kod]) - (uk.tr[b.produkt] != null ? uk.tr[b.produkt] : uk.sr[kod]) : 0) || a.produkt.localeCompare(b.produkt, 'pl')).map(p => {
-        const k = klucz(p.produkt), on = false;
+      + l.slice().sort((a, b) => (zaznaczone(a.produkt) - zaznaczone(b.produkt)) || (uk ? (uk.tr[a.produkt] != null ? uk.tr[a.produkt] : uk.sr[kod]) - (uk.tr[b.produkt] != null ? uk.tr[b.produkt] : uk.sr[kod]) : 0) || a.produkt.localeCompare(b.produkt, 'pl')).map(p => {
+        const k = klucz(p.produkt), on = zaznaczone(p.produkt);
         const ci = cmp.info[p.produkt], cenyTxt = ci && Object.keys(ci.c).length > 1 ? Object.entries(ceny[p.produkt] || {}).filter(([sk]) => ci.c[sk] != null).sort((a, b) => cenaX(a[1]) - cenaX(b[1])).map(([sk, v]) => `${sk} ${zl(cenaX(v))}/${jednCeny(v.u)}`).join(' · ') : '';
         const info = [p.dop, p.stan ? `masz w lodówce ${p.stan}, a potrzeba razem ${p.potrzebaTxt}` : '', p.stanInna ? `w lodówce masz ${p.stanInna}, ale w innej jednostce niż w przepisach, więc tego nie odliczam` : '', cenyTxt ? `taniej: ${cenyTxt}` : '', p.uwagaAuto, p.uzycia && p.uzycia.length ? 'potrzebne do: ' + p.uzycia.slice(0, 4).join(', ') + (p.uzycia.length > 4 ? ` i ${p.uzycia.length - 4} ${mn(p.uzycia.length - 4, 'innego', 'innych', 'innych')}` : '') : ''].filter(Boolean).join(' · ');
         const mam = `<span class="zk-pozakcje"><button class="zuzyj-btn mam-btn" data-mam="${esc(p.produkt)}">Mam to w domu</button><button class="zuzyj-btn mam-btn" data-brak="${esc(p.produkt)}">Brak w sklepie</button></span>`, zw = (rs => rs ? `<button class="zuzyj-btn" data-reszta-okno="${esc(p.produkt)}">Zostanie ${esc(fmtStan(Math.round(rs.q * 10) / 10, rs.u))} — jak zużyć? ›</button>` : '')(resztaDoZuzycia(p, wyb, gp));
@@ -3792,8 +3807,8 @@ function widokZakupy() {
   if (z.inne.length) h += zwin('Bez gramatury', z.inne.length, z.inne.map(t => `<p class="mute" style="margin:6px 0">${esc(t)}</p>`).join(''));
   h += kartaWlasneZakupy();
   h += `<div class="zk-akcje">`;
-  if (wszystkie.length) h += `<button class="btn glowny szeroki" id="kupWszystko">Kupione wszystko — dopisz do lodówki</button>`;
-  h += `<div class="rzad"><button class="btn" id="udostepnij">Udostępnij listę</button>${Object.keys(Object.assign({}, inny && inny.odhaczone, odhaczone)).some(k => k.startsWith('zak|')) ? `<button class="btn" id="odznaczWszystko">Odznacz wszystko</button>` : ''}</div></div>`;
+  if (wszystkie.length) h += `<button class="btn glowny szeroki" id="dopiszZazn" ${zazn ? '' : 'hidden'}>Dopisz odhaczone do lodówki (${zazn})</button><button class="btn szeroki" id="kupWszystko">Kupione wszystko — dopisz do lodówki</button>`;
+  h += `<div class="rzad"><button class="btn" id="udostepnij">Udostępnij listę</button>${zazn || Object.keys(Object.assign({}, inny && inny.odhaczone, odhaczone)).some(k => k.startsWith('zak|')) ? `<button class="btn" id="odznaczWszystko">Odznacz wszystko</button>` : ''}</div></div>`;
   h += kartaWydatkiLink();
   $('#view').innerHTML = h;
   window._z = z;
@@ -3805,6 +3820,7 @@ function zkLiczniki() {
   const pas = $('#zkPasek'), lic = $('#zkLicz'), baza = lic ? +(lic.dataset.kb || 0) : 0, lacznie = baza + wszystkie.length;
   if (pas) pas.style.width = (lacznie ? Math.round((baza + kupione.length) / lacznie * 100) : 0) + '%';
   if (lic) lic.textContent = `Kupione ${baza + kupione.length} z ${lacznie}`;
+  const bz = $('#dopiszZazn'); if (bz) { bz.hidden = !kupione.length; bz.textContent = `Dopisz odhaczone do lodówki (${kupione.length})`; }
 }
 // Znaczniki „kupione” należą do jednej wyprawy (do wybranych dni zakupów). Gdy dni się zmienią (kolejne zakupy w tym samym tygodniu), poprzednia wyprawa jest zamknięta:
 // znaczniki znikają, a kupione rzeczy zostają w lodówce. Inaczej stare znaczniki udawałyby, że nowe zakupy już zrobione, i „Kupione wszystko” pomijałoby je.
@@ -5130,12 +5146,18 @@ document.addEventListener('click', async e => {
   else if (t.dataset.resztaZam !== undefined) zastosujZamianeReszty(+t.dataset.resztaZam);
   else if (t.id === 'kupWszystko') {
     const sn = snapStanu();
-    for (const kat of ['świeże', 'zamrażarka', 'zapas']) for (const pp of window._z.wynik[kat]) odhaczKup(kluczKup(pp.produkt), true);
+    for (const kat of ['świeże', 'zamrażarka', 'zapas']) for (const pp of window._z.wynik[kat]) { odhaczKup(kluczKup(pp.produkt), true); if (odhaczone[kluczZazn(pp.produkt)]) zaznacz(pp.produkt, false); }
     LS.set('odhaczone', odhaczone); rysuj(); toastCofnij('Wszystko kupione, lodówka uzupełniona', sn);
+  }
+  else if (t.id === 'dopiszZazn') {
+    const sn = snapStanu(); let n = 0;
+    for (const kat of ['świeże', 'zamrażarka', 'zapas']) for (const pp of window._z.wynik[kat]) if (zaznaczone(pp.produkt)) { odhaczKup(kluczKup(pp.produkt), true); zaznacz(pp.produkt, false); n++; }
+    LS.set('odhaczone', odhaczone); rysuj(); toastCofnij(n + ' ' + mn(n, 'pozycja dopisana', 'pozycje dopisane', 'pozycji dopisanych') + ' do lodówki', sn);
   }
   else if (t.id === 'odznaczWszystko') {
     if (!(await pytaj('Odznaczyć wszystkie zakupy?', 'Kupione ilości zostaną odjęte z lodówki.', 'Odznacz wszystko'))) return;
     const sn = snapStanu();
+    for (const k of Object.keys(odhaczone).filter(x => x.startsWith('zakp|'))) zaznacz(k.slice(5), false);
     for (const k of Object.keys(Object.assign({}, inny && inny.odhaczone, odhaczone)).filter(x => x.startsWith('zak|'))) odhaczKup(k, false);
     LS.set('odhaczone', odhaczone); rysuj(); toastCofnij('Zakupy odznaczone', sn);
   }
@@ -5237,7 +5259,7 @@ document.addEventListener('change', e => {
   }
   else if (t.dataset.spontTyp) { spontFiltr.typ = t.value; listaSpont(); }
   else if (t.dataset.kup) {
-    haptyka(10); odhaczKup(t.dataset.kup, t.checked, true); trasaZapis(t.dataset.kup, t.checked); LS.set('odhaczone', odhaczone);
+    haptyka(10); zaznacz(t.dataset.kup.slice(4), t.checked); trasaZapis(t.dataset.kup, t.checked);
     const poz = t.closest('.zk-poz'), kart = poz.parentNode;
     poz.classList.toggle('kupione', t.checked);
     if (t.checked) kart.appendChild(poz);                              // odhaczone spada na koniec działu

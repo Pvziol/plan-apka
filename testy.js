@@ -966,6 +966,21 @@
       z = zakupyDni(wyb); prawda(lista(z).some(x => x.produkt === p.produkt) && !ticksWyprawy().length, 'po cofnięciu pozycja wraca na listę');
     } finally { lodowka = sl; odhaczone = so; inny = si; window._z = sw; LS.set = lset; rysuj = ry; }
   });
+  await test('Zakupy: odhaczenie to zaznaczenie', 'odhaczenie nie rusza lodówki ani listy; dopiero „Dopisz odhaczone do lodówki” dopisuje, a stare zaznaczenia wygasają', async () => {
+    const sl = lodowka, so = odhaczone, si = inny, sw = window._z, lset = LS.set, ry = rysuj, sk = zakDni;
+    try {
+      LS.set = () => {}; lodowka = {}; odhaczone = {}; inny = null;
+      zakDni = dniDostepne().map(x => x.iso).filter(i => i >= isoDzis()); const wyb = wybraneDni(); prawda(wyb.size, 'brak dni do zakupów'); const lista = z => ['świeże', 'zamrażarka', 'zapas'].flatMap(k => z.wynik[k]);
+      let z = zakupyDni(wyb); window._z = z; const p = lista(z).find(x => x.kupno && Object.keys(x.kupno).length === 1); prawda(p, 'brak pozycji do sprawdzenia');
+      zaznacz(p.produkt, true); prawda(zaznaczone(p.produkt), 'zaznaczenie nie działa'); rowne(lodowka, {}, 'zaznaczenie nie może ruszać lodówki');
+      prawda(lista(zakupyDni(wyb)).some(x => x.produkt === p.produkt), 'zaznaczona pozycja nadal na liście do kupienia');
+      zakNowaWyprawa(wyb); prawda(zaznaczone(p.produkt), 'nowa wyprawa nie kasuje zaznaczeń');
+      widokZakupy(); const cb = [...document.querySelectorAll('input[data-kup]')].find(i => i.dataset.kup === kluczKup(p.produkt)); prawda(cb && cb.checked, 'pole zaznaczone po przerysowaniu'); prawda(!$('#dopiszZazn').hidden && /\(1\)/.test($('#dopiszZazn').textContent), 'przycisk „Dopisz odhaczone” z licznikiem');
+      for (const pp of lista(window._z)) if (zaznaczone(pp.produkt)) { odhaczKup(kluczKup(pp.produkt), true); zaznacz(pp.produkt, false); }
+      prawda(Object.keys(lodowka).length > 0 && !zaznaczone(p.produkt), 'po dopisaniu: lodówka ma produkt, zaznaczenie zdjęte'); prawda(!lista(zakupyDni(wyb)).some(x => x.produkt === p.produkt), 'dopisana pozycja znika z listy');
+      odhaczone['zakp|stary'] = dodajDni(isoDzis(), -3); prawda(!zaznaczone('stary'), 'trzydniowe zaznaczenie nie liczy się'); usunStareZazn(); prawda(!('zakp|stary' in odhaczone), 'stare zaznaczenie usuwane');
+    } finally { lodowka = sl; odhaczone = so; inny = si; window._z = sw; LS.set = lset; rysuj = ry; zakDni = sk; }
+  });
   await test('Zakupy: lista tylko w dniu zakupów', 'lista pokazuje się w poniedziałek i piątek, w pozostałe dni jest bramka z następnym terminem', async () => {
     const RD = Date;
     try {

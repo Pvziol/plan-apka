@@ -264,7 +264,8 @@
           const w1 = oblicz(k, c), os = w1.garnki.filter(g => g.d === d && g.slot === nazwaSl(b, p)), wsp = w1.garnki.filter(g => g.d === d && g.slot === b);
           prawda(os.length === 1 && os[0].porcje.length === 1 && os[0].porcje[0].p === p, `${nazwaSl(b, p)} powinien mieć jedną porcję osoby ${p}`);
           prawda(wsp.length === 1 && wsp[0].porcje.every(q => q.p !== p), `${b} powinien zostać tylko drugiej osobie`);
-          for (const pp of OS) prawda(Math.abs(w1.dni[d][pp].kcal - w0.dni[d][pp].kcal) < 0.05 * c[pp].kcal, `kcal dnia ${pp} zmieniły się po zmianie ${b} dla ${p}: ${Math.round(w0.dni[d][pp].kcal)} → ${Math.round(w1.dni[d][pp].kcal)}`);
+          // tolerancja 7%: dania z całą sztuką (np. bagietka w zapiekance pizzowej) dla jednej osoby zaokrąglają porcję o ok. 75 kcal
+          for (const pp of OS) prawda(Math.abs(w1.dni[d][pp].kcal - w0.dni[d][pp].kcal) < 0.07 * c[pp].kcal, `kcal dnia ${pp} zmieniły się po zmianie ${b} dla ${p}: ${Math.round(w0.dni[d][pp].kcal)} → ${Math.round(w1.dni[d][pp].kcal)}`);
           const sl = slotyDania(day).map(x => x[0]); prawda(sl.includes(nazwaSl(b, p)) && sl.includes(b), 'slotyDania bez osobnego slotu');
           prawda(w1.dni[d].sloty.every(x => isFinite(x.g.K) && x.g.K > 0), 'NaN w kcal'); naruszeniaPlanu(k);
           day.dla = undefined; sprawdzone++;
@@ -407,6 +408,29 @@
       rowne([lodowka.ketchup.g, lodowka['pesto bazyliowe'].g, lodowka['mleko 2%'].ml], [0, 0, 500], 'ujemne stany wyzerowane, dodatnie bez zmian');
       zmienLodowke('ketchup', 'g', 300); rowne(lodowka.ketchup.g, 300, 'po wyzerowaniu zakup dodaje się w całości');
     } finally { lodowka = sl; LS.set = lset; lodData = sd; zuzyte = sz; }
+  });
+  await test('Lodówka', 'resztki poniżej 10 g/ml po zużyciu są zjedzone, a zakup małej ilości nie jest kasowany', async () => {
+    const sl = lodowka, lset = LS.set, sd = lodData;
+    try {
+      LS.set = () => {}; lodowka = { 'ser żółty': { g: 105 }, 'musztarda': { g: 14.66 } }; lodData = { 'ser żółty': isoDzis(), musztarda: isoDzis() };
+      zmienLodowke('ser żółty', 'g', -100); rowne(lodowka['ser żółty'].g, 0, '5 g po zużyciu to zjedzone');
+      zmienLodowke('musztarda', 'g', -4); rowne(lodowka.musztarda.g, 10.66, 'powyżej 10 g zostaje');
+      zmienLodowke('musztarda', 'g', -1); rowne(lodowka.musztarda.g, 9.66 > 0 ? 0 : 9.66, '9,66 g to zjedzone');
+      lodowka = { 'chia': { g: 2.6e-15 }, 'sałata': { g: 3 }, 'chrzan': { g: 11.69 }, 'jaja': { 'szt.': 0.5 }, 'mleko 2%': { ml: 9 } }; migrujUjemneStany();
+      rowne([lodowka.chia.g, lodowka['sałata'].g, lodowka.chrzan.g, lodowka.jaja['szt.'], lodowka['mleko 2%'].ml], [0, 0, 11.69, 0.5, 0], 'migracja zeruje kilka gramów i zaokrąglenia, zostawia resztę');
+      zmienLodowke('sałata', 'g', 5); rowne(lodowka['sałata'].g, 5, 'dodanie małej ilości działa');
+    } finally { lodowka = sl; LS.set = lset; lodData = sd; }
+  });
+  await test('Zakupy', 'odhaczenia z dzisiaj nie znikają, gdy drugi telefon ma inaczej wybrane dni; z wczoraj zamykają starą wyprawę', async () => {
+    const so = odhaczone, si = inny, lset = LS.set, sk = zakDni;
+    try {
+      LS.set = () => {}; const wyb = new Set(['2099-01-02', '2099-01-03']);
+      odhaczone = { 'zak|por': { 'szt.': 1 }, zakTrip: '2099-01-03', zakDzien: isoDzis() }; inny = null; zakNowaWyprawa(wyb);
+      prawda(!!odhaczone['zak|por'] && odhaczone.zakTrip === '2099-01-03', 'dzisiejszy znacznik skasowany przez inny zestaw dni');
+      odhaczone = { 'zak|por': { 'szt.': 1 }, zakTrip: '2099-01-03', zakDzien: dodajDni(isoDzis(), -1) }; zakNowaWyprawa(wyb);
+      prawda(!odhaczone['zak|por'] && odhaczone.zakDzien === undefined, 'znacznik z wczoraj i inny zestaw dni powinien zamknąć wyprawę');
+      odhaczone = { 'zak|por': { 'szt.': 1 }, zakTrip: '2099-01-03' }; zakNowaWyprawa(wyb); prawda(!odhaczone['zak|por'], 'stare znaczniki bez dnia wyprawy zachowują dawną regułę');
+    } finally { odhaczone = so; inny = si; LS.set = lset; zakDni = sk; }
   });
   await test('Ceny i promocje', 'baza cen z pliku: porównanie sklepów liczy ceny półkowe, promocje są osobno, aktywne tylko w swoich datach', async () => {
     const sc = ceny, sp = promocje;

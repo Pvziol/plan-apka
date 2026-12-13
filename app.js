@@ -99,8 +99,26 @@ let odroczone = false, ekranStartowy = false, ekranCzekania = false, formStart =
 // Zapisy do wspólnego planu z jednej akcji (np. „Kupione wszystko”: dziesiątki pól) łączę w jedną paczkę zamiast setek osobnych zapisów: szybciej, oszczędniej (limity bazy)
 // i atomowo. Przyrosty tego samego pola sumuję, a zapisy kolidujących ścieżek (to samo pole albo pole i jego część) idą w kolejnych paczkach, w tej samej kolejności.
 let _zBuf = [], _zPlan = false;
+// W chmurze jeden tydzień leży w polach dni/odhaczone/zuzyte (zaczyna się w `start`), a drugi w `inny`. Który tydzień oglądam, to sprawa tego telefonu:
+// nie przepisuję przez to chmury (dawniej każde zajrzenie do drugiego tygodnia zamieniało je miejscami i zmiana z drugiego telefonu trafiała w zły tydzień,
+// np. danie wybrane na przyszłą niedzielę lądowało dziś). Gdy u mnie tygodnie są odwrotnie niż w chmurze, tłumaczę ścieżki zapisów.
+let chmuraStart = LS.get('chmuraStart', null);
+function sciezkiDoChmury(zm, odwrotnie, pelny) {
+  if (!odwrotnie || zm.some(([sc]) => sc.length === 1 && sc[0] === 'start')) return zm;   // zapis całego układu (nowy tydzień) sam ustala, który jest który
+  const tyg = ['dni', 'odhaczone', 'zuzyte'], out = [];
+  for (const [sc, v] of zm) {
+    if (tyg.includes(sc[0])) out.push([['inny', ...sc], v]);
+    else if (sc[0] === 'inny' && tyg.includes(sc[1])) out.push([sc.slice(1), v]);
+    else if (sc[0] === 'inny' && sc.length === 1 && v === undefined && pelny) out.push(...pelny());   // usuwam miniony tydzień, który w chmurze był tym głównym
+    else out.push([sc, v]);
+  }
+  return out;
+}
 const Z = zm => {
   if (!(window.Sync && window.Sync.kod) || !zm || !zm.length) return;
+  zm = sciezkiDoChmury(zm, !!(chmuraStart && plan && plan.start !== chmuraStart), () => [[['start'], plan.start], [['dni'], dniMapa()], [['odhaczone'], odhaczone], [['zuzyte'], zuzyte], [['inny'], undefined]]);
+  const st = zm.find(([sc]) => sc.length === 1 && sc[0] === 'start');
+  if (st) { chmuraStart = st[1]; LS.set('chmuraStart', chmuraStart); }
   _zBuf.push(...zm);
   if (!_zPlan) { _zPlan = true; Promise.resolve().then(zWyslij); }
 };
@@ -1087,9 +1105,8 @@ function przelaczTydzien() {
   if (!inny) return false;
   const b = inny; inny = paczka();
   plan = { start: b.start, dni: b.dni }; odhaczone = b.odhaczone || {}; zuzyte = b.zuzyte || {};
-  if (!tydzienZywy(inny.start)) inny = null;                // miniony tydzień nie jest już potrzebny
-  LS.set('plan', plan); LS.set('odhaczone', odhaczone); LS.set('zuzyte', zuzyte); LS.set('inny', inny);
-  Z([[['start'], plan.start], [['dni'], dniMapa()], [['odhaczone'], odhaczone], [['zuzyte'], zuzyte], [['inny'], paczkaDoChmury(inny)]]);
+  if (!tydzienZywy(inny.start)) inny = null;                // miniony tydzień nie jest już potrzebny (w chmurze zostaje, aż powstanie nowy)
+  LS.set('plan', plan); LS.set('odhaczone', odhaczone); LS.set('zuzyte', zuzyte); LS.set('inny', inny);   // zamiana tylko u mnie: w chmurze tygodnie zostają na swoich miejscach
   otwartyDzien = null;
   return true;
 }
@@ -4087,7 +4104,7 @@ function widokUstawienia(pierwszy) {
     $('#wyczysc').onclick = async () => {
       if (!(await pytaj('Usunąć dane z tego telefonu?', 'Zniknie zapisany plan, odhaczone zakupy i lodówka.' + (window.Sync && window.Sync.kod ? ' Telefon zostanie odłączony od wspólnego planu, u drugiej osoby plan zostaje.' : ''), 'Usuń dane'))) return;
       if (window.Sync && window.Sync.kod) window.Sync.odlacz();
-      ['profil', 'plan', 'odhaczone', 'oceny', 'rat', 'smaki', 'ulubOs', 'pozaBib', 'wyjazd', 'waga', 'obw', 'lodowka', 'zuzyte', 'inny', 'tury', 'zakWlasne', 'zakDni', 'archiwumTyg'].forEach(LS.del); archiwum = {}; profil = plan = inny = null; odhaczone = {}; oceny = {}; rat = {}; pozaBib = {}; zakWlasne = []; waga = { ona: {}, on: {} }; obw = { ona: {}, on: {} }; lodowka = {}; zuzyte = {}; rysuj();
+      ['profil', 'plan', 'chmuraStart', 'odhaczone', 'oceny', 'rat', 'smaki', 'ulubOs', 'pozaBib', 'wyjazd', 'waga', 'obw', 'lodowka', 'zuzyte', 'inny', 'tury', 'zakWlasne', 'zakDni', 'archiwumTyg'].forEach(LS.del); archiwum = {}; profil = plan = inny = null; odhaczone = {}; oceny = {}; rat = {}; pozaBib = {}; zakWlasne = []; waga = { ona: {}, on: {} }; obw = { ona: {}, on: {} }; lodowka = {}; zuzyte = {}; rysuj();
     };
   }
 }
@@ -5426,7 +5443,7 @@ window.App = {
     let nowyPlan = plan;
     if (data.start && data.dni) {
       const dni = [0, 1, 2, 3, 4, 5, 6].map(i => data.dni[i]);
-      if (dni.every(Boolean)) nowyPlan = { start: data.start, dni: dni.map(d => Object.assign({ ratio: {}, tr: { ona: false, on: false } }, d)) };
+      if (dni.every(Boolean)) { nowyPlan = { start: data.start, dni: dni.map(d => Object.assign({ ratio: {}, tr: { ona: false, on: false } }, d)) }; chmuraStart = data.start; LS.set('chmuraStart', chmuraStart); }
     }
     const noweOdh = data.odhaczone || {};
     const przed = stabilny({ profil, plan, odhaczone, oceny, rat, waga, obw, lodowka, zuzyte, inny, wyjazd });

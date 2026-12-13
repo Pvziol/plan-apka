@@ -489,6 +489,19 @@
       migrujDania(); rowne(plan.dni[0].k18, 'k5-truskawkowy-z-granola'); rowne(plan.dni[1].m13.ona, 'k15-mango-z-granola-maly'); rowne(rat['k2-kakaowo-orzechowy'].ona.v, 9, 'ocena przeniesiona'); prawda(!rat['k17-bananowo-czekoladowy'], 'stara ocena usunięta');
     } finally { plan = sp; rat = sr; LS.set = lset; inny = si; }
   });
+  await test('Synchronizacja tygodni', 'zajrzenie do drugiego tygodnia nie przepisuje chmury, a zapisy po zamianie trafiają we właściwy tydzień', async () => {
+    const sp = plan, si = inny, so = odhaczone, sz = zuzyte, lset = LS.set, sy = window.Sync, sc0 = chmuraStart, ry = rysuj;
+    const czekaj = async () => { await Promise.resolve(); await Promise.resolve(); };
+    try {
+      LS.set = () => {}; rysuj = () => {}; await czekaj(); const wys = []; window.Sync = { kod: 'x', zapisz: p => wys.push(...p) };
+      plan = JSON.parse(JSON.stringify(plan)); const dzis = plan.start, nast = dodajDni(dzis, 7); inny = { start: nast, dni: JSON.parse(JSON.stringify(plan.dni)), odhaczone: {}, zuzyte: {} }; chmuraStart = dzis;
+      przelaczTydzien(); await czekaj(); rowne(wys, [], 'sama zamiana nic nie wysyła'); rowne(plan.start, nast);
+      Z([[['dni', 6, 'sn'], 'a'], [['zuzyte', 'k'], {}], [['inny', 'dni', '2', 'sn'], 'b'], [['lodowka', 'p', 'g'], 1]]); await czekaj();
+      rowne(wys.map(x => x[0].join('.')), ['inny.dni.6.sn', 'inny.zuzyte.k', 'dni.2.sn', 'lodowka.p.g'], 'ścieżki przetłumaczone na układ chmury');
+      wys.length = 0; przelaczTydzien(); Z([[['dni', 6, 'sn'], 'c']]); await czekaj(); rowne(wys.map(x => x[0].join('.')), ['dni.6.sn'], 'po powrocie bez tłumaczenia');
+      wys.length = 0; przelaczTydzien(); Z([[['start'], nast], [['dni'], {}]]); await czekaj(); rowne(wys.map(x => x[0].join('.')), ['start', 'dni'], 'nowy tydzień ustala układ'); rowne(chmuraStart, nast);
+    } finally { await czekaj(); window.Sync = sy; plan = sp; inny = si; odhaczone = so; zuzyte = sz; chmuraStart = sc0; LS.set = lset; rysuj = ry; rysuj(); }
+  });
   await test('Ceny i promocje', 'baza cen z pliku: porównanie sklepów liczy ceny półkowe, promocje są osobno, aktywne tylko w swoich datach', async () => {
     const sc = ceny, sp = promocje;
     try {

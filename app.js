@@ -176,11 +176,15 @@ function krokLiczby(g, tekst) {
       const jed = /^łyżecz/.test(s) ? 'łyżecz.' : 'łyż.';
       const pas = g.dish.skladniki.filter(i => i.orig && i.orig.jednostka === jed && [v, 2 * v, 4 * v].includes(i.orig.ilosc));
       const sk = pas.length ? skala(g, pas[0]) : g.s, per = pas.length ? pas[0].orig.g : gNaLyzke('', jed), n = v * sk;
-      return `${ulamek(Math.max(0.5, Math.round(n * 2) / 2))}${odstep}${slowo} ${wNawiasie(tekst, off) ? '= ' : '('}${Math.max(1, Math.round(n * per))}\u200B g${wNawiasie(tekst, off) ? '' : ')'}`;   // \u200B: te gramy są już przeliczone, dalsze skalowanie ma ich nie ruszać
+      const ile = Math.max(0.5, Math.round(n * 2) / 2);
+      const po_z = /(^|\s)ze?\s+$/i.test(tekst.slice(0, off));   // „z 1 łyżeczką soli”
+      const forma = ile === 1 ? slowo.replace(/(łyż(?:ecz)?)k[iię]$/i, po_z ? '$1ką' : '$1kę').replace(/(łyż(?:ecz)?)kami$/i, '$1ką') : ile >= 5 && Number.isInteger(ile) ? slowo.replace(/(łyżecz)ki$/i, '$1ek').replace(/(łyż)ki$/i, '$1ek') : slowo;   // „1 łyżkę”, „1 łyżką”, „5 łyżek”
+      return `${ulamek(ile)}${odstep}${forma} ${wNawiasie(tekst, off) ? '= ' : '('}${Math.max(1, Math.round(n * per))}\u200B g${wNawiasie(tekst, off) ? '' : ')'}`;   // \u200B: te gramy są już przeliczone, dalsze skalowanie ma ich nie ruszać
     }
     const pas = g.dish.skladniki.filter(i => (jaja ? i.produkt === 'jaja' : krom ? i.jednostka === 'krom.' : i.produkt === 'pomidorki koktajlowe') && [v, 2 * v, 4 * v].includes(i.ilosc));
     const sk = pas.length ? skala(g, pas[0]) : g.s, c = Math.max(1, Math.round(v * sk));
     if (jaja) return c + odstep + (c === 1 ? 'jajko' : c < 5 ? 'jaja' : 'jaj');
+    if (krom && /^kromki$/i.test(slowo)) return c + odstep + (c === 1 ? 'kromkę' : klasaL(c) === 1 ? 'kromki' : 'kromek');
     return c + odstep + slowo;
   });
 }
@@ -233,10 +237,10 @@ function mapaLiczb(g, tekst) {
 const SZT = [
   [/^marchew(ki|ek)?$/, /^marchew/, ['marchew', 'marchewki', 'marchewek']], [/^pietruszk(ę|a|i|ek)$/, /^pietruszka/, ['pietruszkę', 'pietruszki', 'pietruszek']],
   [/^ogórk(a|i|ów)$|^ogórek$/, /^ogorek/, ['ogórek', 'ogórki', 'ogórków']], [/^(papryk(a|ę|i)|papryk)$/, /^papryk/, ['paprykę', 'papryki', 'papryk']],
-  [/^cebul(a|ę|e|i)$/, /^cebul/, ['cebulę', 'cebule', 'cebul']], [/^(por|pora|pory|porów)$/, /^por$/, ['pora', 'pory', 'porów']],
+  [/^cebul(a|ę|e|i)?$/, /^cebul/, ['cebulę', 'cebule', 'cebul']], [/^(por|pora|pory|porów)$/, /^por$/, ['pora', 'pory', 'porów']],
   [/^banan(a|y|ów)?$/, /^banan/, ['banana', 'banany', 'bananów']], [/^tortill(a|ę|e|i)$/, /^tortill/, ['tortillę', 'tortille', 'tortilli']],
   [/^bułk(a|ę|i|ek)$/, /^bulk/, ['bułkę', 'bułki', 'bułek']], [/^rzodkiew(ka|kę|ki|ek)$/, /^rzodkiew/, ['rzodkiewkę', 'rzodkiewki', 'rzodkiewek']],
-  [/^jabłk(o|a)$/, /^jablk/, ['jabłko', 'jabłka', 'jabłek']], [/^cukini(a|ę|e|i)$/, /^cukini/, ['cukinię', 'cukinie', 'cukinii']],
+  [/^(jabłk(o|a)|jabłek)$/, /^jablk/, ['jabłko', 'jabłka', 'jabłek']], [/^cukini(a|ę|e|i)$/, /^cukini/, ['cukinię', 'cukinie', 'cukinii']],
   [/^pomidork(i|ów)$/, /^pomidorki/, ['pomidorek', 'pomidorki', 'pomidorków']], [/^chrupkie$/, /^pieczywo chrupkie/, null],
   [/^kotlet(y|ów)?$/, 'mieso', ['kotlet', 'kotlety', 'kotletów']], [/^kotlecik(i|ów)?$/, 'mieso', ['kotlecik', 'kotleciki', 'kotlecików']],
   [/^pulpet(y|ów)?$/, 'mieso', ['pulpet', 'pulpety', 'pulpetów']], [/^pulpecik(i|ów)?$/, 'mieso', ['pulpecik', 'pulpeciki', 'pulpecików']],

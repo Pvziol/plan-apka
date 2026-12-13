@@ -309,15 +309,15 @@
   "warianty": [],
   "kroki": [
    "WIECZOREM: do każdego słoika wsyp 50 g kuskusu, wlej 125 ml mleka i dodaj 125 g skyru. Wymieszaj, zakręć i wstaw do lodówki — kuskus napęcznieje na zimno.",
-   "WIECZOREM: odsyp 150 g mrożonych truskawek do miseczki i wstaw do lodówki.",
+   "WIECZOREM: odsyp 150 g mrożonych owoców do miseczki i wstaw do lodówki.",
    "RANO: do każdego słoika dosyp 15 g odżywki i ½ łyżki miodu, wymieszaj 30 s.",
-   "Na wierzch po 75 g truskawek i po 30 g granoli (granolę dosyp tuż przed jedzeniem)."
+   "Na wierzch po 75 g owoców i po 30 g granoli (granolę dosyp tuż przed jedzeniem)."
   ],
   "odgrzewanie": null,
   "uwaga": null,
   "wieczorem": [
    "WIECZOREM: do każdego słoika wsyp 50 g kuskusu, wlej 125 ml mleka i dodaj 125 g skyru. Wymieszaj, zakręć i wstaw do lodówki — kuskus napęcznieje na zimno.",
-   "WIECZOREM: odsyp 150 g mrożonych truskawek do miseczki i wstaw do lodówki."
+   "WIECZOREM: odsyp 150 g mrożonych owoców do miseczki i wstaw do lodówki."
   ],
   "podzial": {},
   "zrodlo": [
@@ -918,7 +918,7 @@
   "kroki": [
    "Paprykę i szynkę (80 g) pokrój w kostkę, pomidora w plasterki. Ser (40 g) zetrzyj.",
    "Na patelni rozgrzej ½ łyżki oliwy, podsmaż paprykę i szynkę 3 min.",
-   "Wlej 5 roztrzepanych jaj z solą i pieprzem. Mieszaj szpatułką 2–3 min, zdejmij, gdy jajecznica jest jeszcze lekko wilgotna.",
+   "Wlej roztrzepane jaja z solą i pieprzem. Mieszaj szpatułką 2–3 min, zdejmij, gdy jajecznica jest jeszcze lekko wilgotna.",
    "Tortille podgrzej 20 s na suchej patelni. Na każdą połóż połowę jajecznicy, ser, pomidora i szczypiorek, zwiń ciasno."
   ],
   "odgrzewanie": null,
@@ -1122,7 +1122,7 @@
    "WIECZOREM: 2 jaja ugotuj na twardo (9 min od wrzenia), schłodź w zimnej wodzie.",
    "Rzodkiewki i ogórka pokrój w drobną kostkę, wymieszaj z serkiem wiejskim (400 g), szczypiorkiem, solą i pieprzem.",
    "Awokado i pomidora pokrój w plastry, jajka w ćwiartki.",
-   "Na 2 talerze: serek z warzywami, jajko, awokado, pomidor i po 2 kromki chleba."
+   "Na talerze po równo: serek z warzywami, jajko, awokado, pomidor i chleb."
   ],
   "odgrzewanie": null,
   "uwaga": null,
@@ -1333,8 +1333,8 @@
   "kroki": [
    "WIECZOREM: 2 jaja ugotuj na twardo (9 min od wrzenia), schłodź i obierz.",
    "Twaróg (150 g) rozgnieć widelcem ze skyrem (60 g), koperkiem i pieprzem na pastę.",
-   "Na każdą z 4 kromek: pasta, 25 g łososia, plastry ogórka. Skrop sokiem z cytryny.",
-   "Obok podaj jajko w ćwiartkach i awokado w plastrach (po ½ na osobę)."
+   "Na kromki rozłóż po równo pastę i łososia (100 g), dołóż plastry ogórka. Skrop sokiem z cytryny.",
+   "Obok podaj jajko w ćwiartkach i awokado w plastrach."
   ],
   "odgrzewanie": null,
   "uwaga": null,
@@ -1362,9 +1362,9 @@
    ],
    [
     [
-     "25 g",
+     "100 g",
      "s3",
-     4
+     1
     ]
    ],
    []
@@ -3946,7 +3946,7 @@
    "Papryki pokrój w paski, cebulę w piórka (cebula tylko na jego porcję — smaż ją osobno z boku patelni).",
    "Na mocnym ogniu smaż kurczaka 5–6 min, odłóż. Na tej samej patelni smaż paprykę 4 min — ma zostać jędrna.",
    "SOS: 100 g jogurtu z przeciśniętym czosnkiem, sokiem z limonki i solą.",
-   "Tortille podgrzej po 20 s na suchej patelni. Nakładaj sałatę, kurczaka, paprykę i sos — po 2 tortille na osobę."
+   "Tortille podgrzej po 20 s na suchej patelni. Sałatę, kurczaka, paprykę i sos rozłóż po równo na wszystkie tortille."
   ],
   "odgrzewanie": null,
   "uwaga": null,
@@ -7237,8 +7237,8 @@
   "kroki": [
    "WIECZOREM: do każdego słoika wsyp 25 g nasion chia, wlej 200 ml mleka i dodaj ½ łyżki miodu. Zakręć i dobrze wstrząśnij.",
    "WIECZOREM: po 5 min wstrząśnij ponownie (żeby chia się nie zbiła) i wstaw do lodówki na noc.",
-   "WIECZOREM: odsyp 200 g mrożonego mango do miseczki i wstaw do lodówki.",
-   "RANO: skyr (300 g) wymieszaj z odżywką (20 g). Rozłóż po połowie na puddingi, na wierzch mango (po 100 g).",
+   "WIECZOREM: odsyp 200 g mrożonych owoców do miseczki i wstaw do lodówki.",
+   "RANO: skyr (300 g) wymieszaj z odżywką (20 g). Rozłóż po połowie na puddingi, na wierzch owoce (po 100 g).",
    "Granolę (po 20 g) dosyp tuż przed jedzeniem."
   ],
   "odgrzewanie": null,
@@ -7246,7 +7246,7 @@
   "wieczorem": [
    "WIECZOREM: do każdego słoika wsyp 25 g nasion chia, wlej 200 ml mleka i dodaj ½ łyżki miodu. Zakręć i dobrze wstrząśnij.",
    "WIECZOREM: po 5 min wstrząśnij ponownie (żeby chia się nie zbiła) i wstaw do lodówki na noc.",
-   "WIECZOREM: odsyp 200 g mrożonego mango do miseczki i wstaw do lodówki."
+   "WIECZOREM: odsyp 200 g mrożonych owoców do miseczki i wstaw do lodówki."
   ],
   "podzial": {},
   "zrodlo": [
@@ -9359,7 +9359,7 @@
   "kroki": [
    "Kurczaka (350 g) pokrój w cienkie paski, dopraw kminem, papryką wędzoną, czosnkiem, solą i pieprzem. Usmaż na suchej patelni 6–7 min (albo airfryer 190°C, 10 min). Odstaw.",
    "Paprykę pokrój w cienkie paski i podsmaż 3 min na tej samej patelni z ½ łyżki oliwy.",
-   "SALSA: pomidory krojone (200 g) wymieszaj z cebulą czerwoną (40 g) posiekaną drobno, sokiem z limonki i solą. Nadmiar soku z puszki odlej.",
+   "SALSA: pomidory krojone (200 g) wymieszaj z cebulą czerwoną (40 g, kawałek jednej sztuki) posiekaną drobno, sokiem z limonki i solą. Nadmiar soku z puszki odlej.",
    "Na połowie każdej tortilli ułóż kurczaka, paprykę i starty ser (90 g), złóż na pół.",
    "Smaż na suchej patelni po 2–3 min z każdej strony, aż ser się roztopi, a tortilla zrumieni. Dociskaj szpatułką.",
    "Pokrój na trójkąty. Podaj z salsą i jogurtem (100 g) wymieszanym z solą i czosnkiem."
@@ -9646,8 +9646,8 @@
     ],
     [
      "s2",
-     1.0,
-     1
+     0.5,
+     0
     ]
    ],
    [
@@ -9674,6 +9674,11 @@
     [
      "s3",
      1.0,
+     0
+    ],
+    [
+     "s2",
+     0.5,
      0
     ]
    ]
@@ -12046,7 +12051,7 @@
   "kroki": [
    "Na patelni rozgrzej oliwę (½ łyżki). Smaż cebulę i paprykę w kostce 4 min, dodaj czosnek, kmin i paprykę wędzoną.",
    "Wlej passatę (200 g), dopraw solą i chili, gotuj 5 min, aż zgęstnieje.",
-   "Zrób 4 wgłębienia, wbij jaja, przykryj i duś 5–6 min, aż białko się zetnie.",
+   "Zrób tyle wgłębień, ile jaj, wbij je, przykryj i duś 5–6 min, aż białko się zetnie.",
    "Posyp pokruszoną fetą (50 g) i natką. Podaj z chlebem."
   ],
   "odgrzewanie": null,
@@ -12988,7 +12993,7 @@
    "Cukinię (2 szt.) zetrzyj na tarce na grubych oczkach, posól, po 5 min odciśnij wodę. Szynkę (100 g) pokrój w kostkę, fetę (80 g) pokrusz.",
    "Na patelni rozgrzej ½ łyżki oliwy. Smaż cukinię i szynkę z czosnkiem 3 min.",
    "5 jaj roztrzep z oregano, solą i pieprzem, wylej na patelnię, posyp fetą. Smaż pod przykryciem na małym ogniu 8–10 min, aż się zetnie.",
-   "Podziel na 2 części. Podaj z chlebem (po 2 kromki)."
+   "Podziel na porcje. Podaj z chlebem."
   ],
   "odgrzewanie": null,
   "uwaga": null,

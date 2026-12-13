@@ -3390,8 +3390,8 @@
    "Duś 40 min na MAŁYM ogniu, mieszając co 5 min. Cebula ma zmięknąć i zrobić się złotobrązowa, a nie przypalona. Jeśli przywiera, dodaj łyżkę wody.",
    "Oprósz 10 g mąki (1 łyżka) i mieszaj 1 min.",
    "Wlewaj stopniowo 1,5 l bulionu, dodaj ½ łyżeczki tymianku. Gotuj 20 min, dopraw solą i pieprzem.",
-   "GRZANKI: na każdą z 4 kromek połóż 30 g sera. Airfryer 180°C, 4 min, aż ser się roztopi.",
-   "PODANIE: zupa, ¼ wołowiny, na wierzch grzanka z serem."
+   "GRZANKI: ser (120 g) rozłóż po równo na wszystkich kromkach chleba. Airfryer 180°C, 4 min, aż ser się roztopi.",
+   "PODANIE: zupa, wołowina po równo do misek, na wierzch grzanka z serem."
   ],
   "odgrzewanie": "Zupa w garnku 5 min. Grzanki rób świeże drugiego dnia (4 min).",
   "uwaga": "Wyjątek od zasady 'bez cebuli dla niej' — ustalony świadomie.",
@@ -3434,9 +3434,9 @@
    ],
    [
     [
-     "30 g",
+     "120 g",
      "s6",
-     4
+     1
     ]
    ],
    []
@@ -4676,16 +4676,16 @@
   ],
   "kroki": [
    "WIECZOREM: do każdego słoika wsyp 70 g płatków, wlej 60 ml mleka i dodaj 110 g skyru. Mieszaj łyżką 30 s, aż płatki będą całe oblepione. Zakręć i wstaw do lodówki (minimum 6 h). Nie dolewaj więcej mleka — owsianka ma być gęsta, nie zupa.",
-   "WIECZOREM: odsyp 150 g mrożonych jagód do miseczki i wstaw do lodówki — rano będą rozmrożone.",
+   "WIECZOREM: odsyp 150 g mrożonych owoców do miseczki i wstaw do lodówki — rano będą rozmrożone.",
    "RANO: do każdego słoika dosyp 15 g odżywki i 1 łyżkę dżemu. Mieszaj 30 s — odżywka lubi robić grudki.",
-   "Na wierzch po 75 g jagód i po 15 g orzechów grubo posiekanych nożem.",
+   "Na wierzch po 75 g owoców i po 15 g orzechów grubo posiekanych nożem.",
    "Do pracy: zakręcony słoik, orzechy w osobnym woreczku (nie zmiękną)."
   ],
   "odgrzewanie": null,
   "uwaga": null,
   "wieczorem": [
    "WIECZOREM: do każdego słoika wsyp 70 g płatków, wlej 60 ml mleka i dodaj 110 g skyru. Mieszaj łyżką 30 s, aż płatki będą całe oblepione. Zakręć i wstaw do lodówki (minimum 6 h). Nie dolewaj więcej mleka — owsianka ma być gęsta, nie zupa.",
-   "WIECZOREM: odsyp 150 g mrożonych jagód do miseczki i wstaw do lodówki — rano będą rozmrożone."
+   "WIECZOREM: odsyp 150 g mrożonych owoców do miseczki i wstaw do lodówki — rano będą rozmrożone."
   ],
   "id": "owsianka-proteinowa-z-dzemem-i-jagodami",
   "kroki_liczby": [
@@ -5811,7 +5811,7 @@
   "kroki": [
    "50 g makaronu (świderki albo penne) wrzuć do 1 l wrzącej wody z 1 łyżeczką soli. Gotuj al dente wg opakowania (ok. 9–10 min).",
    "Odcedź i przepłucz zimną wodą. Najwygodniej ugotować go wieczorem razem z obiadem.",
-   "Tuńczyka odsącz, 2 ogórki kiszone pokrój w kostkę, 20 g cebuli czerwonej posiekaj drobno. Kukurydzę (40 g) odsącz.",
+   "Tuńczyka odsącz, 2 ogórki kiszone pokrój w kostkę, 20 g cebuli czerwonej (kawałek jednej sztuki) posiekaj drobno. Kukurydzę (40 g) odsącz.",
    "Wymieszaj makaron, tuńczyka, kukurydzę, cebulę, ogórki, 40 g skyru, ½ łyżki oliwy i pieprz. Przełóż do pojemnika."
   ],
   "odgrzewanie": null,
@@ -6219,8 +6219,8 @@
    "Odlej wrzątek, zalej jajka zimną wodą i zostaw na 5 min — łatwiej się obiorą. Obierz.",
    "Jaja rozgnieć widelcem w misce. Dodaj 60 g skyru, 1 łyżeczkę musztardy, 2 łyżki posiekanego szczypiorku, sól i pieprz.",
    "Wymieszaj — pasta ma być kremowa. Przełóż do 2 pojemników i wstaw do lodówki.",
-   "RANO: na każdą z 4 kromek połóż sałatę (razem 50 g), ¼ pasty i 15 g szynki.",
-   "Awokado przekrój dopiero rano (pokrojone wcześniej ściemnieje) i ułóż plastry, po ½ awokado na osobę. Na wierzch plaster pomidora.",
+   "RANO: na kromki rozłóż po równo sałatę (razem 50 g), całą pastę i szynkę (60 g).",
+   "Awokado przekrój dopiero rano (pokrojone wcześniej ściemnieje) i rozłóż plastry po równo. Na wierzch plaster pomidora.",
    "Do pracy: pasta w pojemniku, kanapki składasz na miejscu — chleb nie rozmięknie."
   ],
   "odgrzewanie": null,
@@ -6247,9 +6247,9 @@
      1
     ],
     [
-     "15 g",
+     "60 g",
      "s4",
-     4
+     1
     ]
    ],
    [],
@@ -8343,7 +8343,7 @@
    "WIECZOREM: odsyp 150 g mrożonych owoców do lodówki. Wersja na ciepło: rano podgrzej je 2 min w rondelku — wyjdzie ciepły sos.",
    "W głębokim talerzu roztrzep 4 jaja, 50 ml mleka i szczyptę cynamonu.",
    "Patelnię rozgrzej na średnim ogniu i rozpuść 1 łyżeczkę masła.",
-   "Każdą kromkę zanurz w jajkach na 10 s z każdej strony. Smaż po 2 kromki 2–3 min z każdej strony, aż będą złote.",
+   "Każdą kromkę zanurz w jajkach na 10 s z każdej strony. Smaż partiami, 2–3 min z każdej strony, aż będą złote.",
    "Drugą parę kromek usmaż na drugiej łyżeczce masła. Resztkę jajek wylej na patelnię jako placek (jest wliczona w kalorie).",
    "KREM: 200 g skyru wymieszaj z 15 g odżywki i 1 łyżką miodu.",
    "Banana pokrój w plasterki.",
@@ -8603,7 +8603,7 @@
   ],
   "kroki": [
    "Paprykę pokrój w drobną kostkę, pora (½ szt., biała część) w cienkie krążki, pomidora w plasterki, pomidorki przekrój na pół. Ser (90 g) zetrzyj.",
-   "Każdą z 4 kromek posmaruj cienko ketchupem (razem 1 łyżka). Na każdą z 4 kromek połóż 35 g szynki, paprykę, por i plasterki pomidora. Posyp serem i szczyptą oregano.",
+   "Wszystkie kromki posmaruj cienko ketchupem (razem 1 łyżka). Rozłóż na nich po równo szynkę (140 g), paprykę, por i plasterki pomidora. Posyp serem i szczyptą oregano.",
    "AIRFRYER 190°C 6–8 min (albo piekarnik 200°C 10 min), aż ser się roztopi i zrumieni. Jeśli kromki się nie mieszczą — rób w 2 partiach.",
    "SOS: 150 g skyru wymieszaj z przeciśniętym ząbkiem czosnku i szczyptą soli — do maczania.",
    "Pomidorki podaj obok."
@@ -8622,9 +8622,9 @@
    ],
    [
     [
-     "35 g",
+     "140 g",
      "s1",
-     4
+     1
     ]
    ],
    [],
@@ -9927,7 +9927,7 @@
    "Dodaj czosnek, ½ łyżeczki kminu i 1 łyżeczkę papryki słodkiej, smaż 30 s.",
    "Wlej puszkę pomidorów (400 g), dopraw ½ łyżeczki soli, pieprzem i szczyptą cukru.",
    "Gotuj bez przykrycia 8–10 min, aż sos zgęstnieje (łyżka przeciągnięta po dnie zostawia ślad).",
-   "Łyżką zrób 7 wgłębień i w każde wbij jajko. Przykryj i gotuj na MAŁYM ogniu 6–8 min — białko ścięte, żółtko płynne. Wolicie ścięte żółtka? Gotujcie dłużej.",
+   "Łyżką zrób tyle wgłębień, ile jaj, i w każde wbij jedno. Przykryj i gotuj na MAŁYM ogniu 6–8 min — białko ścięte, żółtko płynne. Wolicie ścięte żółtka? Gotujcie dłużej.",
    "Posyp 40 g startego sera i przykryj na 1 min. Podawaj z 4 kromkami chleba żytniego."
   ],
   "odgrzewanie": null,
@@ -11035,7 +11035,7 @@
   "wystapienia": [],
   "kroki": [
    "Jajko ugotuj na twardo (9 min) wieczorem, razem z jajkami do śniadania. Obierz i posiekaj.",
-   "Tuńczyka odsącz na sitku. Rozgnieć widelcem z 30 g skyru, dodaj jajko, 40 g odsączonej kukurydzy, 20 g drobno posiekanej cebuli czerwonej i pieprz.",
+   "Tuńczyka odsącz na sitku. Rozgnieć widelcem z 30 g skyru, dodaj jajko, 40 g odsączonej kukurydzy, 20 g drobno posiekanej cebuli czerwonej (kawałek jednej sztuki) i pieprz.",
    "2 kromki posmaruj masłem (po ½ łyżeczki). Nałóż pastę i plasterki ogórka kiszonego.",
    "Do pracy: pastę weź w pojemniku i złóż kanapki na miejscu."
   ],
@@ -11205,7 +11205,7 @@
    "B:sro"
   ],
   "kroki": [
-   "Na każdą z 4 kromek pieczywa chrupkiego: 10 g sera, 25 g szynki i plasterki ogórka (1 szt. na całość).",
+   "Na kromkach pieczywa chrupkiego rozłóż po równo ser (40 g), szynkę (100 g) i plasterki ogórka (1 szt. na całość).",
    "12 g orzechów zjadasz obok.",
    "Do pracy: pieczywo w osobnym woreczku, składasz na miejscu — inaczej zmięknie."
   ],
@@ -11216,14 +11216,14 @@
   "kroki_liczby": [
    [
     [
-     "10 g",
+     "40 g",
      "s1",
-     4
+     1
     ],
     [
-     "25 g",
+     "100 g",
      "s2",
-     4
+     1
     ]
    ],
    [
@@ -11385,7 +11385,7 @@
   ],
   "kroki": [
    "50 g makaronu (świderki albo penne) wrzuć do 1 l wrzącej wody z 1 łyżeczką soli. Gotuj al dente wg opakowania (ok. 9–10 min). Odcedź i przepłucz zimną wodą — najwygodniej z wieczora.",
-   "Szynkę (100 g) pokrój w paski, ser (30 g) w kostkę, 2 ogórki kiszone w kostkę, 20 g cebuli czerwonej posiekaj drobno. Kukurydzę (40 g) odsącz.",
+   "Szynkę (100 g) pokrój w paski, ser (30 g) w kostkę, 2 ogórki kiszone w kostkę, 20 g cebuli czerwonej (kawałek jednej sztuki) posiekaj drobno. Kukurydzę (40 g) odsącz.",
    "Wymieszaj makaron, szynkę, ser, kukurydzę, cebulę i ogórki z 40 g skyru, solą i pieprzem. Przełóż do pojemnika."
   ],
   "odgrzewanie": null,
@@ -11662,10 +11662,10 @@
    "WIECZOREM: 2 jaja gotuj 9 min od wrzenia, schłodź w zimnej wodzie, obierz i drobno posiekaj.",
    "Tuńczyka odsącz na sitku, dociskając łyżką.",
    "W misce rozgnieć tuńczyka widelcem z 60 g skyru. Dodaj jaja, 60 g odsączonej kukurydzy, 1 łyżkę soku z cytryny, 2 łyżki szczypiorku i pieprz.",
-   "Cebulę czerwoną (20 g, ok. ¼ sztuki) posiekaj drobno i trzymaj OSOBNO w małym pojemniku — tylko na jego kanapki.",
+   "Cebulę czerwoną (20 g, kawałek jednej sztuki) posiekaj drobno i trzymaj OSOBNO w małym pojemniku — tylko na jego kanapki.",
    "Przełóż do 2 pojemników i wstaw do lodówki.",
-   "RANO: na każdą z 4 kromek ¼ pasty, 20 g szynki i 7,5 g sera. Na jego 2 kanapki posyp cebulę czerwoną.",
-   "Na wierzch plastry awokado (½ na osobę, kroisz rano) i pomidora."
+   "RANO: na kromki rozłóż po równo pastę, szynkę (80 g) i ser (30 g). Cebulą czerwoną posyp tylko jego kanapki.",
+   "Na wierzch plastry awokado (kroisz rano) i pomidora."
   ],
   "odgrzewanie": null,
   "uwaga": null,
@@ -11698,14 +11698,14 @@
    [],
    [
     [
-     "20 g",
+     "80 g",
      "s6",
-     4
+     1
     ],
     [
-     "7,5 g",
+     "30 g",
      "s7",
-     4
+     1
     ]
    ],
    []
@@ -12158,7 +12158,7 @@
    "WIECZOREM: 6 jaj zalej zimną wodą, zagotuj i gotuj 9 min od wrzenia. Schłodź w zimnej wodzie 5 min i obierz.",
    "Jaja rozgnieć widelcem, dodaj 60 g skyru, 1 łyżeczkę musztardy, 2 łyżki posiekanego szczypiorku, sól i pieprz. Przełóż do 2 pojemników i wstaw do lodówki.",
    "RANO: 10 rzodkiewek (cały pęczek) umyj i pokrój w plasterki, pomidora w plastry.",
-   "Na każdą z 4 kromek: sałata (razem 50 g), ¼ pasty, ¼ szynki (razem 85 g) i 10 g sera, na wierzch rzodkiewka i pomidor.",
+   "Na kromki rozłóż po równo: sałatę (razem 50 g), całą pastę, szynkę (85 g) i ser (40 g), na wierzch rzodkiewka i pomidor.",
    "Do pracy: pasta w pojemniku, kanapki składasz na miejscu — chleb nie rozmięknie."
   ],
   "odgrzewanie": null,
@@ -12189,9 +12189,9 @@
      1
     ],
     [
-     "10 g",
+     "40 g",
      "s5",
-     4
+     1
     ]
    ],
    []
@@ -13056,10 +13056,10 @@
   "kroki": [
    "200 g skyru wymieszaj z 1 przeciśniętym ząbkiem czosnku i szczyptą soli. Rozsmaruj na 2 talerze (po 100 g) i odstaw, żeby doszły do temperatury pokojowej.",
    "W szerokim garnku zagotuj ok. 1,5 l wody. Zmniejsz ogień tak, żeby woda ledwo drgała, i dodaj 1 łyżkę octu.",
-   "Każde jajko wbij najpierw do filiżanki. Zakręć łyżką wir w wodzie i wlej jajko na środek. Gotuj 3 min, wyjmij łyżką cedzakową na papier. Rób po 2–3 jajka naraz.",
+   "Każde jajko wbij najpierw do filiżanki. Zakręć łyżką wir w wodzie i wlej jajko na środek. Gotuj 3 min, wyjmij łyżką cedzakową na papier. Rób po kilka naraz.",
    "Łatwiejsza wersja: jajka sadzone na patelni.",
    "W rondelku roztop 2 łyżeczki masła z ½ łyżeczki papryki słodkiej i szczyptą chili (dla niej mniej), 30 s.",
-   "Na każdy talerz połóż 3 jajka na skyr, polej masłem i posyp koperkiem.",
+   "Rozłóż jajka po równo na talerze ze skyrem, polej masłem i posyp koperkiem.",
    "Awokado, pomidora i ogórka pokrój w plastry. Podaj z 4 kromkami chleba żytniego."
   ],
   "odgrzewanie": null,

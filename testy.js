@@ -449,8 +449,9 @@
     try {
       zakladka = 'tydzien'; rysuj(); const wej = document.querySelector('[data-caly]'); prawda(wej, 'brak przycisku w Planie');
       wej.click(); rowne(zakladka, 'caly'); rowne(document.querySelectorAll('.ct-dzien').length, 7, 'siedem dni');
-      prawda(document.querySelectorAll('.ct-w[data-zmien]').length >= 14, 'wiersze z daniami'); const bezK = document.querySelectorAll('.ct-w').length; document.querySelector('[data-calykokt]').click(); prawda(document.querySelectorAll('.ct-w').length > bezK, 'koktajle schowane do czasu włączenia'); document.querySelector('[data-calykokt]').click(); prawda(document.querySelector('.wstecz[data-tab="tydzien"]'), 'powrót do Planu');
+      prawda(document.querySelectorAll('.ct-w[data-zmien]').length >= 14, 'wiersze z daniami'); const bezK = document.querySelectorAll('.ct-w').length; document.querySelector('[data-calykokt]').click(); prawda(document.querySelectorAll('.ct-w').length < bezK, 'przełącznik chowa koktajle (domyślnie widoczne)'); document.querySelector('[data-calykokt]').click(); prawda(document.querySelector('.wstecz[data-tab="tydzien"]'), 'powrót do Planu');
       document.querySelector('.ct-w[data-zmien]').click(); prawda(!$('#modal').hidden && /Zmień:/.test($('#modal-box').textContent), 'dotknięcie wiersza otwiera wybór dania'); $('#modal').hidden = true; zmienCtx = null;
+      rowne(document.querySelectorAll('.ct-robocze > .ct-dzien').length, 5, 'pon–pt razem'); rowne(document.querySelectorAll('.ct-weekend > .ct-dzien').length, 2, 'weekend niżej'); dopasujCaly(); prawda(parseInt($('#view').style.getPropertyValue('--ct-h')) >= 17, 'wysokość linii dopasowana do ekranu');
       plan = JSON.parse(JSON.stringify(plan)); const dw = DB.pula.sn[0].id; plan.dni[0].sn = dw; plan.dni[1].sn = dw; calyTyg = plan.start; widokCaly();
       prawda(/Powtórki:/.test($('#view').textContent) && document.querySelector('.ct-rep'), 'powtórka oznaczona');
       document.querySelector('[data-ctdzien]').click(); rowne(zakladka, 'tydzien', 'nagłówek dnia wraca do Planu na ten dzień');

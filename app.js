@@ -69,6 +69,7 @@ let obw = LS.get('obw', { ona: {}, on: {} });          // obw[osoba][RRRR-MM-DD]
 let lodowka = LS.get('lodowka', {});                   // lodowka[produkt][jednostka] = ilość; wspólne
 let zuzyte = LS.get('zuzyte', {});                     // "start|dzień|slot" -> co zdjęto z lodówki przy tym daniu; wspólne
 let inny = LS.get('inny', null);                         // drugi zapisany tydzień (bieżący albo następny): { start, dni, odhaczone, zuzyte }
+let wyjazd = LS.get('wyjazd', null);                        // tryb wyjazdowy { od, do } (daty RRRR-MM-DD włącznie), wspólny dla obu telefonów
 let zakDni = LS.get('zakDni', null);                      // daty (RRRR-MM-DD), na które robicie zakupy; null = propozycja wg rytmu (pon po obiedzie: wt–pt, piątek: sob–pon)
 let zmienCtx = null, spontG = null, spontWroc = false, spontFiltr = { typ: 'wszystko', q: '' };
 let zakladka = 'dzis';
@@ -1420,7 +1421,7 @@ function widokTydzien() {
   if (idx < 0) { idx = wszystkie.findIndex(x => x.iso === dzisIso); if (idx < 0) idx = 0; }
   const wyb = wszystkie[idx]; otwartyTyg = wyb.start; otwartyDzien = wyb.d; otwartyIso = wyb.iso;
   let h = `<h1>Plan</h1>` + wskazowka('plan', 'Wybierz dzień z paska. Każdy posiłek ma przepis i przycisk „Zmień danie” (gramatury dopasują się do kalorii). Gdy kogoś nie ma, wybierz „Bez niego” albo „Bez niej”. Pod paskiem są dwa tygodnie.');
-  h += paskAkcji(['opisz', 'swipe', 'prep', 'podsum', 'wykl', 'zakupy']);
+  h += paskAkcji(['opisz', 'wyjazd', 'swipe', 'prep', 'podsum', 'wykl', 'zakupy']);
   { const nar = naruszeniaDwochTygodni(); if (nar.length) h += `<div class="przyp"><b>${nar.length} ${mn(nar.length, 'posiłek zawiera', 'posiłki zawierają', 'posiłków zawiera')} składniki, których nie jecie.</b> <button class="btn maly" data-zamien-wykl>Zamień automatycznie</button> <button class="btn maly" data-tab="wykluczone">Lista</button></div>`; }
   h += `<button class="btn szeroki ct-wejscie" data-caly="1">Zobacz cały tydzień</button>`;
   h += `<div class="pasek-dni" id="pasekDni">` + wszystkie.map((x, i) => `${x.d === 0 && i ? '<span class="pd-sep"></span>' : ''}<button class="pd ${i === idx ? 'akt' : ''} ${x.iso === dzisIso ? 'dzis' : ''}" data-pdzien="${x.start}:${x.d}"><small>${DNI_P[x.d]}</small><b>${new Date(x.iso + 'T12:00:00').getDate()}</b></button>`).join('') + `</div>`;
@@ -1434,6 +1435,67 @@ function widokTydzien() {
   window._w = window._wBy[plan.start];
   const pas = $('#pasekDni'), ak = pas && pas.querySelector('.akt'); if (ak) pas.scrollLeft = ak.offsetLeft - pas.clientWidth / 2 + ak.clientWidth / 2;
 }
+// ---------- tryb wyjazdowy ----------
+// Na czas wyjazdu dni są oznaczane jako nieobecność obojga (bez dań, zakupów i przypomnień); produkty zostają w lodówce, bo nic nie jest „zjadane”.
+// Poprzednie ustawienie dnia zapamiętuję (day.wyjNb), więc odwołanie albo wcześniejszy powrót przywraca plan. Minione dni wyjazdu zostają, jak były.
+const naWyjezdzie = iso => !!(wyjazd && iso >= wyjazd.od && iso <= wyjazd.do);
+function zastosujWyjazd() {
+  if (!plan) return;
+  const dzis = isoDzis();
+  const tydzien = (tyg, sciezka, zapisz) => {
+    const zm = [];
+    tyg.dni.forEach((day, i) => {
+      const iso = dodajDni(tyg.start, i), poza = naWyjezdzie(iso);
+      if (poza && !day.wyj) { day.wyj = true; if (day.nb) day.wyjNb = day.nb; day.nb = { ona: true, on: true }; }
+      else if (!poza && day.wyj && iso >= dzis) { if (day.wyjNb) day.nb = day.wyjNb; else delete day.nb; delete day.wyj; delete day.wyjNb; }
+      else return;
+      for (const p of ['nb', 'wyj', 'wyjNb']) zm.push([[...sciezka, String(i), p], day[p]]);
+    });
+    // obiad „na 2 dni” ugotowany w ostatnim dniu wyjazdu czekałby po powrocie jako odgrzewany, choć nikt go nie zrobił: rozdzielam go i przywracam po odwołaniu
+    tyg.dni.forEach((day, i) => {
+      const nd = tyg.dni[i + 1]; if (!nd) return;
+      if (day.wyj && day.ob2 && !nd.wyj) { day.ob2 = false; day.wyjOb2 = true; const inne = DB.pula.ob1.filter(x => !ukryte(x.id) && x.id !== day.ob && dopuszcza(x, OS)); nd.ob = nd.obZap && DB.dania.has(nd.obZap) ? nd.obZap : (inne[Math.floor(Math.random() * inne.length)] || DB.pula.ob1[0]).id; delete nd.obZap; }
+      else if (!day.wyj && day.wyjOb2) { delete day.wyjOb2; if (day.ob) { if (nd.ob) nd.obZap = nd.ob; nd.ob = null; day.ob2 = true; } }
+      else return;
+      zm.push([[...sciezka, String(i), 'ob2'], day.ob2], [[...sciezka, String(i), 'wyjOb2'], day.wyjOb2], [[...sciezka, String(i + 1), 'ob'], nd.ob], [[...sciezka, String(i + 1), 'obZap'], nd.obZap]);
+    });
+    if (zm.length) { zapisz(); Z(zm); }
+  };
+  tydzien(plan, ['dni'], () => LS.set('plan', plan));
+  if (inny) tydzien(inny, ['inny', 'dni'], () => LS.set('inny', inny));
+}
+function ustawWyjazd(w) {
+  wyjazd = w; LS.set('wyjazd', wyjazd); Z([[['wyjazd'], wyjazd || undefined]]);
+  zastosujWyjazd();
+}
+// Świeże rzeczy z lodówki, które mogą się zepsuć przez wyjazd (mrożonek i zapasów nie pokazuję).
+const doZuzyciaPrzedWyjazdem = () => Object.entries(lodowka).map(([p, us]) => [p, Object.entries(us || {}).filter(([, q]) => q > 0.5)]).filter(([p, us]) => us.length && !lodMroz[p] && (DB.produkty.get(p) || {}).kat === 'świeże').sort((a, b) => a[0].localeCompare(b[0], 'pl'));
+function oknoWyjazd() {
+  const dzis = isoDzis(), akt = wyjazd && wyjazd.do >= dzis ? wyjazd : null, od = akt ? akt.od : dodajDni(dzis, 1), doo = akt ? akt.do : dodajDni(dzis, 3), trwa = akt && akt.od <= dzis;
+  const psuje = doZuzyciaPrzedWyjazdem();
+  $('#modal-box').innerHTML = `<div class="okno-gora"><h2>Tryb wyjazdowy</h2><button class="btn maly" data-zamknij>Zamknij</button></div>
+    <p class="mute">W te dni nie ma dań, zakupów ani przypomnień, a produkty zostają w lodówce. Po powrocie wszystko wraca samo.</p>
+    <div class="wyj-daty"><label class="pole"><span>Od</span><input type="date" id="wyj-od" value="${od}"></label><label class="pole"><span>Do (włącznie)</span><input type="date" id="wyj-do" value="${doo}"></label></div>
+    <button class="btn glowny szeroki" data-wyj-zapisz="1">${akt ? 'Zapisz nowe daty' : 'Włącz tryb wyjazdowy'}</button>
+    ${akt ? `<button class="btn szeroki" data-wyj-koniec="1" style="margin-top:8px">${trwa ? 'Wróciliśmy (koniec od dziś)' : 'Odwołaj wyjazd'}</button>` : ''}
+    ${psuje.length ? `<h3 style="margin:16px 0 4px">Świeże w lodówce</h3><p class="mute" style="margin:0 0 6px">Zjedzcie przed wyjazdem, zabierzcie albo zamroźcie (co się da zamrozić).</p><div class="karta">${psuje.map(([p, us]) => `<div class="wpis"><span>${esc(p)}<br><span class="mute">${esc(us.map(([u, q]) => fmtStan(q, u)).join(' + '))}</span></span><button class="btn maly" data-wyj-mroz="${esc(p)}">Zamroziliśmy</button></div>`).join('')}</div>` : ''}`;
+  $('#modal').hidden = false;
+}
+function zapiszWyjazd() {
+  const od = $('#wyj-od').value, doo = $('#wyj-do').value, dzis = isoDzis();
+  if (!od || !doo) { pokazToast('Wybierz obie daty'); return; }
+  if (doo < od) { pokazToast('Data powrotu jest przed wyjazdem'); return; }
+  if (doo < dzis) { pokazToast('Te daty już minęły'); return; }
+  if (dodajDni(od, 60) < doo) { pokazToast('Maksymalnie 2 miesiące'); return; }
+  ustawWyjazd({ od, do: doo }); $('#modal').hidden = true; rysuj(); pokazToast(`Wyjazd ${krotkaData(od)}–${krotkaData(doo)} ustawiony`);
+}
+function zakonczWyjazd() {
+  const dzis = isoDzis(); if (!wyjazd) return;
+  ustawWyjazd(wyjazd.od < dzis ? { od: wyjazd.od, do: dodajDni(dzis, -1) } : null);
+  $('#modal').hidden = true; rysuj(); pokazToast('Tryb wyjazdowy wyłączony, plan wrócił');
+}
+const kartaWyjazdDzis = () => `<div class="karta wyj-karta"><div class="wyj-ik" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="${AKCJE.wyjazd[1]}"/></svg></div><b>Jesteście na wyjeździe</b><p class="mute">Do ${krotkaData(wyjazd.do)} włącznie. Nic nie gotujecie, a produkty zostają w lodówce.</p><button class="btn glowny szeroki" data-wyj-koniec="1">Wróciliśmy wcześniej</button><button class="btn szeroki" data-szybka="wyjazd" style="margin-top:8px">Zmień daty</button></div>`;
+
 // ---------- cały tydzień na jednym ekranie ----------
 // Zwarty podgląd: dzień w wąskiej kolumnie, każde danie w jednej linii, dotknięcie linii otwiera wybór dania. Koktajle można schować (przełącznik).
 // Dania (poza koktajlami), które są w tygodniu więcej niż raz, mają znaczek ×N.
@@ -1453,7 +1515,7 @@ function widokCaly() {
     w.garnki.forEach(g => { if (liczyPowtorki(g)) { const k = rodzinaDania(g.dish), o = ile.get(k) || { n: 0, nazwa: g.dish.nazwa }; o.n++; ile.set(k, o); } });
     const pow = [...ile.values()].filter(o => o.n > 1);
     const dni = [0, 1, 2, 3, 4, 5, 6].map(d => {
-      const day = plan.dni[d], iso = dodajDni(t.start, d), bez = OS.filter(p => nieob(day, p)).map(p => p === 'on' ? 'bez niego' : 'bez niej').join(', ');
+      const day = plan.dni[d], iso = dodajDni(t.start, d), bez = day.wyj && OS.every(p => nieob(day, p)) ? 'wyjazd' : OS.filter(p => nieob(day, p)).map(p => p === 'on' ? 'bez niego' : 'bez niej').join(', ');
       const wiersze = w.dni[d].sloty.filter(({ g }) => calyKokt || !/^koktajl/.test(g.dish.typ || '')).map(({ g, odgrzewane }) => {
         const ez = !!zuzyte[kluczZ(d, g.slot)], o = liczyPowtorki(g) && ile.get(rodzinaDania(g.dish)), kto = etG(g).replace(' · ', '');
         const tresc = `<span class="ct-pora">${skrotPosilku(g)}${kto ? `<small class="${kto === 'ONA' ? 'ona' : 'on'}">${kto}</small>` : ''}</span><span class="ct-nazwa">${odgrzewane ? '↻ ' : ''}${esc(g.dish.nazwa)}</span>${o && o.n > 1 && !odgrzewane ? `<i class="ct-rep" aria-label="powtarza się ${o.n} razy">×${o.n}</i>` : ''}`;
@@ -1858,6 +1920,7 @@ const AKCJE = {
   waga: ['Zważ się', 'M3 6h18v12H3zM8.5 11a4 4 0 0 1 7 0M12 14l2-2.5'],
   wykl: ['Czego nie jecie', 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM6 6l12 12'],
   dodaj: ['Dodaj ręcznie', 'M12 5v14M5 12h14'],
+  wyjazd: ['Wyjazd', 'M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M5 7h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2zM8 7v13M16 7v13'],
   opisz: ['Opisz tydzień', 'M12 3l1.8 4.7L18.5 9l-4.7 1.8L12 15.5l-1.8-4.7L5.5 9l4.7-1.3zM18 15l.9 2.1L21 18l-2.1.9L18 21l-.9-2.1L15 18l2.1-.9z'],
   czas: ['Nie mam czasu', 'M12 7v5l3 2M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z'],
   swipe: ['Oceny i ranking', 'M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z'],
@@ -1868,6 +1931,7 @@ const AKCJE = {
 const paskAkcji = lista => `<div class="szybkie" role="group" aria-label="Szybkie akcje">${lista.map(k => `<button class="szybka" data-szybka="${k}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${AKCJE[k][1]}"/></svg><span>${AKCJE[k][0]}</span></button>`).join('')}</div>`;
 function szybkaAkcja(k) {
   if (k === 'opisz') { oknoOpisz(); return; }
+  if (k === 'wyjazd') { oknoWyjazd(); return; }
   if (k === 'poza') { oknoPoza(); return; }
   if (k === 'czas') { const dz = isoDzis(), t = tygodnieZapisane().find(x => dz >= x.start && dz <= dodajDni(x.start, 6)); if (!t) { pokazToast('Na dziś nie ma planu'); return; } oknoDopasuj([{ start: t.start, d: Math.round((new Date(dz + 'T12:00:00') - new Date(t.start + 'T12:00:00')) / 864e5), iso: dz, tryby: { szybko: true } }]); return; }
   if (k === 'skan') oknoSkaner(); else if (k === 'spont') oknoSpont(); else if (k === 'dodaj') oknoDodaj('jeden');
@@ -4001,7 +4065,7 @@ function widokUstawienia(pierwszy) {
     $('#wyczysc').onclick = async () => {
       if (!(await pytaj('Usunąć dane z tego telefonu?', 'Zniknie zapisany plan, odhaczone zakupy i lodówka.' + (window.Sync && window.Sync.kod ? ' Telefon zostanie odłączony od wspólnego planu, u drugiej osoby plan zostaje.' : ''), 'Usuń dane'))) return;
       if (window.Sync && window.Sync.kod) window.Sync.odlacz();
-      ['profil', 'plan', 'odhaczone', 'oceny', 'rat', 'smaki', 'ulubOs', 'pozaBib', 'waga', 'obw', 'lodowka', 'zuzyte', 'inny', 'tury', 'zakWlasne', 'zakDni', 'archiwumTyg'].forEach(LS.del); archiwum = {}; profil = plan = inny = null; odhaczone = {}; oceny = {}; rat = {}; pozaBib = {}; zakWlasne = []; waga = { ona: {}, on: {} }; obw = { ona: {}, on: {} }; lodowka = {}; zuzyte = {}; rysuj();
+      ['profil', 'plan', 'odhaczone', 'oceny', 'rat', 'smaki', 'ulubOs', 'pozaBib', 'wyjazd', 'waga', 'obw', 'lodowka', 'zuzyte', 'inny', 'tury', 'zakWlasne', 'zakDni', 'archiwumTyg'].forEach(LS.del); archiwum = {}; profil = plan = inny = null; odhaczone = {}; oceny = {}; rat = {}; pozaBib = {}; zakWlasne = []; waga = { ona: {}, on: {} }; obw = { ona: {}, on: {} }; lodowka = {}; zuzyte = {}; rysuj();
     };
   }
 }
@@ -4096,6 +4160,8 @@ function widokDzis() {
   const t = tygodnieZapisane().find(x => dzis >= x.start && dzis <= dodajDni(x.start, 6));
   window._wBy = {};
   let h = `<div class="hero-gora"><small>${esc(dataTxt)}</small><h1>${pow}!</h1></div>` + wskazowka('dzis', 'Tu jest Twój dzień: co jeść teraz i co przygotować. Zaznacz „zjedzone” przy posiłku, a apka sama odejmie składniki z lodówki. Cały plan jest w zakładce „Plan”.');
+  if (naWyjezdzie(dzis)) { $('#view').innerHTML = h + kartaWyjazdDzis() + paskAkcji(['skan', 'waga']); return; }
+  if (wyjazd && wyjazd.od > dzis && wyjazd.od <= dodajDni(dzis, 3)) h += `<button class="karta zad wyj-przed" data-szybka="wyjazd"><b>Wyjazd od ${krotkaData(wyjazd.od)}</b><span class="mute">Zobacz, co ze świeżych rzeczy zjeść albo zamrozić przed wyjazdem</span></button>`;
   if (!t) {
     const sArch = Object.keys(archiwum).find(x => dzis >= x && dzis <= dodajDni(x, 6) && archiwum[x].length);
     h += sArch ? `<div class="karta pusta-karta"><b>Brakuje planu na dziś (tydzień ${zakresTyg(sArch)})</b>${ofertaArchiwum(sArch)}<p class="mute" style="margin-top:12px">Albo ułóż go od nowa:</p><button class="btn szeroki" id="nowyBiez">Ułóż bieżący tydzień</button></div>` : `<div class="karta pusta-karta"><b>Na dziś nie ma jeszcze planu</b><p class="mute">Ułóż tydzień, a pokażę tu, co jeść i kiedy.</p><button class="btn glowny szeroki" id="nowyBiez">Ułóż bieżący tydzień</button></div>`;
@@ -4276,6 +4342,7 @@ function rysuj() {
     }
     ulozTydzien();
   }
+  zastosujWyjazd();
   $('#tabs').hidden = false;
   const pod = ['waga', 'ustawienia', 'wykluczone', 'ceny', 'wydatki', 'prep', 'podsum', 'wlasne', 'swipe', 'caly'].includes(zakladka);
   document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('akt', b.dataset.tab === (zakladka === 'wydatki' ? 'zakupy' : zakladka === 'caly' ? 'tydzien' : pod ? 'wiecej' : zakladka)));   // wydatki są schowane w Zakupach
@@ -5123,6 +5190,9 @@ document.addEventListener('click', async e => {
   else if (t.dataset.gotZamien !== undefined) { const gg = got && got.g; if (gg) { zamknijGotowanie(true); pokazPrzepis(gg, false); } }
   else if (t.dataset.dla !== undefined && zmienCtx) { zmienCtx.dla = t.dataset.dla; document.querySelectorAll('#dla-seg button').forEach(bt => bt.classList.toggle('akt', bt.dataset.dla === zmienCtx.dla)); listaWyboru(($('#szukaj') || {}).value || ''); }
   else if (t.dataset.dlaWspolne) { const [dd, sl] = t.dataset.dlaWspolne.split(':'); czyscDla(+dd, bazaSlotu(sl), [osobaSlotu(sl)]); zmienCtx = null; $('#modal').hidden = true; rysuj(); pokazToast('Wrócono do wspólnego dania.'); }
+  else if (t.dataset.wyjZapisz) zapiszWyjazd();
+  else if (t.dataset.wyjKoniec) zakonczWyjazd();
+  else if (t.dataset.wyjMroz) { przelaczMroz(t.dataset.wyjMroz); oknoWyjazd(); }
   else if (t.dataset.caly) { calyTyg = otwartyTyg; zakladka = 'caly'; rysuj(); window.scrollTo(0, 0); }
   else if (t.dataset.calytyg) { calyTyg = t.dataset.calytyg; rysuj(); }
   else if (t.dataset.calykokt) { calyKokt = !calyKokt; rysuj(); }
@@ -5326,7 +5396,7 @@ document.addEventListener('change', e => {
 
 // ---------- interfejs dla sync.js ----------
 window.App = {
-  stanDoChmury: () => ({ profil, start: plan.start, dni: dniMapa(), odhaczone, oceny, rat, pozaBib, zakWlasne, waga, obw, lodowka, zuzyte, inny: paczkaDoChmury(inny), wyklucz, korekta, mapaPar, pakiety, sesje, wlasneProd, kody, historia, trasa, wlasneDania, lodData, lodMroz, zamiennik }),
+  stanDoChmury: () => ({ ...(wyjazd ? { wyjazd } : {}), profil, start: plan.start, dni: dniMapa(), odhaczone, oceny, rat, pozaBib, zakWlasne, waga, obw, lodowka, zuzyte, inny: paczkaDoChmury(inny), wyklucz, korekta, mapaPar, pakiety, sesje, wlasneProd, kody, historia, trasa, wlasneDania, lodData, lodMroz, zamiennik }),
   zdalny(data) {
     archiwizuj(true);   // zanim dane z chmury nadpiszą ten telefon, zapisuję jego tygodnie
     const nowyProfil = data.profil && data.profil.ona && data.profil.on ? data.profil : profil;
@@ -5336,7 +5406,8 @@ window.App = {
       if (dni.every(Boolean)) nowyPlan = { start: data.start, dni: dni.map(d => Object.assign({ ratio: {}, tr: { ona: false, on: false } }, d)) };
     }
     const noweOdh = data.odhaczone || {};
-    const przed = stabilny({ profil, plan, odhaczone, oceny, rat, waga, obw, lodowka, zuzyte, inny });
+    const przed = stabilny({ profil, plan, odhaczone, oceny, rat, waga, obw, lodowka, zuzyte, inny, wyjazd });
+    wyjazd = data.wyjazd && data.wyjazd.od && data.wyjazd.do ? data.wyjazd : null; LS.set('wyjazd', wyjazd);
     profil = nowyProfil; plan = nowyPlan; odhaczone = noweOdh;
     oceny = data.oceny || {}; rat = data.rat || {}; pozaBib = data.pozaBib || {}; zakWlasne = Array.isArray(data.zakWlasne) ? data.zakWlasne : []; zuzyte = data.zuzyte || {}; lodowka = data.lodowka || {}; inny = paczkaZChmury(data.inny);
     wyklucz = { ona: (data.wyklucz && data.wyklucz.ona) || [], on: (data.wyklucz && data.wyklucz.on) || [] }; 
@@ -5345,7 +5416,7 @@ window.App = {
     waga = { ona: (data.waga && data.waga.ona) || {}, on: (data.waga && data.waga.on) || {} };
     obw = { ona: (data.obw && data.obw.ona) || {}, on: (data.obw && data.obw.on) || {} };
     uporzadkujTygodnie(); migrujNazwy(); migrujUjemneStany(); przeniesOceny(data.smaki, data.ulubOs);
-    if (stabilny({ profil, plan, odhaczone, oceny, rat, waga, obw, lodowka, zuzyte, inny }) === przed && !ekranCzekania) return;   // nic nowego (np. potwierdzenie własnej zmiany)
+    if (stabilny({ profil, plan, odhaczone, oceny, rat, waga, obw, lodowka, zuzyte, inny, wyjazd }) === przed && !ekranCzekania) return;   // nic nowego (np. potwierdzenie własnej zmiany)
     LS.set('profil', profil); LS.set('plan', plan); LS.set('odhaczone', odhaczone);
     LS.set('wyklucz', wyklucz); LS.set('korekta', korekta); LS.set('mapaPar', mapaPar); LS.set('pakiety', pakiety); LS.set('sesje', sesje); LS.set('historia', historia); LS.set('trasa', trasa); LS.set('wlasneDania', wlasneDania); LS.set('lodData', lodData); LS.set('lodMroz', lodMroz); LS.set('wlasneProd', wlasneProd); LS.set('kody', kody);
     LS.set('oceny', oceny); LS.set('rat', rat); LS.set('pozaBib', pozaBib); LS.set('zakWlasne', zakWlasne); LS.set('waga', waga); LS.set('obw', obw); LS.set('lodowka', lodowka); LS.set('zuzyte', zuzyte); LS.set('inny', inny);

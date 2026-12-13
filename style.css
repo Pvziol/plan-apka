@@ -1755,3 +1755,12 @@ h1.ct-h1 { font-size: 20px; margin: 0; }
 .ct-dwie .ct-nazwa { white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
 .ct-ciasno .ct-nazwa { font-size: 11.5px; } .ct-ciasno .ct-pora { display: flex; align-items: center; gap: 2px; font-size: 8.5px; } .ct-ciasno .ct-pora small { font-size: 0; width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
 .ct-rep { flex: none; font-style: normal; font-size: 10px; font-weight: 800; padding: 0 5px; border-radius: 99px; background: var(--ostrz-tlo); color: var(--ostrz); }
+
+/* Tryb wyjazdowy */
+.wyj-daty { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 8px 0 12px; }
+.wyj-daty .pole { min-width: 0; } .wyj-daty input { width: 100%; min-width: 0; box-sizing: border-box; -webkit-appearance: none; appearance: none; }
+.wyj-karta { text-align: center; padding: 22px 16px 16px; }
+.wyj-karta b { display: block; font-size: 20px; } .wyj-karta p { margin: 6px 0 16px; }
+.wyj-ik { width: 56px; height: 56px; margin: 0 auto 10px; border-radius: 50%; display: grid; place-items: center; background: var(--zielony-tlo); color: var(--zielony); }
+.wyj-ik svg { width: 30px; height: 30px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+button.wyj-przed { display: flex; flex-direction: column; gap: 3px; width: 100%; text-align: left; color: var(--ink); font: inherit; }

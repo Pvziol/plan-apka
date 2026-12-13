@@ -60,6 +60,12 @@
    "sklep": "Lidl",
    "suma": 245.07,
    "rabaty": 65.83
+  },
+  {
+   "data": "2026-12-11",
+   "sklep": "Lidl",
+   "suma": 65.89,
+   "rabaty": 21.57
   }
  ]
 }

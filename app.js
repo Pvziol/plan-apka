@@ -1422,6 +1422,7 @@ function widokTydzien() {
   let h = `<h1>Plan</h1>` + wskazowka('plan', 'Wybierz dzień z paska. Każdy posiłek ma przepis i przycisk „Zmień danie” (gramatury dopasują się do kalorii). Gdy kogoś nie ma, wybierz „Bez niego” albo „Bez niej”. Pod paskiem są dwa tygodnie.');
   h += paskAkcji(['opisz', 'swipe', 'prep', 'podsum', 'wykl', 'zakupy']);
   { const nar = naruszeniaDwochTygodni(); if (nar.length) h += `<div class="przyp"><b>${nar.length} ${mn(nar.length, 'posiłek zawiera', 'posiłki zawierają', 'posiłków zawiera')} składniki, których nie jecie.</b> <button class="btn maly" data-zamien-wykl>Zamień automatycznie</button> <button class="btn maly" data-tab="wykluczone">Lista</button></div>`; }
+  h += `<button class="btn szeroki ct-wejscie" data-caly="1">Zobacz cały tydzień</button>`;
   h += `<div class="pasek-dni" id="pasekDni">` + wszystkie.map((x, i) => `${x.d === 0 && i ? '<span class="pd-sep"></span>' : ''}<button class="pd ${i === idx ? 'akt' : ''} ${x.iso === dzisIso ? 'dzis' : ''}" data-pdzien="${x.start}:${x.d}"><small>${DNI_P[x.d]}</small><b>${new Date(x.iso + 'T12:00:00').getDate()}</b></button>`).join('') + `</div>`;
   const t = tyg.find(q => q.start === wyb.start);
   h += zTygodniem(t, () => kartaDnia(t, c, dzisIso, { prev: idx > 0 ? `${wszystkie[idx - 1].start}:${wszystkie[idx - 1].d}` : '', next: idx < wszystkie.length - 1 ? `${wszystkie[idx + 1].start}:${wszystkie[idx + 1].d}` : '' }));
@@ -1432,6 +1433,40 @@ function widokTydzien() {
   $('#view').innerHTML = h;
   window._w = window._wBy[plan.start];
   const pas = $('#pasekDni'), ak = pas && pas.querySelector('.akt'); if (ak) pas.scrollLeft = ak.offsetLeft - pas.clientWidth / 2 + ak.clientWidth / 2;
+}
+// ---------- cały tydzień na jednym ekranie ----------
+// Zwarty podgląd: dzień w wąskiej kolumnie, każde danie w jednej linii, dotknięcie linii otwiera wybór dania. Koktajle są schowane (przełącznik).
+// Dania (poza koktajlami), które są w tygodniu więcej niż raz, mają znaczek ×N.
+let calyTyg = null, calyKokt = false;
+const etPosilku = g => { const b = bazaSlotu(g.slot); return b === 'sn' ? 'Śniadanie' : b === 'ob' ? 'Obiad' : /^koktajl/.test(g.dish.typ || '') ? 'Koktajl' : 'II śniadanie'; };
+const skrotPosilku = g => ({ 'Śniadanie': 'Śn', 'II śniadanie': 'II śn', 'Obiad': 'Ob', 'Koktajl': 'Kokt' })[etPosilku(g)];
+const liczyPowtorki = g => !/^koktajl/.test(g.dish.typ || '');
+function widokCaly() {
+  const c = cele(), tyg = tygodnieZapisane(), dzis = isoDzis();
+  if (!tyg.some(t => t.start === calyTyg)) calyTyg = (tyg.find(t => t.start === otwartyTyg) || tyg.find(t => dzis >= t.start && dzis <= dodajDni(t.start, 6)) || tyg[0]).start;
+  const t = tyg.find(q => q.start === calyTyg);
+  window._wBy = window._wBy || {};
+  let h = `<h1 class="ct-h1">Cały tydzień</h1><div class="chips ct-tyg">${tyg.length > 1 ? tyg.map(q => `<button class="chip ${q.start === calyTyg ? 'akt' : ''}" data-calytyg="${q.start}">${krotkaData(q.start)}–${krotkaData(dodajDni(q.start, 6))}</button>`).join('') : ''}<button class="chip ${calyKokt ? 'akt' : ''}" data-calykokt="1" aria-pressed="${calyKokt}">Koktajle</button></div>`;
+  h += zTygodniem(t, () => {
+    const w = oblicz(plan, c); window._wBy[t.start] = w;
+    const ile = new Map();   // ile razy w tygodniu gotujecie dane danie (rodzinę dań)
+    w.garnki.forEach(g => { if (liczyPowtorki(g)) { const k = rodzinaDania(g.dish), o = ile.get(k) || { n: 0, nazwa: g.dish.nazwa }; o.n++; ile.set(k, o); } });
+    const pow = [...ile.values()].filter(o => o.n > 1);
+    let out = pow.length ? `<div class="przyp ct-pow"><b>Powtórki:</b> ${pow.map(o => `${esc(o.nazwa)} (${o.n}×)`).join(', ')}</div>` : '';
+    out += [0, 1, 2, 3, 4, 5, 6].map(d => {
+      const day = plan.dni[d], iso = dodajDni(t.start, d), bez = OS.filter(p => nieob(day, p)).map(p => p === 'on' ? 'bez niego' : 'bez niej').join(', ');
+      const wiersze = w.dni[d].sloty.filter(({ g }) => calyKokt || !/^koktajl/.test(g.dish.typ || '')).map(({ g, odgrzewane }) => {
+        const ez = !!zuzyte[kluczZ(d, g.slot)], o = liczyPowtorki(g) && ile.get(rodzinaDania(g.dish)), kto = etG(g).replace(' · ', '');
+        const tresc = `<span class="ct-pora">${skrotPosilku(g)}${kto ? `<small class="${kto === 'ONA' ? 'ona' : 'on'}">${kto}</small>` : ''}</span><span class="ct-nazwa">${odgrzewane ? '↻ ' : ''}${esc(g.dish.nazwa)}</span>${o && o.n > 1 && !odgrzewane ? `<i class="ct-rep" aria-label="powtarza się ${o.n} razy">×${o.n}</i>` : ''}`;
+        return odgrzewane ? `<div class="ct-w odg ${ez ? 'zj' : ''}">${tresc}</div>` : `<button class="ct-w ${ez ? 'zj' : ''}" data-zmien="${d}:${g.slot}" aria-label="Zmień: ${esc(etPosilku(g))}, ${DNI[d]}, ${esc(g.dish.nazwa)}">${tresc}</button>`;
+      }).join('');
+      return `<section class="karta ct-dzien ${iso === dzis ? 'dzis' : ''}" data-d="${d}"><button class="ct-nag" data-ctdzien="${t.start}:${d}" aria-label="${DNI[d]} ${krotkaData(iso)}: otwórz dzień"><b>${DNI_P[d]}</b><span>${new Date(iso + 'T12:00:00').getDate()}</span>${bez ? `<small>${bez}</small>` : ''}</button><div class="ct-lista">${wiersze || '<p class="mute">Brak posiłków.</p>'}</div></section>`;
+    }).join('');
+    return `<div data-wk="${t.start}">${out}</div>`;
+  });
+  h += `<p class="mute ct-ok">Dotknij dania, żeby je zmienić, a dnia, żeby otworzyć go w Planie. ↻ to odgrzewana porcja, ×2 to powtórka w tygodniu.</p>`;
+  $('#view').innerHTML = h;
+  window._w = window._wBy[plan.start];
 }
 const kluczZ = (d, slot, start = plan.start) => `${start}|${d}|${slot}`;
 // jaka część garnka przypada na posiłek danego dnia (garnek na 2 dni dzieli się wg kcal)
@@ -4232,12 +4267,12 @@ function rysuj() {
     ulozTydzien();
   }
   $('#tabs').hidden = false;
-  const pod = ['waga', 'ustawienia', 'wykluczone', 'ceny', 'wydatki', 'prep', 'podsum', 'wlasne', 'swipe'].includes(zakladka);
-  document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('akt', b.dataset.tab === (zakladka === 'wydatki' ? 'zakupy' : pod ? 'wiecej' : zakladka)));   // wydatki są schowane w Zakupach
+  const pod = ['waga', 'ustawienia', 'wykluczone', 'ceny', 'wydatki', 'prep', 'podsum', 'wlasne', 'swipe', 'caly'].includes(zakladka);
+  document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('akt', b.dataset.tab === (zakladka === 'wydatki' ? 'zakupy' : zakladka === 'caly' ? 'tydzien' : pod ? 'wiecej' : zakladka)));   // wydatki są schowane w Zakupach
   document.querySelectorAll('#tabs button').forEach(b => { if (b.classList.contains('akt')) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
   ustawPlame(); if (window._ostZakl !== zakladka) { setTimeout(animujLiczby, 150); window._ostZakl = zakladka; const v = $('#view'); v.classList.remove('wejscie'); void v.offsetWidth; v.classList.add('wejscie'); clearTimeout(window._wejT); window._wejT = setTimeout(() => v.classList.remove('wejscie'), 900); }
-  if (zakladka === 'dzis') widokDzis(); else if (zakladka === 'tydzien') widokTydzien(); else if (zakladka === 'zakupy') widokZakupy(); else if (zakladka === 'lodowka') widokLodowka(); else if (zakladka === 'waga') widokWaga(); else if (zakladka === 'ustawienia') widokUstawienia(false); else if (zakladka === 'wykluczone') widokWykluczone(); else if (zakladka === 'ceny') widokCeny(); else if (zakladka === 'wydatki') widokWydatki(); else if (zakladka === 'podsum') widokPodsumowanie(); else if (zakladka === 'wlasne') widokWlasne(); else if (zakladka === 'swipe') widokRanking(); else if (zakladka === 'prep') widokPrep(); else widokWiecej();
-  if (pod) $('#view').insertAdjacentHTML('afterbegin', `<button class="wstecz" data-tab="${zakladka === 'wydatki' ? 'zakupy' : 'wiecej'}">${zakladka === 'wydatki' ? '‹ Zakupy' : '‹ Więcej'}</button>`);
+  if (zakladka === 'dzis') widokDzis(); else if (zakladka === 'tydzien') widokTydzien(); else if (zakladka === 'caly') widokCaly(); else if (zakladka === 'zakupy') widokZakupy(); else if (zakladka === 'lodowka') widokLodowka(); else if (zakladka === 'waga') widokWaga(); else if (zakladka === 'ustawienia') widokUstawienia(false); else if (zakladka === 'wykluczone') widokWykluczone(); else if (zakladka === 'ceny') widokCeny(); else if (zakladka === 'wydatki') widokWydatki(); else if (zakladka === 'podsum') widokPodsumowanie(); else if (zakladka === 'wlasne') widokWlasne(); else if (zakladka === 'swipe') widokRanking(); else if (zakladka === 'prep') widokPrep(); else widokWiecej();
+  if (pod) $('#view').insertAdjacentHTML('afterbegin', `<button class="wstecz" data-tab="${zakladka === 'wydatki' ? 'zakupy' : zakladka === 'caly' ? 'tydzien' : 'wiecej'}">${zakladka === 'wydatki' ? '‹ Zakupy' : zakladka === 'caly' ? '‹ Plan' : '‹ Więcej'}</button>`);
   window._podOtwarty = pod; histZgodnosc();
   if (!LS.get('intro', false) && profil && plan) { LS.set('intro', true); pokazIntro(0); }
 }
@@ -5078,6 +5113,10 @@ document.addEventListener('click', async e => {
   else if (t.dataset.gotZamien !== undefined) { const gg = got && got.g; if (gg) { zamknijGotowanie(true); pokazPrzepis(gg, false); } }
   else if (t.dataset.dla !== undefined && zmienCtx) { zmienCtx.dla = t.dataset.dla; document.querySelectorAll('#dla-seg button').forEach(bt => bt.classList.toggle('akt', bt.dataset.dla === zmienCtx.dla)); listaWyboru(($('#szukaj') || {}).value || ''); }
   else if (t.dataset.dlaWspolne) { const [dd, sl] = t.dataset.dlaWspolne.split(':'); czyscDla(+dd, bazaSlotu(sl), [osobaSlotu(sl)]); zmienCtx = null; $('#modal').hidden = true; rysuj(); pokazToast('Wrócono do wspólnego dania.'); }
+  else if (t.dataset.caly) { calyTyg = otwartyTyg; zakladka = 'caly'; rysuj(); window.scrollTo(0, 0); }
+  else if (t.dataset.calytyg) { calyTyg = t.dataset.calytyg; rysuj(); }
+  else if (t.dataset.calykokt) { calyKokt = !calyKokt; rysuj(); }
+  else if (t.dataset.ctdzien) { const [st, d] = t.dataset.ctdzien.split(':'); otwartyTyg = st; otwartyDzien = +d; zakladka = 'tydzien'; rysuj(); window.scrollTo(0, 0); }
   else if (t.dataset.zmien) { const [d, s] = t.dataset.zmien.split(':'); oknoZmien(+d, s); }
   else if (t.dataset.wybierz) { const [d, s, ...id] = t.dataset.wybierz.split(':'); wybierz(+d, s, id.join(':')); }
   else if ('zamknij' in t.dataset) zamknijOkno();

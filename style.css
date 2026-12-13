@@ -1771,3 +1771,10 @@ button.wyj-przed { display: flex; flex-direction: column; gap: 3px; width: 100%;
 .stan-nm .link { display: inline-flex; align-items: center; min-height: 34px; padding: 0 8px; margin: -4px 0 -4px -8px; }
 .hero .btn { padding-inline: 10px; }
 .jutro-nazwa { display: inline-flex; align-items: center; min-height: 34px; }
+
+/* Coś spoza planu: skan kodu */
+.poza-skanuj { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 0 0 8px; }
+.poza-skanuj svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+.poza-skan { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 8px; }
+.poza-skan-ile { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; color: var(--ink); }
+.poza-skan-ile input { width: 90px; min-height: 40px; }

@@ -1975,7 +1975,7 @@ function szybkaAkcja(k) {
   if (k === 'wyjazd') { oknoWyjazd(); return; }
   if (k === 'poza') { oknoPoza(); return; }
   if (k === 'czas') { const dz = isoDzis(), t = tygodnieZapisane().find(x => dz >= x.start && dz <= dodajDni(x.start, 6)); if (!t) { pokazToast('Na dziś nie ma planu'); return; } oknoDopasuj([{ start: t.start, d: Math.round((new Date(dz + 'T12:00:00') - new Date(t.start + 'T12:00:00')) / 864e5), iso: dz, tryby: { szybko: true } }]); return; }
-  if (k === 'skan') oknoSkaner(); else if (k === 'spont') oknoSpont(); else if (k === 'dodaj') oknoDodaj('jeden');
+  if (k === 'skan') { skanDlaPoza = null; oknoSkaner(); } else if (k === 'spont') oknoSpont(); else if (k === 'dodaj') oknoDodaj('jeden');
   else { zakladka = { prep: 'prep', waga: 'waga', wykl: 'wykluczone', zakupy: 'zakupy', podsum: 'podsum', swipe: 'swipe' }[k]; rysuj(); window.scrollTo(0, 0); }
 }
 // ---------- skaner kodów kreskowych (aparat + Open Food Facts) ----------
@@ -2035,19 +2035,53 @@ function rozmiarZTekstu(t) {
 async function szukajOFF(kod) {
   const ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), 9000);
   try {
-    const r = await fetch(`https://world.openfoodfacts.org/api/v2/product/${kod}.json?fields=product_name,product_name_pl,generic_name_pl,brands,quantity,product_quantity,product_quantity_unit`, { signal: ctl.signal });
+    const r = await fetch(`https://world.openfoodfacts.org/api/v2/product/${kod}.json?fields=product_name,product_name_pl,generic_name_pl,brands,quantity,product_quantity,product_quantity_unit,nutriments,serving_quantity`, { signal: ctl.signal });
     const j = await r.json();
     if (j.status !== 1 || !j.product) return { brak: true };
     const x = j.product, nazwa = (x.product_name_pl || x.product_name || x.generic_name_pl || '').trim();
     let roz = x.product_quantity ? { r: +x.product_quantity, u: /ml|l/i.test(x.product_quantity_unit || '') ? 'ml' : 'g' } : rozmiarZTekstu(x.quantity);
-    return { nazwa, marka: (x.brands || '').split(',')[0].trim(), ilosc: String(x.quantity || '').replace(/\s*[℮e]\s*$/i, '').trim(), roz };
+    return { nazwa, marka: (x.brands || '').split(',')[0].trim(), ilosc: String(x.quantity || '').replace(/\s*[℮e]\s*$/i, '').trim(), roz, na100: makroNa100(x.nutriments), porcja: +x.serving_quantity > 0 ? +x.serving_quantity : null };
   } catch (e) { return { blad: true }; } finally { clearTimeout(tm); }
+}
+// Skan kodu dla „Coś spoza planu”: z bazy Open Food Facts biorę kalorie i makro na 100 g/ml i przeliczam na zjedzoną ilość.
+let skanDlaPoza = null;   // { nazwa } gdy skaner otwarto z okna „Coś spoza planu”
+function makroNa100(n) {
+  if (!n) return null;
+  const v = k => { const x = parseFloat(n[k]); return isFinite(x) && x >= 0 ? x : null; };
+  const kj = v('energy_100g'), k = v('energy-kcal_100g') != null ? v('energy-kcal_100g') : kj != null ? kj / 4.184 : null;
+  if (k == null) return null;
+  return { k, b: v('proteins_100g') || 0, tl: v('fat_100g') || 0, wg: v('carbohydrates_100g') || 0 };
+}
+const pozaZSkanu = (na100, g) => ({ k: Math.round(na100.k * g / 100), b: pozaR1(na100.b * g / 100), tl: pozaR1(na100.tl * g / 100), wg: pozaR1(na100.wg * g / 100) });
+let pozaSkan = null;   // { na100, u, porcja, opak } — wynik skanu w otwartym oknie
+function pozaZeSkanu(off, kod) {
+  const nazwaPrzed = skanDlaPoza && skanDlaPoza.nazwa; skanDlaPoza = null; zatrzymajSkan(true); oknoPoza();
+  const info = $('#poza-info'); if (!info) return;
+  const nazwa = off && off.nazwa ? off.nazwa + (off.marka ? ' (' + off.marka + ')' : '') : (nazwaPrzed || '');
+  $('#poza-n').value = nazwa; pozaRecz = true; pozaSug = []; $('#poza-sug').innerHTML = '';
+  if (!off || !off.na100) {
+    info.innerHTML = off && off.blad ? 'Brak połączenia z bazą produktów. Przepiszcie kalorie i makro z opakowania.' : `${off && off.nazwa ? 'Znam produkt, ale w bazie nie ma jego wartości odżywczych' : 'Nie ma kodu ' + esc(kod) + ' w bazie'}. Przepiszcie kalorie i makro z opakowania, a zapamiętam na przyszłość.`;
+    return;
+  }
+  const u = off.roz && off.roz.u === 'ml' ? 'ml' : 'g', opak = off.roz && (off.roz.u === 'g' || off.roz.u === 'ml') && off.roz.r > 0 ? off.roz.r : null;
+  pozaSkan = { na100: off.na100, u };
+  const start = off.porcja || (opak && opak <= 120 ? opak : 100);   // baton czy jogurt: całość; duży słoik: 100, resztę wybiera się przyciskiem
+  const szybkie = [[off.porcja, 'porcja'], [opak, 'całe opakowanie'], [opak && opak > 100 ? opak / 2 : null, 'pół opakowania'], [100, '']].filter(([x], i, a) => x > 0 && a.findIndex(([y]) => y === x) === i);
+  info.innerHTML = `Ze skanu: <b>${esc(nazwa)}</b>. Na 100 ${u}: ${r0(off.na100.k)} kcal. Ile zjedzone?
+    <span class="poza-skan"><span class="poza-skan-ile"><input id="poza-g" type="text" inputmode="decimal" value="${String(Math.round(start)).replace('.', ',')}" aria-label="Zjedzona ilość"><span>${u}</span></span>${szybkie.map(([x, et]) => `<button class="chip" data-poza-g="${Math.round(x)}">${et ? `${et} (${Math.round(x)} ${u})` : `${Math.round(x)} ${u}`}</button>`).join('')}</span>`;
+  pozaPrzeliczSkan();
+  const zazn = [...document.querySelectorAll('[data-poza-os]')]; if (zazn.length === 1) zazn[0].checked = true; pozaPrzelicz();
+}
+function pozaPrzeliczSkan() {
+  if (!pozaSkan) return; const g = pozaLiczba(($('#poza-g') || {}).value); if (!(g > 0)) return;
+  pozaUstaw(pozaZSkanu(pozaSkan.na100, g)); pozaPrzelicz();
 }
 async function wynikSkanu(kod) {
   clearInterval(skan && skan.loop); if (skan && skan.reader) { try { skan.reader.reset(); } catch (e) { /* nic */ } skan.reader = null; }
   $('#modal-box').innerHTML = `<div class="okno-gora"><h2>Szukam produktu…</h2><button class="btn maly" data-skan-zamknij>Gotowe</button></div><p class="pusty" style="padding:40px 0">Kod ${esc(kod)}</p>`;
-  const rek = kody[kod], off = rek ? null : await szukajOFF(kod);
+  const rek = skanDlaPoza ? null : kody[kod], off = rek ? null : await szukajOFF(kod);
   if (!$('#modal') || $('#modal').hidden) return;
+  if (skanDlaPoza) { pozaZeSkanu(off, kod); return; }
   let nazwa = '', produkt = '', r = null, u = 'g', kat = 'zapas', stan = '', info = '';
   if (rek) { produkt = rek.p; r = rek.r; u = rek.u; info = 'Znam ten kod — zapamiętany wcześniej.'; stan = 'znany'; }
   else if (off && off.nazwa) {
@@ -2499,10 +2533,11 @@ function oknoPoza() {
   const dz = isoDzis(), d = Math.round((new Date(dz + 'T12:00:00') - new Date(plan.start + 'T12:00:00')) / 864e5);
   if (d < 0 || d > 6) { pokazToast('Na dziś nie ma planu'); return; }
   const day = plan.dni[d], kto = OS.filter(p => !nieob(day, p));
-  pozaRecz = false; pozaSug = [];
+  pozaRecz = false; pozaSug = []; pozaSkan = null;
   $('#modal-box').innerHTML = `<div class="okno-gora"><h2>Coś spoza planu</h2><button class="btn maly" data-zamknij>Anuluj</button></div>
     <p class="mute">Wpisz, co to było, a dopiszę kalorie i makro (np. „pizza 42 cm”, „serek wiejski 150 g”, „2 jajka”). Pomniejszę kolejne dzisiejsze posiłki, żeby dzień się zgadzał.</p>
     <label class="pole"><span>Co to było?</span><input id="poza-n" type="text" autocomplete="off" autocapitalize="off" placeholder="np. pizza 42 cm"></label>
+    <button class="btn szeroki poza-skanuj" data-poza-skan="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7V5a1 1 0 0 1 1-1h2M17 4h2a1 1 0 0 1 1 1v2M20 17v2a1 1 0 0 1-1 1h-2M7 20H5a1 1 0 0 1-1-1v-2M8 8v8M11 8v8M13.5 8v8M16 8v8"/></svg>Zeskanuj kod kreskowy</button>
     <div id="poza-sug" class="poza-sug"></div><p id="poza-info" class="mute poza-info"></p>
     <h3>Jedna porcja</h3>
     <div class="poza-makro">${[['k', 'kcal'], ['b', 'białko g'], ['tl', 'tłuszcze g'], ['wg', 'węglowodany g']].map(([id, et]) => `<label class="poza-pole"><span>${et}</span><input id="poza-${id}" data-poza-m type="text" inputmode="decimal" autocomplete="off" aria-label="${et}"></label>`).join('')}</div>
@@ -4170,7 +4205,7 @@ function wyslijZaproszenie() {
   else pokazTekst('Zaproszenie do planu', tekst);
 }
 function zamknijOkno() {
-  zatrzymajSkan(true);
+  zatrzymajSkan(true); skanDlaPoza = null;
   zmienCtx = null;
   if (spontWroc) { spontWroc = false; spontG = null; oknoSpont(); return; }
   $('#modal').hidden = true;
@@ -5143,6 +5178,7 @@ document.addEventListener('click', async e => {
   if (t.dataset.dzUz !== undefined) { const p = t.dataset.dzUz, sn = snapStanu(); for (const [u, q] of Object.entries(lodowka[p] || {})) if (q > 0) zmienLodowke(p, u, -q); zamknijOkno(); rysuj(); toastCofnij('Zużyte: ' + p + '. Usunięte z lodówki', sn); return; }
   if (t.dataset.dzDodaj !== undefined) { const [p, u] = t.dataset.dzDodaj.split('|'); zapiszDZ(p, u); return; }
   if (t.dataset.szybka) { szybkaAkcja(t.dataset.szybka); return; }
+  if ('skanZamknij' in t.dataset && skanDlaPoza) { const n = skanDlaPoza.nazwa; skanDlaPoza = null; zatrzymajSkan(true); oknoPoza(); if (n && $('#poza-n')) { $('#poza-n').value = n; pozaOdswiez(); } return; }
   if ('skanZamknij' in t.dataset) { zatrzymajSkan(true); $('#modal').hidden = true; rysuj(); return; }
   if ('skanSzukaj' in t.dataset) { const k = (($('#skan-reczny') || {}).value || '').replace(/\D/g, ''); if (!kodWazny(k)) { pokazToast('Kod ma 8, 12 albo 13 cyfr'); return; } if (!skan) skan = { stream: null, ostatni: '', t: 0 }; wynikSkanu(k); return; }
   if (t.dataset.skKat) { document.querySelectorAll('#sk-kat button').forEach(b => b.classList.toggle('akt', b === t)); return; }
@@ -5165,7 +5201,9 @@ document.addEventListener('click', async e => {
   if (t.dataset.dalejWiecej !== undefined) { dalejWiecej = t.dataset.dalejWiecej === '1'; rysuj(); return; }
   if (t.dataset.dopToggle) { dopDzien = !dopDzien; otwartyDzien = otwartyDzien; rysuj(); return; }
   if (t.dataset.blok) { const [dd, sl] = t.dataset.blok.split(':'), day = plan.dni[+dd]; day.blok = day.blok || {}; if (day.blok[sl]) delete day.blok[sl]; else day.blok[sl] = true; LS.set('plan', plan); Z([[['dni', +dd, 'blok'], Object.keys(day.blok).length ? day.blok : undefined]]); otwartyDzien = +dd; rysuj(); pokazToast(day.blok[sl] ? 'Zablokowane: zostanie przy ponownym losowaniu tygodnia' : 'Odblokowane'); return; }
-  if (t.dataset.pozaWybierz !== undefined) { pozaWybierz(+t.dataset.pozaWybierz); return; }
+  if (t.dataset.pozaSkan) { skanDlaPoza = { nazwa: (($('#poza-n') || {}).value || '').trim() }; oknoSkaner('Zeskanuj kod z opakowania. Kalorie i makro wpiszę sam.'); return; }
+  if (t.dataset.pozaG) { $('#poza-g').value = t.dataset.pozaG; pozaPrzeliczSkan(); return; }
+  if (t.dataset.pozaWybierz !== undefined) { pozaSkan = null; pozaWybierz(+t.dataset.pozaWybierz); return; }
   if (t.dataset.pozaPodziel !== undefined) { pozaPodziel(); return; }
   if (t.dataset.pozaBibUsun) { const kl = t.dataset.pozaBibUsun; delete pozaBib[kl]; LS.set('pozaBib', pozaBib); Z([[['pozaBib', kl], undefined]]); pozaBibLista(); return; }
   if (t.dataset.pozaZapisz) { zapiszPoza(+t.dataset.pozaZapisz); return; }
@@ -5388,7 +5426,8 @@ document.addEventListener('input', e => {
   if (/^wk-/.test(t.id || '')) odswiezWpis(t.id.slice(3));
   else if (/^ob-(ona|on)-/.test(t.id || '')) odswiezObw(t.id.split('-')[1]);
   else if (t.id === 'szukaj' && zmienCtx) listaWyboru(t.value);
-  else if (t.id === 'poza-n') { pozaRecz = pozaRecz && !!t.value.trim(); pozaOdswiez(); }
+  else if (t.id === 'poza-g') pozaPrzeliczSkan();
+  else if (t.id === 'poza-n') { if (!pozaSkan) { pozaRecz = pozaRecz && !!t.value.trim(); pozaOdswiez(); } }
   else if (t.matches && t.matches('[data-poza-m]')) { pozaRecz = true; pozaPrzelicz(); }
   else if (t.matches && t.matches('[data-poza-x], [data-poza-os]')) pozaPrzelicz();
   else if (t.id === 'cena-szukaj') { const q = znorm(t.value.trim()); document.querySelectorAll('.cena-w').forEach(r => { r.hidden = !!q && !r.dataset.nm.includes(q); }); }

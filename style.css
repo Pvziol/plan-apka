@@ -1764,3 +1764,10 @@ h1.ct-h1 { font-size: 20px; margin: 0; }
 .wyj-ik { width: 56px; height: 56px; margin: 0 auto 10px; border-radius: 50%; display: grid; place-items: center; background: var(--zielony-tlo); color: var(--zielony); }
 .wyj-ik svg { width: 30px; height: 30px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 button.wyj-przed { display: flex; flex-direction: column; gap: 3px; width: 100%; text-align: left; color: var(--ink); font: inherit; }
+
+/* Większe cele dotyku (audyt 2026-12) */
+.jutro-gora { min-height: 40px; }
+.poza-pole input { min-height: 40px; }
+.stan-nm .link { display: inline-flex; align-items: center; min-height: 34px; padding: 0 8px; margin: -4px 0 -4px -8px; }
+.hero .btn { padding-inline: 10px; }
+.jutro-nazwa { display: inline-flex; align-items: center; min-height: 34px; }

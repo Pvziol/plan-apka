@@ -176,7 +176,7 @@ function krokLiczby(g, tekst) {
       const jed = /^łyżecz/.test(s) ? 'łyżecz.' : 'łyż.';
       const pas = g.dish.skladniki.filter(i => i.orig && i.orig.jednostka === jed && [v, 2 * v, 4 * v].includes(i.orig.ilosc));
       const sk = pas.length ? skala(g, pas[0]) : g.s, per = pas.length ? pas[0].orig.g : gNaLyzke('', jed), n = v * sk;
-      return `${ulamek(Math.max(0.5, Math.round(n * 2) / 2))}${odstep}${slowo} ${wNawiasie(tekst, off) ? '= ' : '('}${Math.max(1, Math.round(n * per))} g${wNawiasie(tekst, off) ? '' : ')'}`;
+      return `${ulamek(Math.max(0.5, Math.round(n * 2) / 2))}${odstep}${slowo} ${wNawiasie(tekst, off) ? '= ' : '('}${Math.max(1, Math.round(n * per))}\u200B g${wNawiasie(tekst, off) ? '' : ')'}`;   // \u200B: te gramy są już przeliczone, dalsze skalowanie ma ich nie ruszać
     }
     const pas = g.dish.skladniki.filter(i => (jaja ? i.produkt === 'jaja' : krom ? i.jednostka === 'krom.' : i.produkt === 'pomidorki koktajlowe') && [v, 2 * v, 4 * v].includes(i.ilosc));
     const sk = pas.length ? skala(g, pas[0]) : g.s, c = Math.max(1, Math.round(v * sk));
@@ -1595,8 +1595,10 @@ function zjedz(g, d, on) {
     { const zmA = []; for (const i of g.dish.skladniki) if (i.zam && i.zam.auto && plan.dni[g.d]) { const dz = plan.dni[g.d]; dz.zam = dz.zam || {}; dz.zam[g.slot] = dz.zam[g.slot] || {}; if (dz.zam[g.slot][i.zam.z] === undefined) { dz.zam[g.slot][i.zam.z] = i.produkt; zmA.push([['dni', g.d, 'zam', g.slot, i.zam.z], i.produkt]); } } if (zmA.length) { LS.set('plan', plan); Z(zmA); } }
     const juz = dniGarnka(g).some(dd => dd !== d && zuzyte[kluczZ(dd, g.slot)]), f = juz ? 0 : sum(dniGarnka(g), dd => udzialDnia(g, dd)), odj = {};   // cały garnek za pierwszym razem; odgrzewany drugi dzień nic już nie zdejmuje
     if (f > 0) for (const [pp, , q, uu] of skladGarnka(g)) if (lodowka[pp] && lodowka[pp][uu] != null) {
-      const x = ileZuzyto(q, uu, f), zdjete = Math.min(x, Math.max(0, lodowka[pp][uu]));   // zapamiętuję tylko to, co naprawdę zeszło z lodówki, żeby cofnięcie „zjedzone” nie dorzucało więcej
-      zmienLodowke(pp, uu, -x); (odj[pp] = odj[pp] || {})[uu] = Math.round(((odj[pp][uu] || 0) + zdjete) * 100) / 100;
+      const x = ileZuzyto(q, uu, f), przed = Math.max(0, lodowka[pp][uu]);
+      zmienLodowke(pp, uu, -x);
+      const zdjete = przed - ((lodowka[pp] || {})[uu] || 0);   // tyle naprawdę zeszło (razem z resztką uznaną za zjedzoną): cofnięcie „zjedzone” odda dokładnie tyle
+      (odj[pp] = odj[pp] || {})[uu] = Math.round(((odj[pp][uu] || 0) + zdjete) * 100) / 100;
     }
     zuzyte[k] = odj;
   } else {
@@ -2059,7 +2061,7 @@ async function wynikSkanu(kod) {
   skanWynik = { kod, stan, kat, ile: 1 };
   const nowy = produkt && !DB.produkty.has(produkt);
   let naLiscie = null;
-  try { const z = zakupyDni(wybraneDni()); naLiscie = ['świeże', 'zamrażarka', 'zapas'].flatMap(k => z.wynik[k]).find(x => x.produkt === produkt && !odhK(kluczKup(x.produkt))); window._z = z; } catch (e) { /* nic */ }
+  try { const z = zakupyDni(wybraneDni()); naLiscie = ['świeże', 'zamrażarka', 'zapas'].flatMap(k => z.wynik[k]).find(x => x.produkt === produkt && !odhK(kluczKup(x.produkt)) && !zaznaczone(x.produkt)); window._z = z; } catch (e) { /* nic */ }
   $('#modal-box').innerHTML = `<div class="okno-gora"><h2>${stan === 'znany' || stan === 'off' ? 'Znaleziono produkt' : 'Nowy kod'}</h2><button class="btn maly" data-skan-zamknij>Gotowe</button></div>
     ${nazwa ? `<p class="sk-nazwa">${esc(nazwa)}${off && off.ilosc ? `<small>${esc(off.ilosc)}</small>` : ''}</p>` : ''}<p class="mute" style="margin:4px 0 10px">Kod ${esc(kod)} · ${esc(info)}</p>
     <label class="pole"><span>Produkt w apce</span><input id="sk-prod" list="produkty" type="text" autocomplete="off" value="${esc(produkt)}" placeholder="np. mleko 2%"></label>
@@ -4357,6 +4359,8 @@ function ustawPlame(bez) {
   if (bez) { void pl.offsetWidth; pl.style.transition = ''; }
 }
 window.addEventListener('resize', () => ustawPlame(true));
+// ekran „wyżej” dla widoku podrzędnego: przycisk „‹” i systemowe „wstecz” prowadzą w to samo miejsce
+const dokadWstecz = z => ({ wydatki: 'zakupy', caly: 'tydzien' })[z] || 'wiecej';
 function rysuj() {
   $('#view').oninput = null;
   try { zapiszHistorie(); } catch (e) { /* podsumowanie nie może blokować aplikacji */ }
@@ -4373,6 +4377,7 @@ function rysuj() {
   if (!window._migrPusz) { window._migrPusz = true; zastosujWlasne(); zastosujPakiety(); migrujPuszki(); migrujUjemneStany(); migrujScalenia(); migrujLyzkiStanow(); migrujOwoceMroz(); migrujNazwy(); migrujJednostkiLod(); przeniesOceny(LS.get('smaki', null), LS.get('ulubOs', null)); }
   if (inny && !tydzienZywy(inny.start)) { inny = null; LS.del('inny'); Z([[['inny'], undefined]]); }
   uporzadkujTygodnie();
+  if (plan && inny && !tydzienZywy(plan.start) && tydzienZywy(inny.start)) przelaczTydzien();   // minął tydzień: na tym telefonie bieżący staje się oglądany (chmura bez zmian)
   archiwizuj();
   if (!planAktualny()) {
     if (S && S.kod && plan) {   // wspólny plan z daniem, którego ten telefon nie zna — nie układam nowego, żeby nie nadpisać planu drugiej osoby
@@ -4389,7 +4394,7 @@ function rysuj() {
   document.querySelectorAll('#tabs button').forEach(b => { if (b.classList.contains('akt')) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
   ustawPlame(); if (window._ostZakl !== zakladka) { setTimeout(animujLiczby, 150); window._ostZakl = zakladka; const v = $('#view'); v.classList.remove('wejscie'); void v.offsetWidth; v.classList.add('wejscie'); clearTimeout(window._wejT); window._wejT = setTimeout(() => v.classList.remove('wejscie'), 900); }
   if (zakladka === 'dzis') widokDzis(); else if (zakladka === 'tydzien') widokTydzien(); else if (zakladka === 'caly') widokCaly(); else if (zakladka === 'zakupy') widokZakupy(); else if (zakladka === 'lodowka') widokLodowka(); else if (zakladka === 'waga') widokWaga(); else if (zakladka === 'ustawienia') widokUstawienia(false); else if (zakladka === 'wykluczone') widokWykluczone(); else if (zakladka === 'ceny') widokCeny(); else if (zakladka === 'wydatki') widokWydatki(); else if (zakladka === 'podsum') widokPodsumowanie(); else if (zakladka === 'wlasne') widokWlasne(); else if (zakladka === 'swipe') widokRanking(); else if (zakladka === 'prep') widokPrep(); else widokWiecej();
-  if (pod) $('#view').insertAdjacentHTML('afterbegin', `<button class="wstecz" data-tab="${zakladka === 'wydatki' ? 'zakupy' : zakladka === 'caly' ? 'tydzien' : 'wiecej'}">${zakladka === 'wydatki' ? '‹ Zakupy' : zakladka === 'caly' ? '‹ Plan' : '‹ Więcej'}</button>`);
+  if (pod) $('#view').insertAdjacentHTML('afterbegin', `<button class="wstecz" data-tab="${dokadWstecz(zakladka)}">${{ zakupy: '‹ Zakupy', tydzien: '‹ Plan' }[dokadWstecz(zakladka)] || '‹ Więcej'}</button>`);
   window._podOtwarty = pod; histZgodnosc();
   if (!LS.get('intro', false) && profil && plan) { LS.set('intro', true); pokazIntro(0); }
 }
@@ -5144,7 +5149,7 @@ document.addEventListener('click', async e => {
   if (t.dataset.skIle) { const el = $('#sk-ile'); el.value = Math.max(1, (parseInt(el.value, 10) || 1) + +t.dataset.skIle); odswiezSkan(); return; }
   if (t.dataset.skDodaj) { if (skanDodaj()) { rysuj(); oknoSkaner('Dodano. Zeskanuj następny produkt albo naciśnij „Gotowe”.'); } return; }
   if ('skDalej' in t.dataset) { oknoSkaner(); return; }
-  if (t.dataset.skOdhacz) { const pr = t.dataset.skOdhacz; odhaczKup(kluczKup(pr), true); LS.set('odhaczone', odhaczone); rysuj(); oknoSkaner(`Odhaczono na liście: ${pr}. Zeskanuj następny.`); return; }
+  if (t.dataset.skOdhacz) { const pr = t.dataset.skOdhacz; zaznacz(pr, true); rysuj(); oknoSkaner(`Odhaczono na liście: ${pr}. Do lodówki trafi po „Dopisz odhaczone do lodówki”. Zeskanuj następny.`); return; }
   if (t.dataset.prepDzien) { prepOd = t.dataset.prepDzien; rysuj(); return; }
   if (t.dataset.dop) { const [dd, k] = t.dataset.dop.split(':'); oknoDopasuj([{ start: plan.start, d: +dd, iso: dodajDni(plan.start, +dd), tryby: { [k]: true } }]); return; }
   if (t.dataset.gosc) { const [dd, dl] = t.dataset.gosc.split(':'), day = plan.dni[+dd]; day.gosc = Math.max(0, Math.min(12, (day.gosc || 0) + +dl)); LS.set('plan', plan); Z([[['dni', +dd, 'gosc'], day.gosc]]); otwartyDzien = +dd; rysuj(); return; }
@@ -5494,7 +5499,7 @@ window.addEventListener('popstate', () => {
   if (pyt) { const b = pyt.querySelector('[data-pyt="0"]'); if (b) b.click(); }
   else if ($('#gotuj') && !$('#gotuj').hidden) zamknijGotowanie(false);
   else if ($('#modal') && !$('#modal').hidden) zamknijOkno();
-  else if (window._podOtwarty) { zakladka = 'wiecej'; rysuj(); }
+  else if (window._podOtwarty) { zakladka = dokadWstecz(zakladka); rysuj(); }
   setTimeout(histZgodnosc, 40);                                  // warstwa mogła zostać (np. pytanie o działające timery): odtwarzam jej wpis
 });
 ['#modal', '#gotuj'].forEach(sel => { const el = $(sel); if (el) new MutationObserver(histZgodnosc).observe(el, { attributes: true, attributeFilter: ['hidden'] }); });

@@ -772,12 +772,13 @@ async function wczytajBaze() {
 // Owoce mrożone się nie liczą — odważasz je z dużej paczki.
 const stala = i => !!(i.ilosc && i.produkt && i.kategoria === 'zamrażarka' && i.jednostka === 'g' && !/mrożon/.test(i.produkt));
 // Białka nie wyrównuję już osobnym skyrem „obok dania” ani zmianą mięsa w obiedzie, tylko gramaturami pozostałych składników w daniu.
-function rozwiaz(dish, Kc, ratio, skyrMax = 0, lever = true) {
+function rozwiaz(dish, Kc, ratio, skyrMax = 0, lever = true, sztuk = 0) {
   const all = dish.skladniki, K = dish.razem.kcal, Ptot = dish.razem.bialko;
   const pf = Ptot / (sum(all, i => i.bialko) || 1);
   const fix = all.filter(stala), fqs = all.filter(i => i.fixQ != null && !stala(i) && i.ilosc), ing = all.filter(i => !stala(i) && !(i.fixQ != null && i.ilosc));   // fqs: składniki o stałej ilości w tym daniu (dopasowanie do opakowania)
   // ile woreczków mięsa: danie dla 1 osoby liczone na dwie = 2 woreczki; porcja mniejsza niż połowa przepisu (np. nieobecność) = pół woreczka
-  const nF = Kc / K < 0.75 ? Math.max(0.5, Math.round(Kc / K * 2) / 2) : Math.max(1, Math.round(Kc / K));
+  // sałatki mają własne woreczki (i.worek): jedna sałatka na osobę = jeden woreczek, niezależnie od kalorii porcji
+  const nF = sztuk && all.some(i => i.worek) ? sztuk : Kc / K < 0.75 ? Math.max(0.5, Math.round(Kc / K * 2) / 2) : Math.max(1, Math.round(Kc / K));
   const Kq = sum(fqs, i => (i.kcal || 0) * i.fixQ / i.ilosc), Kqo = sum(fqs, i => i.kcal || 0), Pq = sum(fqs, i => (i.bialko || 0) * pf * i.fixQ / i.ilosc), Pqo = sum(fqs, i => (i.bialko || 0) * pf);
   const Kf0 = sum(fix, i => i.kcal), Kf = Kf0 * nF + Kq, Pf = sum(fix, i => i.bialko * pf) * nF + Pq;
   const KR = K - Kf0 - Kqo, PR = Ptot - sum(fix, i => i.bialko * pf) - Pqo, s0 = Kc / K;
@@ -802,7 +803,7 @@ function rozwiaz(dish, Kc, ratio, skyrMax = 0, lever = true) {
   const roznica = ratio ? P - ratio * Kreal : 0;
   return { a, b, lev, s: s0, sw, nF, P, dodatek: null, roznica, wyrownane: ratio ? Math.abs(roznica) < 1 : null, Kreal };
 }
-const rz = (dish, K, ratio, slot) => rozwiaz(dish, K, ratio, 0, bazaSlotu(slot) !== 'ob');     // w obiadach nie ruszam proporcji (mięso zostaje, jak w woreczku)
+const rz = (dish, K, ratio, slot, sztuk) => rozwiaz(dish, K, ratio, 0, bazaSlotu(slot) !== 'ob', sztuk);     // w obiadach nie ruszam proporcji (mięso zostaje, jak w woreczku)
 const SKYR = { kcal: 0.63, b: 0.11 };   // na 1 g, jak w PDF-ach
 const skala = (g, i) => (i.fixQ != null && !stala(i) && i.ilosc ? i.fixQ / i.ilosc : stala(i) ? (g.nF || 1) : (g.lev.has(i) ? g.a : g.b)) + (g.gosc ? g.gosc / ((g.dish && g.dish.porcje) || 2) : 0);   // goście: każdy dojada 1 standardową porcję przepisu
 
@@ -853,7 +854,7 @@ function oblicz(pl, c) {
     const dish = zamienione(DB.dania.get(id), pl.dni[d], slot, auto && auto[kluczAuto(pl.start, d, slot)]);
     if (!dish || !porcje.length) return null;                 // nikt nie je tego posiłku (nieobecność albo pominięty)
     let K = sum(porcje, x => x.kcal);
-    const r = rz(dish, K, ratio, slot);
+    const r = rz(dish, K, ratio, slot, porcje.length);
     if (Math.abs(r.Kreal - K) > 0.5) { const f = r.Kreal / K; porcje.forEach(x => { x.kcal *= f; }); K = r.Kreal; }   // stałe woreczki mogą lekko zmienić kcal posiłku
     const g = Object.assign({ dish, slot, d, porcje, K, ratio }, r);
     for (const x of porcje) {
@@ -1282,7 +1283,7 @@ function zakupyDni(wyb) {
           if (i.zam && i.zam.auto) (autoUw[i.produkt] = autoUw[i.produkt] || new Set()).add(`zamiast ${i.zam.z} w daniu ${g.dish.nazwa} (${i.zam.auto})`);
           (uzycia[i.produkt] = uzycia[i.produkt] || new Set()).add(`${g.dish.nazwa} (${dzienTxt(dt)})`);
           dodaj(i.produkt, i.kategoria, ileZuzyto(i.ilosc * skala(g, i), i.jednostka, f), i.jednostka);   // tak samo jak przy „zjedzone” i w prognozie: sztuki, kromki i puszki w całości (połówka w dół, min. 1), inaczej lista kupowałaby mniej, niż schodzi z lodówki
-          if (stala(i) && f > 0.999) { const nb = g.nF || 1; (worki[i.produkt] = worki[i.produkt] || []).push({ g: Math.round(i.ilosc * nb), dt, dish: g.dish.nazwa, slot: g.slot }); }
+          if (stala(i) && f > 0.999) (worki[i.produkt] = worki[i.produkt] || []).push(...woreczkiDla(g, i, dt));
         } else inne.add(i.nazwa + ' — ' + g.dish.nazwa);
       }
       (g.dish.przyprawy || []).forEach(x => przyprawy.push(x));
@@ -1722,7 +1723,7 @@ function pokazPrzepis(g, spont) {
   for (const i of dish.skladniki) {
     if (i.grupa && i.grupa !== grupa) { grupa = i.grupa; wiersze += `<tr class="grupa"><td colspan="2">${esc(grupa)}</td></tr>`; }
     const zamBaza = i.zam ? i.zam.z : i.produkt, zamMozna = !spont && g.slot !== 'spont' && i.jednostka === 'g' && i.kcal > 0 && !!klasaZam(zamBaza);
-    wiersze += `<tr><td>${esc(i.nazwa)}${i.zam ? `<br><span class="mute">zamiast: ${esc(i.zam.z)}</span>` : ''}${i.fixQ != null && !stala(i) ? '<br><span class="mute">dopasowane do opakowania</span>' : ''}${i.uwaga ? `<br><span class="mute">${esc(i.uwaga)}</span>` : ''}${zamMozna ? `<br><button class="zam-link" data-zam="${esc(zamBaza)}">${i.zam ? 'Zmień zamiennik' : 'Zamień'}</button>` : ''}</td><td>${i.ilosc ? fqS(i, i.ilosc * skala(g, i)) : ''}${i.orig && i.orig.jednostka === 'pusz.' ? `<br><span class="mute">≈ ${(n => ulamek(n) + ' ' + (i.orig.jednostka === 'pusz.' ? (n === 1 ? 'puszka' : n < 5 ? 'puszki' : 'puszek') : n === 1 ? (i.orig.jednostka === 'łyż.' ? 'łyżka' : 'łyżeczka') : (i.orig.jednostka === 'łyż.' ? 'łyżki' : 'łyżeczki')))(Math.max(0.5, Math.round(i.ilosc * skala(g, i) / (i.orig.jednostka === 'pusz.' && pakProd(i.produkt) ? pakProd(i.produkt).r : i.orig.g) * 2) / 2))}</span>` : ''}${i.gSzt && i.ilosc ? (i.ilosc * skala(g, i) > 30 ? `<br><span class="mute">≈ ${Math.round(i.ilosc * skala(g, i))} szt. (${Math.ceil(i.ilosc * skala(g, i) * i.gSzt / 250)} opak. po 250 g)</span>` : `<br><span class="mute">≈ ${Math.max(5, Math.round(i.ilosc * skala(g, i) * i.gSzt / 5) * 5)} g</span>`) : ''}${stala(i) ? '<br><span class="mute">woreczek z zamrażarki</span>' : ''}</td></tr>`;
+    wiersze += `<tr><td>${esc(i.nazwa)}${i.worek ? `<br><span class="mute">${g.nF || 1} ${mn(g.nF || 1, 'woreczek', 'woreczki', 'woreczków')} po ${i.ilosc} g</span>` : ''}${i.zam ? `<br><span class="mute">zamiast: ${esc(i.zam.z)}</span>` : ''}${i.fixQ != null && !stala(i) ? '<br><span class="mute">dopasowane do opakowania</span>' : ''}${i.uwaga ? `<br><span class="mute">${esc(i.uwaga)}</span>` : ''}${zamMozna ? `<br><button class="zam-link" data-zam="${esc(zamBaza)}">${i.zam ? 'Zmień zamiennik' : 'Zamień'}</button>` : ''}</td><td>${i.ilosc ? fqS(i, i.ilosc * skala(g, i)) : ''}${i.orig && i.orig.jednostka === 'pusz.' ? `<br><span class="mute">≈ ${(n => ulamek(n) + ' ' + (i.orig.jednostka === 'pusz.' ? (n === 1 ? 'puszka' : n < 5 ? 'puszki' : 'puszek') : n === 1 ? (i.orig.jednostka === 'łyż.' ? 'łyżka' : 'łyżeczka') : (i.orig.jednostka === 'łyż.' ? 'łyżki' : 'łyżeczki')))(Math.max(0.5, Math.round(i.ilosc * skala(g, i) / (i.orig.jednostka === 'pusz.' && pakProd(i.produkt) ? pakProd(i.produkt).r : i.orig.g) * 2) / 2))}</span>` : ''}${i.gSzt && i.ilosc ? (i.ilosc * skala(g, i) > 30 ? `<br><span class="mute">≈ ${Math.round(i.ilosc * skala(g, i))} szt. (${Math.ceil(i.ilosc * skala(g, i) * i.gSzt / 250)} opak. po 250 g)</span>` : `<br><span class="mute">≈ ${Math.max(5, Math.round(i.ilosc * skala(g, i) * i.gSzt / 5) * 5)} g</span>`) : ''}${stala(i) ? '<br><span class="mute">woreczek z zamrażarki</span>' : ''}</td></tr>`;
   }
   // przyprawy i dodatki: osobne wiersze tabeli, z ilością albo „do smaku”
   const spr = przyprawyWiersze(dish);
@@ -3414,7 +3415,7 @@ function resztaWoreczka(d, w) {
   const per = {};
   for (const g of w.garnki) {
     if (g.d !== d || zuzyte[kluczZ(d, g.slot)]) continue;      // tylko posiłki gotowane tego dnia i jeszcze niezjedzone
-    for (const i of g.dish.skladniki) if (stala(i) && i.jednostka === 'g' && !/paluszki|ćwiartki/.test(i.produkt)) { const o = per[i.produkt] = per[i.produkt] || { prod: i.produkt, total: 0, slot: g.slot }; o.total += Math.round(i.ilosc * (g.nF || 1)); }
+    for (const i of g.dish.skladniki) if (stala(i) && !i.worek && i.jednostka === 'g' && !/paluszki|ćwiartki/.test(i.produkt)) { const o = per[i.produkt] = per[i.produkt] || { prod: i.produkt, total: 0, slot: g.slot }; o.total += Math.round(i.ilosc * (g.nF || 1)); }
   }
   const out = [];
   for (const o of Object.values(per)) {
@@ -3528,9 +3529,9 @@ function opcjeBialka(p, w) {
   for (const g of dostepne) {
     const udz = sum(g.porcje.filter(q => q.p === p), q => q.udzial), udzI = sum(g.porcje.filter(q => q.p === inny), q => q.udzial), cur = g.P / g.K, wspolny = udzI > 0;
     const pkt = (n) => udz * (n.P - g.P) / 7;
-    const maxr = rz(g.dish, g.K, 1, g.slot).P / g.K;
+    const maxr = rz(g.dish, g.K, 1, g.slot, g.porcje.length).P / g.K;
     if (maxr > cur + 0.002) {
-      const r = cur + 0.6 * (maxr - cur), n = rz(g.dish, g.K, r, g.slot), zysk = pkt(n);
+      const r = cur + 0.6 * (maxr - cur), n = rz(g.dish, g.K, r, g.slot, g.porcje.length), zysk = pkt(n);
       if (zysk > 0.3 && n.a <= 1.8 * g.a + 1e-9 && n.b >= 0.5 * g.b) {   // bez absurdalnych zmian ilości
         const zm = [...n.lev].filter(i => i.ilosc).slice(0, 3).map(i => `${i.nazwa}: ${fqS(i, i.ilosc * skala(g, i))} → ${fq(i.ilosc * n.a, i.jednostka)}`);
         if (n.dodatek && !g.dodatek) zm.push(`+ skyr ${fq(n.dodatek.g, 'g')} obok dania`);
@@ -3539,9 +3540,9 @@ function opcjeBialka(p, w) {
     }
     for (const c of puleDla(g)) {
       if (c.id === g.dish.id || ukryte(c.id)) continue;
-      const mr = rz(c, g.K, 1, g.slot).P / g.K;
+      const mr = rz(c, g.K, 1, g.slot, g.porcje.length).P / g.K;
       if (mr <= cur + 0.002) continue;
-      const r = cur + 0.7 * (mr - cur), n = rz(c, g.K, r, g.slot), zysk = pkt(n);
+      const r = cur + 0.7 * (mr - cur), n = rz(c, g.K, r, g.slot, g.porcje.length), zysk = pkt(n);
       if (zysk > 0.8) zamiany.push({ g, c, r, zysk, wspolny, real: udz * (n.P - g.P) / 7 });
     }
   }
@@ -3611,6 +3612,12 @@ async function oknoZuzyj(prod) {
 const dzienTxt = iso => `${DNI_KR[(new Date(iso + 'T12:00:00').getDay() + 6) % 7]} ${krotkaData(iso)}`;
 // Podział mięsa i ryb do lodówki / zamrażarki: zawsze liczony od DZIŚ na kolejne dni planu (niezależnie od zaznaczonych dni zakupów),
 // więc da się go sprawdzić i wykonać także po zakupach zrobionych wcześniej.
+// Woreczki potrzebne do jednego dania: sałatki pakuję po jednej porcji (osobny woreczek na każdą sałatkę), reszta to jeden woreczek na danie.
+function woreczkiDla(g, i, dt) {
+  const nb = g.nF || 1, baza = { dt, dish: g.dish.nazwa, slot: g.slot };
+  if (i.worek) return Array.from({ length: Math.round(nb) }, () => ({ g: Math.round(i.ilosc), sal: true, ...baza }));
+  return [{ g: Math.round(i.ilosc * nb), ...baza }];
+}
 const MIESO_DNI = 14;   // od dziś do końca zapisanych tygodni planu
 function miesoPodzial(od, h) {
   const out = {}, doo = dodajDni(od, h - 1);
@@ -3620,7 +3627,7 @@ function miesoPodzial(od, h) {
       const f = pozostalo(g, t.start, t.zuz), dni = dniGarnka(g).filter(d => !t.zuz[kluczZ(d, g.slot, t.start)]);
       if (f < 0.999 || !dni.length) continue;       // danie już ruszone: woreczek został użyty
       const dt = dodajDni(t.start, dni[0]); if (dt < od || dt > doo) continue;
-      for (const i of g.dish.skladniki) if (i.ilosc && i.produkt && stala(i)) { const nb = g.nF || 1; (out[i.produkt] = out[i.produkt] || []).push({ g: Math.round(i.ilosc * nb), dt, dish: g.dish.nazwa, slot: g.slot }); }
+      for (const i of g.dish.skladniki) if (i.ilosc && i.produkt && stala(i)) (out[i.produkt] = out[i.produkt] || []).push(...woreczkiDla(g, i, dt));
     }
   }
   return out;
@@ -3652,12 +3659,12 @@ function kartaMiesa() {
   h += `<p class="mute miesc-regula">Po zakupach dziel każde mięso i rybę na woreczki o stałej wadze, jedno danie to jeden woreczek. Nie musisz nic wpisywać.</p>`;
   h += prods.map(pr => {
     const bags = dane[pr], razem = bags.reduce((a, x) => a + x.g, 0), wg = {};
-    bags.forEach(x => { wg[x.g] = (wg[x.g] || 0) + 1; });
-    const rozm = Object.keys(wg).map(Number).sort((a, b) => b - a), sztuk = bags.length;
-    const opis = rozm.map(g => `<span class="miesc-wor"><b>${wg[g]}×</b> ${g} g</span>`).join('');
+    bags.forEach(x => { const k = x.g + (x.sal ? 's' : ''); wg[k] = (wg[k] || 0) + 1; });
+    const rozm = Object.keys(wg).sort((a, b) => parseInt(b) - parseInt(a)), sztuk = bags.length;
+    const opis = rozm.map(k => `<span class="miesc-wor"><b>${wg[k]}×</b> ${parseInt(k)} g${k.endsWith('s') ? ' (sałatka)' : ''}</span>`).join('');
     return `<div class="miesc-prod"><div class="miesc-prod-gora"><b>${esc(pr)}</b><span class="mute">razem ok. ${esc(gTxt(razem))}</span></div><div class="miesc-wory">${opis}<span class="mute">${sztuk} ${mn(sztuk, 'woreczek', 'woreczki', 'woreczków')}</span></div></div>`;
   }).join('');
-  return h + `<details class="miesc-tipy"><summary>Jak pakować i rozmrażać</summary><ul class="mute"><li>Woreczek 350 g to obiad dla pary. Danie gotowane na dwa dni (np. zupa, gar na dwa dni) ma jeden woreczek 700 g. Połowa (175 g) to porcja na jedną osobę, np. lunch jego o 13:00.</li><li>Ryby (łosoś, dorsz) pakuj tak samo, po 350 g. Paluszki rybne i inne gotowe produkty zostają w oryginalnych opakowaniach.</li><li>Woreczki strunowe, mięso rozpłaszczone na płasko, podpisane nazwą i datą; ważysz na wadze kuchennej.</li><li>Rozmrażanie w lodówce wieczorem dzień wcześniej (apka przypomni w „Wieczorem na jutro”). Przy daniach robionych wieczorem dzień wcześniej mięso wyjmujesz dwa dni przed jedzeniem. Rozmrożonego surowego mięsa nie mrozisz ponownie.</li><li>Mięso i ryby zjadaj w ciągu ok. 3 miesięcy.</li></ul></details></section>`;
+  return h + `<details class="miesc-tipy"><summary>Jak pakować i rozmrażać</summary><ul class="mute"><li>Woreczek 350 g to obiad dla pary. Danie gotowane na dwa dni (np. zupa, gar na dwa dni) ma jeden woreczek 700 g. Sałatki mają własne woreczki po 175 g: jedna sałatka to jeden woreczek, dwie sałatki to dwa. Połowa (175 g) to też porcja na jedną osobę, np. lunch jego o 13:00.</li><li>Ryby (łosoś, dorsz) pakuj tak samo, po 350 g. Paluszki rybne i inne gotowe produkty zostają w oryginalnych opakowaniach.</li><li>Woreczki strunowe, mięso rozpłaszczone na płasko, podpisane nazwą i datą; ważysz na wadze kuchennej.</li><li>Rozmrażanie w lodówce wieczorem dzień wcześniej (apka przypomni w „Wieczorem na jutro”). Przy daniach robionych wieczorem dzień wcześniej mięso wyjmujesz dwa dni przed jedzeniem. Rozmrożonego surowego mięsa nie mrozisz ponownie.</li><li>Mięso i ryby zjadaj w ciągu ok. 3 miesięcy.</li></ul></details></section>`;
 }
 let zakOtw = false;
 // „sob 21.11 – pon 23.11” zamiast listy dat (zakresy ciągłe, reszta po przecinku)
@@ -5168,7 +5175,7 @@ document.addEventListener('click', async e => {
     const [d, sl, kier] = t.dataset.nudge.split(':'), g = window._w.garnki.find(x => x.d === +d && x.slot === sl);
     if (g) {
       const cur = g.P / g.K, y = $('#modal-box').scrollTop;
-      const r = +kier > 0 ? cur + 0.25 * (rz(g.dish, g.K, 1, g.slot).P / g.K - cur) : cur - 0.25 * (cur - rz(g.dish, g.K, 0.0001, g.slot).P / g.K);
+      const r = +kier > 0 ? cur + 0.25 * (rz(g.dish, g.K, 1, g.slot, g.porcje.length).P / g.K - cur) : cur - 0.25 * (cur - rz(g.dish, g.K, 0.0001, g.slot, g.porcje.length).P / g.K);
       ustawDanie(+d, sl, g.dish.id, r); rysuj();
       const gi = window._w.garnki.findIndex(x => x.d === +d && x.slot === sl);
       if (gi >= 0) { oknoPrzepis(gi); $('#modal-box').scrollTop = y; }

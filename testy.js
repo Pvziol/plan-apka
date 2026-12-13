@@ -457,6 +457,26 @@
       document.querySelector('[data-ctdzien]').click(); rowne(zakladka, 'tydzien', 'nagłówek dnia wraca do Planu na ten dzień');
     } finally { plan = sp; calyTyg = ct; zakladka = zk; $('#modal').hidden = true; zmienCtx = null; rysuj(); }
   });
+  await test('Tryb wyjazdowy', 'dni wyjazdu są bez dań i zakupów, lodówka zostaje, a koniec wyjazdu przywraca wcześniejsze ustawienia', async () => {
+    const sw = wyjazd, sp = plan, si = inny, sl = lodowka, sm = lodMroz, lset = LS.set, ry = rysuj, zk = zakladka;
+    try {
+      LS.set = () => {}; wyjazd = null; inny = null; const dz = isoDzis(), c = cele();
+      plan = JSON.parse(JSON.stringify(plan)); plan.start = dz; plan.dni.forEach(d => { delete d.nb; delete d.wyj; delete d.wyjNb; }); plan.dni[2].nb = { ona: true, on: false };
+      plan.dni.forEach(d => { d.ob2 = false; if (!d.ob) d.ob = DB.pula.ob1[0].id; }); plan.dni[3].ob2 = true; plan.dni[4].ob = null; plan.dni[4].obZap = DB.pula.ob1[1].id; const obiad3 = plan.dni[3].ob;
+      lodowka = { 'mleko 2%': { ml: 500 } }; const przed = JSON.stringify(lodowka), ile = oblicz(plan, c).garnki.filter(g => g.d === 1).length; prawda(ile > 0, 'dzień ma dania');
+      ustawWyjazd({ od: dodajDni(dz, 1), do: dodajDni(dz, 3) });
+      prawda([1, 2, 3].every(i => plan.dni[i].wyj && plan.dni[i].nb.ona && plan.dni[i].nb.on) && !plan.dni[0].wyj && !plan.dni[4].wyj, 'oznaczone tylko dni wyjazdu');
+      rowne(oblicz(plan, c).garnki.filter(g => g.d >= 1 && g.d <= 3).length, 0, 'brak dań w dni wyjazdu');
+      const z = zakupyDni(new Set([dodajDni(dz, 1), dodajDni(dz, 2)])); rowne(['świeże', 'zamrażarka', 'zapas'].flatMap(k => z.wynik[k]).length, 0, 'nic do kupienia na wyjazd');
+      rowne(JSON.stringify(lodowka), przed, 'lodówka bez zmian');
+      prawda(!plan.dni[3].ob2 && plan.dni[4].ob === DB.pula.ob1[1].id && !oblicz(plan, c).garnki.some(g => g.slot === 'ob' && g.porcje.some(q => q.d === 4) && g.d === 3), 'po powrocie nie ma odgrzewania z dnia wyjazdu');
+      ustawWyjazd(null); prawda(!plan.dni.some(d => d.wyj) && !plan.dni[1].nb, 'po odwołaniu dni wracają'); rowne(plan.dni[2].nb, { ona: true, on: false }, 'wcześniejsze „bez niej” przywrócone'); prawda(plan.dni[3].ob2 && plan.dni[3].ob === obiad3 && !plan.dni[4].ob, 'obiad na 2 dni przywrócony');
+      ustawWyjazd({ od: dz, do: dodajDni(dz, 2) }); rysuj = () => {}; prawda(naWyjezdzie(dz), 'dziś na wyjeździe'); widokDzis(); prawda(/Jesteście na wyjeździe/.test($('#view').textContent), 'karta na Dziś');
+      zakonczWyjazd(); prawda(!naWyjezdzie(dz) && !plan.dni.some(d => d.wyj), 'wróciliśmy: plan przywrócony');
+      oknoWyjazd(); prawda($('#wyj-od') && $('#wyj-do') && /mleko 2%/.test($('#modal-box').textContent), 'okno z datami i świeżymi produktami');
+      $('#wyj-od').value = dodajDni(dz, 5); $('#wyj-do').value = dodajDni(dz, 2); zapiszWyjazd(); rowne(wyjazd, null, 'złe daty nic nie zapisują');
+    } finally { wyjazd = sw; plan = sp; inny = si; lodowka = sl; lodMroz = sm; LS.set = lset; rysuj = ry; zakladka = zk; $('#modal').hidden = true; rysuj(); }
+  });
   await test('Ceny i promocje', 'baza cen z pliku: porównanie sklepów liczy ceny półkowe, promocje są osobno, aktywne tylko w swoich datach', async () => {
     const sc = ceny, sp = promocje;
     try {

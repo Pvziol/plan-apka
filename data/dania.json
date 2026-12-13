@@ -4884,7 +4884,7 @@
    "on_kcal": null,
    "on_bialko": null
   },
-  "nazwa": "Kakaowo-orzechowy (mały)",
+  "nazwa": "Kakaowo-bananowy z masłem orzechowym (mały)",
   "masa_g": null,
   "pora": "13:00",
   "wystapienia": [
@@ -5185,8 +5185,8 @@
     "ref": "s2"
    },
    {
-    "nazwa": "mrożone jagody",
-    "produkt": "jagody mrożone",
+    "nazwa": "owoce mrożone",
+    "produkt": "owoce mrożone",
     "ilosc": 200.0,
     "jednostka": "g",
     "kcal": 80,
@@ -5249,7 +5249,7 @@
     "dosypka": true
    }
   },
-  "nazwa": "Jagodowy klasyk",
+  "nazwa": "Owocowy z orzechami i miodem",
   "masa_g": 805,
   "pora": "~18:00",
   "wystapienia": [
@@ -5259,7 +5259,7 @@
    "B:sob"
   ],
   "kroki": [
-   "Do kielicha wkładaj w tej kolejności: mleko, skyr, odżywka, miód, orzechy włoskie, na końcu jagody mrożone. Tak blender nie stanie.",
+   "Do kielicha wkładaj w tej kolejności: mleko, skyr, odżywka, miód, orzechy włoskie, na końcu owoce mrożone. Tak blender nie stanie.",
    "Blenduj 30–45 s na wysokich obrotach, aż będzie gładko.",
    "Za gęsty? Dolej 30–50 ml wody (0 kcal)."
   ],
@@ -5557,8 +5557,8 @@
     "ref": "s2"
    },
    {
-    "nazwa": "mrożone maliny",
-    "produkt": "maliny mrożone",
+    "nazwa": "owoce mrożone",
+    "produkt": "owoce mrożone",
     "ilosc": 75.0,
     "jednostka": "g",
     "kcal": 30,
@@ -5618,7 +5618,7 @@
    "on_kcal": null,
    "on_bialko": null
   },
-  "nazwa": "Malinowo-bananowy z masłem orzechowym (mały)",
+  "nazwa": "Owocowy z bananem i masłem orzechowym (mały)",
   "masa_g": null,
   "pora": "13:00",
   "wystapienia": [
@@ -5629,7 +5629,7 @@
    "B:pia"
   ],
   "kroki": [
-   "Do kielicha wkładaj w tej kolejności: mleko, skyr, odżywka, masło orzechowe, na końcu maliny mrożone i banan. Tak blender nie stanie.",
+   "Do kielicha wkładaj w tej kolejności: mleko, skyr, odżywka, masło orzechowe, na końcu owoce mrożone i banan. Tak blender nie stanie.",
    "Blenduj 30–45 s na wysokich obrotach, aż będzie gładko.",
    "Za gęsty? Dolej 30–50 ml wody (0 kcal).",
    "BANAN: jeśli w lodówce czeka połówka banana z poprzedniego dnia — użyj jej najpierw. Nową połówkę, która zostanie, zawiń w folię i schowaj do lodówki na następny koktajl."
@@ -5939,8 +5939,8 @@
     "ref": "s2"
    },
    {
-    "nazwa": "mrożone truskawki",
-    "produkt": "truskawki mrożone",
+    "nazwa": "owoce mrożone",
+    "produkt": "owoce mrożone",
     "ilosc": 250.0,
     "jednostka": "g",
     "kcal": 100,
@@ -6003,7 +6003,7 @@
     "dosypka": true
    }
   },
-  "nazwa": "Truskawkowy z granolą",
+  "nazwa": "Owocowy z granolą",
   "masa_g": 865,
   "pora": "~18:00",
   "wystapienia": [
@@ -6013,7 +6013,7 @@
    "B:nie"
   ],
   "kroki": [
-   "Do kielicha wkładaj w tej kolejności: mleko, skyr, odżywka, miód, granola, na końcu truskawki mrożone. Tak blender nie stanie.",
+   "Do kielicha wkładaj w tej kolejności: mleko, skyr, odżywka, miód, granola, na końcu owoce mrożone. Tak blender nie stanie.",
    "Blenduj 30–45 s na wysokich obrotach, aż będzie gładko.",
    "Za gęsty? Dolej 30–50 ml wody (0 kcal)."
   ],
@@ -8063,8 +8063,8 @@
     "ref": "s2"
    },
    {
-    "nazwa": "mrożone maliny",
-    "produkt": "maliny mrożone",
+    "nazwa": "owoce mrożone",
+    "produkt": "owoce mrożone",
     "ilosc": 150.0,
     "jednostka": "g",
     "kcal": 60,
@@ -8126,7 +8126,7 @@
     "dosypka": true
    }
   },
-  "nazwa": "Malinowo-waniliowy",
+  "nazwa": "Owocowy z bananem i granolą",
   "masa_g": 865,
   "pora": "~18:00",
   "wystapienia": [
@@ -8135,7 +8135,7 @@
    "B:pia"
   ],
   "kroki": [
-   "Do kielicha wkładaj w tej kolejności: mleko, skyr, odżywka, granola, na końcu maliny mrożone i banan. Tak blender nie stanie.",
+   "Do kielicha wkładaj w tej kolejności: mleko, skyr, odżywka, granola, na końcu owoce mrożone i banan. Tak blender nie stanie.",
    "Blenduj 30–45 s na wysokich obrotach, aż będzie gładko.",
    "Za gęsty? Dolej 30–50 ml wody (0 kcal).",
    "BANAN: jeśli w lodówce czeka połówka banana z poprzedniego dnia — użyj jej najpierw. Nową połówkę, która zostanie, zawiń w folię i schowaj do lodówki na następny koktajl."
@@ -8735,8 +8735,8 @@
     "ref": "s2"
    },
    {
-    "nazwa": "mrożone maliny",
-    "produkt": "maliny mrożone",
+    "nazwa": "owoce mrożone",
+    "produkt": "owoce mrożone",
     "ilosc": 150.0,
     "jednostka": "g",
     "kcal": 60,
@@ -8797,7 +8797,7 @@
     "dosypka": false
    }
   },
-  "nazwa": "Malinowo-bananowy z masłem orzechowym",
+  "nazwa": "Owocowy z bananem i masłem orzechowym",
   "masa_g": 865,
   "pora": "13:00",
   "wystapienia": [
@@ -8805,7 +8805,7 @@
    "B:nie"
   ],
   "kroki": [
-   "Do kielicha wkładaj w tej kolejności: mleko, skyr, odżywka, masło orzechowe, na końcu maliny mrożone i banan. Tak blender nie stanie.",
+   "Do kielicha wkładaj w tej kolejności: mleko, skyr, odżywka, masło orzechowe, na końcu owoce mrożone i banan. Tak blender nie stanie.",
    "Blenduj 30–45 s na wysokich obrotach, aż będzie gładko.",
    "Za gęsty? Dolej 30–50 ml wody (0 kcal).",
    "BANAN: jeśli w lodówce czeka połówka banana z poprzedniego dnia — użyj jej najpierw. Nową połówkę, która zostanie, zawiń w folię i schowaj do lodówki na następny koktajl."
@@ -10107,9 +10107,17 @@
     "on_kcal": 394,
     "on_bialko": 41,
     "dosypka": false
+   },
+   "~18:00": {
+    "ona_g": 307,
+    "ona_kcal": 270,
+    "ona_bialko": 28,
+    "on_kcal": 577,
+    "on_bialko": 72,
+    "dosypka": true
    }
   },
-  "nazwa": "Kakaowo-orzechowy",
+  "nazwa": "Kakaowo-bananowy z masłem orzechowym",
   "masa_g": 725,
   "pora": "13:00",
   "wystapienia": [

@@ -224,12 +224,12 @@
     } finally { lodowka = JSON.parse(sl); odhaczone = JSON.parse(so); }
     const kod = await tekst('app.js'); prawda(/normalizujLyzki\(kopia\)/.test(kod) && /normalizujLyzki\(k\)/.test(kod), 'dania dodane w sesji nie są normalizowane');
   });
-  await test('Owoce mrożone', 'jeden produkt „owoce mrożone” w składnikach, zakupach i lodówce (nazwy dań bez zmian), stare wpisy są scalane', async () => {
+  await test('Owoce mrożone', 'jeden produkt „owoce mrożone” w składnikach, zakupach i lodówce, stare wpisy są scalane', async () => {
     const stare = ['owoce mrożone (mieszanka)', 'mieszanka tropikalna mrożona (mango, ananas…)', 'maliny mrożone', 'truskawki mrożone', 'jagody mrożone', 'wiśnie mrożone', 'mango mrożone', 'brzoskwinie mrożone'];
     for (const d of DB.dania.values()) for (const i of d.skladniki) prawda(!stare.includes(i.produkt), d.nazwa + ': stary produkt ' + i.produkt);
     prawda(DB.produkty.has('owoce mrożone') && ![...DB.produkty.keys()].some(p => stare.includes(p)), 'lodówka/zakupy mają kilka pozycji z owocami mrożonymi');
     const kok = [...DB.dania.values()].filter(d => /^koktajl/.test(d.typ) && d.skladniki.some(i => i.produkt === 'owoce mrożone'));
-    prawda(kok.length >= 8, 'za mało koktajli z owocami mrożonymi'); prawda(kok.some(d => /Jagodowy|Truskawkowy|Malinowo|Mango/.test(d.nazwa)), 'nazwy dań powinny zostać bez zmian');
+    prawda(kok.length >= 7, 'za mało koktajli z owocami mrożonymi'); prawda(kok.every(d => /owoc/i.test(d.nazwa)), 'koktajle z mrożonymi owocami mówią o owocach, nie o konkretnym smaku');
     for (const d of DB.dania.values()) for (const t of [...(d.kroki || []), ...(d.wieczorem || [])]) prawda(!/mieszank\w* (owoców|tropik)|mrożon\w* (malin|jagód|truskawek|wiśni|brzoskwiń|mango)/i.test(t), d.nazwa + ': ' + t.slice(0, 60));
     const sl = JSON.stringify(lodowka), sm = JSON.stringify(mapaPar);
     try { lodowka = { 'owoce mrożone (mieszanka)': { g: 300 }, 'mieszanka tropikalna mrożona (mango, ananas…)': { g: 200 }, 'owoce mrożone': { g: 100 } }; mapaPar = { 'MROZONE MALINY': 'owoce mrożone (mieszanka)' }; migrujOwoceMroz(); rowne(lodowka, { 'owoce mrożone': { g: 600 } }); rowne(mapaPar['MROZONE MALINY'], 'owoce mrożone'); }
@@ -476,6 +476,18 @@
       oknoWyjazd(); prawda($('#wyj-od') && $('#wyj-do') && /mleko 2%/.test($('#modal-box').textContent), 'okno z datami i świeżymi produktami');
       $('#wyj-od').value = dodajDni(dz, 5); $('#wyj-do').value = dodajDni(dz, 2); zapiszWyjazd(); rowne(wyjazd, null, 'złe daty nic nie zapisują');
     } finally { wyjazd = sw; plan = sp; inny = si; lodowka = sl; lodMroz = sm; LS.set = lset; rysuj = ry; zakladka = zk; $('#modal').hidden = true; rysuj(); }
+  });
+  await test('Koktajle', 'owoce mrożone to jedna pozycja, warianty różnią się tylko dodatkami, stare wybory i oceny przechodzą na odpowiedniki', async () => {
+    const kok = [...DB.dania.values()].filter(d => /^koktajl/.test(d.typ) && !d.wlasne);
+    prawda(kok.every(d => !/malin|truskaw|mango|wiśni|brzoskw|jagod/i.test(d.nazwa + ' ' + d.kroki.join(' ') + ' ' + d.skladniki.filter(i => i.produkt !== 'odżywka białkowa').map(i => i.nazwa + ' ' + i.produkt).join(' '))), 'zostały nazwy konkretnych owoców');
+    const zestaw = d => d.typ + ':' + d.skladniki.map(i => i.produkt).filter(p => !['skyr naturalny', 'mleko 2%', 'odżywka białkowa'].includes(p)).sort().join('+');
+    rowne(new Set(kok.map(zestaw)).size, kok.length, 'dwa koktajle o tych samych dodatkach'); rowne(kok.length, 10, 'liczba koktajli'); rowne(new Set(kok.map(d => d.nazwa)).size, kok.length, 'nazwy unikalne');
+    prawda(Object.entries(STARE_DANIA).every(([a, b]) => !DB.dania.has(a) && DB.dania.has(b)), 'mapa starych dań');
+    const sp = plan, sr = rat, lset = LS.set, si = inny;
+    try {
+      LS.set = () => {}; inny = null; plan = JSON.parse(JSON.stringify(plan)); plan.dni[0].k18 = 'k8-mango-z-granola'; plan.dni[1].m13 = { ona: 'k11-wisniowy-z-granola-maly', on: plan.dni[1].m13.on }; rat = { 'k17-bananowo-czekoladowy': { ona: { v: 9, n: 1 } } };
+      migrujDania(); rowne(plan.dni[0].k18, 'k5-truskawkowy-z-granola'); rowne(plan.dni[1].m13.ona, 'k15-mango-z-granola-maly'); rowne(rat['k2-kakaowo-orzechowy'].ona.v, 9, 'ocena przeniesiona'); prawda(!rat['k17-bananowo-czekoladowy'], 'stara ocena usunięta');
+    } finally { plan = sp; rat = sr; LS.set = lset; inny = si; }
   });
   await test('Ceny i promocje', 'baza cen z pliku: porównanie sklepów liczy ceny półkowe, promocje są osobno, aktywne tylko w swoich datach', async () => {
     const sc = ceny, sp = promocje;

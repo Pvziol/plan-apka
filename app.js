@@ -1156,6 +1156,28 @@ function ulozTydzien(start, zachowaj) {
   Z([[['start'], plan.start], [['dni'], dniMapa()], [['odhaczone'], {}], [['zuzyte'], {}], [['inny'], paczkaDoChmury(inny)]]);
 }
 // Jeśli w planie jest danie, którego już nie ma w bazie (np. usunięte), zastępuję je innym z tej samej grupy i synchronizuję zmianę.
+// Koktajle różniły się tylko nazwą mrożonych owoców (zawsze ta sama mieszanka), więc powtórki zostały scalone. Stare wybory w planie i oceny przechodzą na odpowiednik.
+const STARE_DANIA = { 'k8-mango-z-granola': 'k5-truskawkowy-z-granola', 'k16-brzoskwiniowy-z-granola': 'k5-truskawkowy-z-granola', 'k11-wisniowy-z-granola-maly': 'k15-mango-z-granola-maly', 'k13-brzoskwiniowo-waniliowy-maly': 'k15-mango-z-granola-maly', 'k17-bananowo-czekoladowy': 'k2-kakaowo-orzechowy' };
+function migrujDania() {
+  const zm = [], nowy = id => STARE_DANIA[id];
+  const tydzien = (tyg, sciezka, zapisz) => {
+    let ile = zm.length;
+    tyg.dni.forEach((day, i) => {
+      const p = [...sciezka, String(i)];
+      for (const k of ['sn', 'k18']) if (nowy(day[k])) { day[k] = nowy(day[k]); zm.push([[...p, k], day[k]]); }
+      for (const k of ['wsp', 'ona', 'on']) if (day.m13 && nowy(day.m13[k])) { day.m13[k] = nowy(day.m13[k]); zm.push([[...p, 'm13', k], day.m13[k]]); }
+      for (const os of OS) for (const b of ['sn', 'm13', 'ob', 'k18']) { const id = day.dla && day.dla[os] && day.dla[os][b]; if (id && nowy(id)) { day.dla[os][b] = nowy(id); zm.push([[...p, 'dla', os, b], nowy(id)]); } }
+    });
+    if (zm.length > ile) zapisz();
+  };
+  if (plan && plan.dni) tydzien(plan, ['dni'], () => LS.set('plan', plan));
+  if (inny && inny.dni) tydzien(inny, ['inny', 'dni'], () => LS.set('inny', inny));
+  for (const [stare, id] of Object.entries(STARE_DANIA)) {
+    if (rat[stare]) { rat[id] = rat[id] || {}; for (const [os, v] of Object.entries(rat[stare])) if (!rat[id][os]) { rat[id][os] = v; zm.push([['rat', id, os], v]); } delete rat[stare]; zm.push([['rat', stare], undefined]); LS.set('rat', rat); }
+    if (oceny[stare] !== undefined) { delete oceny[stare]; zm.push([['oceny', stare], undefined]); LS.set('oceny', oceny); }
+  }
+  if (zm.length) Z(zm);
+}
 function naprawBrakujace() {
   if (!plan || !plan.dni || !DB.dania.size) return;
   const zm = [];
@@ -4329,6 +4351,7 @@ function rysuj() {
     return;
   }
   if (!profil || !zapotrzebowanie(profil.ona) || !zapotrzebowanie(profil.on)) { ekranStartowy = true; $('#tabs').hidden = true; widokUstawienia(true); return; }
+  migrujDania();
   naprawBrakujace();
   if (!window._migrPusz) { window._migrPusz = true; zastosujWlasne(); zastosujPakiety(); migrujPuszki(); migrujUjemneStany(); migrujScalenia(); migrujLyzkiStanow(); migrujOwoceMroz(); migrujNazwy(); migrujJednostkiLod(); przeniesOceny(LS.get('smaki', null), LS.get('ulubOs', null)); }
   if (inny && !tydzienZywy(inny.start)) { inny = null; LS.del('inny'); Z([[['inny'], undefined]]); }

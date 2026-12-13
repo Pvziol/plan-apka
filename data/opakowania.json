@@ -87,7 +87,7 @@
  },
  "ser żółty": {
   "rodzaj": "opak.",
-  "wielkosc": 150,
+  "wielkosc": 250,
   "jednostka": "g"
  },
  "parmezan": {
@@ -369,5 +369,10 @@
   "rodzaj": "bochenek",
   "wielkosc": 10,
   "jednostka": "krom."
+ },
+ "owoce mrożone": {
+  "rodzaj": "opak.",
+  "wielkosc": 750,
+  "jednostka": "g"
  }
 }

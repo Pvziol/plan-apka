@@ -1439,6 +1439,13 @@
       rowne(JSON.stringify(lodowka), JSON.stringify({ 'wieprzowina mielona': { g: 800 }, kurczak: { g: 200 } }), 'ręczne wpisy lądują na jednej pozycji');
     } finally { lodowka = sl; lodData = sd; zuzyte = sz; zamiennik = sm; LS.set = lset; }
   });
+  await test('Dania: gołąbki na jeden dzień', 'gołąbki można wybrać także na jeden dzień: pół przepisu i jeden woreczek mięsa 350 g dla dwojga', async () => {
+    const g0 = DB.dania.get('golabki-z-wieprzowina-mielona-w-sosie-pomidorowym'), c = cele();
+    prawda(DB.pula.ob1.includes(g0) && DB.pula.ob2.includes(g0), 'w obu pulach'); rowne(puleOb({ ob2: true }).filter(x => x === g0).length, 1, 'bez duplikatu');
+    const k = JSON.parse(JSON.stringify(kandydat())), day = k.dni[0]; day.ob = g0.id; day.ob2 = false; day.dla = null; day.nb = null; day.pom = null; k.dni[1].ob = DB.pula.ob1.find(x => x !== g0).id;
+    const g = oblicz(k, c).garnki.find(x => x.d === 0 && x.slot === 'ob'); rowne(g.porcje.length, 2, 'dwie porcje, jeden dzień');
+    const m = g.dish.skladniki.find(i => i.produkt === 'wieprzowina mielona'); rowne(Math.round(m.ilosc * skala(g, m)), 350, 'jeden woreczek mięsa');
+  });
   await test('Dania: gołąbki', 'gołąbki z wieprzowiną mieloną są w puli obiadów na 2 dni, z kapustą w zakupach i jednym woreczkiem mięsa na garnek', async () => {
     const d = DB.dania.get('golabki-z-wieprzowina-mielona-w-sosie-pomidorowym'); prawda(d, 'brak gołąbków');
     rowne([d.typ, d.porcje], ['obiad_2dni', 4]); prawda(DB.pula.ob2.includes(d), 'gołąbki w puli obiadów na 2 dni');

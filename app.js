@@ -756,7 +756,7 @@ async function wczytajBaze() {
     m13kokt: typ('koktajl'),                                                  // weekend 13:00: wybór „koktajl” (wszystkie wspólne koktajle)
     m13dania: typ('drugie_on'),                                                // weekend 13:00: wybór „drugie danie” (liczone na dwoje)
     ob2: typ('obiad_zupa', 'obiad_2dni'),
-    ob1: typ('obiad', 'obiad_sroda', 'obiad_sobota', 'obiad_niedziela')
+    ob1: typ('obiad', 'obiad_sroda', 'obiad_sobota', 'obiad_niedziela').concat(wsz.filter(d => d.na_jeden_dzien))   // np. gołąbki: z natury na 2 dni, ale można je też wybrać na jeden
   };
   DB.shake = shake; DB.opak = opak;
   DB.produkty = new Map();   // produkt -> { kat, u }: do podpowiedzi w lodówce
@@ -2571,7 +2571,7 @@ function pozaLista(day, d) {
 })();
 // ---------- „Oceny i ranking”: ranking dań według ocen 1–10 i szybkie ocenianie ----------
 let rk = null;
-const RK_TYPY = { ob: ['Obiady', () => DB.pula.ob1.concat(DB.pula.ob2)], sn: ['Śniadania', () => DB.pula.sn], m13: ['Drugie śn.', () => DB.pula.m13on.concat(DB.pula.m13ona, DB.pula.m13)], k18: ['Koktajle', () => DB.pula.k18] };
+const RK_TYPY = { ob: ['Obiady', () => [...new Set(DB.pula.ob1.concat(DB.pula.ob2))]], sn: ['Śniadania', () => DB.pula.sn], m13: ['Drugie śn.', () => DB.pula.m13on.concat(DB.pula.m13ona, DB.pula.m13)], k18: ['Koktajle', () => DB.pula.k18] };
 function rkWynik(id) {
   if (!rk || rk.kto === 'oboje') { const sr = ocenaSr(id); return sr === null ? '<span class="rk-brak">bez oceny</span>' : `<b class="rk-n">${ocenaTxt(sr)}</b><small>${OS.map(p => ETY[p] + ' ' + (ocenaOs(id, p) === null ? '–' : ocenaOs(id, p))).join(' · ')}</small>`; }
   const v = ocenaOs(id, rk.kto); return v === null ? '<span class="rk-brak">bez oceny</span>' : `<b class="rk-n">${v}</b>`;

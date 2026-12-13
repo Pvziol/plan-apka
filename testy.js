@@ -550,6 +550,25 @@
       wys.length = 0; Z([[['dni', 0, 'sn'], 'x']]); await czekaj(); rowne(wys.map(x => x[0].join('.')), ['inny.dni.0.sn']);
     } finally { await czekaj(); window.Sync = sy; plan = sp; inny = si; odhaczone = so; zuzyte = sz; chmuraStart = sc; LS.set = lset; zakladka = zk; rysuj(); }
   });
+  await test('Coś spoza planu: skan', 'kod kreskowy ściąga kalorie i makro na 100 g, przelicza na zjedzoną ilość i nie rusza lodówki', async () => {
+    const so = szukajOFF, sl = lodowka, sk = JSON.stringify(kody), ss = oknoSkaner, lset = LS.set;
+    const czekaj = ms => new Promise(r => setTimeout(r, ms));
+    try {
+      history.pushState = () => {}; history.go = () => {};   // okno otwiera się i zamyka w teście: nie ruszam historii strony testów
+      LS.set = () => {}; lodowka = {};
+      rowne(makroNa100({ 'energy-kcal_100g': '250', proteins_100g: 10, fat_100g: 5, carbohydrates_100g: 40 }), { k: 250, b: 10, tl: 5, wg: 40 });
+      rowne(Math.round(makroNa100({ energy_100g: 1000 }).k), 239, 'kJ na kcal'); rowne(makroNa100({}), null);
+      szukajOFF = async () => ({ nazwa: 'Baton testowy', marka: 'X', na100: { k: 500, b: 8, tl: 25, wg: 60 }, porcja: 45, roz: { r: 180, u: 'g' } });
+      oknoSkaner = () => { $('#modal').hidden = false; };
+      oknoPoza(); document.querySelector('[data-poza-skan]').click(); await czekaj(30); await wynikSkanu('5900000000000'); await czekaj(30);
+      rowne($('#poza-n').value, 'Baton testowy (X)'); rowne([$('#poza-g').value, $('#poza-k').value, $('#poza-b').value], ['45', '225', '3,6'], 'porcja ze skanu');
+      document.querySelector('[data-poza-g="180"]').click(); rowne($('#poza-k').value, '900', 'całe opakowanie');
+      $('#poza-g').value = '90'; $('#poza-g').dispatchEvent(new Event('input', { bubbles: true })); rowne($('#poza-k').value, '450', 'wpisana ilość');
+      rowne([lodowka, JSON.stringify(kody)], [{}, sk], 'lodówka i zapamiętane kody bez zmian');
+      szukajOFF = async () => ({ brak: true }); document.querySelector('[data-poza-skan]').click(); await czekaj(30); await wynikSkanu('5900000000001'); await czekaj(30);
+      prawda(/Nie ma kodu/.test($('#poza-info').textContent) && $('#poza-k').value === '', 'brak w bazie: prośba o przepisanie z opakowania');
+    } finally { szukajOFF = so; oknoSkaner = ss; lodowka = sl; LS.set = lset; skanDlaPoza = null; pozaSkan = null; $('#modal').hidden = true; await czekaj(30); delete history.pushState; delete history.go; }
+  });
   await test('Ceny i promocje', 'baza cen z pliku: porównanie sklepów liczy ceny półkowe, promocje są osobno, aktywne tylko w swoich datach', async () => {
     const sc = ceny, sp = promocje;
     try {

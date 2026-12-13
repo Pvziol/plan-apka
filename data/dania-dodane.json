@@ -855,10 +855,10 @@
    {
     "nazwa": "papryka",
     "produkt": "papryka",
-    "ilosc": 1,
+    "ilosc": 0.5,
     "jednostka": "szt.",
-    "kcal": 35,
-    "bialko": 2,
+    "kcal": 18,
+    "bialko": 1,
     "grupa": null,
     "uwaga": null,
     "kategoria": "świeże",
@@ -905,12 +905,12 @@
    "sól, pieprz"
   ],
   "razem": {
-   "kcal": 1093,
-   "bialko": 70
+   "kcal": 1076,
+   "bialko": 69
   },
   "na_porcje": {
-   "kcal": 546,
-   "bialko": 35
+   "kcal": 538,
+   "bialko": 34
   },
   "tylko_wybor": false,
   "weekend": false,
@@ -1888,10 +1888,10 @@
    {
     "nazwa": "papryka",
     "produkt": "papryka",
-    "ilosc": 0.5,
+    "ilosc": 0.25,
     "jednostka": "szt.",
-    "kcal": 18,
-    "bialko": 1,
+    "kcal": 9,
+    "bialko": 0,
     "grupa": null,
     "uwaga": null,
     "kategoria": "świeże",
@@ -1926,12 +1926,12 @@
    "czosnek, sól, pieprz"
   ],
   "razem": {
-   "kcal": 547,
-   "bialko": 56
+   "kcal": 538,
+   "bialko": 55
   },
   "na_porcje": {
-   "kcal": 547,
-   "bialko": 56
+   "kcal": 538,
+   "bialko": 55
   },
   "tylko_wybor": true,
   "weekend": true,
@@ -2219,10 +2219,10 @@
    {
     "nazwa": "papryka",
     "produkt": "papryka",
-    "ilosc": 0.5,
+    "ilosc": 0.25,
     "jednostka": "szt.",
-    "kcal": 18,
-    "bialko": 1,
+    "kcal": 9,
+    "bialko": 0,
     "grupa": null,
     "uwaga": null,
     "kategoria": "świeże",
@@ -2293,12 +2293,12 @@
    "pieprz"
   ],
   "razem": {
-   "kcal": 469,
-   "bialko": 44
+   "kcal": 460,
+   "bialko": 43
   },
   "na_porcje": {
-   "kcal": 469,
-   "bialko": 44
+   "kcal": 460,
+   "bialko": 43
   },
   "tylko_wybor": false,
   "weekend": false,
@@ -2585,10 +2585,10 @@
    {
     "nazwa": "papryka",
     "produkt": "papryka",
-    "ilosc": 0.5,
+    "ilosc": 0.25,
     "jednostka": "szt.",
-    "kcal": 18,
-    "bialko": 1,
+    "kcal": 9,
+    "bialko": 0,
     "grupa": null,
     "uwaga": null,
     "kategoria": "świeże",
@@ -2635,12 +2635,12 @@
    "papryka słodka, sól, pieprz"
   ],
   "razem": {
-   "kcal": 519,
-   "bialko": 55
+   "kcal": 510,
+   "bialko": 54
   },
   "na_porcje": {
-   "kcal": 519,
-   "bialko": 55
+   "kcal": 510,
+   "bialko": 54
   },
   "tylko_wybor": false,
   "weekend": false,
@@ -2792,10 +2792,10 @@
    {
     "nazwa": "papryka",
     "produkt": "papryka",
-    "ilosc": 1,
+    "ilosc": 0.5,
     "jednostka": "szt.",
-    "kcal": 35,
-    "bialko": 2,
+    "kcal": 18,
+    "bialko": 1,
     "grupa": null,
     "uwaga": null,
     "kategoria": "świeże",
@@ -2842,12 +2842,12 @@
    "czosnek 2 ząbki, oregano, papryka wędzona, sól, pieprz"
   ],
   "razem": {
-   "kcal": 1186,
-   "bialko": 106
+   "kcal": 1169,
+   "bialko": 105
   },
   "na_porcje": {
-   "kcal": 593,
-   "bialko": 53
+   "kcal": 584,
+   "bialko": 52
   },
   "tylko_wybor": false,
   "weekend": false,
@@ -3658,10 +3658,10 @@
    {
     "nazwa": "papryka",
     "produkt": "papryka",
-    "ilosc": 1,
+    "ilosc": 0.5,
     "jednostka": "szt.",
-    "kcal": 35,
-    "bialko": 2,
+    "kcal": 18,
+    "bialko": 1,
     "grupa": null,
     "uwaga": null,
     "kategoria": "świeże",
@@ -3708,12 +3708,12 @@
    "czosnek 2 ząbki, kmin, papryka słodka i wędzona, sól"
   ],
   "razem": {
-   "kcal": 1362,
-   "bialko": 102
+   "kcal": 1345,
+   "bialko": 101
   },
   "na_porcje": {
-   "kcal": 681,
-   "bialko": 51
+   "kcal": 672,
+   "bialko": 50
   },
   "tylko_wybor": false,
   "weekend": false,
@@ -3857,10 +3857,10 @@
    {
     "nazwa": "papryka",
     "produkt": "papryka",
-    "ilosc": 2,
+    "ilosc": 1,
     "jednostka": "szt.",
-    "kcal": 70,
-    "bialko": 4,
+    "kcal": 35,
+    "bialko": 2,
     "grupa": null,
     "uwaga": null,
     "kategoria": "świeże",
@@ -3931,12 +3931,12 @@
    "czosnek, kmin, papryka wędzona, sól"
   ],
   "razem": {
-   "kcal": 1344,
-   "bialko": 111
+   "kcal": 1309,
+   "bialko": 109
   },
   "na_porcje": {
-   "kcal": 672,
-   "bialko": 56
+   "kcal": 654,
+   "bialko": 54
   },
   "tylko_wybor": false,
   "weekend": false,
@@ -4757,10 +4757,10 @@
    {
     "nazwa": "papryka",
     "produkt": "papryka",
-    "ilosc": 2,
+    "ilosc": 1,
     "jednostka": "szt.",
-    "kcal": 70,
-    "bialko": 4,
+    "kcal": 35,
+    "bialko": 2,
     "grupa": null,
     "uwaga": null,
     "kategoria": "świeże",
@@ -4819,12 +4819,12 @@
    "czosnek 3 ząbki, papryka słodka 2 łyżeczki, papryka wędzona, majeranek, liść laurowy, sól, pieprz"
   ],
   "razem": {
-   "kcal": 2208,
-   "bialko": 215
+   "kcal": 2173,
+   "bialko": 213
   },
   "na_porcje": {
-   "kcal": 552,
-   "bialko": 54
+   "kcal": 543,
+   "bialko": 53
   },
   "tylko_wybor": false,
   "weekend": false,
@@ -5467,10 +5467,10 @@
    {
     "nazwa": "papryka",
     "produkt": "papryka",
-    "ilosc": 2,
+    "ilosc": 1,
     "jednostka": "szt.",
-    "kcal": 70,
-    "bialko": 4,
+    "kcal": 35,
+    "bialko": 2,
     "grupa": null,
     "uwaga": null,
     "kategoria": "świeże",
@@ -5529,11 +5529,11 @@
    "czosnek 3 ząbki, kmin, papryka słodka i wędzona, bulion 1 l (1 kostka na 1 l wody)"
   ],
   "razem": {
-   "kcal": 2463,
-   "bialko": 201
+   "kcal": 2428,
+   "bialko": 199
   },
   "na_porcje": {
-   "kcal": 616,
+   "kcal": 607,
    "bialko": 50
   },
   "tylko_wybor": false,
@@ -8128,10 +8128,10 @@
    {
     "nazwa": "papryka",
     "produkt": "papryka",
-    "ilosc": 0.5,
+    "ilosc": 0.25,
     "jednostka": "szt.",
-    "kcal": 18,
-    "bialko": 1,
+    "kcal": 9,
+    "bialko": 0,
     "grupa": null,
     "uwaga": null,
     "kategoria": "świeże",
@@ -8178,12 +8178,12 @@
    "sól, pieprz"
   ],
   "razem": {
-   "kcal": 518,
-   "bialko": 42
+   "kcal": 509,
+   "bialko": 41
   },
   "na_porcje": {
-   "kcal": 518,
-   "bialko": 42
+   "kcal": 509,
+   "bialko": 41
   },
   "tylko_wybor": false,
   "weekend": false,
@@ -8742,10 +8742,10 @@
    {
     "nazwa": "papryka",
     "produkt": "papryka",
-    "ilosc": 1,
+    "ilosc": 0.5,
     "jednostka": "szt.",
-    "kcal": 35,
-    "bialko": 2,
+    "kcal": 18,
+    "bialko": 1,
     "grupa": null,
     "uwaga": null,
     "kategoria": "świeże",
@@ -8840,11 +8840,11 @@
    "czosnek 2 ząbki, cukier szczypta"
   ],
   "razem": {
-   "kcal": 1329,
-   "bialko": 113
+   "kcal": 1312,
+   "bialko": 112
   },
   "na_porcje": {
-   "kcal": 664,
+   "kcal": 656,
    "bialko": 56
   },
   "tylko_wybor": false,
@@ -9272,10 +9272,10 @@
    {
     "nazwa": "papryka",
     "produkt": "papryka",
-    "ilosc": 1,
+    "ilosc": 0.5,
     "jednostka": "szt.",
-    "kcal": 35,
-    "bialko": 2,
+    "kcal": 18,
+    "bialko": 1,
     "grupa": null,
     "uwaga": null,
     "kategoria": "świeże",
@@ -9346,12 +9346,12 @@
    "kmin, papryka wędzona, czosnek, sól, pieprz"
   ],
   "razem": {
-   "kcal": 1261,
-   "bialko": 122
+   "kcal": 1244,
+   "bialko": 121
   },
   "na_porcje": {
-   "kcal": 630,
-   "bialko": 61
+   "kcal": 622,
+   "bialko": 60
   },
   "tylko_wybor": false,
   "weekend": false,
@@ -10663,10 +10663,10 @@
    {
     "nazwa": "papryka",
     "produkt": "papryka",
-    "ilosc": 1,
+    "ilosc": 0.5,
     "jednostka": "szt.",
-    "kcal": 35,
-    "bialko": 2,
+    "kcal": 18,
+    "bialko": 1,
     "grupa": null,
     "uwaga": null,
     "kategoria": "świeże",
@@ -10773,11 +10773,11 @@
    "czosnek 2 ząbki"
   ],
   "razem": {
-   "kcal": 1180,
-   "bialko": 96
+   "kcal": 1163,
+   "bialko": 95
   },
   "na_porcje": {
-   "kcal": 590,
+   "kcal": 582,
    "bialko": 48
   },
   "tylko_wybor": false,
@@ -11366,10 +11366,10 @@
    {
     "nazwa": "papryka",
     "produkt": "papryka",
-    "ilosc": 1,
+    "ilosc": 0.5,
     "jednostka": "szt.",
-    "kcal": 35,
-    "bialko": 2,
+    "kcal": 18,
+    "bialko": 1,
     "grupa": null,
     "uwaga": null,
     "kategoria": "świeże",
@@ -11428,11 +11428,11 @@
    "czosnek 2 ząbki, kmin, papryka wędzona, oregano, sól"
   ],
   "razem": {
-   "kcal": 1405,
-   "bialko": 101
+   "kcal": 1388,
+   "bialko": 100
   },
   "na_porcje": {
-   "kcal": 702,
+   "kcal": 694,
    "bialko": 50
   },
   "tylko_wybor": false,
@@ -11612,10 +11612,10 @@
    {
     "nazwa": "papryka",
     "produkt": "papryka",
-    "ilosc": 0.5,
+    "ilosc": 0.25,
     "jednostka": "szt.",
-    "kcal": 18,
-    "bialko": 1,
+    "kcal": 9,
+    "bialko": 0,
     "grupa": null,
     "uwaga": null,
     "kategoria": "świeże",
@@ -11650,12 +11650,12 @@
    "sól, pieprz"
   ],
   "razem": {
-   "kcal": 452,
-   "bialko": 35
+   "kcal": 443,
+   "bialko": 34
   },
   "na_porcje": {
-   "kcal": 452,
-   "bialko": 35
+   "kcal": 443,
+   "bialko": 34
   },
   "tylko_wybor": true,
   "weekend": true,
@@ -11947,10 +11947,10 @@
    {
     "nazwa": "papryka",
     "produkt": "papryka",
-    "ilosc": 0.5,
+    "ilosc": 0.25,
     "jednostka": "szt.",
-    "kcal": 18,
-    "bialko": 1,
+    "kcal": 9,
+    "bialko": 0,
     "grupa": null,
     "uwaga": null,
     "kategoria": "świeże",
@@ -12033,12 +12033,12 @@
    "czosnek, kmin, papryka wędzona, sól"
   ],
   "razem": {
-   "kcal": 680,
-   "bialko": 39
+   "kcal": 671,
+   "bialko": 38
   },
   "na_porcje": {
-   "kcal": 680,
-   "bialko": 39
+   "kcal": 671,
+   "bialko": 38
   },
   "tylko_wybor": true,
   "weekend": true,
@@ -13707,10 +13707,10 @@
    {
     "nazwa": "papryka",
     "produkt": "papryka",
-    "ilosc": 1,
+    "ilosc": 0.5,
     "jednostka": "szt.",
-    "kcal": 35,
-    "bialko": 2,
+    "kcal": 18,
+    "bialko": 1,
     "grupa": null,
     "uwaga": null,
     "kategoria": "świeże",
@@ -13793,12 +13793,12 @@
    "papryka słodka, sól, pieprz"
   ],
   "razem": {
-   "kcal": 565,
-   "bialko": 54
+   "kcal": 548,
+   "bialko": 53
   },
   "na_porcje": {
-   "kcal": 565,
-   "bialko": 54
+   "kcal": 548,
+   "bialko": 53
   },
   "tylko_wybor": false,
   "weekend": false,
@@ -14385,10 +14385,10 @@
    {
     "nazwa": "papryka",
     "produkt": "papryka",
-    "ilosc": 0.5,
+    "ilosc": 0.25,
     "jednostka": "szt.",
-    "kcal": 18,
-    "bialko": 1,
+    "kcal": 9,
+    "bialko": 0,
     "grupa": null,
     "uwaga": null,
     "kategoria": "świeże",
@@ -14435,12 +14435,12 @@
    "kmin, papryka wędzona, sól, pieprz"
   ],
   "razem": {
-   "kcal": 539,
-   "bialko": 56
+   "kcal": 530,
+   "bialko": 55
   },
   "na_porcje": {
-   "kcal": 539,
-   "bialko": 56
+   "kcal": 530,
+   "bialko": 55
   },
   "tylko_wybor": false,
   "weekend": false,
@@ -15613,10 +15613,10 @@
    {
     "nazwa": "papryka",
     "produkt": "papryka",
-    "ilosc": 3,
+    "ilosc": 2,
     "jednostka": "szt.",
-    "kcal": 105,
-    "bialko": 5,
+    "kcal": 70,
+    "bialko": 3,
     "grupa": null,
     "uwaga": null,
     "kategoria": "świeże",
@@ -15699,12 +15699,12 @@
    "czosnek 3 ząbki, papryka słodka i wędzona, majeranek, sól, pieprz"
   ],
   "razem": {
-   "kcal": 2625,
-   "bialko": 190
+   "kcal": 2590,
+   "bialko": 188
   },
   "na_porcje": {
-   "kcal": 656,
-   "bialko": 48
+   "kcal": 648,
+   "bialko": 47
   },
   "tylko_wybor": false,
   "weekend": false,
@@ -16062,10 +16062,10 @@
    {
     "nazwa": "papryka",
     "produkt": "papryka",
-    "ilosc": 2,
+    "ilosc": 1,
     "jednostka": "szt.",
-    "kcal": 70,
-    "bialko": 4,
+    "kcal": 35,
+    "bialko": 2,
     "grupa": null,
     "uwaga": null,
     "kategoria": "świeże",
@@ -16124,11 +16124,11 @@
    "czosnek 3 ząbki, papryka słodka 2 łyżeczki, majeranek, kmin, liść laurowy, bulion 1,2 l (1 kostka na 1 l wody)"
   ],
   "razem": {
-   "kcal": 2539,
-   "bialko": 193
+   "kcal": 2504,
+   "bialko": 191
   },
   "na_porcje": {
-   "kcal": 635,
+   "kcal": 626,
    "bialko": 48
   },
   "tylko_wybor": false,
@@ -16997,10 +16997,10 @@
    {
     "nazwa": "papryka",
     "produkt": "papryka",
-    "ilosc": 1,
+    "ilosc": 0.5,
     "jednostka": "szt.",
-    "kcal": 35,
-    "bialko": 1,
+    "kcal": 18,
+    "bialko": 0,
     "grupa": null,
     "uwaga": null,
     "kategoria": "świeże",
@@ -17047,12 +17047,12 @@
    "czosnek 2 ząbki, oregano, bazylia, słodka papryka, sól, pieprz"
   ],
   "razem": {
-   "kcal": 1537,
-   "bialko": 110
+   "kcal": 1520,
+   "bialko": 109
   },
   "na_porcje": {
-   "kcal": 768,
-   "bialko": 55
+   "kcal": 760,
+   "bialko": 54
   },
   "tylko_wybor": false,
   "weekend": false,

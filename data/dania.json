@@ -1517,10 +1517,10 @@
    {
     "nazwa": "papryka czerwona",
     "produkt": "papryka",
-    "ilosc": 6.0,
+    "ilosc": 4.0,
     "jednostka": "szt.",
-    "kcal": 210,
-    "bialko": 9,
+    "kcal": 140,
+    "bialko": 6,
     "grupa": null,
     "uwaga": null,
     "kategoria": "świeże",
@@ -1615,12 +1615,12 @@
    "czosnek 3 ząbki, papryka wędzona, bulion 1,2 l (1 kostka rosołowa lub warzywna na 1 l wody)"
   ],
   "razem": {
-   "kcal": 2400,
-   "bialko": 207
+   "kcal": 2330,
+   "bialko": 204
   },
   "na_porcje": {
-   "kcal": 600,
-   "bialko": 52
+   "kcal": 582,
+   "bialko": 51
   },
   "warianty": [],
   "zrodlo": [
@@ -1635,14 +1635,14 @@
    "on_bialko": null
   },
   "nazwa": "Krem z papryki",
-  "tytul_kcal": 600,
-  "tytul_bialko": 52,
+  "tytul_kcal": 582,
+  "tytul_bialko": 51,
   "czas": "1 h",
   "sprzet": "garnek, blender ręczny, blacha lub airfryer",
   "wystapienia": [],
   "kroki": [
-   "Wybierz metodę. PIECZONA (słodsza): 6 papryk przekrój, usuń gniazda i ułóż skórą do góry na blasze. Piecz w 200°C 25 min, aż skóra sczernieje. Przełóż do miski pod folię na 10 min i obierz ze skóry.",
-   "DUSZONA (szybsza): 6 papryk pokrój w kostkę.",
+   "Wybierz metodę. PIECZONA (słodsza): 4 papryki przekrój, usuń gniazda i ułóż skórą do góry na blasze. Piecz w 200°C 25 min, aż skóra sczernieje. Przełóż do miski pod folię na 10 min i obierz ze skóry.",
+   "DUSZONA (szybsza): 4 papryki pokrój w kostkę.",
    "KURCZAK: 700 g natrzyj 1 łyżką oliwy, solą i papryką wędzoną. Piecz w airfryerze lub piekarniku w 200°C 18–20 min, potem pokrój w kostkę.",
    "W garnku rozgrzej 1 łyżkę oliwy. Smaż cebulę 4 min, dodaj 3 ząbki czosnku na 1 min.",
    "Dodaj paprykę, 400 g ziemniaków w kostce, 1,2 l bulionu i ½ łyżeczki papryki wędzonej. Gotuj 20 min, aż ziemniaki będą miękkie.",
@@ -4328,10 +4328,10 @@
    {
     "nazwa": "papryka",
     "produkt": "papryka",
-    "ilosc": 2.0,
+    "ilosc": 1.0,
     "jednostka": "szt.",
-    "kcal": 70,
-    "bialko": 3,
+    "kcal": 35,
+    "bialko": 2,
     "grupa": null,
     "uwaga": null,
     "kategoria": "świeże",
@@ -4402,12 +4402,12 @@
    "czosnek, oregano, bazylia"
   ],
   "razem": {
-   "kcal": 2845,
-   "bialko": 214
+   "kcal": 2810,
+   "bialko": 213
   },
   "na_porcje": {
-   "kcal": 711,
-   "bialko": 54
+   "kcal": 702,
+   "bialko": 53
   },
   "warianty": [],
   "zrodlo": [
@@ -4422,15 +4422,15 @@
    "on_bialko": null
   },
   "nazwa": "Zapiekanka makaronowa z wieprzowiną mieloną",
-  "tytul_kcal": 711,
-  "tytul_bialko": 54,
+  "tytul_kcal": 702,
+  "tytul_bialko": 53,
   "czas": "1 h",
   "sprzet": "duże naczynie żaroodporne ok. 30×22 cm, duża patelnia, garnek",
   "wystapienia": [],
   "kroki": [
    "Nagrzej piekarnik do 190°C.",
    "Ugotuj 200 g makaronu w 2 l osolonej wody, 2 min krócej niż na opakowaniu (dojdzie w piekarniku). Odcedź.",
-   "Cebulę i czosnek posiekaj. 2 papryki pokrój w kostkę, pieczarki (500 g) w plastry.",
+   "Cebulę i czosnek posiekaj. 1 paprykę pokrój w kostkę, pieczarki (500 g) w plastry.",
    "Na dużej patelni rozgrzej 1 łyżkę oliwy. Smaż cebulę 3 min, potem mięso (700 g) 7–8 min.",
    "Dodaj paprykę i pieczarki, smaż 5–6 min, aż odparuje woda z pieczarek.",
    "Wlej 700 g passaty. Dodaj oregano, bazylię, ¾ łyżeczki soli i pieprz, duś 10 min.",
@@ -6634,10 +6634,10 @@
    {
     "nazwa": "papryka",
     "produkt": "papryka",
-    "ilosc": 1.0,
+    "ilosc": 0.5,
     "jednostka": "szt.",
-    "kcal": 35,
-    "bialko": 2,
+    "kcal": 18,
+    "bialko": 1,
     "grupa": null,
     "uwaga": null,
     "kategoria": "świeże",
@@ -6742,11 +6742,11 @@
   ],
   "przyprawy": [],
   "razem": {
-   "kcal": 1146,
-   "bialko": 93
+   "kcal": 1129,
+   "bialko": 92
   },
   "na_porcje": {
-   "kcal": 573,
+   "kcal": 564,
    "bialko": 46
   },
   "warianty": [],
@@ -6763,7 +6763,7 @@
    "on_bialko": 48
   },
   "nazwa": "Kurczak słodko-kwaśny z ryżem",
-  "tytul_kcal": 573,
+  "tytul_kcal": 564,
   "tytul_bialko": 46,
   "czas": "30 min (kurczaka rozmroź dzień wcześniej w lodówce)",
   "sprzet": "wok lub patelnia 28 cm, garnek, 2 kubki",
@@ -6966,10 +6966,10 @@
    {
     "nazwa": "papryka",
     "produkt": "papryka",
-    "ilosc": 1.0,
+    "ilosc": 0.5,
     "jednostka": "szt.",
-    "kcal": 35,
-    "bialko": 2,
+    "kcal": 18,
+    "bialko": 1,
     "grupa": null,
     "uwaga": null,
     "kategoria": "świeże",
@@ -7076,12 +7076,12 @@
    "czosnek 2 ząbki, woda 60 ml"
   ],
   "razem": {
-   "kcal": 1227,
-   "bialko": 99
+   "kcal": 1210,
+   "bialko": 98
   },
   "na_porcje": {
-   "kcal": 614,
-   "bialko": 50
+   "kcal": 605,
+   "bialko": 49
   },
   "warianty": [],
   "zrodlo": [
@@ -7097,8 +7097,8 @@
    "on_bialko": 50
   },
   "nazwa": "Dak galbi — kurczak po koreańsku z ryżem",
-  "tytul_kcal": 614,
-  "tytul_bialko": 50,
+  "tytul_kcal": 605,
+  "tytul_bialko": 49,
   "czas": "35 min (+ opcjonalnie 30 min marynowania)",
   "sprzet": "duża patelnia z pokrywką, garnek",
   "wystapienia": [
@@ -7282,10 +7282,10 @@
    {
     "nazwa": "papryka",
     "produkt": "papryka",
-    "ilosc": 1.0,
+    "ilosc": 0.5,
     "jednostka": "szt.",
-    "kcal": 35,
-    "bialko": 2,
+    "kcal": 18,
+    "bialko": 1,
     "grupa": null,
     "uwaga": null,
     "kategoria": "świeże",
@@ -7330,11 +7330,11 @@
   ],
   "przyprawy": [],
   "razem": {
-   "kcal": 1115,
-   "bialko": 92
+   "kcal": 1098,
+   "bialko": 91
   },
   "na_porcje": {
-   "kcal": 558,
+   "kcal": 549,
    "bialko": 46
   },
   "warianty": [
@@ -7372,7 +7372,7 @@
    "on_bialko": 47
   },
   "nazwa": "Kurczak w glazurze z ryżem — 4 smaki do wyboru",
-  "tytul_kcal": 558,
+  "tytul_kcal": 549,
   "tytul_bialko": 46,
   "czas": "30 min",
   "sprzet": "airfryer lub grill elektryczny, patelnia, garnek, pędzelek",
@@ -8512,10 +8512,10 @@
    {
     "nazwa": "papryka",
     "produkt": "papryka",
-    "ilosc": 1.0,
+    "ilosc": 0.5,
     "jednostka": "szt.",
-    "kcal": 35,
-    "bialko": 2,
+    "kcal": 18,
+    "bialko": 1,
     "grupa": null,
     "uwaga": null,
     "kategoria": "świeże",
@@ -8574,11 +8574,11 @@
    "czosnek 1 ząbek, oregano, sól"
   ],
   "razem": {
-   "kcal": 974,
-   "bialko": 81
+   "kcal": 957,
+   "bialko": 80
   },
   "na_porcje": {
-   "kcal": 487,
+   "kcal": 478,
    "bialko": 40
   },
   "warianty": [],
@@ -8594,7 +8594,7 @@
    "on_bialko": 40
   },
   "nazwa": "Zapiekanki z szynką i serem z airfryera + sos czosnkowy",
-  "tytul_kcal": 487,
+  "tytul_kcal": 478,
   "tytul_bialko": 40,
   "czas": "20 min",
   "sprzet": "airfryer (albo piekarnik), tarka, miseczka",
@@ -8980,10 +8980,10 @@
    {
     "nazwa": "papryka",
     "produkt": "papryka",
-    "ilosc": 1.0,
+    "ilosc": 0.5,
     "jednostka": "szt.",
-    "kcal": 35,
-    "bialko": 2,
+    "kcal": 18,
+    "bialko": 1,
     "grupa": null,
     "uwaga": null,
     "kategoria": "świeże",
@@ -9031,11 +9031,11 @@
    "przyprawa kebab/gyros 2 łyżeczki, czosnek"
   ],
   "razem": {
-   "kcal": 1441,
-   "bialko": 156
+   "kcal": 1424,
+   "bialko": 155
   },
   "na_porcje": {
-   "kcal": 721,
+   "kcal": 712,
    "bialko": 78
   },
   "warianty": [],
@@ -9052,7 +9052,7 @@
    "on_bialko": 70
   },
   "nazwa": "Kebab z kurczaka w bułce twarogowej",
-  "tytul_kcal": 721,
+  "tytul_kcal": 712,
   "tytul_bialko": 78,
   "czas": "55 min (w tym 28 min pieczenia)",
   "sprzet": "piekarnik, blacha z papierem, blender, grill elektryczny lub patelnia, tarka",
@@ -9257,10 +9257,10 @@
    {
     "nazwa": "ser żółty starty",
     "produkt": "ser żółty",
-    "ilosc": 20.0,
+    "ilosc": 100.0,
     "jednostka": "g",
-    "kcal": 70,
-    "bialko": 5,
+    "kcal": 350,
+    "bialko": 25,
     "grupa": null,
     "uwaga": null,
     "kategoria": "świeże",
@@ -9269,10 +9269,10 @@
    {
     "nazwa": "papryka",
     "produkt": "papryka",
-    "ilosc": 1.0,
+    "ilosc": 0.5,
     "jednostka": "szt.",
-    "kcal": 35,
-    "bialko": 2,
+    "kcal": 18,
+    "bialko": 1,
     "grupa": null,
     "uwaga": null,
     "kategoria": "świeże",
@@ -9332,12 +9332,12 @@
    "oregano, czosnek"
   ],
   "razem": {
-   "kcal": 1387,
-   "bialko": 140
+   "kcal": 1650,
+   "bialko": 159
   },
   "na_porcje": {
-   "kcal": 694,
-   "bialko": 70
+   "kcal": 825,
+   "bialko": 80
   },
   "warianty": [],
   "zrodlo": [
@@ -9353,8 +9353,8 @@
    "on_bialko": 62
   },
   "nazwa": "Pizza na twardym spodzie ze skyru",
-  "tytul_kcal": 694,
-  "tytul_bialko": 70,
+  "tytul_kcal": 825,
+  "tytul_bialko": 80,
   "czas": "40 min",
   "sprzet": "piekarnik, blacha z papierem, miska, wałek, patelnia",
   "wystapienia": [
@@ -9367,9 +9367,9 @@
    "Podsyp blat mąką i rozwałkuj ciasto BARDZO CIENKO (3–4 mm) na całą blachę. Im cieńszy spód, tym bardziej twardy i chrupiący.",
    "Piecz sam spód 10–12 min, aż stwardnieje, a brzegi się zrumienią.",
    "W tym czasie pokrój kurczaka (350 g) w kostkę 1,5 cm. Dopraw solą, papryką i czosnkiem, obsmaż na suchej patelni z powłoką nieprzywierającą 5–6 min (bez tłuszczu).",
-   "Paprykę pokrój w paski, pomidora w plasterki. Ser (20 g) zetrzyj.",
+   "Paprykę pokrój w paski, pomidora w plasterki. Ser (100 g) zetrzyj.",
    "SOS: 150 g passaty, szczypta soli, oregano i przeciśnięty ząbek czosnku.",
-   "Rozsmaruj sos na spodzie. Ułóż kurczaka, paprykę i pomidora, posyp serem.",
+   "Rozsmaruj sos na spodzie. Ułóż kurczaka, paprykę i pomidora, posyp grubo serem.",
    "Piecz kolejne 10–12 min, aż ser się roztopi.",
    "SOS CZOSNKOWY do maczania brzegów: 200 g jogurtu (połowa opakowania 400 g — druga połowa na jutrzejszy obiad) wymieszaj z 1 przeciśniętym ząbkiem czosnku, szczyptą soli i oregano.",
    "Pokrój na 8 kawałków. Obok sałatka: sałata (60 g) i ogórek w plasterkach."
@@ -9403,7 +9403,7 @@
    ],
    [
     [
-     "20 g",
+     "100 g",
      "s5",
      1
     ]
@@ -9599,10 +9599,10 @@
    {
     "nazwa": "papryka",
     "produkt": "papryka",
-    "ilosc": 1.0,
+    "ilosc": 0.5,
     "jednostka": "szt.",
-    "kcal": 35,
-    "bialko": 2,
+    "kcal": 18,
+    "bialko": 1,
     "grupa": null,
     "uwaga": null,
     "kategoria": "świeże",
@@ -9649,12 +9649,12 @@
    "przyprawa gyros 2 łyżeczki, czosnek"
   ],
   "razem": {
-   "kcal": 1254,
-   "bialko": 114
+   "kcal": 1237,
+   "bialko": 113
   },
   "na_porcje": {
-   "kcal": 627,
-   "bialko": 57
+   "kcal": 618,
+   "bialko": 56
   },
   "warianty": [],
   "zrodlo": [
@@ -9670,8 +9670,8 @@
    "on_bialko": 49
   },
   "nazwa": "Gyros z kurczaka + frytki z airfryera",
-  "tytul_kcal": 627,
-  "tytul_bialko": 57,
+  "tytul_kcal": 618,
+  "tytul_bialko": 56,
   "czas": "40 min",
   "sprzet": "airfryer, grill elektryczny lub patelnia",
   "wystapienia": [
@@ -9832,10 +9832,10 @@
    {
     "nazwa": "papryka",
     "produkt": "papryka",
-    "ilosc": 1.0,
+    "ilosc": 0.5,
     "jednostka": "szt.",
-    "kcal": 35,
-    "bialko": 2,
+    "kcal": 18,
+    "bialko": 1,
     "grupa": null,
     "uwaga": null,
     "kategoria": "świeże",
@@ -9894,12 +9894,12 @@
    "czosnek 2 ząbki, kmin, papryka słodka, sól"
   ],
   "razem": {
-   "kcal": 1234,
-   "bialko": 70
+   "kcal": 1217,
+   "bialko": 69
   },
   "na_porcje": {
-   "kcal": 617,
-   "bialko": 35
+   "kcal": 608,
+   "bialko": 34
   },
   "warianty": [],
   "zrodlo": [
@@ -9914,8 +9914,8 @@
    "on_bialko": 35
   },
   "nazwa": "Szakszuka z chlebem (testowe)",
-  "tytul_kcal": 617,
-  "tytul_bialko": 35,
+  "tytul_kcal": 608,
+  "tytul_bialko": 34,
   "czas": "25 min",
   "sprzet": "głęboka patelnia 26–28 cm z pokrywką",
   "wystapienia": [
@@ -12718,10 +12718,10 @@
    {
     "nazwa": "papryka",
     "produkt": "papryka",
-    "ilosc": 1.0,
+    "ilosc": 0.5,
     "jednostka": "szt.",
-    "kcal": 35,
-    "bialko": 2,
+    "kcal": 18,
+    "bialko": 1,
     "grupa": null,
     "uwaga": null,
     "kategoria": "świeże",
@@ -12790,12 +12790,12 @@
   ],
   "przyprawy": [],
   "razem": {
-   "kcal": 1202,
-   "bialko": 79
+   "kcal": 1185,
+   "bialko": 78
   },
   "na_porcje": {
-   "kcal": 601,
-   "bialko": 40
+   "kcal": 592,
+   "bialko": 39
   },
   "warianty": [],
   "zrodlo": [
@@ -12810,8 +12810,8 @@
    "on_bialko": 40
   },
   "nazwa": "Frittata ziemniaczana z papryką, szynką i serem (testowe)",
-  "tytul_kcal": 601,
-  "tytul_bialko": 40,
+  "tytul_kcal": 592,
+  "tytul_bialko": 39,
   "czas": "35 min (ziemniaki można ugotować dzień wcześniej)",
   "sprzet": "garnek, patelnia 24–26 cm z pokrywką",
   "wystapienia": [

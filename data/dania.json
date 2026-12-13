@@ -6320,16 +6320,17 @@
   "kod": "D7",
   "skladniki": [
    {
-    "nazwa": "szynka z piersi kurczaka",
-    "produkt": "szynka z piersi kurczaka",
-    "ilosc": 220.0,
+    "nazwa": "pierś z kurczaka",
+    "produkt": "pierś z kurczaka",
+    "ilosc": 175.0,
     "jednostka": "g",
-    "kcal": 220,
+    "kcal": 192,
     "bialko": 40,
     "grupa": null,
     "uwaga": null,
-    "kategoria": "świeże",
-    "ref": "s0"
+    "kategoria": "zamrażarka",
+    "ref": "s0",
+    "worek": "sałatka"
    },
    {
     "nazwa": "kasza gryczana",
@@ -6444,12 +6445,12 @@
    "papryka słodka, sól, pieprz"
   ],
   "razem": {
-   "kcal": 520,
-   "bialko": 56
+   "kcal": 492,
+   "bialko": 58
   },
   "na_porcje": {
-   "kcal": 520,
-   "bialko": 56
+   "kcal": 492,
+   "bialko": 58
   },
   "warianty": [],
   "zrodlo": [
@@ -6458,30 +6459,32 @@
   ],
   "podzial": {
    "ona": "—",
-   "on": "całość · 520 kcal, 56 g białka",
+   "on": "całość · 454 kcal, 50 g białka",
    "ona_kcal": null,
    "ona_bialko": null,
-   "on_kcal": 520,
-   "on_bialko": 56
+   "on_kcal": 454,
+   "on_bialko": 50
   },
   "nazwa": "Sałatka z kurczakiem, kaszą i kukurydzą",
-  "tytul_kcal": 520,
-  "tytul_bialko": 56,
-  "czas": "15 min wieczorem dzień wcześniej",
-  "sprzet": "mały garnek, pojemnik + mały pojemnik na dressing",
+  "tytul_kcal": 492,
+  "tytul_bialko": 58,
+  "czas": "20 min wieczorem dzień wcześniej (woreczek sałatkowy kurczaka wyjmij z zamrażarki do lodówki dzień przed smażeniem)",
+  "sprzet": "mały garnek, patelnia nieprzywierająca lub airfryer, pojemnik + mały pojemnik na dressing",
   "wystapienia": [
    "A:sro"
   ],
   "kroki": [
-   "WIECZOREM: 40 g kaszy gryczanej ugotuj w osolonej wodzie wg opakowania (ok. 15 min), odcedź, ostudź i schowaj do lodówki.",
-   "RANO: szynkę z piersi kurczaka (220 g) pokrój w kostkę, sałatę (25 g) porwij, pomidora i ogórka kiszonego pokrój w kostkę, ser (20 g) w kostkę. Kukurydzę (40 g) odsącz.",
+   "WIECZOREM: 40 g kaszy gryczanej ugotuj w osolonej wodzie wg opakowania (ok. 15 min), odcedź i ostudź.",
+   "WIECZOREM: kurczaka (175 g) pokrój w paski, dopraw solą, pieprzem i papryką słodką. Usmaż na suchej patelni nieprzywierającej 6–7 min (albo airfryer 190°C 10 min). Ostudź i schowaj do lodówki razem z kaszą.",
+   "RANO: sałatę (25 g) porwij, pomidora i ogórka kiszonego pokrój w kostkę, ser (20 g) w kostkę. Kukurydzę (40 g) odsącz.",
    "DRESSING: 40 g skyru wymieszaj z 1 łyżeczką musztardy, łyżką soku z cytryny, solą i pieprzem — do osobnego małego pojemnika.",
-   "Do pojemnika: kasza, szynka, warzywa, ser i kukurydza. Dressing polej tuż przed jedzeniem."
+   "Do pojemnika: kasza, kurczak, warzywa, ser i kukurydza. Dressing polej tuż przed jedzeniem."
   ],
   "odgrzewanie": null,
   "uwaga": null,
   "wieczorem": [
-   "WIECZOREM: 40 g kaszy gryczanej ugotuj w osolonej wodzie wg opakowania (ok. 15 min), odcedź, ostudź i schowaj do lodówki."
+   "WIECZOREM: 40 g kaszy gryczanej ugotuj w osolonej wodzie wg opakowania (ok. 15 min), odcedź i ostudź.",
+   "WIECZOREM: kurczaka (175 g) pokrój w paski, dopraw solą, pieprzem i papryką słodką. Usmaż na suchej patelni nieprzywierającej 6–7 min (albo airfryer 190°C 10 min). Ostudź i schowaj do lodówki razem z kaszą."
   ],
   "id": "d7-salatka-z-kurczakiem-kasza-i-kukurydza",
   "kroki_liczby": [
@@ -6494,10 +6497,12 @@
    ],
    [
     [
-     "220 g",
+     "175 g",
      "s0",
      1
-    ],
+    ]
+   ],
+   [
     [
      "25 g",
      "s6",
@@ -6536,7 +6541,9 @@
      "s0",
      1.0,
      0
-    ],
+    ]
+   ],
+   [
     [
      "s2",
      1.0,

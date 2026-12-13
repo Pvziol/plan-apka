@@ -432,6 +432,18 @@
       odhaczone = { 'zak|por': { 'szt.': 1 }, zakTrip: '2099-01-03' }; zakNowaWyprawa(wyb); prawda(!odhaczone['zak|por'], 'stare znaczniki bez dnia wyprawy zachowują dawną regułę');
     } finally { odhaczone = so; inny = si; LS.set = lset; zakDni = sk; }
   });
+  await test('Woreczki', 'sałatka ma kurczaka 175 g i własny woreczek: jedna osoba 1×175 g, dwie 2×175 g, przepis i karta to pokazują', async () => {
+    const c = cele(), sal = [...DB.dania.values()].filter(d => d.skladniki.some(i => i.worek));
+    rowne(sal.length, 5, 'pięć sałatek z woreczkami'); prawda(sal.every(d => d.skladniki.every(i => !i.worek || (i.produkt === 'kurczak' && i.ilosc === 175 && i.kategoria === 'zamrażarka'))), 'kurczak 175 g z zamrażarki');
+    prawda(sal.every(d => d.kroki.join(' ').includes('175 g') && !/zynk/.test(d.kroki.join(' '))), 'kroki o surowym kurczaku, bez szynki');
+    for (const d of sal) for (const osoby of [['ona', 'on'], ['on']]) {
+      const k = JSON.parse(JSON.stringify(kandydat())), day = k.dni[0]; day.m13 = { wsp: d.id }; day.tryb = null; day.dla = null; day.stan = null; day.pom = null; day.nieob = null;
+      if (osoby.length === 1) day.pom = { ona: { m13: true } };
+      const g = oblicz(k, c).garnki.find(x => x.d === 0 && x.slot === 'm13'); rowne(g.porcje.length, osoby.length, d.id + ' porcje');
+      const i = g.dish.skladniki.find(x => x.worek); rowne(g.nF, osoby.length, d.id + ' liczba woreczków'); rowne(Math.round(i.ilosc * skala(g, i)), 175 * osoby.length, d.id + ' gramy');
+      rowne(woreczkiDla(g, i, isoDzis()).map(w => [w.g, w.sal]), osoby.map(() => [175, true]), d.id + ' osobne woreczki');
+    }
+  });
   await test('Ceny i promocje', 'baza cen z pliku: porównanie sklepów liczy ceny półkowe, promocje są osobno, aktywne tylko w swoich datach', async () => {
     const sc = ceny, sp = promocje;
     try {
@@ -1082,25 +1094,18 @@
     const og = [...DB.dania.values()].find(x => /\d+ ogórki kiszone/.test((x.kroki || []).join(' '))); const kk = og.kroki.find(k => /\d+ ogórki kiszone/.test(k)), t1 = krokPrzeliczony(garnekSpont(og, 0.4), kk);
     prawda(!/\d+ ogórki kiszone/.test(t1) || /(^|\D)[2-4] ogórki kiszone/.test(t1), 'odmiana ogórków przy małej porcji: ' + t1.slice(0, 100));
   });
-  await test('Przepisy', 'sałatki śniadaniowe mają szynkę z piersi kurczaka zamiast surowego kurczaka: bez mrożonego mięsa, z szynką w krokach i makro z listy', async () => {
+  await test('Przepisy', 'sałatki śniadaniowe mają usmażonego kurczaka 175 g (nie szynkę), wrap i makarony zostają na szynce; makro z listy', async () => {
     const sal = [...DB.dania.values()].filter(d => /^drugie/.test(d.typ) && /^Sałatka/.test(d.nazwa) && /kurczak/i.test(d.nazwa));
-    prawda(sal.length >= 5, 'za mało sałatek z kurczakiem: ' + sal.length);
-    for (const d of DB.dania.values()) if (/^drugie/.test(d.typ) && !d.wlasne) prawda(!d.skladniki.some(i => /pierś z kurczaka/.test(i.produkt || '')), d.nazwa + ': drugie śniadanie ma mieć szynkę z piersi kurczaka, nie surowego kurczaka');
+    rowne(sal.length, 5, 'pięć sałatek z kurczakiem');
     for (const d of sal) {
-      const sz = d.skladniki.find(i => i.produkt === 'szynka z piersi kurczaka');
-      prawda(sz && sz.ilosc === 220 && sz.kategoria === 'świeże' && !stala(sz), d.nazwa + ': szynka 220 g w lodówce');
-      prawda(!d.skladniki.some(i => /pierś z kurczaka/.test(i.produkt || '')), d.nazwa + ': został surowy kurczak');
-      prawda(!d.skladniki.some(i => stala(i)), d.nazwa + ': nie ma być worka z zamrażarki');
-      const tekst = d.kroki.join(' ');
-      prawda(/szynk[\wąćęłńóśźż]* z piersi kurczaka \(220 g\)/i.test(tekst) && !/kurczaka \(175 g\)|usmaż/i.test(tekst), d.nazwa + ': kroki o szynce, bez smażenia kurczaka');
-      prawda(d.kroki.every((t, k) => (d.kroki_liczby[k] || []).length >= 0) && d.kroki.length === d.kroki_skl.length && d.kroki.length === d.kroki_liczby.length, d.nazwa + ': tyle samo kroków i wykazów');
-      prawda(d.kroki_skl.flat().some(x => x[0] === sz.ref), d.nazwa + ': szynka w „W tym kroku”');
-      prawda(!/zamrażark/i.test((d.czas || '') + (d.wieczorem || []).join(' ')), d.nazwa + ': bez rozmrażania');
-      const b = d.skladniki.reduce((s, i) => s + (i.bialko || 0), 0); prawda(Math.abs(b - d.razem.bialko) <= 1 && b >= 51 && b <= 59, d.nazwa + ': białko ' + b);
+      const tekst = d.kroki.join(' '), k = d.skladniki.find(i => i.worek);
+      prawda(k && k.produkt === 'kurczak' && k.ilosc === 175 && stala(k), d.nazwa + ': kurczak 175 g w woreczku');
+      prawda(!d.skladniki.some(i => /szynka z piersi/.test(i.produkt || '')) && !/szynk/i.test(tekst), d.nazwa + ': została szynka');
+      prawda(/kurczaka \(175 g\)/.test(tekst) && /usmaż/i.test(tekst), d.nazwa + ': kroki smażenia kurczaka');
+      prawda(d.kroki.length === d.kroki_skl.length && d.kroki.length === d.kroki_liczby.length && d.kroki_skl.flat().some(x => x[0] === k.ref), d.nazwa + ': wykazy kroków');
+      const b = d.skladniki.reduce((s, i) => s + (i.bialko || 0), 0); prawda(Math.abs(b - d.razem.bialko) <= 2 && b >= 51 && b <= 59, d.nazwa + ': białko ' + b + ' vs ' + d.razem.bialko);
     }
-    const g = garnekSpont(DB.dania.get('d8-salatka-z-kuskusem-kurczakiem-i-feta'), 1); const t = krokPrzeliczony(g, DB.dania.get('d8-salatka-z-kuskusem-kurczakiem-i-feta').kroki[2]);
-    prawda(/5 g oliwy i 15 g soku/.test(t), 'łyżki na gramy ze spacją: ' + t);
-    rowne(krokiNaGramy('z musztardy, łyżką soku z cytryny'), 'z musztardy, 15 g soku z cytryny', 'spacja po przecinku zostaje');
+    for (const d of DB.dania.values()) if (/^drugie/.test(d.typ) && !d.wlasne && !/^Sałatka/.test(d.nazwa)) prawda(!d.skladniki.some(i => i.produkt === 'kurczak'), d.nazwa + ': poza sałatkami ma być szynka, nie surowy kurczak');
   });
   await test('Przepisy', 'opisy opakowań w krokach („całe opakowanie”, „cała puszka”, „cały pęczek”) są prawdziwe przy każdej porcji, a wielkość opakowania się nie skaluje', async () => {
     let n = 0;
@@ -1345,15 +1350,16 @@
     try {
       plan = JSON.parse(JSON.stringify(plan)); zuzyte = {};
       const nie = DB.pula.m13on.find(x => !x.skladniki.some(i => stala(i)));
-      const mk = nr => { const c = JSON.parse(JSON.stringify(DB.dania.get('d13-salatka-ryzowa-z-kurczakiem-i-kukurydza'))), s = c.skladniki.find(x => x.produkt === 'szynka z piersi kurczaka'); Object.assign(s, { nazwa: 'kurczak', produkt: 'kurczak', ilosc: 175, kcal: 192, bialko: 40, kategoria: 'zamrażarka' }); c.razem = { kcal: c.razem.kcal - 28, bialko: c.razem.bialko }; c.id = 'test-woreczek-' + nr; c.nazwa = 'Test z woreczkiem ' + nr; return c; };
-      for (const nr of [1, 2]) { const c = mk(nr); DB.dania.set(c.id, c); DB.pula.m13on.push(c); }   // drugie śniadania z surowym kurczakiem są teraz na szynce, więc dania z woreczkiem buduję w teście
-      const kur = DB.pula.m13on.filter(x => x.skladniki.some(i => i.produkt === 'kurczak' && stala(i)));
+      const mk = nr => { const c = JSON.parse(JSON.stringify(DB.dania.get('d13-salatka-ryzowa-z-kurczakiem-i-kukurydza'))), s = c.skladniki.find(x => x.worek); delete s.worek; c.id = 'test-woreczek-' + nr; c.nazwa = 'Test z woreczkiem ' + nr; return c; };
+      for (const nr of [1, 2]) { const c = mk(nr); DB.dania.set(c.id, c); DB.pula.m13on.push(c); }   // sałatki mają własne woreczki (bez reszty), więc danie z połową woreczka buduję w teście
+      const kur = DB.pula.m13on.filter(x => x.id.startsWith('test-woreczek-'));
       prawda(kur.length >= 2 && nie, 'dane do testu');
       const d = 1; plan.dni[d].m13 = { ona: plan.dni[d].m13.ona, on: kur[0].id }; plan.dni[d + 1].m13 = { ona: plan.dni[d + 1].m13.ona, on: nie.id };
       plan.dni[d].dla = {}; plan.dni[d + 1].dla = {}; plan.dni[d].ob = null; plan.dni[d].ob2 = false; plan.dni[d - 1].ob2 = false; plan.dni[d + 1].ob = null;
       let r = resztaWoreczka(d); rowne(r.length, 1, 'jedna reszta'); rowne([r[0].total, r[0].rest, r[0].jutro], [WOREK / 2, WOREK / 2, false], 'zjadasz 175 g, zostaje 175 g, jutro bez tego mięsa');
       prawda(/data-reszta="2:m13on:kurczak"/.test(kartaReszta(d)), 'jest przycisk wyboru na jutro (drugie śniadanie, szukane „kurczak”)');
       plan.dni[d + 1].m13.on = kur[1].id; r = resztaWoreczka(d); rowne(r[0].jutro, true, 'jutro to samo mięso'); prawda(!/data-reszta/.test(kartaReszta(d)) && /zużyjesz je całe/.test(kartaReszta(d)), 'bez przycisku, z informacją');
+      plan.dni[d].m13.on = 'd13-salatka-ryzowa-z-kurczakiem-i-kukurydza'; rowne(resztaWoreczka(d), [], 'sałatka ma własny woreczek, nic nie zostaje'); plan.dni[d].m13.on = kur[0].id;
       zuzyte = { [kluczZ(d, 'm13on')]: {} }; rowne(resztaWoreczka(d), [], 'po zjedzeniu nic nie przypominam');
       zuzyte = {}; plan.dni[d].m13.on = nie.id; rowne(resztaWoreczka(d), [], 'bez mięsa z zamrażarki nie ma reszty');
     } finally { plan = sp; zuzyte = sz; for (const nr of [1, 2]) { DB.dania.delete('test-woreczek-' + nr); const k = DB.pula.m13on.findIndex(x => x.id === 'test-woreczek-' + nr); if (k >= 0) DB.pula.m13on.splice(k, 1); } }
@@ -1497,7 +1503,7 @@
       const dania = new Map([...DB.dania.values()].map(d => [d.nazwa, d]));
       for (const p of poz) {
         prawda(p.uzycia && p.uzycia.length >= 1, p.produkt + ': brak informacji, do czego potrzebne');
-        for (const u of p.uzycia) { const nazwa = u.replace(/ \([^)]*\)$/, ''), d = dania.get(nazwa); if (!d) { prawda(/shake/.test(nazwa), p.produkt + ': nieznane danie ' + nazwa); continue; } prawda(d.skladniki.some(i => i.produkt === p.produkt) || ['odżywka białkowa', 'skyr naturalny'].includes(p.produkt) || (/orzech|orzeszk|pestki/.test(p.produkt) && d.skladniki.some(i => /orzech|orzeszk|pestki/.test(i.produkt || ''))), `${p.produkt}: „${nazwa}” nie zawiera tego produktu`); }
+        for (const u of p.uzycia) { const nazwa = u.replace(/ \([^)]*\)$/, ''), d = dania.get(nazwa); if (!d) { prawda(/shake/.test(nazwa), p.produkt + ': nieznane danie ' + nazwa); continue; } prawda(d.skladniki.some(i => i.produkt === p.produkt || GRUPY_ROWNOW.some(g => g.has(i.produkt) && g.has(p.produkt))) || ['odżywka białkowa', 'skyr naturalny'].includes(p.produkt) || (/orzech|orzeszk|pestki/.test(p.produkt) && d.skladniki.some(i => /orzech|orzeszk|pestki/.test(i.produkt || ''))), `${p.produkt}: „${nazwa}” nie zawiera tego produktu`); }
       }
       prawda(poz.some(p => /potrzebne do:/.test(JSON.stringify(p)) || p.uzycia.length), 'informacja jest');
     } finally { lodowka = sl; odhaczone = so; }

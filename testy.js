@@ -444,6 +444,18 @@
       rowne(woreczkiDla(g, i, isoDzis()).map(w => [w.g, w.sal]), osoby.map(() => [175, true]), d.id + ' osobne woreczki');
     }
   });
+  await test('Cały tydzień', 'przycisk w Planie otwiera tydzień z 7 dniami i daniami, wiersz otwiera zmianę dania, powtórki są oznaczone', async () => {
+    const zk = zakladka, ct = calyTyg, sp = plan;
+    try {
+      zakladka = 'tydzien'; rysuj(); const wej = document.querySelector('[data-caly]'); prawda(wej, 'brak przycisku w Planie');
+      wej.click(); rowne(zakladka, 'caly'); rowne(document.querySelectorAll('.ct-dzien').length, 7, 'siedem dni');
+      prawda(document.querySelectorAll('.ct-w[data-zmien]').length >= 14, 'wiersze z daniami'); const bezK = document.querySelectorAll('.ct-w').length; document.querySelector('[data-calykokt]').click(); prawda(document.querySelectorAll('.ct-w').length > bezK, 'koktajle schowane do czasu włączenia'); document.querySelector('[data-calykokt]').click(); prawda(document.querySelector('.wstecz[data-tab="tydzien"]'), 'powrót do Planu');
+      document.querySelector('.ct-w[data-zmien]').click(); prawda(!$('#modal').hidden && /Zmień:/.test($('#modal-box').textContent), 'dotknięcie wiersza otwiera wybór dania'); $('#modal').hidden = true; zmienCtx = null;
+      plan = JSON.parse(JSON.stringify(plan)); const dw = DB.pula.sn[0].id; plan.dni[0].sn = dw; plan.dni[1].sn = dw; calyTyg = plan.start; widokCaly();
+      prawda(/Powtórki:/.test($('#view').textContent) && document.querySelector('.ct-rep'), 'powtórka oznaczona');
+      document.querySelector('[data-ctdzien]').click(); rowne(zakladka, 'tydzien', 'nagłówek dnia wraca do Planu na ten dzień');
+    } finally { plan = sp; calyTyg = ct; zakladka = zk; $('#modal').hidden = true; zmienCtx = null; rysuj(); }
+  });
   await test('Ceny i promocje', 'baza cen z pliku: porównanie sklepów liczy ceny półkowe, promocje są osobno, aktywne tylko w swoich datach', async () => {
     const sc = ceny, sp = promocje;
     try {

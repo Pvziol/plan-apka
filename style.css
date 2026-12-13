@@ -1731,3 +1731,22 @@ body::before, body::after { animation: none; filter: none; will-change: auto; }
 .foto-btn { position: relative; cursor: pointer; }
 .przepis-gora .oceny { display: flex; flex-wrap: wrap; gap: 6px; }
 .wyb-w .oceny { display: flex; flex-wrap: wrap; gap: 6px; }
+
+/* Cały tydzień na jednym ekranie */
+.ct-wejscie { margin: 4px 0 10px; }
+h1.ct-h1 { font-size: 24px; margin: 0 0 8px; }
+.ct-tyg { margin: 0 0 8px; }
+.ct-pow { font-size: 12.5px; line-height: 1.4; margin: 0 0 8px; } .ct-ok { margin: 8px 0 0; font-size: 12px; }
+.ct-dzien { display: grid; grid-template-columns: 38px minmax(0, 1fr); gap: 6px; padding: 3px 8px 3px 4px; margin: 0 0 6px; border-radius: 16px; }
+.ct-dzien.dzis { border: 1px solid color-mix(in srgb, var(--zielony) 60%, transparent); }
+.ct-nag { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0; min-width: 0; padding: 2px 0; border: 0; background: none; color: var(--ink); line-height: 1.15; }
+.ct-nag b { font-size: 13px; } .ct-nag span { font-size: 17px; font-weight: 800; } .ct-nag small { font-size: 9px; color: var(--mute); font-weight: 700; text-align: center; }
+.ct-dzien.dzis .ct-nag { color: var(--zielony); }
+.ct-lista { min-width: 0; }
+.ct-w { display: flex; align-items: center; gap: 6px; width: 100%; min-height: 30px; padding: 2px 0; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: none; color: var(--ink); text-align: left; font: inherit; }
+.ct-lista .ct-w:last-child { border-bottom: 0; }
+.ct-w.zj { opacity: .5; } .ct-w.odg { color: var(--mute); }
+.ct-pora { flex: none; width: 46px; font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: .02em; color: var(--mute); line-height: 1.1; }
+.ct-pora small { display: block; font-size: 9px; } .ct-pora small.ona { color: var(--ona); } .ct-pora small.on { color: var(--on); }
+.ct-nazwa { flex: 1; min-width: 0; font-size: 13px; font-weight: 650; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ct-rep { flex: none; font-style: normal; font-size: 10.5px; font-weight: 800; padding: 1px 6px; border-radius: 99px; background: var(--ostrz-tlo); color: var(--ostrz); }

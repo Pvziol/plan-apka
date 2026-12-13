@@ -569,6 +569,21 @@
       prawda(/Nie ma kodu/.test($('#poza-info').textContent) && $('#poza-k').value === '', 'brak w bazie: prośba o przepisanie z opakowania');
     } finally { szukajOFF = so; oknoSkaner = ss; lodowka = sl; LS.set = lset; skanDlaPoza = null; pozaSkan = null; $('#modal').hidden = true; await czekaj(30); delete history.pushState; delete history.go; }
   });
+  await test('Kroki zgodne z listą', 'kanapki i grzanki rozkładają całość po równo (bez dzielenia przez stałą liczbę kromek), liczby cebul i jaj się przeliczają, „1 łyżkę” zamiast „1 łyżki”', async () => {
+    const zle = [];
+    for (const d of DB.dania.values()) for (const [osoby, kcal] of [[['ona'], [480]], [['ona', 'on'], [515, 560]], [['ona', 'on'], [700, 1100]]]) {
+      const porcje = osoby.map((p, j) => ({ p, d: 0, kcal: kcal[j] })), slot = /^obiad/.test(d.typ) ? 'ob' : 'sn', K = sum(porcje, x => x.kcal), g = Object.assign({ dish: d, slot, d: 0, porcje, K }, rz(d, K, undefined, slot, porcje.length));
+      for (const k of d.kroki) {
+        if (/na każdą z \d+ krom|po \d+ (kromki|tortille)|\d+ wgłębie/.test(k)) zle.push(d.id + ' stała liczba: ' + k.slice(0, 60));
+        const w = krokPrzeliczony(g, k).replace(/\u200B/g, '');
+        if (/(^|\s)1 (kromki|kromek|jaja|łyżki|łyżeczki|łyżek|marchewki|pory)(?![a-ząćęłńóśźż])/.test(w)) zle.push(d.id + ' odmiana: ' + w.slice(0, 80));
+      }
+    }
+    rowne([...new Set(zle)].slice(0, 4), []);
+    const zc = DB.dania.get('zupa-cebulowa-z-grzanka-serowa'), porcje = [{ p: 'ona', d: 0, kcal: 515 }, { p: 'on', d: 0, kcal: 560 }], g = Object.assign({ dish: zc, slot: 'ob', d: 0, porcje, K: 1075 }, rz(zc, 1075, undefined, 'ob', 2));
+    const c = zc.skladniki.find(i => i.produkt === 'cebula'), krok = krokPrzeliczony(g, zc.kroki[1]);
+    prawda(krok.startsWith(String(parseInt(fqS(c, c.ilosc * skala(g, c)), 10)) + ' '), 'liczba cebul w kroku jak na liście: ' + krok + ' / ' + fqS(c, c.ilosc * skala(g, c)));
+  });
   await test('Ceny i promocje', 'baza cen z pliku: porównanie sklepów liczy ceny półkowe, promocje są osobno, aktywne tylko w swoich datach', async () => {
     const sc = ceny, sp = promocje;
     try {

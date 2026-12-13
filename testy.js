@@ -12,9 +12,13 @@
   // czekam na wczytanie bazy dań
   for (let i = 0; i < 100 && !(typeof DB !== 'undefined' && DB.dania && DB.dania.size > 0); i++) await new Promise(r => setTimeout(r, 100));
   // tymczasowy profil (tylko w pamięci), jeśli ta przeglądarka nie ma jeszcze danych
-  const svProfil = profil, svPlan = plan;
+  const svProfil = profil, svPlan = plan, svInny = inny;
   if (!profil) profil = { ona: { wiek: 30, waga: 62, wzrost: 168, plec: 'k', akt: '1.375', cel: 'redukcja' }, on: { wiek: 33, waga: 88, wzrost: 183, plec: 'm', akt: '1.375', cel: 'redukcja' } };
   const c = cele();
+  // testy potrzebują planu na bieżący tydzień (zapisany w przeglądarce może być sprzed tygodni, a wtedy zakupy i „jutro” są puste)
+  if (!plan || plan.start !== biezPon()) { const s = biezPon(); plan = kandydat(); plan.start = s; }
+  if (inny && !tydzienZywy(inny.start)) inny = null;
+  if (!inny) { const n = kandydat(); inny = { start: dodajDni(plan.start, 7), dni: n.dni, odhaczone: {}, zuzyte: {} }; }   // „jutro” w niedzielę to poniedziałek następnego tygodnia
 
   // ---------- pliki ----------
   for (const f of ['sw.js', 'app.js', 'obrazki.js', 'testy.js'])
@@ -319,7 +323,7 @@
   });
   await test('Wstecz', 'przycisk „wstecz” zamyka warstwę zamiast wychodzić z aplikacji (liczba wpisów historii = liczba otwartych warstw)', async () => {
     const m = document.getElementById('modal'), czekaj = ms => new Promise(r => setTimeout(r, ms));
-    await czekaj(600); rowne(warstwyOtwarte(), 0, 'na starcie brak warstw (okno: ' + !m.hidden + ', gotowanie: ' + !(document.getElementById('gotuj') || {}).hidden + ', podgląd: ' + !!window._podOtwarty + ')');   // 600 ms: poprzednie testy mogą jeszcze zamykać okno (np. pytanie o ocenę po „zjedzone”) m.hidden = false; await czekaj(60); rowne([warstwyOtwarte(), histN], [1, 1], 'otwarte okno = jeden wpis');
+    m.hidden = true; document.getElementById('gotuj').hidden = true; window._podOtwarty = false; await czekaj(600); rowne(warstwyOtwarte(), 0, 'na starcie brak warstw (okno: ' + !m.hidden + ', gotowanie: ' + !(document.getElementById('gotuj') || {}).hidden + ', podgląd: ' + !!window._podOtwarty + ')');   // 600 ms: poprzednie testy mogą jeszcze zamykać okno (np. pytanie o ocenę po „zjedzone”) m.hidden = false; await czekaj(60); rowne([warstwyOtwarte(), histN], [1, 1], 'otwarte okno = jeden wpis');
     m.hidden = true; await czekaj(150); rowne([warstwyOtwarte(), histN], [0, 0], 'zamknięte okno zdejmuje wpis');
   });
   await test('Waga', 'karta „Nowy pomiar”: krok ±, podgląd zmiany względem poprzedniego pomiaru, wybór daty (dziś, wczoraj, inna) i podpis przycisku', async () => {
@@ -501,6 +505,50 @@
       wys.length = 0; przelaczTydzien(); Z([[['dni', 6, 'sn'], 'c']]); await czekaj(); rowne(wys.map(x => x[0].join('.')), ['dni.6.sn'], 'po powrocie bez tłumaczenia');
       wys.length = 0; przelaczTydzien(); Z([[['start'], nast], [['dni'], {}]]); await czekaj(); rowne(wys.map(x => x[0].join('.')), ['start', 'dni'], 'nowy tydzień ustala układ'); rowne(chmuraStart, nast);
     } finally { await czekaj(); window.Sync = sy; plan = sp; inny = si; odhaczone = so; zuzyte = sz; chmuraStart = sc0; LS.set = lset; rysuj = ry; rysuj(); }
+  });
+  await test('Skaner', '„odhacz zamiast dopisywać” tylko zaznacza na liście, do lodówki nic nie trafia', async () => {
+    const sl = lodowka, so = odhaczone, lset = LS.set, ry = rysuj, os = oknoSkaner;
+    try {
+      LS.set = () => {}; rysuj = () => {}; oknoSkaner = () => {}; lodowka = {}; odhaczone = {};
+      const b = document.createElement('button'); b.setAttribute('data-sk-odhacz', 'mleko 2%'); document.body.appendChild(b); b.click(); b.remove(); await new Promise(r => setTimeout(r, 50));
+      prawda(zaznaczone('mleko 2%'), 'pozycja zaznaczona'); rowne(lodowka, {}, 'skaner nie dopisuje do lodówki przy odhaczeniu');
+    } finally { lodowka = sl; odhaczone = so; LS.set = lset; rysuj = ry; oknoSkaner = os; }
+  });
+  await test('Wstecz', 'systemowe „wstecz” i przycisk „‹” prowadzą w to samo miejsce (tydzień → Plan, wydatki → Zakupy)', async () => {
+    rowne([dokadWstecz('caly'), dokadWstecz('wydatki'), dokadWstecz('ceny'), dokadWstecz('waga')], ['tydzien', 'zakupy', 'wiecej', 'wiecej']);
+    const zk = zakladka; try { for (const [z, cel, et] of [['caly', 'tydzien', 'Plan'], ['wydatki', 'zakupy', 'Zakupy'], ['ceny', 'wiecej', 'Więcej']]) { zakladka = z; rysuj(); const b = document.querySelector('.wstecz'); prawda(b && b.dataset.tab === cel && b.textContent.includes(et), 'przycisk wstecz na ' + z); } } finally { zakladka = zk; rysuj(); }
+  });
+  await test('Kroki: łyżeczki przy małej porcji', 'gramy przy łyżeczkach nie są skalowane drugi raz (nie ma „0 g” dla jednej osoby)', async () => {
+    const zle = [];
+    for (const d of DB.dania.values()) {
+      const porcje = [{ p: 'ona', d: 0, kcal: 450 }], g = Object.assign({ dish: d, slot: /^obiad/.test(d.typ) ? 'ob' : 'sn', d: 0, porcje, K: 450 }, rz(d, 450, undefined, /^obiad/.test(d.typ) ? 'ob' : 'sn', 1));
+      for (const k of d.kroki) { const w = krokPrzeliczony(g, k); if (/(^|[^\d,])0\u200B? g(?![a-z])/.test(w)) zle.push(d.id + ': ' + w.slice(0, 80)); }
+    }
+    rowne(zle.slice(0, 3), []);
+  });
+  await test('Lodówka: cofnięcie „zjedzone”', 'po zjedzeniu całego tygodnia i cofnięciu lodówka wraca dokładnie do stanu sprzed (także gdy zostawały resztki kilku gramów)', async () => {
+    const sp = plan, si = inny, sl = lodowka, so = odhaczone, sz = zuzyte, sd = lodData, sw = window._w, lset = LS.set, ry = rysuj;
+    const stan = () => Object.entries(lodowka).flatMap(([p, u]) => Object.entries(u).map(([k, q]) => p + '|' + k + '=' + Math.round(q * 10) / 10)).filter(x => !/=0$/.test(x)).sort();
+    try {
+      LS.set = () => {}; rysuj = () => {}; plan = JSON.parse(JSON.stringify(plan)); inny = null; lodowka = {}; odhaczone = {}; zuzyte = {};
+      const wyb = new Set(dniDostepne().map(x => x.iso)); window._z = zakupyDni(wyb); for (const k of ['świeże', 'zamrażarka', 'zapas']) for (const p of window._z.wynik[k]) odhaczKup('zak|' + p.produkt, true);
+      const po = stan(), w = oblicz(plan, cele()); window._w = w; const posilki = w.garnki.flatMap(g => dniGarnka(g).map(d => [g, d])).sort((a, b) => a[1] - b[1]);
+      for (const [g, d] of posilki) zjedz(g, d, true);
+      prawda(Object.values(lodowka).every(u => Object.values(u).every(q => q >= 0)), 'ujemne stany');
+      for (const [g, d] of posilki.slice().reverse()) zjedz(g, d, false);
+      const po2 = stan(), A = new Set(po2), B = new Set(po); rowne([po.filter(x => !A.has(x)).slice(0, 4), po2.filter(x => !B.has(x)).slice(0, 4)], [[], []], 'różnice po cofnięciu');
+    } finally { plan = sp; inny = si; lodowka = sl; odhaczone = so; zuzyte = sz; lodData = sd; window._w = sw; LS.set = lset; rysuj = ry; }
+  });
+  await test('Przełom tygodnia', 'gdy w chmurze głównym jest miniony tydzień, telefon sam pokazuje bieżący i zapisuje we właściwym miejscu', async () => {
+    const sp = plan, si = inny, so = odhaczone, sz = zuzyte, lset = LS.set, sy = window.Sync, sc = chmuraStart, zk = zakladka;
+    const czekaj = async () => { await Promise.resolve(); await Promise.resolve(); };
+    try {
+      LS.set = () => {}; const wys = []; await czekaj();
+      const biez = biezPon(); plan = JSON.parse(JSON.stringify(plan)); plan.start = dodajDni(biez, -7); inny = { start: biez, dni: JSON.parse(JSON.stringify(plan.dni)), odhaczone: {}, zuzyte: {} }; chmuraStart = plan.start;
+      window.Sync = { kod: 'x', zapisz: p => wys.push(...p) }; zakladka = 'dzis'; rysuj(); await czekaj(); rowne(plan.start, biez, 'bieżący tydzień oglądany');
+      prawda(!wys.some(x => x[0].join('.') === 'start' || x[0].join('.') === 'dni'), 'sama zmiana tygodnia nie przepisuje chmury');
+      wys.length = 0; Z([[['dni', 0, 'sn'], 'x']]); await czekaj(); rowne(wys.map(x => x[0].join('.')), ['inny.dni.0.sn']);
+    } finally { await czekaj(); window.Sync = sy; plan = sp; inny = si; odhaczone = so; zuzyte = sz; chmuraStart = sc; LS.set = lset; zakladka = zk; rysuj(); }
   });
   await test('Ceny i promocje', 'baza cen z pliku: porównanie sklepów liczy ceny półkowe, promocje są osobno, aktywne tylko w swoich datach', async () => {
     const sc = ceny, sp = promocje;
@@ -918,6 +966,7 @@
     const sp = plan, ss = sesje, lset = LS.set, ry = rysuj;
     try {
       LS.set = () => {}; rysuj = () => {}; plan = JSON.parse(JSON.stringify(plan)); sesje = [];
+      if (dzisIdx() > 4) return;   // w weekend dni z przygotowaniem już minęły
       const sid = [...DB.dania.values()].find(x => x.nazwa.startsWith('Sałatka ryżowa z kurczakiem')).id, a = Math.min(dzisIdx(), 5), dni = [a, a + 1, a + 2].filter(d => d <= 6);
       dni.forEach(d => { plan.dni[d].m13.on = sid; plan.dni[d].ratio = {}; });
       const od = isoDzis(), pl = planPrepu(od, prepH), rz = pl.komp.find(c => c.prod === 'ryż');
@@ -953,6 +1002,7 @@
     const sp = plan;
     try {
       plan = JSON.parse(JSON.stringify(plan));
+      if (dzisIdx() > 4) return;   // w weekend dni z przygotowaniem już minęły
       const a = Math.min(dzisIdx(), 4);
       const dish = DB.pula.ob2.find(x => x.typ === 'obiad_2dni' && x.skladniki.some(i => PREP[i.produkt] && i.ilosc && gotowaneOsobno(x, i.produkt)));
       if (!dish) return;
@@ -1318,7 +1368,7 @@
       lodowka = { [p.produkt]: { g: need - 5 } }; prawda(!pozycje().some(x => x.produkt === p.produkt), 'brak 5 g nie wraca na listę');
       lodowka = { [p.produkt]: { g: need - 60 } }; prawda(pozycje().some(x => x.produkt === p.produkt), 'brak 60 g jest na liście');
       lodowka = {}; window._z = zakupyDni(wyb);
-      for (const x of pozycje()) odhaczKup('zak|' + x.produkt, true, true);
+      for (const x of pozycje()) odhaczKup('zak|' + x.produkt, true);   // jak przycisk „Kupione wszystko”
       rowne(pozycje().map(x => x.produkt), [], 'po odhaczeniu wszystkiego lista jest pusta');
     } finally { lodowka = sl; lodData = sd; odhaczone = so; LS.set = lset; rysuj = ry; }
   });
@@ -1648,7 +1698,7 @@
       zakWlasne = zakWlasne.filter(y => !y.ok); rowne(zakWlasne.length, 1, 'usunięcie kupionych');
     } finally { zakWlasne = sw; LS.set = lset; rysuj = ry; pokazToast = pt; lodowka = sl; }
   });
-  profil = svProfil; plan = svPlan;
+  profil = svProfil; plan = svPlan; inny = svInny;
   const ok = wyniki.filter(x => x.ok).length, blad = wyniki.length - ok;
   window.__TESTY = { ok, blad, wyniki };
   let h = `<b style="font-size:18px;color:${blad ? '#c0392b' : '#1b7f55'}">${blad ? 'BŁĘDY: ' + blad : 'Wszystko działa'} · ${ok}/${wyniki.length}</b>\n\n`, g = '';

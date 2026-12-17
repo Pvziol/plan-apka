@@ -1904,3 +1904,27 @@ details.zk-hero .pasek i { background: #6fdcb2; }
 .spont-cta small, .spont-cta span { color: inherit; }
 .spont-cta .mute, .spont-cta small { color: var(--mute) !important; }
 .pos-wiersz.nast { background: var(--pole); margin: 0 -10px; padding-left: 10px; padding-right: 10px; border-radius: 14px; }
+
+/* ───── v218 · nowy układ Dziś i Planu ───── */
+.hero-gora { margin: 2px 0 12px; } .hero-gora h1 { font-size: 28px; margin: 2px 0 0; }
+h2.h-posilki { margin-top: 22px; }
+.posilki-dnia .pos-wiersz { padding: 14px 0; } .posilki-dnia .pos-wiersz.nast { margin: 0 -10px; padding-left: 10px; padding-right: 10px; }
+.postep { margin: 16px 0 0; }
+.narzedzia { margin: 14px 0; }
+.narzedzia .szybkie { display: grid; grid-template-columns: repeat(auto-fill, minmax(86px, 1fr)); gap: 8px; overflow: visible; margin: 0; padding: 0; -webkit-mask-image: none; mask-image: none; }
+.narzedzia .szybka { flex-direction: column; justify-content: center; gap: 7px; min-height: 76px; padding: 10px 4px; border-radius: 18px; font-size: 11.5px; font-weight: 650; line-height: 1.2; text-align: center; white-space: normal; min-width: 0; }
+.narzedzia .szybka svg { width: 22px; height: 22px; }
+.plan-gora { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 4px; } .plan-gora h1 { margin: 0; }
+.plan-gora .btn { min-height: 44px; padding: 0 16px; border-radius: 999px; background: var(--card); box-shadow: var(--cien-maly); }
+.dnia-gora h2 { margin: 0; } .dnia-gora h2::after { display: none; }
+details.dzien-ustaw { padding: 0 18px; }
+details.dzien-ustaw > summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 1fr auto; align-items: center; min-height: 60px; font-weight: 700; }
+details.dzien-ustaw > summary::-webkit-details-marker { display: none; }
+details.dzien-ustaw > summary small { grid-column: 1; font-weight: 500; color: var(--mute); font-size: 12.5px; }
+details.dzien-ustaw > summary::after { content: '＋'; grid-column: 2; grid-row: 1 / span 2; color: var(--mute); font-size: 20px; }
+details.dzien-ustaw[open] > summary::after { content: '－'; }
+details.dzien-ustaw > summary span { grid-column: 1; }
+details.dzien-ustaw .dnia-ust { margin: 0; padding: 4px 0 16px; background: none; box-shadow: none; border: 0; }
+.pk { margin: 10px 0; }
+.pk-gora .obr { width: 80px; height: 80px; border-radius: 20px; }
+.pk-akcje .btn.maly { font-size: 13px; }

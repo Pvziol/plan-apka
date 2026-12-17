@@ -704,8 +704,8 @@ function normalizujPuszki(d) {
 }
 // Stare wpisy lodówki „tuńczyk (puszka 185 g)” w puszkach przeliczam na gramy (wartości ustawiam, nie dodaję — dwa telefony dadzą ten sam wynik).
 // Ujemny stan lodówki (zjedzono więcej, niż było wpisane) zeruję: nie jest długiem do spłacenia kolejnym zakupem.
-// Resztka, którą traktuję jako zjedzoną: poniżej 10 g / 10 ml (w sztukach tylko błędy zaokrągleń).
-const RESZTKA = u => (u === 'g' || u === 'ml') ? 10 : 0.01;
+// Resztka, którą traktuję jako zjedzoną: poniżej 20 g / 20 ml (w sztukach tylko błędy zaokrągleń).
+const RESZTKA = u => (u === 'g' || u === 'ml') ? 20 : 0.01;
 function migrujUjemneStany() {
   const zm = [];
   for (const [p, us] of Object.entries(lodowka)) for (const [u, q] of Object.entries(us || {})) if (typeof q === 'number' && (q < 0 || (q > 0 && q < RESZTKA(u)))) { lodowka[p][u] = 0; zm.push([['lodowka', p, u], 0]); }   // wartości ustawiam (nie przyrost), więc dwa telefony dają ten sam wynik
@@ -828,7 +828,10 @@ function rozwiaz(dish, Kc, ratio, skyrMax = 0, lever = true, sztuk = 0) {
 }
 const rz = (dish, K, ratio, slot, sztuk) => rozwiaz(dish, K, ratio, 0, bazaSlotu(slot) !== 'ob', sztuk);     // w obiadach nie ruszam proporcji (mięso zostaje, jak w woreczku)
 const SKYR = { kcal: 0.63, b: 0.11 };   // na 1 g, jak w PDF-ach
-const skala = (g, i) => (i.fixQ != null && !stala(i) && i.ilosc ? i.fixQ / i.ilosc : stala(i) ? (g.nF || 1) : (g.lev.has(i) ? g.a : g.b)) + (g.gosc ? g.gosc / ((g.dish && g.dish.porcje) || 2) : 0);   // goście: każdy dojada 1 standardową porcję przepisu
+const OWOCE_MR = 'owoce mrożone';
+const maOwoce = dish => /^koktajl/.test(dish.typ || '') && dish.skladniki.some(i => i.produkt === OWOCE_MR);
+const skala = (g, i) => i.produkt === OWOCE_MR && g.owF != null ? skalaPelna(g, i) * g.owF : skalaPelna(g, i);
+const skalaPelna = (g, i) => (i.fixQ != null && !stala(i) && i.ilosc ? i.fixQ / i.ilosc : stala(i) ? (g.nF || 1) : (g.lev.has(i) ? g.a : g.b)) + (g.gosc ? g.gosc / ((g.dish && g.dish.porcje) || 2) : 0);   // goście: każdy dojada 1 standardową porcję przepisu
 
 // ---------- silnik: cały tydzień ----------
 // Pominięty posiłek (day.pom[osoba][slot]): znika z dnia tej osoby. Jego kalorie nie przepadają:
@@ -880,6 +883,8 @@ function oblicz(pl, c) {
     const r = rz(dish, K, ratio, slot, porcje.length);
     if (Math.abs(r.Kreal - K) > 0.5) { const f = r.Kreal / K; porcje.forEach(x => { x.kcal *= f; }); K = r.Kreal; }   // stałe woreczki mogą lekko zmienić kcal posiłku
     const g = Object.assign({ dish, slot, d, porcje, K, ratio }, r);
+    const bz = pl.dni[d].bezOw && pl.dni[d].bezOw[slot];   // kto w tym posiłku nie chce owoców mrożonych
+    if (bz && maOwoce(dish)) { g.bezOw = OS.filter(p => bz[p] && porcje.some(q => q.p === p)); if (g.bezOw.length) g.owF = sum(porcje.filter(q => !bz[q.p]), q => q.kcal) / K; }
     for (const x of porcje) {
       x.udzial = x.kcal / K; x.b = x.udzial * g.P;
       dni[x.d][x.p].kcal += x.kcal; dni[x.d][x.p].b += x.b;
@@ -1416,6 +1421,7 @@ function kartaDnia(t, c, dzisIso, nawig) {
     h += `<div class="pk ${ez ? 'zjedzone' : ''}"><div class="pk-pora">${bazaSlotu(g.slot) === 'm13' && g.dish.typ !== 'koktajl' ? '13:00 · drugie danie' : PORA[g.slot]}${etG(g)}</div>
       <div class="pk-gora">${Obr.html(g.dish)}<div class="pk-tx"><button class="nazwa" data-przepis="${w.garnki.indexOf(g)}:${d}">${gwiazdki(g.dish.id)}${nazwaDania(g.dish)}</button><div class="liczby">${liczby}</div></div></div>
       ${zn ? `<div class="pk-zn">${zn}</div>` : ''}
+      ${owoceWybor(g)}
       <div class="pk-akcje"><label class="zuzyj"><input type="checkbox" data-zuz="${d}:${g.slot}" ${ez ? 'checked' : ''}> zjedzone</label>${odgrzewane ? '' : `<button class="btn maly" data-zmien="${d}:${g.slot}">Zmień danie</button><button class="btn maly blok blok-ik ${day.blok && day.blok[g.slot] ? 'akt' : ''}" data-blok="${d}:${g.slot}" aria-pressed="${!!(day.blok && day.blok[g.slot])}" aria-label="${day.blok && day.blok[g.slot] ? 'Odblokuj danie' : 'Zablokuj danie (zostanie przy losowaniu tygodnia)'}" title="Zablokuj danie"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${day.blok && day.blok[g.slot] ? 'M7 11V8a5 5 0 0 1 10 0v3M6 11h12v9H6z' : 'M7 11V8a5 5 0 0 1 9.5-2M6 11h12v9H6z'}"/></svg></button>`}${dwaDniPrzycisk(d, g, odgrzewane)}<button class="btn maly pomin" data-pomin="${d}:${g.slot}">Pomiń</button></div></div>`;
   });
   if (day.tr.ona || day.tr.on) h += OS.filter(p => day.tr[p] && !nieob(day, p) && !pomija(day, p, 'shake')).map(p => `<button class="pomin-shake" data-pomin-shake="${d}:${p}">Pomiń shake (${ETY[p]})</button>`).join('');
@@ -1868,11 +1874,24 @@ function zastosujZamiane(n) {
   const g2 = oblicz(plan, cele()).garnki.find(x => x.d === g.d && x.slot === g.slot); if (g2) pokazPrzepis(g2, false);
   toastCofnij(nowy ? `Zamieniono: ${prod} → ${nowy}` : `Przywrócono: ${prod}`, sn);
 }
+// Koktajl z owocami mrożonymi: każde z Was może w tym posiłku z nich zrezygnować (lista zakupów i lodówka biorą wtedy mniej).
+function owoceWybor(g) {
+  if (!maOwoce(g.dish)) return '';
+  const kto = OS.filter(p => g.porcje.some(q => q.p === p)), bz = g.bezOw || [];
+  const uw = !bz.length ? '' : g.owF === 0 ? 'Bez owoców mrożonych.' : `${bz.map(p => ETY[p]).join(' i ')} bez owoców: odlejcie tę porcję przed dodaniem owoców i zblendujcie osobno.`;
+  return `<div class="bez-ow"><span>Bez owoców mrożonych:</span>${kto.map(p => `<button class="chip ${bz.includes(p) ? 'akt' : ''}" data-bezow="${g.d}:${g.slot}:${p}" aria-pressed="${bz.includes(p)}">${ETY[p]}</button>`).join('')}${uw ? `<p class="mute">${uw}</p>` : ''}</div>`;
+}
+function przelaczOwoce(d, slot, p) {
+  const day = plan.dni[d]; day.bezOw = day.bezOw || {}; day.bezOw[slot] = day.bezOw[slot] || {};
+  const on = !day.bezOw[slot][p]; if (on) day.bezOw[slot][p] = true; else delete day.bezOw[slot][p];
+  LS.set('plan', plan); Z([[['dni', d, 'bezOw', slot, p], on ? true : undefined]]);
+}
 function pokazPrzepis(g, spont) {
   const dish = g.dish; window._przepisG = g;
   spontG = spont ? g : null; spontWroc = !!spont;
   let wiersze = '', grupa = null;
   for (const i of dish.skladniki) {
+    if (i.ilosc && skala(g, i) === 0) continue;
     if (i.grupa && i.grupa !== grupa) { grupa = i.grupa; wiersze += `<tr class="grupa"><td colspan="2">${esc(grupa)}</td></tr>`; }
     const zamBaza = i.zam ? i.zam.z : i.produkt, zamMozna = !spont && g.slot !== 'spont' && i.jednostka === 'g' && i.kcal > 0 && !!klasaZam(zamBaza);
     wiersze += `<tr><td>${esc(i.nazwa)}${i.worek ? `<br><span class="mute">${g.nF || 1} ${mn(g.nF || 1, 'woreczek', 'woreczki', 'woreczków')} po ${i.ilosc} g</span>` : ''}${i.zam ? `<br><span class="mute">zamiast: ${esc(i.zam.z)}</span>` : ''}${i.fixQ != null && !stala(i) ? '<br><span class="mute">dopasowane do opakowania</span>' : ''}${i.uwaga ? `<br><span class="mute">${esc(i.uwaga)}</span>` : ''}${zamMozna ? `<br><button class="zam-link" data-zam="${esc(zamBaza)}">${i.zam ? 'Zmień zamiennik' : 'Zamień'}</button>` : ''}</td><td>${i.ilosc ? fqS(i, i.ilosc * skala(g, i)) : ''}${i.orig && i.orig.jednostka === 'pusz.' ? `<br><span class="mute">≈ ${(n => ulamek(n) + ' ' + (i.orig.jednostka === 'pusz.' ? (n === 1 ? 'puszka' : n < 5 ? 'puszki' : 'puszek') : n === 1 ? (i.orig.jednostka === 'łyż.' ? 'łyżka' : 'łyżeczka') : (i.orig.jednostka === 'łyż.' ? 'łyżki' : 'łyżeczki')))(Math.max(0.5, Math.round(i.ilosc * skala(g, i) / (i.orig.jednostka === 'pusz.' && pakProd(i.produkt) ? pakProd(i.produkt).r : i.orig.g) * 2) / 2))}</span>` : ''}${i.gSzt && i.ilosc ? (i.ilosc * skala(g, i) > 30 ? `<br><span class="mute">≈ ${Math.round(i.ilosc * skala(g, i))} szt. (${Math.ceil(i.ilosc * skala(g, i) * i.gSzt / 250)} opak. po 250 g)</span>` : `<br><span class="mute">≈ ${Math.max(5, Math.round(i.ilosc * skala(g, i) * i.gSzt / 5) * 5)} g</span>`) : ''}${stala(i) ? '<br><span class="mute">woreczek z zamrażarki</span>' : ''}</td></tr>`;
@@ -1886,6 +1905,7 @@ function pokazPrzepis(g, spont) {
     <div class="przepis-gora">${Obr.html(dish, 'duzy')}<div class="oceny">${przyciskiOceny(dish.id)}</div></div>
     ${sezonChipy(g.dish)}${notaPominietych(g)}${notaPrepu(g)}${wskazPrepuPrzepis(g)}
     ${dish.kroki && dish.kroki.length ? `<button class="btn glowny szeroki" data-gotuj="1" style="margin-bottom:6px">Gotuj krok po kroku</button>` : ''}
+    ${spont || g.d == null || g.slot === 'spont' ? '' : owoceWybor(g)}
     <h3 style="margin-top:6px">Ocena (1–10)</h3><div class="smak-blok" data-dish="${esc(dish.id)}">${smakWiersze(dish.id, OS)}</div>
     <p class="mute">${dish.czas ? 'Czas: ' + esc(dish.czas) : ''}${dish.sprzet ? ' · Sprzęt: ' + esc(dish.sprzet) : ''}</p>
     ${dish.dodane ? '<p class="mute">Danie dodane do bazy — wartości liczone z tabel, nie z Twojego planu.</p>' : ''}
@@ -3249,7 +3269,7 @@ function skladnikiKroku(g, tekst) {
     const i = ingPoRef(g, ref); if (!i || !i.ilosc) continue;
     const o = out.get(i) || { q: 0, razem: false }; o.q += i.ilosc * skala(g, i) * czesc; o.razem = o.razem || !!razem; out.set(i, o);
   }
-  return [...out].map(([i, o]) => `${i.produkt || i.nazwa} — ${fqS(i, o.q)}${o.razem ? ' (razem)' : ''}`);
+  return [...out].filter(([, o]) => o.q > 0).map(([i, o]) => `${i.produkt || i.nazwa} — ${fqS(i, o.q)}${o.razem ? ' (razem)' : ''}`);
 }
 function skladnikiKrokuStare(g, tekst) {
   const t = znorm(tekst), slowa = new Set(t.split(/[^a-z0-9]+/).filter(Boolean)), out = [];
@@ -3330,7 +3350,7 @@ function rysujGot() {
   if (i === 0) {
     const spr = przyprawyWiersze(dish);
     tresc = `<p class="got-et">Przed startem</p><h2 class="got-tyt">${esc(dish.nazwa)}</h2><p class="mute">${dish.czas ? 'Czas: ' + esc(dish.czas) + '. ' : ''}${dish.sprzet ? 'Sprzęt: ' + esc(dish.sprzet) + '. ' : ''}Ekran nie będzie się wygaszał podczas gotowania${'wakeLock' in navigator ? '' : ' (ta przeglądarka tego nie obsługuje — wyłącz automatyczną blokadę ekranu)'}.</p>
-      <h3>Przygotuj składniki — ${opisGarnka(g)}</h3><div class="got-lista">${dish.skladniki.filter(x => x.ilosc || x.nazwa).map((x, k) => `<label class="got-sk ${got.odhacz[k] ? 'ok' : ''}"><input type="checkbox" data-got-odh="${k}" ${got.odhacz[k] ? 'checked' : ''}><span class="zk-ptak"></span><span class="got-sk-tx">${esc(x.nazwa)}${stala(x) ? '<small>woreczek z zamrażarki — rozmroź wcześniej</small>' : ''}</span><b>${x.ilosc ? fqS(x, x.ilosc * skala(g, x)) : ''}</b></label>`).join('')}${got.spont ? '' : '<button class="btn maly" data-got-zamien="1" style="margin-top:10px">Brakuje składnika? Zamień</button>'}${spr.length ? `<p class="mute" style="margin:10px 0 2px">Przyprawy: ${esc(spr.map(x => x.nazwa + (x.ilosc ? ' ' + x.ilosc : '')).join(', '))}</p>` : ''}</div>`;
+      <h3>Przygotuj składniki — ${opisGarnka(g)}</h3><div class="got-lista">${dish.skladniki.filter(x => (x.ilosc || x.nazwa) && !(x.ilosc && skala(g, x) === 0)).map((x, k) => `<label class="got-sk ${got.odhacz[k] ? 'ok' : ''}"><input type="checkbox" data-got-odh="${k}" ${got.odhacz[k] ? 'checked' : ''}><span class="zk-ptak"></span><span class="got-sk-tx">${esc(x.nazwa)}${stala(x) ? '<small>woreczek z zamrażarki — rozmroź wcześniej</small>' : ''}</span><b>${x.ilosc ? fqS(x, x.ilosc * skala(g, x)) : ''}</b></label>`).join('')}${got.spont ? '' : '<button class="btn maly" data-got-zamien="1" style="margin-top:10px">Brakuje składnika? Zamień</button>'}${spr.length ? `<p class="mute" style="margin:10px 0 2px">Przyprawy: ${esc(spr.map(x => x.nazwa + (x.ilosc ? ' ' + x.ilosc : '')).join(', '))}</p>` : ''}</div>`;
   } else if (i <= N) {
     const t = kroki[i - 1], wiecz = /^WIECZOREM/i.test(t), tm = wykryjTimery(t), sk = skladnikiKroku(g, t), zs = got.prep ? null : krokZSesji(g, t);
     tresc = `<p class="got-et">Krok ${i} z ${N}${wiecz ? ' · przygotowanie wcześniej' : got.prep ? ' · meal prep' : ''}</p>${zs ? `<div class="got-sesja">${esc(zs)}: ten krok możesz pominąć.</div>` : ''}<p class="got-tekst">${podswietl(t.replace(/^WIECZOREM:\s*/i, ''))}</p>
@@ -3997,7 +4017,7 @@ function widokZakupy() {
   }
   const zwin = (tyt, n, tresc, kl = '') => `<details class="karta zk-zwin ${kl}"><summary>${tyt} <span class="licznik">${n}</span></summary>${tresc}</details>`;
   const mamJuz = z.wynik.masz.filter(p => !nazwyKupione.has(p.produkt));
-  if (mamJuz.length) h += zwin('Masz już w lodówce', mamJuz.length, mamJuz.map(p => `<div class="zk-masz"><b>${esc(p.produkt)}</b><span class="mute">potrzeba ${esc(p.ile)}, masz ${esc(p.stan)}</span></div>`).join(''));
+  if (mamJuz.length) h += `<details class="karta zk-zwin zk-mam" open><summary>Masz już w lodówce — sprawdź <span class="licznik">${mamJuz.length}</span></summary><p class="mute" style="margin:4px 0">Tych rzeczy nie ma na liście, bo aplikacja widzi je w lodówce. Jeśli czegoś nie macie, dotknij „Nie mam”, a trafi na listę.</p>${mamJuz.map(p => `<div class="zk-masz"><span><b>${esc(p.produkt)}</b> <span class="mute">potrzeba ${esc(p.ile)}, masz ${esc(p.stan)}</span></span><button class="btn maly" data-niemam="${esc(p.produkt)}">Nie mam</button></div>`).join('')}</details>`;
   if (kupioneWyprawa.length) h += zwin('Kupione w tej wyprawie', kupioneWyprawa.length, kupioneWyprawa.map(([k, kup]) => `<div class="zk-masz"><span><b>${esc(k.slice(4))}</b> <span class="mute">${esc(Object.entries(kup).map(([u, q]) => fmtStan(q, u)).join(' + '))}</span></span><button class="link" data-kup-cofnij="${esc(k)}">Cofnij</button></div>`).join(''));
   if (z.przyprawy.length) h += zwin('Przyprawy i dodatki — sprawdź w szafce', z.przyprawy.length, `<div class="chips zk-przyp">${z.przyprawy.map(t => `<span class="chip stat">${esc(t)}</span>`).join('')}</div>`);
   if (z.inne.length) h += zwin('Bez gramatury', z.inne.length, z.inne.map(t => `<p class="mute" style="margin:6px 0">${esc(t)}</p>`).join(''));
@@ -5179,6 +5199,7 @@ document.addEventListener('click', async e => {
   if (t.dataset.zamroz !== undefined) { przelaczMroz(t.dataset.zamroz); rysuj(); return; }
   if (t.dataset.dzOkno !== undefined) { oknoDZ(t.dataset.dzOkno); return; }
   if (t.dataset.dzZam !== undefined) { przelaczMroz(t.dataset.dzZam); zamknijOkno(); rysuj(); return; }
+  if (t.dataset.niemam) { const p = t.dataset.niemam, sn = snapStanu(); for (const [u, q] of Object.entries(lodowka[p] || {})) if (q > 0) zmienLodowke(p, u, -q); rysuj(); toastCofnij(p + ': dodane do listy zakupów', sn); return; }
   if (t.dataset.dzUz !== undefined) { const p = t.dataset.dzUz, sn = snapStanu(); for (const [u, q] of Object.entries(lodowka[p] || {})) if (q > 0) zmienLodowke(p, u, -q); zamknijOkno(); rysuj(); toastCofnij('Zużyte: ' + p + '. Usunięte z lodówki', sn); return; }
   if (t.dataset.dzDodaj !== undefined) { const [p, u] = t.dataset.dzDodaj.split('|'); zapiszDZ(p, u); return; }
   if (t.dataset.szybka) { szybkaAkcja(t.dataset.szybka); return; }
@@ -5205,6 +5226,7 @@ document.addEventListener('click', async e => {
   if (t.dataset.dalejWiecej !== undefined) { dalejWiecej = t.dataset.dalejWiecej === '1'; rysuj(); return; }
   if (t.dataset.dopToggle) { dopDzien = !dopDzien; otwartyDzien = otwartyDzien; rysuj(); return; }
   if (t.dataset.blok) { const [dd, sl] = t.dataset.blok.split(':'), day = plan.dni[+dd]; day.blok = day.blok || {}; if (day.blok[sl]) delete day.blok[sl]; else day.blok[sl] = true; LS.set('plan', plan); Z([[['dni', +dd, 'blok'], Object.keys(day.blok).length ? day.blok : undefined]]); otwartyDzien = +dd; rysuj(); pokazToast(day.blok[sl] ? 'Zablokowane: zostanie przy ponownym losowaniu tygodnia' : 'Odblokowane'); return; }
+  if (t.dataset.bezow) { const [d, sl, p] = t.dataset.bezow.split(':'), wOknie = !$('#modal').hidden; przelaczOwoce(+d, sl, p); if (wOknie) { const g2 = oblicz(plan, cele()).garnki.find(x => x.d === +d && x.slot === sl); if (g2) pokazPrzepis(g2, false); odroczone = true; } else rysuj(); return; }
   if (t.dataset.pozaSkan) { skanDlaPoza = { nazwa: (($('#poza-n') || {}).value || '').trim() }; oknoSkaner('Zeskanuj kod z opakowania. Kalorie i makro wpiszę sam.'); return; }
   if (t.dataset.pozaG) { $('#poza-g').value = t.dataset.pozaG; pozaPrzeliczSkan(); return; }
   if (t.dataset.pozaWybierz !== undefined) { pozaSkan = null; pozaWybierz(+t.dataset.pozaWybierz); return; }

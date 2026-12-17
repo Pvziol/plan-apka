@@ -7198,7 +7198,7 @@
     "produkt": "mango mrożone",
     "ilosc": 200,
     "jednostka": "g",
-    "kcal": 120,
+    "kcal": 80,
     "bialko": 1,
     "grupa": null,
     "uwaga": null,
@@ -7232,11 +7232,11 @@
   ],
   "przyprawy": [],
   "razem": {
-   "kcal": 1062,
+   "kcal": 1022,
    "bialko": 75
   },
   "na_porcje": {
-   "kcal": 531,
+   "kcal": 511,
    "bialko": 38
   },
   "tylko_wybor": false,

@@ -469,8 +469,7 @@ table.skl td:last-child { white-space: normal; max-width: 46%; min-width: 64px; 
 small.dobry, .hist-zm.dobry { color: var(--zielony); } small.zly, .hist-zm.zly { color: var(--ostrz); }
 .wykres-karta.ona { color: var(--ona); } .wykres-karta.on { color: var(--on); }
 .wykres-karta h3, .wykres-karta .wstat, .wykres-karta p, .wykres-karta .seg { color: var(--ink); }
-.wykres-karta .seg button { color: var(--mute); } .wykres-karta .seg button.akt { color: #fff; }
-@media (prefers-color-scheme: dark) { .wykres-karta .seg button.akt { color: #08140e; } }
+.wykres-karta .seg button { color: var(--mute); } .wykres-karta .seg button.akt { color: var(--ink); }
 .wykres { width: 100%; height: auto; display: block; margin-top: 6px; }
 .wykres text { fill: var(--mute); font-size: 10px; font-weight: 600; }
 .wykres text.bab { fill: #fff; font-size: 11px; font-weight: 800; }
@@ -1794,7 +1793,7 @@ button.wyj-przed { display: flex; flex-direction: column; gap: 3px; width: 100%;
   --nav: rgba(255, 255, 255, .86);
   --cien: 0 0 0 1px rgba(14, 17, 16, .045), 0 1px 2px rgba(14, 17, 16, .04), 0 12px 32px -12px rgba(14, 17, 16, .10);
   --cien-maly: 0 0 0 1px rgba(14, 17, 16, .05), 0 1px 2px rgba(14, 17, 16, .04);
-  --szklo: #ffffff; --szklo-brzeg: transparent; --szklo-cien: var(--cien); --r: 22px;
+  --szklo: var(--card); --szklo-brzeg: transparent; --szklo-cien: var(--cien); --r: 22px;
 }
 @media (prefers-color-scheme: dark) {
   :root {
@@ -1928,3 +1927,4 @@ details.dzien-ustaw .dnia-ust { margin: 0; padding: 4px 0 16px; background: none
 .pk { margin: 10px 0; }
 .pk-gora .obr { width: 80px; height: 80px; border-radius: 20px; }
 .pk-akcje .btn.maly { font-size: 13px; }
+.wpis > .btn { flex: none; white-space: nowrap; }

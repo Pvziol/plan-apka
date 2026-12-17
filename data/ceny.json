@@ -76,6 +76,12 @@
     "cb": 31.53,
     "t": "2026-12-04",
     "n": 1
+   },
+   "Lidl": {
+    "u": "g",
+    "cb": 42.79,
+    "t": "2026-12-14",
+    "n": 1
    }
   },
   "brokuł mrożony": {
@@ -189,9 +195,9 @@
   "jaja": {
    "Lidl": {
     "u": "szt.",
-    "cb": 1.25,
-    "t": "2026-12-07",
-    "n": 2
+    "cb": 1.1,
+    "t": "2026-12-14",
+    "n": 1
    }
   },
   "ciecierzyca z puszki (odsączona)": {
@@ -489,6 +495,14 @@
     "t": "2026-12-14",
     "n": 1
    }
+  },
+  "passata": {
+   "Lidl": {
+    "u": "g",
+    "cb": 9.29,
+    "t": "2026-12-14",
+    "n": 1
+   }
   }
  },
  "promocje": [
@@ -644,6 +658,15 @@
    "od": "2026-12-14",
    "do": "2026-12-14",
    "opis": "cena z paragonu 14.12 (data końca nieznana)"
+  },
+  {
+   "produkt": "jaja",
+   "sklep": "Lidl",
+   "cena": 0.82,
+   "u": "szt.",
+   "od": "2026-12-14",
+   "do": "2026-12-14",
+   "opis": "opust na paragonie (data końca nieznana)"
   }
  ]
 }

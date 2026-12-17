@@ -1778,3 +1778,9 @@ button.wyj-przed { display: flex; flex-direction: column; gap: 3px; width: 100%;
 .poza-skan { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 8px; }
 .poza-skan-ile { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; color: var(--ink); }
 .poza-skan-ile input { width: 90px; min-height: 40px; }
+
+/* Koktajl bez owoców; „Masz już w lodówce” */
+.bez-ow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 8px 0; font-size: 13px; color: var(--mute); font-weight: 700; }
+.bez-ow .chip { min-height: 36px; } .bez-ow p { flex-basis: 100%; margin: 0; font-weight: 500; }
+.zk-mam .zk-masz { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.zk-mam .zk-masz .btn { flex: none; }

@@ -1834,8 +1834,8 @@
   "kod": "D9",
   "nazwa": "Wrap z kurczakiem, serem i warzywami",
   "dodane": true,
-  "czas": "10 min",
-  "sprzet": "folia",
+  "czas": "15 min",
+  "sprzet": "patelnia lub airfryer, folia",
   "skladniki": [
    {
     "nazwa": "tortilla pełnoziarnista",
@@ -1850,16 +1850,17 @@
     "ref": "s0"
    },
    {
-    "nazwa": "szynka z piersi kurczaka",
-    "produkt": "szynka z piersi kurczaka",
-    "ilosc": 220,
+    "nazwa": "pierś z kurczaka",
+    "produkt": "pierś z kurczaka",
+    "ilosc": 175,
     "jednostka": "g",
-    "kcal": 220,
-    "bialko": 40,
+    "kcal": 192,
+    "bialko": 41,
     "grupa": null,
     "uwaga": null,
-    "kategoria": "świeże",
-    "ref": "s1"
+    "kategoria": "zamrażarka",
+    "ref": "s1",
+    "worek": "sałatka"
    },
    {
     "nazwa": "ser żółty",
@@ -1926,24 +1927,27 @@
    "czosnek, sól, pieprz"
   ],
   "razem": {
-   "kcal": 538,
-   "bialko": 55
+   "kcal": 510,
+   "bialko": 56
   },
   "na_porcje": {
-   "kcal": 538,
-   "bialko": 55
+   "kcal": 510,
+   "bialko": 56
   },
   "tylko_wybor": true,
   "weekend": true,
   "warianty": [],
   "kroki": [
+   "WIECZOREM: kurczaka (175 g) pokrój w paski, dopraw solą, pieprzem i papryką. Usmaż na suchej patelni 6–7 min. Ostudź.",
    "Skyr (40 g) wymieszaj z odrobiną czosnku i solą — to sos.",
-   "Tortillę posmaruj sosem. Szynkę z piersi kurczaka (220 g) i paprykę pokrój w paski. Ułóż sałatę, szynkę, paprykę, kukurydzę (40 g) i starty ser (20 g).",
+   "Tortillę posmaruj sosem. Ułóż sałatę, kurczaka, paprykę w paskach, kukurydzę (40 g) i starty ser (20 g).",
    "Zwiń ciasno, zawiń w folię. Do pracy bierzesz w całości."
   ],
   "odgrzewanie": null,
   "uwaga": "Najlepszy na świeżo (weekend). Zrobiony dzień wcześniej mięknie, dlatego apka nie układa go sama w tygodniu — możesz go wybrać ręcznie.",
-  "wieczorem": [],
+  "wieczorem": [
+   "WIECZOREM: kurczaka (175 g) pokrój w paski, dopraw solą, pieprzem i papryką. Usmaż na suchej patelni 6–7 min. Ostudź."
+  ],
   "podzial": {},
   "zrodlo": [
    "dodane do bazy"
@@ -1952,17 +1956,19 @@
   "kroki_liczby": [
    [
     [
+     "175 g",
+     "s1",
+     1
+    ]
+   ],
+   [
+    [
      "40 g",
      "s3",
      1
     ]
    ],
    [
-    [
-     "220 g",
-     "s1",
-     1
-    ],
     [
      "40 g",
      "s6",
@@ -1979,6 +1985,18 @@
   "kroki_skl": [
    [
     [
+     "s1",
+     1.0,
+     0
+    ],
+    [
+     "s4",
+     1.0,
+     0
+    ]
+   ],
+   [
+    [
      "s3",
      1.0,
      0
@@ -1991,17 +2009,7 @@
      0
     ],
     [
-     "s1",
-     1.0,
-     0
-    ],
-    [
      "s2",
-     1.0,
-     0
-    ],
-    [
-     "s4",
      1.0,
      0
     ],
@@ -7353,8 +7361,8 @@
   "kod": "D14",
   "nazwa": "Makaron z pesto, kurczakiem i pomidorkami",
   "dodane": true,
-  "czas": "15 min wieczorem",
-  "sprzet": "garnek, miska, pojemnik",
+  "czas": "20 min wieczorem",
+  "sprzet": "garnek, patelnia lub airfryer, pojemnik",
   "skladniki": [
    {
     "nazwa": "makaron pszenny",
@@ -7369,16 +7377,17 @@
     "ref": "s0"
    },
    {
-    "nazwa": "szynka z piersi kurczaka",
-    "produkt": "szynka z piersi kurczaka",
-    "ilosc": 220,
+    "nazwa": "pierś z kurczaka",
+    "produkt": "pierś z kurczaka",
+    "ilosc": 175,
     "jednostka": "g",
-    "kcal": 220,
+    "kcal": 192,
     "bialko": 40,
     "grupa": null,
     "uwaga": null,
-    "kategoria": "świeże",
-    "ref": "s1"
+    "kategoria": "zamrażarka",
+    "ref": "s1",
+    "worek": "sałatka"
    },
    {
     "nazwa": "pesto bazyliowe",
@@ -7421,11 +7430,11 @@
    "sól, pieprz"
   ],
   "razem": {
-   "kcal": 599,
+   "kcal": 571,
    "bialko": 54
   },
   "na_porcje": {
-   "kcal": 599,
+   "kcal": 571,
    "bialko": 54
   },
   "tylko_wybor": false,
@@ -7433,13 +7442,15 @@
   "warianty": [],
   "kroki": [
    "WIECZOREM: makaron (60 g) ugotuj al dente w osolonej wodzie, odcedź i przepłucz zimną wodą.",
-   "Szynkę z piersi kurczaka (220 g) pokrój w kostkę, pomidorki (8 szt.) przekrój na pół. Wymieszaj makaron z pesto (1½ łyżki), szynką i pomidorkami.",
+   "WIECZOREM: kurczaka (175 g) pokrój w paski, dopraw solą i pieprzem. Usmaż na suchej patelni 6–7 min (albo airfryer 190°C, 10 min). Ostudź.",
+   "Pomidorki (8 szt.) przekrój na pół. Wymieszaj makaron z pesto (1½ łyżki), kurczakiem i pomidorkami.",
    "Przełóż do pojemnika, parmezan (10 g) zetrzyj na wierzch."
   ],
   "odgrzewanie": null,
   "uwaga": null,
   "wieczorem": [
-   "WIECZOREM: makaron (60 g) ugotuj al dente w osolonej wodzie, odcedź i przepłucz zimną wodą."
+   "WIECZOREM: makaron (60 g) ugotuj al dente w osolonej wodzie, odcedź i przepłucz zimną wodą.",
+   "WIECZOREM: kurczaka (175 g) pokrój w paski, dopraw solą i pieprzem. Usmaż na suchej patelni 6–7 min (albo airfryer 190°C, 10 min). Ostudź."
   ],
   "podzial": {},
   "zrodlo": [
@@ -7456,11 +7467,12 @@
    ],
    [
     [
-     "220 g",
+     "175 g",
      "s1",
      1
     ]
    ],
+   [],
    [
     [
      "10 g",
@@ -7482,7 +7494,9 @@
      "s1",
      1.0,
      0
-    ],
+    ]
+   ],
+   [
     [
      "s2",
      1.0,
@@ -8292,8 +8306,8 @@
   "kod": "D19",
   "nazwa": "Makaron ryżowy z kurczakiem i orzeszkami (na zimno)",
   "dodane": true,
-  "czas": "15 min wieczorem",
-  "sprzet": "garnek, tarka, pojemnik",
+  "czas": "20 min wieczorem",
+  "sprzet": "garnek, patelnia lub airfryer, tarka, pojemnik",
   "skladniki": [
    {
     "nazwa": "makaron ryżowy",
@@ -8308,16 +8322,17 @@
     "ref": "s0"
    },
    {
-    "nazwa": "szynka z piersi kurczaka",
-    "produkt": "szynka z piersi kurczaka",
-    "ilosc": 220,
+    "nazwa": "pierś z kurczaka",
+    "produkt": "pierś z kurczaka",
+    "ilosc": 175,
     "jednostka": "g",
-    "kcal": 220,
+    "kcal": 192,
     "bialko": 40,
     "grupa": null,
     "uwaga": null,
-    "kategoria": "świeże",
-    "ref": "s1"
+    "kategoria": "zamrażarka",
+    "ref": "s1",
+    "worek": "sałatka"
    },
    {
     "nazwa": "ogórek świeży",
@@ -8408,11 +8423,11 @@
    "czosnek"
   ],
   "razem": {
-   "kcal": 613,
+   "kcal": 585,
    "bialko": 53
   },
   "na_porcje": {
-   "kcal": 613,
+   "kcal": 585,
    "bialko": 53
   },
   "tylko_wybor": false,
@@ -8420,13 +8435,15 @@
   "warianty": [],
   "kroki": [
    "WIECZOREM: makaron ryżowy (50 g) zalej wrzątkiem na czas z opakowania (zwykle 4–5 min), odcedź i przepłucz zimną wodą.",
+   "WIECZOREM: kurczaka (175 g) pokrój w paski i usmaż na suchej patelni 6–7 min (albo airfryer 190°C, 10 min). Ostudź.",
    "SOS: masło orzechowe (10 g), sos sojowy (1½ łyżki), sok z limonki, ½ drobno posiekanej papryczki chili i odrobinę czosnku wymieszaj z 1 łyżką ciepłej wody.",
-   "Ogórka i marchew zetrzyj na tarce w słupki, szynkę z piersi kurczaka (220 g) pokrój w paski. Wymieszaj wszystko z makaronem i sosem, posyp orzeszkami (15 g). Przełóż do pojemnika."
+   "Ogórka i marchew zetrzyj na tarce w słupki. Wymieszaj wszystko z makaronem i sosem, posyp orzeszkami (15 g). Przełóż do pojemnika."
   ],
   "odgrzewanie": null,
   "uwaga": null,
   "wieczorem": [
-   "WIECZOREM: makaron ryżowy (50 g) zalej wrzątkiem na czas z opakowania (zwykle 4–5 min), odcedź i przepłucz zimną wodą."
+   "WIECZOREM: makaron ryżowy (50 g) zalej wrzątkiem na czas z opakowania (zwykle 4–5 min), odcedź i przepłucz zimną wodą.",
+   "WIECZOREM: kurczaka (175 g) pokrój w paski i usmaż na suchej patelni 6–7 min (albo airfryer 190°C, 10 min). Ostudź."
   ],
   "podzial": {},
   "zrodlo": [
@@ -8443,17 +8460,19 @@
    ],
    [
     [
+     "175 g",
+     "s1",
+     1
+    ]
+   ],
+   [
+    [
      "10 g",
      "s6",
      1
     ]
    ],
    [
-    [
-     "220 g",
-     "s1",
-     1
-    ],
     [
      "15 g",
      "s4",
@@ -8465,6 +8484,13 @@
    [
     [
      "s0",
+     1.0,
+     0
+    ]
+   ],
+   [
+    [
+     "s1",
      1.0,
      0
     ]
@@ -8492,11 +8518,6 @@
     ]
    ],
    [
-    [
-     "s1",
-     1.0,
-     0
-    ],
     [
      "s2",
      1.0,

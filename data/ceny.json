@@ -1,5 +1,5 @@
 {
- "zaktualizowano": "2026-12-13",
+ "zaktualizowano": "2026-12-17",
  "uwaga": "Ceny półkowe (bez promocji) z paragonów, zł za kg / l / szt. Promocje są osobno.",
  "ceny": {
   "śmietana 12%": {
@@ -44,8 +44,8 @@
    "Lidl": {
     "u": "g",
     "cb": 3.99,
-    "t": "2026-12-07",
-    "n": 1
+    "t": "2026-12-14",
+    "n": 2
    }
   },
   "skyr naturalny": {
@@ -92,6 +92,12 @@
     "cb": 0.42,
     "t": "2026-12-04",
     "n": 1
+   },
+   "Lidl": {
+    "u": "szt.",
+    "cb": 0.4,
+    "t": "2026-12-14",
+    "n": 1
    }
   },
   "polędwiczka wieprzowa": {
@@ -125,8 +131,8 @@
    },
    "Lidl": {
     "u": "szt.",
-    "cb": 0.27,
-    "t": "2026-12-11",
+    "cb": 0.36,
+    "t": "2026-12-14",
     "n": 1
    }
   },
@@ -135,6 +141,12 @@
     "u": "szt.",
     "cb": 0.4,
     "t": "2026-12-04",
+    "n": 1
+   },
+   "Lidl": {
+    "u": "szt.",
+    "cb": 0.6,
+    "t": "2026-12-14",
     "n": 1
    }
   },
@@ -156,8 +168,8 @@
    "Lidl": {
     "u": "szt.",
     "cb": 4.0,
-    "t": "2026-12-11",
-    "n": 1
+    "t": "2026-12-14",
+    "n": 2
    }
   },
   "banan": {
@@ -170,8 +182,8 @@
    "Lidl": {
     "u": "szt.",
     "cb": 1.05,
-    "t": "2026-12-11",
-    "n": 2
+    "t": "2026-12-14",
+    "n": 3
    }
   },
   "jaja": {
@@ -366,8 +378,8 @@
    "Lidl": {
     "u": "g",
     "cb": 6.23,
-    "t": "2026-12-11",
-    "n": 2
+    "t": "2026-12-14",
+    "n": 3
    }
   },
   "koncentrat pomidorowy": {
@@ -390,8 +402,8 @@
    "Lidl": {
     "u": "g",
     "cb": 74.75,
-    "t": "2026-12-11",
-    "n": 1
+    "t": "2026-12-14",
+    "n": 2
    }
   },
   "pietruszka (korzeń)": {
@@ -459,6 +471,22 @@
     "u": "g",
     "cb": 15.49,
     "t": "2026-12-11",
+    "n": 1
+   }
+  },
+  "płaty lasagne": {
+   "Lidl": {
+    "u": "g",
+    "cb": 9.98,
+    "t": "2026-12-14",
+    "n": 1
+   }
+  },
+  "bułka pełnoziarnista": {
+   "Lidl": {
+    "u": "szt.",
+    "cb": 1.14,
+    "t": "2026-12-14",
     "n": 1
    }
   }
@@ -589,6 +617,33 @@
    "od": "2026-12-11",
    "do": "2026-12-11",
    "opis": "kupon Lidl Plus, szynka XXL do zmielenia (data końca nieznana)"
+  },
+  {
+   "produkt": "papryka",
+   "sklep": "Lidl",
+   "cena": 2.4,
+   "u": "szt.",
+   "od": "2026-12-14",
+   "do": "2026-12-14",
+   "opis": "opust na paragonie (data końca nieznana)"
+  },
+  {
+   "produkt": "pomarańcze deserowe",
+   "sklep": "Lidl",
+   "cena": 2.99,
+   "u": "g",
+   "od": "2026-12-14",
+   "do": "2026-12-14",
+   "opis": "opust na paragonie (data końca nieznana)"
+  },
+  {
+   "produkt": "ziemniaki",
+   "sklep": "Lidl",
+   "cena": 0.99,
+   "u": "g",
+   "od": "2026-12-14",
+   "do": "2026-12-14",
+   "opis": "cena z paragonu 14.12 (data końca nieznana)"
   }
  ]
 }

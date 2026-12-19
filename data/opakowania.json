@@ -38,7 +38,8 @@
  "ser topiony": {
   "rodzaj": "bloczek",
   "wielkosc": 100,
-  "jednostka": "g"
+  "jednostka": "g",
+  "calosc": true
  },
  "twaróg półtłusty": {
   "rodzaj": "kostka",
@@ -63,7 +64,8 @@
  "łosoś wędzony": {
   "rodzaj": "opak.",
   "wielkosc": 100,
-  "jednostka": "g"
+  "jednostka": "g",
+  "calosc": true
  },
  "feta": {
   "rodzaj": "kostka",
@@ -73,11 +75,6 @@
  "serek wiejski": {
   "rodzaj": "kubek",
   "wielkosc": 200,
-  "jednostka": "g"
- },
- "szynka z indyka": {
-  "rodzaj": "opak.",
-  "wielkosc": 250,
   "jednostka": "g"
  },
  "skyr naturalny": {
@@ -201,9 +198,10 @@
   "jednostka": "g"
  },
  "ryż": {
-  "rodzaj": "opak.",
-  "wielkosc": 400,
-  "jednostka": "g"
+  "rodzaj": "saszetka",
+  "wielkosc": 100,
+  "jednostka": "g",
+  "calosc": true
  },
  "kasza gryczana": {
   "rodzaj": "opak.",
@@ -355,11 +353,6 @@
   "wielkosc": 450,
   "jednostka": "g"
  },
- "szynka z piersi kurczaka": {
-  "rodzaj": "opak.",
-  "wielkosc": 100,
-  "jednostka": "g"
- },
  "frytki mrożone": {
   "rodzaj": "worek",
   "wielkosc": 1000,
@@ -374,5 +367,11 @@
   "rodzaj": "opak.",
   "wielkosc": 750,
   "jednostka": "g"
+ },
+ "szynka w plastrach": {
+  "rodzaj": "opak.",
+  "wielkosc": 100,
+  "jednostka": "g",
+  "calosc": true
  }
 }

@@ -649,8 +649,8 @@
     "ref": "s2"
    },
    {
-    "nazwa": "szynka z indyka",
-    "produkt": "szynka z indyka",
+    "nazwa": "szynka w plastrach",
+    "produkt": "szynka w plastrach",
     "ilosc": 80,
     "jednostka": "g",
     "kcal": 88,
@@ -829,8 +829,8 @@
     "ref": "s1"
    },
    {
-    "nazwa": "szynka z indyka",
-    "produkt": "szynka z indyka",
+    "nazwa": "szynka w plastrach",
+    "produkt": "szynka w plastrach",
     "ilosc": 80,
     "jednostka": "g",
     "kcal": 88,
@@ -2413,8 +2413,8 @@
     "ref": "s0"
    },
    {
-    "nazwa": "szynka z indyka",
-    "produkt": "szynka z indyka",
+    "nazwa": "szynka w plastrach",
+    "produkt": "szynka w plastrach",
     "ilosc": 80,
     "jednostka": "g",
     "kcal": 88,
@@ -8116,8 +8116,8 @@
     "ref": "s1"
    },
    {
-    "nazwa": "szynka z indyka",
-    "produkt": "szynka z indyka",
+    "nazwa": "szynka w plastrach",
+    "produkt": "szynka w plastrach",
     "ilosc": 60,
     "jednostka": "g",
     "kcal": 66,
@@ -11600,8 +11600,8 @@
     "ref": "s0"
    },
    {
-    "nazwa": "szynka z indyka",
-    "produkt": "szynka z indyka",
+    "nazwa": "szynka w plastrach",
+    "produkt": "szynka w plastrach",
     "ilosc": 50,
     "jednostka": "g",
     "kcal": 55,
@@ -12582,8 +12582,8 @@
     "ref": "s3"
    },
    {
-    "nazwa": "szynka z indyka",
-    "produkt": "szynka z indyka",
+    "nazwa": "szynka w plastrach",
+    "produkt": "szynka w plastrach",
     "ilosc": 80,
     "jednostka": "g",
     "kcal": 88,
@@ -12960,8 +12960,8 @@
     "ref": "s2"
    },
    {
-    "nazwa": "szynka z indyka",
-    "produkt": "szynka z indyka",
+    "nazwa": "szynka w plastrach",
+    "produkt": "szynka w plastrach",
     "ilosc": 100,
     "jednostka": "g",
     "kcal": 110,
@@ -13349,8 +13349,8 @@
     "ref": "s3"
    },
    {
-    "nazwa": "szynka z indyka",
-    "produkt": "szynka z indyka",
+    "nazwa": "szynka w plastrach",
+    "produkt": "szynka w plastrach",
     "ilosc": 100,
     "jednostka": "g",
     "kcal": 110,
@@ -13540,8 +13540,8 @@
     "ref": "s1"
    },
    {
-    "nazwa": "szynka z indyka",
-    "produkt": "szynka z indyka",
+    "nazwa": "szynka w plastrach",
+    "produkt": "szynka w plastrach",
     "ilosc": 80,
     "jednostka": "g",
     "kcal": 88,
@@ -13990,8 +13990,8 @@
     "ref": "s3"
    },
    {
-    "nazwa": "szynka z indyka",
-    "produkt": "szynka z indyka",
+    "nazwa": "szynka w plastrach",
+    "produkt": "szynka w plastrach",
     "ilosc": 40,
     "jednostka": "g",
     "kcal": 44,
@@ -14609,8 +14609,8 @@
     "ref": "s1"
    },
    {
-    "nazwa": "szynka z indyka",
-    "produkt": "szynka z indyka",
+    "nazwa": "szynka w plastrach",
+    "produkt": "szynka w plastrach",
     "ilosc": 40,
     "jednostka": "g",
     "kcal": 44,
@@ -17416,5 +17416,1395 @@
    []
   ],
   "na_jeden_dzien": true
+ },
+ {
+  "id": "de1-mus-czekoladowy-ze-skyru-z-owocami-i-granola",
+  "typ": "deser",
+  "porcje": 2,
+  "kod": "DE1",
+  "nazwa": "Mus czekoladowy ze skyru z owocami i granolą",
+  "dodane": true,
+  "czas": "10 min",
+  "sprzet": "miska, trzepaczka, 2 szklanki",
+  "skladniki": [
+   {
+    "nazwa": "skyr naturalny",
+    "produkt": "skyr naturalny",
+    "ilosc": 350,
+    "jednostka": "g",
+    "kcal": 220,
+    "bialko": 38,
+    "grupa": null,
+    "uwaga": null,
+    "kategoria": "świeże",
+    "ref": "s0"
+   },
+   {
+    "nazwa": "odżywka białkowa",
+    "produkt": "odżywka białkowa",
+    "ilosc": 30,
+    "jednostka": "g",
+    "kcal": 120,
+    "bialko": 22,
+    "grupa": null,
+    "uwaga": null,
+    "kategoria": "zapas",
+    "ref": "s1"
+   },
+   {
+    "nazwa": "kakao gorzkie",
+    "produkt": "kakao gorzkie",
+    "ilosc": 15,
+    "jednostka": "g",
+    "kcal": 36,
+    "bialko": 3,
+    "grupa": null,
+    "uwaga": null,
+    "kategoria": "zapas",
+    "ref": "s2"
+   },
+   {
+    "nazwa": "miód",
+    "produkt": "miód",
+    "ilosc": 20,
+    "jednostka": "g",
+    "kcal": 60,
+    "bialko": 0,
+    "grupa": null,
+    "uwaga": null,
+    "kategoria": "zapas",
+    "ref": "s3"
+   },
+   {
+    "nazwa": "owoce mrożone",
+    "produkt": "owoce mrożone",
+    "ilosc": 200,
+    "jednostka": "g",
+    "kcal": 80,
+    "bialko": 2,
+    "grupa": null,
+    "uwaga": null,
+    "kategoria": "zamrażarka",
+    "ref": "s4"
+   },
+   {
+    "nazwa": "granola",
+    "produkt": "granola",
+    "ilosc": 50,
+    "jednostka": "g",
+    "kcal": 210,
+    "bialko": 5,
+    "grupa": null,
+    "uwaga": null,
+    "kategoria": "zapas",
+    "ref": "s5"
+   }
+  ],
+  "przyprawy": [
+   "szczypta soli"
+  ],
+  "razem": {
+   "kcal": 726,
+   "bialko": 70
+  },
+  "na_porcje": {
+   "kcal": 363,
+   "bialko": 35
+  },
+  "tylko_wybor": false,
+  "weekend": false,
+  "warianty": [],
+  "kroki": [
+   "Skyr (350 g) wymieszaj trzepaczką z odżywką (30 g), kakao (15 g) i miodem (20 g) na gładki, gęsty mus. Mieszaj ok. 2 min, aż nie będzie grudek.",
+   "Owoce mrożone (200 g) rozmroź na talerzu ok. 10 min albo podgrzej w mikrofalówce 1 min, żeby puściły sok.",
+   "Do dwóch szklanek nakładaj warstwami: mus, owoce z sokiem, znowu mus. Na wierzch granola (50 g), którą dosyp tuż przed jedzeniem."
+  ],
+  "odgrzewanie": null,
+  "uwaga": null,
+  "wieczorem": [],
+  "podzial": {},
+  "zrodlo": [
+   "dodane do bazy"
+  ],
+  "wystapienia": [],
+  "kroki_liczby": [
+   [
+    [
+     "350 g",
+     "s0",
+     1
+    ],
+    [
+     "30 g",
+     "s1",
+     1
+    ],
+    [
+     "15 g",
+     "s2",
+     1
+    ],
+    [
+     "20 g",
+     "s3",
+     1
+    ]
+   ],
+   [
+    [
+     "200 g",
+     "s4",
+     1
+    ]
+   ],
+   [
+    [
+     "50 g",
+     "s5",
+     1
+    ]
+   ]
+  ],
+  "kroki_skl": [
+   [
+    [
+     "s0",
+     1.0,
+     0
+    ],
+    [
+     "s1",
+     1.0,
+     0
+    ],
+    [
+     "s2",
+     1.0,
+     0
+    ],
+    [
+     "s3",
+     1.0,
+     0
+    ]
+   ],
+   [
+    [
+     "s4",
+     1.0,
+     0
+    ]
+   ],
+   [
+    [
+     "s5",
+     1.0,
+     0
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "de2-pieczone-jablka-z-twarogiem-i-orzechami",
+  "typ": "deser",
+  "porcje": 2,
+  "kod": "DE2",
+  "nazwa": "Pieczone jabłka z twarogiem, orzechami i cynamonem",
+  "dodane": true,
+  "czas": "25 min (aktywnie 10)",
+  "sprzet": "airfryer lub piekarnik, blacha",
+  "skladniki": [
+   {
+    "nazwa": "jabłko",
+    "produkt": "jabłko",
+    "ilosc": 3,
+    "jednostka": "szt.",
+    "kcal": 210,
+    "bialko": 0,
+    "grupa": null,
+    "uwaga": null,
+    "kategoria": "świeże",
+    "ref": "s0"
+   },
+   {
+    "nazwa": "twaróg półtłusty",
+    "produkt": "twaróg półtłusty",
+    "ilosc": 150,
+    "jednostka": "g",
+    "kcal": 195,
+    "bialko": 27,
+    "grupa": null,
+    "uwaga": null,
+    "kategoria": "świeże",
+    "ref": "s1"
+   },
+   {
+    "nazwa": "orzechy włoskie",
+    "produkt": "orzechy włoskie",
+    "ilosc": 25,
+    "jednostka": "g",
+    "kcal": 162,
+    "bialko": 4,
+    "grupa": null,
+    "uwaga": null,
+    "kategoria": "zapas",
+    "ref": "s2"
+   },
+   {
+    "nazwa": "miód",
+    "produkt": "miód",
+    "ilosc": 15,
+    "jednostka": "g",
+    "kcal": 45,
+    "bialko": 0,
+    "grupa": null,
+    "uwaga": null,
+    "kategoria": "zapas",
+    "ref": "s3"
+   },
+   {
+    "nazwa": "skyr naturalny",
+    "produkt": "skyr naturalny",
+    "ilosc": 150,
+    "jednostka": "g",
+    "kcal": 94,
+    "bialko": 16,
+    "grupa": null,
+    "uwaga": null,
+    "kategoria": "świeże",
+    "ref": "s4"
+   }
+  ],
+  "przyprawy": [
+   "cynamon"
+  ],
+  "razem": {
+   "kcal": 706,
+   "bialko": 47
+  },
+  "na_porcje": {
+   "kcal": 353,
+   "bialko": 24
+  },
+  "tylko_wybor": false,
+  "weekend": false,
+  "warianty": [],
+  "kroki": [
+   "Piekarnik nagrzej do 190°C (airfryer 180°C). Jabłka umyj, odetnij czapeczki i wydrąż gniazda nasienne, zostawiając dno.",
+   "Twaróg (150 g) rozgnieć widelcem z posiekanymi orzechami (25 g), miodem (15 g) i cynamonem. Nadziej tym jabłka.",
+   "Piecz 20 min (w airfryerze 15 min), aż jabłka zmiękną, ale nie rozpadną się.",
+   "Podaj ciepłe, z kleksem skyru (150 g) na wierzchu."
+  ],
+  "odgrzewanie": null,
+  "uwaga": null,
+  "wieczorem": [],
+  "podzial": {},
+  "zrodlo": [
+   "dodane do bazy"
+  ],
+  "wystapienia": [],
+  "kroki_liczby": [
+   [],
+   [
+    [
+     "150 g",
+     "s1",
+     1
+    ],
+    [
+     "25 g",
+     "s2",
+     1
+    ],
+    [
+     "15 g",
+     "s3",
+     1
+    ]
+   ],
+   [],
+   [
+    [
+     "150 g",
+     "s4",
+     1
+    ]
+   ]
+  ],
+  "kroki_skl": [
+   [
+    [
+     "s0",
+     1.0,
+     0
+    ]
+   ],
+   [
+    [
+     "s1",
+     1.0,
+     0
+    ],
+    [
+     "s2",
+     1.0,
+     0
+    ],
+    [
+     "s3",
+     1.0,
+     0
+    ]
+   ],
+   [],
+   [
+    [
+     "s4",
+     1.0,
+     0
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "de3-lody-ze-skyru-i-mrozonych-owocow",
+  "typ": "deser",
+  "porcje": 2,
+  "kod": "DE3",
+  "nazwa": "Szybkie lody ze skyru i mrożonych owoców",
+  "dodane": true,
+  "czas": "5 min",
+  "sprzet": "blender",
+  "skladniki": [
+   {
+    "nazwa": "owoce mrożone",
+    "produkt": "owoce mrożone",
+    "ilosc": 300,
+    "jednostka": "g",
+    "kcal": 120,
+    "bialko": 3,
+    "grupa": null,
+    "uwaga": null,
+    "kategoria": "zamrażarka",
+    "ref": "s0"
+   },
+   {
+    "nazwa": "skyr naturalny",
+    "produkt": "skyr naturalny",
+    "ilosc": 300,
+    "jednostka": "g",
+    "kcal": 189,
+    "bialko": 33,
+    "grupa": null,
+    "uwaga": null,
+    "kategoria": "świeże",
+    "ref": "s1"
+   },
+   {
+    "nazwa": "odżywka białkowa",
+    "produkt": "odżywka białkowa",
+    "ilosc": 30,
+    "jednostka": "g",
+    "kcal": 120,
+    "bialko": 22,
+    "grupa": null,
+    "uwaga": null,
+    "kategoria": "zapas",
+    "ref": "s2"
+   },
+   {
+    "nazwa": "miód",
+    "produkt": "miód",
+    "ilosc": 20,
+    "jednostka": "g",
+    "kcal": 60,
+    "bialko": 0,
+    "grupa": null,
+    "uwaga": null,
+    "kategoria": "zapas",
+    "ref": "s3"
+   },
+   {
+    "nazwa": "granola",
+    "produkt": "granola",
+    "ilosc": 30,
+    "jednostka": "g",
+    "kcal": 126,
+    "bialko": 3,
+    "grupa": null,
+    "uwaga": null,
+    "kategoria": "zapas",
+    "ref": "s4"
+   }
+  ],
+  "przyprawy": [],
+  "razem": {
+   "kcal": 615,
+   "bialko": 61
+  },
+  "na_porcje": {
+   "kcal": 308,
+   "bialko": 30
+  },
+  "tylko_wybor": false,
+  "weekend": false,
+  "warianty": [],
+  "kroki": [
+   "Owoce mrożone (300 g) wsyp do blendera prosto z zamrażarki, dodaj skyr (300 g), odżywkę (30 g) i miód (20 g).",
+   "Blenduj na przemian z dociskaniem, 1–2 min, aż powstanie gładka masa jak lody. Jeśli blender stoi, dodaj łyk mleka.",
+   "Nałóż do dwóch miseczek i posyp granolą (30 g). Jedz od razu, zanim się roztopi."
+  ],
+  "odgrzewanie": null,
+  "uwaga": null,
+  "wieczorem": [],
+  "podzial": {},
+  "zrodlo": [
+   "dodane do bazy"
+  ],
+  "wystapienia": [],
+  "kroki_liczby": [
+   [
+    [
+     "300 g",
+     "s0",
+     1
+    ],
+    [
+     "300 g",
+     "s1",
+     1
+    ],
+    [
+     "30 g",
+     "s2",
+     1
+    ],
+    [
+     "20 g",
+     "s3",
+     1
+    ]
+   ],
+   [],
+   [
+    [
+     "30 g",
+     "s4",
+     1
+    ]
+   ]
+  ],
+  "kroki_skl": [
+   [
+    [
+     "s0",
+     1.0,
+     0
+    ],
+    [
+     "s1",
+     1.0,
+     0
+    ],
+    [
+     "s2",
+     1.0,
+     0
+    ],
+    [
+     "s3",
+     1.0,
+     0
+    ]
+   ],
+   [],
+   [
+    [
+     "s4",
+     1.0,
+     0
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "de4-tiramisu-proteinowe-w-szklankach",
+  "typ": "deser",
+  "porcje": 2,
+  "kod": "DE4",
+  "nazwa": "Tiramisu proteinowe w szklankach",
+  "dodane": true,
+  "czas": "10 min",
+  "sprzet": "miska, 2 szklanki",
+  "skladniki": [
+   {
+    "nazwa": "skyr naturalny",
+    "produkt": "skyr naturalny",
+    "ilosc": 300,
+    "jednostka": "g",
+    "kcal": 189,
+    "bialko": 33,
+    "grupa": null,
+    "uwaga": null,
+    "kategoria": "świeże",
+    "ref": "s0"
+   },
+   {
+    "nazwa": "odżywka białkowa",
+    "produkt": "odżywka białkowa",
+    "ilosc": 30,
+    "jednostka": "g",
+    "kcal": 120,
+    "bialko": 22,
+    "grupa": null,
+    "uwaga": null,
+    "kategoria": "zapas",
+    "ref": "s1"
+   },
+   {
+    "nazwa": "kakao gorzkie",
+    "produkt": "kakao gorzkie",
+    "ilosc": 10,
+    "jednostka": "g",
+    "kcal": 24,
+    "bialko": 2,
+    "grupa": null,
+    "uwaga": null,
+    "kategoria": "zapas",
+    "ref": "s2"
+   },
+   {
+    "nazwa": "granola",
+    "produkt": "granola",
+    "ilosc": 70,
+    "jednostka": "g",
+    "kcal": 294,
+    "bialko": 7,
+    "grupa": null,
+    "uwaga": null,
+    "kategoria": "zapas",
+    "ref": "s3"
+   },
+   {
+    "nazwa": "miód",
+    "produkt": "miód",
+    "ilosc": 20,
+    "jednostka": "g",
+    "kcal": 60,
+    "bialko": 0,
+    "grupa": null,
+    "uwaga": null,
+    "kategoria": "zapas",
+    "ref": "s4"
+   }
+  ],
+  "przyprawy": [
+   "kawa rozpuszczalna lub parzona"
+  ],
+  "razem": {
+   "kcal": 687,
+   "bialko": 64
+  },
+  "na_porcje": {
+   "kcal": 344,
+   "bialko": 32
+  },
+  "tylko_wybor": false,
+  "weekend": false,
+  "warianty": [],
+  "kroki": [
+   "Zaparz mocną kawę (pół szklanki) i ostudź ją. Skyr (300 g) wymieszaj z odżywką (30 g) i miodem (20 g) na gładki krem.",
+   "Granolę (70 g) podziel na dwie szklanki i zroś ostudzoną kawą, żeby lekko zmiękła.",
+   "Na granolę nałóż krem, posyp przez sitko kakaem (10 g). Odstaw do lodówki na 15 min albo zjedz od razu."
+  ],
+  "odgrzewanie": null,
+  "uwaga": null,
+  "wieczorem": [],
+  "podzial": {},
+  "zrodlo": [
+   "dodane do bazy"
+  ],
+  "wystapienia": [],
+  "kroki_liczby": [
+   [
+    [
+     "300 g",
+     "s0",
+     1
+    ],
+    [
+     "30 g",
+     "s1",
+     1
+    ],
+    [
+     "20 g",
+     "s4",
+     1
+    ]
+   ],
+   [
+    [
+     "70 g",
+     "s3",
+     1
+    ]
+   ],
+   [
+    [
+     "10 g",
+     "s2",
+     1
+    ]
+   ]
+  ],
+  "kroki_skl": [
+   [
+    [
+     "s0",
+     1.0,
+     0
+    ],
+    [
+     "s1",
+     1.0,
+     0
+    ],
+    [
+     "s4",
+     1.0,
+     0
+    ]
+   ],
+   [
+    [
+     "s3",
+     1.0,
+     0
+    ]
+   ],
+   [
+    [
+     "s2",
+     1.0,
+     0
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "de5-placuszki-bananowe-ze-skyrem-i-dzemem",
+  "typ": "deser",
+  "porcje": 2,
+  "kod": "DE5",
+  "nazwa": "Placuszki bananowe ze skyrem i dżemem",
+  "dodane": true,
+  "czas": "20 min",
+  "sprzet": "patelnia, blender lub widelec",
+  "skladniki": [
+   {
+    "nazwa": "banan",
+    "produkt": "banan",
+    "ilosc": 2,
+    "jednostka": "szt.",
+    "kcal": 180,
+    "bialko": 2,
+    "grupa": null,
+    "uwaga": null,
+    "kategoria": "świeże",
+    "ref": "s0"
+   },
+   {
+    "nazwa": "jaja",
+    "produkt": "jaja",
+    "ilosc": 2,
+    "jednostka": "szt.",
+    "kcal": 156,
+    "bialko": 13,
+    "grupa": null,
+    "uwaga": null,
+    "kategoria": "świeże",
+    "ref": "s1"
+   },
+   {
+    "nazwa": "płatki owsiane",
+    "produkt": "płatki owsiane",
+    "ilosc": 50,
+    "jednostka": "g",
+    "kcal": 185,
+    "bialko": 6,
+    "grupa": null,
+    "uwaga": null,
+    "kategoria": "zapas",
+    "ref": "s2"
+   },
+   {
+    "nazwa": "odżywka białkowa",
+    "produkt": "odżywka białkowa",
+    "ilosc": 20,
+    "jednostka": "g",
+    "kcal": 80,
+    "bialko": 15,
+    "grupa": null,
+    "uwaga": null,
+    "kategoria": "zapas",
+    "ref": "s3"
+   },
+   {
+    "nazwa": "skyr naturalny",
+    "produkt": "skyr naturalny",
+    "ilosc": 150,
+    "jednostka": "g",
+    "kcal": 94,
+    "bialko": 16,
+    "grupa": null,
+    "uwaga": null,
+    "kategoria": "świeże",
+    "ref": "s4"
+   },
+   {
+    "nazwa": "dżem",
+    "produkt": "dżem",
+    "ilosc": 20,
+    "jednostka": "g",
+    "kcal": 40,
+    "bialko": 0,
+    "grupa": null,
+    "uwaga": null,
+    "kategoria": "zapas",
+    "ref": "s5"
+   }
+  ],
+  "przyprawy": [
+   "olej do smażenia (odrobina)",
+   "cynamon"
+  ],
+  "razem": {
+   "kcal": 735,
+   "bialko": 52
+  },
+  "na_porcje": {
+   "kcal": 368,
+   "bialko": 26
+  },
+  "tylko_wybor": false,
+  "weekend": false,
+  "warianty": [],
+  "kroki": [
+   "Banany rozgnieć widelcem na papkę (albo zblenduj) i wymieszaj z jajkami, płatkami owsianymi (50 g) i odżywką (20 g). Odstaw na 5 min, żeby płatki napęczniały.",
+   "Patelnię nieprzywierającą rozgrzej na średnim ogniu i lekko wysmaruj olejem. Smaż małe placuszki po 2–3 min z każdej strony, aż się zarumienią.",
+   "Podaj ze skyrem (150 g) i dżemem (20 g)."
+  ],
+  "odgrzewanie": null,
+  "uwaga": null,
+  "wieczorem": [],
+  "podzial": {},
+  "zrodlo": [
+   "dodane do bazy"
+  ],
+  "wystapienia": [],
+  "kroki_liczby": [
+   [
+    [
+     "50 g",
+     "s2",
+     1
+    ],
+    [
+     "20 g",
+     "s3",
+     1
+    ]
+   ],
+   [],
+   [
+    [
+     "150 g",
+     "s4",
+     1
+    ],
+    [
+     "20 g",
+     "s5",
+     1
+    ]
+   ]
+  ],
+  "kroki_skl": [
+   [
+    [
+     "s2",
+     1.0,
+     0
+    ],
+    [
+     "s3",
+     1.0,
+     0
+    ],
+    [
+     "s0",
+     1.0,
+     0
+    ],
+    [
+     "s1",
+     1.0,
+     0
+    ]
+   ],
+   [],
+   [
+    [
+     "s4",
+     1.0,
+     0
+    ],
+    [
+     "s5",
+     1.0,
+     0
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "de6-grillowany-ananas-z-jogurtem-i-maslem-orzechowym",
+  "typ": "deser",
+  "porcje": 2,
+  "kod": "DE6",
+  "nazwa": "Grillowany ananas z jogurtem, skyrem i masłem orzechowym",
+  "dodane": true,
+  "czas": "10 min",
+  "sprzet": "patelnia grillowa lub zwykła",
+  "skladniki": [
+   {
+    "nazwa": "ananas z puszki (mała 230 g)",
+    "produkt": "ananas z puszki (mała 230 g)",
+    "ilosc": 230,
+    "jednostka": "g",
+    "kcal": 138,
+    "bialko": 2,
+    "grupa": null,
+    "uwaga": null,
+    "kategoria": "zapas",
+    "ref": "s0"
+   },
+   {
+    "nazwa": "jogurt naturalny",
+    "produkt": "jogurt naturalny",
+    "ilosc": 200,
+    "jednostka": "g",
+    "kcal": 120,
+    "bialko": 9,
+    "grupa": null,
+    "uwaga": null,
+    "kategoria": "świeże",
+    "ref": "s1"
+   },
+   {
+    "nazwa": "skyr naturalny",
+    "produkt": "skyr naturalny",
+    "ilosc": 200,
+    "jednostka": "g",
+    "kcal": 126,
+    "bialko": 22,
+    "grupa": null,
+    "uwaga": null,
+    "kategoria": "świeże",
+    "ref": "s2"
+   },
+   {
+    "nazwa": "masło orzechowe",
+    "produkt": "masło orzechowe",
+    "ilosc": 30,
+    "jednostka": "g",
+    "kcal": 180,
+    "bialko": 7,
+    "grupa": null,
+    "uwaga": null,
+    "kategoria": "zapas",
+    "ref": "s3"
+   },
+   {
+    "nazwa": "odżywka białkowa",
+    "produkt": "odżywka białkowa",
+    "ilosc": 20,
+    "jednostka": "g",
+    "kcal": 80,
+    "bialko": 15,
+    "grupa": null,
+    "uwaga": null,
+    "kategoria": "zapas",
+    "ref": "s4"
+   },
+   {
+    "nazwa": "miód",
+    "produkt": "miód",
+    "ilosc": 15,
+    "jednostka": "g",
+    "kcal": 45,
+    "bialko": 0,
+    "grupa": null,
+    "uwaga": null,
+    "kategoria": "zapas",
+    "ref": "s5"
+   }
+  ],
+  "przyprawy": [],
+  "razem": {
+   "kcal": 689,
+   "bialko": 55
+  },
+  "na_porcje": {
+   "kcal": 344,
+   "bialko": 28
+  },
+  "tylko_wybor": false,
+  "weekend": false,
+  "warianty": [],
+  "kroki": [
+   "Ananas (230 g) odsącz i osusz ręcznikiem papierowym. Smaż na rozgrzanej suchej patelni po 2 min z każdej strony, aż pojawią się brązowe prążki.",
+   "Jogurt (200 g), skyr (200 g) i odżywkę (20 g) wymieszaj na gładki krem.",
+   "Krem rozłóż do dwóch miseczek, na wierzch ułóż ciepły ananas. Polej masłem orzechowym (30 g) podgrzanym 15 s w mikrofalówce i miodem (15 g)."
+  ],
+  "odgrzewanie": null,
+  "uwaga": null,
+  "wieczorem": [],
+  "podzial": {},
+  "zrodlo": [
+   "dodane do bazy"
+  ],
+  "wystapienia": [],
+  "kroki_liczby": [
+   [
+    [
+     "230 g",
+     "s0",
+     1
+    ]
+   ],
+   [
+    [
+     "200 g",
+     "s1",
+     1
+    ],
+    [
+     "200 g",
+     "s2",
+     1
+    ],
+    [
+     "20 g",
+     "s4",
+     1
+    ]
+   ],
+   [
+    [
+     "30 g",
+     "s3",
+     1
+    ],
+    [
+     "15 g",
+     "s5",
+     1
+    ]
+   ]
+  ],
+  "kroki_skl": [
+   [
+    [
+     "s0",
+     1.0,
+     0
+    ]
+   ],
+   [
+    [
+     "s1",
+     1.0,
+     0
+    ],
+    [
+     "s2",
+     1.0,
+     0
+    ],
+    [
+     "s4",
+     1.0,
+     0
+    ]
+   ],
+   [
+    [
+     "s3",
+     1.0,
+     0
+    ],
+    [
+     "s5",
+     1.0,
+     0
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "de7-sernik-proteinowy-w-kokilkach",
+  "typ": "deser",
+  "porcje": 2,
+  "kod": "DE7",
+  "nazwa": "Sernik proteinowy w kokilkach z owocami",
+  "dodane": true,
+  "czas": "30 min (aktywnie 10)",
+  "sprzet": "airfryer lub piekarnik, 2 kokilki lub kubki",
+  "skladniki": [
+   {
+    "nazwa": "twaróg półtłusty",
+    "produkt": "twaróg półtłusty",
+    "ilosc": 200,
+    "jednostka": "g",
+    "kcal": 260,
+    "bialko": 36,
+    "grupa": null,
+    "uwaga": null,
+    "kategoria": "świeże",
+    "ref": "s0"
+   },
+   {
+    "nazwa": "skyr naturalny",
+    "produkt": "skyr naturalny",
+    "ilosc": 100,
+    "jednostka": "g",
+    "kcal": 63,
+    "bialko": 11,
+    "grupa": null,
+    "uwaga": null,
+    "kategoria": "świeże",
+    "ref": "s1"
+   },
+   {
+    "nazwa": "jaja",
+    "produkt": "jaja",
+    "ilosc": 2,
+    "jednostka": "szt.",
+    "kcal": 156,
+    "bialko": 13,
+    "grupa": null,
+    "uwaga": null,
+    "kategoria": "świeże",
+    "ref": "s2"
+   },
+   {
+    "nazwa": "odżywka białkowa",
+    "produkt": "odżywka białkowa",
+    "ilosc": 20,
+    "jednostka": "g",
+    "kcal": 80,
+    "bialko": 15,
+    "grupa": null,
+    "uwaga": null,
+    "kategoria": "zapas",
+    "ref": "s3"
+   },
+   {
+    "nazwa": "miód",
+    "produkt": "miód",
+    "ilosc": 15,
+    "jednostka": "g",
+    "kcal": 45,
+    "bialko": 0,
+    "grupa": null,
+    "uwaga": null,
+    "kategoria": "zapas",
+    "ref": "s4"
+   },
+   {
+    "nazwa": "owoce mrożone",
+    "produkt": "owoce mrożone",
+    "ilosc": 100,
+    "jednostka": "g",
+    "kcal": 40,
+    "bialko": 1,
+    "grupa": null,
+    "uwaga": null,
+    "kategoria": "zamrażarka",
+    "ref": "s5"
+   }
+  ],
+  "przyprawy": [
+   "wanilia lub skórka z cytryny (opcjonalnie)"
+  ],
+  "razem": {
+   "kcal": 644,
+   "bialko": 76
+  },
+  "na_porcje": {
+   "kcal": 322,
+   "bialko": 38
+  },
+  "tylko_wybor": false,
+  "weekend": false,
+  "warianty": [],
+  "kroki": [
+   "Twaróg (200 g) rozgnieć widelcem i zmiksuj ze skyrem (100 g), jajkami, odżywką (20 g) i miodem (15 g) na gładką masę bez grudek.",
+   "Masę przelej do dwóch kokilek lub kubków żaroodpornych. Piecz w 160°C (airfryer lub piekarnik) 20–25 min, aż brzegi się zetną, a środek lekko drży.",
+   "Ostudź 10 min. Owoce mrożone (100 g) podgrzej w mikrofalówce 1 min i polej nimi sernik."
+  ],
+  "odgrzewanie": null,
+  "uwaga": null,
+  "wieczorem": [],
+  "podzial": {},
+  "zrodlo": [
+   "dodane do bazy"
+  ],
+  "wystapienia": [],
+  "kroki_liczby": [
+   [
+    [
+     "200 g",
+     "s0",
+     1
+    ],
+    [
+     "100 g",
+     "s1",
+     1
+    ],
+    [
+     "20 g",
+     "s3",
+     1
+    ],
+    [
+     "15 g",
+     "s4",
+     1
+    ]
+   ],
+   [],
+   [
+    [
+     "100 g",
+     "s5",
+     1
+    ]
+   ]
+  ],
+  "kroki_skl": [
+   [
+    [
+     "s0",
+     1.0,
+     0
+    ],
+    [
+     "s1",
+     1.0,
+     0
+    ],
+    [
+     "s3",
+     1.0,
+     0
+    ],
+    [
+     "s4",
+     1.0,
+     0
+    ],
+    [
+     "s2",
+     1.0,
+     0
+    ]
+   ],
+   [],
+   [
+    [
+     "s5",
+     1.0,
+     0
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "de8-mus-czekoladowy-z-awokado-i-bananem",
+  "typ": "deser",
+  "porcje": 2,
+  "kod": "DE8",
+  "nazwa": "Mus czekoladowy z awokado i bananem",
+  "dodane": true,
+  "czas": "10 min",
+  "sprzet": "blender",
+  "skladniki": [
+   {
+    "nazwa": "awokado",
+    "produkt": "awokado",
+    "ilosc": 1,
+    "jednostka": "szt.",
+    "kcal": 220,
+    "bialko": 2,
+    "grupa": null,
+    "uwaga": null,
+    "kategoria": "świeże",
+    "ref": "s0"
+   },
+   {
+    "nazwa": "banan",
+    "produkt": "banan",
+    "ilosc": 1,
+    "jednostka": "szt.",
+    "kcal": 90,
+    "bialko": 1,
+    "grupa": null,
+    "uwaga": null,
+    "kategoria": "świeże",
+    "ref": "s1"
+   },
+   {
+    "nazwa": "skyr naturalny",
+    "produkt": "skyr naturalny",
+    "ilosc": 300,
+    "jednostka": "g",
+    "kcal": 189,
+    "bialko": 33,
+    "grupa": null,
+    "uwaga": null,
+    "kategoria": "świeże",
+    "ref": "s2"
+   },
+   {
+    "nazwa": "kakao gorzkie",
+    "produkt": "kakao gorzkie",
+    "ilosc": 20,
+    "jednostka": "g",
+    "kcal": 48,
+    "bialko": 4,
+    "grupa": null,
+    "uwaga": null,
+    "kategoria": "zapas",
+    "ref": "s3"
+   },
+   {
+    "nazwa": "miód",
+    "produkt": "miód",
+    "ilosc": 20,
+    "jednostka": "g",
+    "kcal": 60,
+    "bialko": 0,
+    "grupa": null,
+    "uwaga": null,
+    "kategoria": "zapas",
+    "ref": "s4"
+   },
+   {
+    "nazwa": "odżywka białkowa",
+    "produkt": "odżywka białkowa",
+    "ilosc": 30,
+    "jednostka": "g",
+    "kcal": 120,
+    "bialko": 22,
+    "grupa": null,
+    "uwaga": null,
+    "kategoria": "zapas",
+    "ref": "s5"
+   }
+  ],
+  "przyprawy": [
+   "szczypta soli"
+  ],
+  "razem": {
+   "kcal": 727,
+   "bialko": 62
+  },
+  "na_porcje": {
+   "kcal": 364,
+   "bialko": 31
+  },
+  "tylko_wybor": false,
+  "weekend": false,
+  "warianty": [],
+  "kroki": [
+   "Awokado przekrój, wyjmij pestkę i wyskrob miąższ do blendera. Dodaj banana w kawałkach.",
+   "Dodaj skyr (300 g), kakao (20 g), miód (20 g) i odżywkę (30 g). Blenduj 1–2 min, aż mus będzie jedwabiście gładki.",
+   "Rozlej do dwóch szklanek lub miseczek. Schłodź 10 min w zamrażarce albo jedz od razu. Dla ozdoby plasterek banana."
+  ],
+  "odgrzewanie": null,
+  "uwaga": null,
+  "wieczorem": [],
+  "podzial": {},
+  "zrodlo": [
+   "dodane do bazy"
+  ],
+  "wystapienia": [],
+  "kroki_liczby": [
+   [],
+   [
+    [
+     "300 g",
+     "s2",
+     1
+    ],
+    [
+     "20 g",
+     "s3",
+     1
+    ],
+    [
+     "20 g",
+     "s4",
+     1
+    ],
+    [
+     "30 g",
+     "s5",
+     1
+    ]
+   ],
+   []
+  ],
+  "kroki_skl": [
+   [
+    [
+     "s0",
+     1.0,
+     0
+    ],
+    [
+     "s1",
+     1.0,
+     0
+    ]
+   ],
+   [
+    [
+     "s2",
+     1.0,
+     0
+    ],
+    [
+     "s3",
+     1.0,
+     0
+    ],
+    [
+     "s4",
+     1.0,
+     0
+    ],
+    [
+     "s5",
+     1.0,
+     0
+    ]
+   ],
+   []
+  ]
  }
 ]

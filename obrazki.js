@@ -95,6 +95,7 @@ const Obr = (() => {
     const n = norm(d.nazwa), typ = d.typ || '';
     let t;
     if (typ === 'koktajl' || typ === 'koktajl_maly') t = szklanka(n);
+    else if (typ === 'deser') t = miskaDeser(n);
     else if (/pizza/.test(n)) t = pizza();
     else if (/burger/.test(n)) t = burger();
     else if (/wrap|tortill|kebab|fajitas/.test(n)) t = wrap(n);

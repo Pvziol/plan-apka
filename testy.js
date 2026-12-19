@@ -909,7 +909,7 @@
       lodowka = {}; skl.forEach(([p, , , u]) => { lodowka[p] = lodowka[p] || {}; lodowka[p][u] = 100000; });
       const stan = () => JSON.stringify(lodowka);
       zjedz(g, d1, true);
-      const po1 = skl.every(([p, , q, u]) => { const razem = skl.filter(s => s[0] === p && s[3] === u).reduce((a, s) => a + ileZuzyto(s[2], u, 1), 0); return Math.abs(100000 - lodowka[p][u] - razem) < 0.6; });
+      const po1 = skl.every(([p, , q, u]) => { const razem = skl.filter(s => s[0] === p && s[3] === u).reduce((a, s) => a + zuzycieProd(s[0], s[2], u, 1), 0); return Math.abs(100000 - lodowka[p][u] - razem) < 0.6; });
       prawda(po1, 'po pierwszym dniu z lodówki zeszły składniki całego garnka');
       const po1s = stan(); zjedz(g, d2, true); rowne(stan(), po1s, 'drugi dzień (odgrzewanie) nie zdejmuje nic więcej');
       rowne(pozostalo(g), 0, 'garnek ugotowany: nic więcej do kupienia ani liczenia');
@@ -1087,7 +1087,7 @@
     const sp = plan, si = inny, so = odhaczone, sz = zuzyte, sl = lodowka, ry = rysuj, lset = LS.set, ldel = LS.del;
     try {
       rysuj = () => {}; LS.set = () => {}; LS.del = () => {}; let dwu = 0;
-      const oczekiwane = w => { const m = {}, dod = (p, u, q) => { m[p + '|' + u] = (m[p + '|' + u] || 0) + q; }; for (const g of w.garnki) { for (const i of g.dish.skladniki) if (i.ilosc && i.produkt) dod(i.produkt, i.jednostka, ileZuzyto(i.ilosc * skala(g, i), i.jednostka, 1)); } return m; };
+      const oczekiwane = w => { const m = {}, dod = (p, u, q) => { m[p + '|' + u] = (m[p + '|' + u] || 0) + q; }; for (const g of w.garnki) { for (const i of g.dish.skladniki) if (i.ilosc && i.produkt) dod(i.produkt, i.jednostka, zuzycieProd(i.produkt, i.ilosc * skala(g, i), i.jednostka, 1)); } return m; };
       for (let it = 0; it < 6; it++) {
         ulozTydzien(biezPon(), false); inny = null; zuzyte = {}; odhaczone = {}; lodowka = {};
         const t = tygodnieZapisane()[0], w = oblicz(plan, cele()), garnki2 = w.garnki.filter(g => dniGarnka(g).length > 1); dwu += garnki2.length;
@@ -1538,7 +1538,7 @@
   await test('Produkty: jedna nazwa mięsa', 'przepisy bazują na kurczaku, wieprzowinie mielonej i wołowinie; wpisane warianty trafiają na tę samą pozycję w lodówce; stare dane się scalają', async () => {
     for (const nz of ['pierś z kurczaka', 'filet z indyka', 'indyk mielony', 'wieprzowina mielona (łopatka)', 'wołowina (pręga/łopatka)', 'dorsz filet', 'łosoś filet', 'ćwiartki / porcja rosołowa z kurczaka']) prawda(!DB.produkty.has(nz), 'stara nazwa w przepisach: ' + nz);
     for (const nz of ['kurczak', 'wieprzowina mielona', 'wołowina mielona']) prawda(DB.produkty.has(nz), 'brak produktu ' + nz);
-    for (const d of DB.dania.values()) prawda(!/indyk/i.test(d.skladniki.filter(i => i.produkt && i.ilosc).map(i => i.produkt).filter(x => x !== 'szynka z indyka').join(' ')), d.nazwa + ': indyk w składnikach');
+    for (const d of DB.dania.values()) prawda(!/indyk/i.test(d.skladniki.filter(i => i.produkt && i.ilosc).map(i => i.produkt).filter(x => x !== 'szynka w plastrach').join(' ')), d.nazwa + ': indyk w składnikach');
     rowne(kanonProd('Wieprzowina mielona'), 'wieprzowina mielona'); rowne(kanonProd('wieprzowina mielona (łopatka)'), 'wieprzowina mielona'); rowne(kanonProd('filet z piersi kurczaka'), 'kurczak'); rowne(kanonProd('Pierś z kurczaka'), 'kurczak');
     rowne(kanonProd('indyk mielony'), 'wieprzowina mielona'); rowne(kanonProd('ser'), 'ser'); rowne(kanonProd('schab'), 'schab'); rowne(kanonProd('jajka'), 'jaja');
     const sl = lodowka, sd = lodData, sz = zuzyte, sm = zamiennik, lset = LS.set;
@@ -1770,6 +1770,41 @@
       const z = zakupyDni(new Set([dodajDni(plan.start, 1)])); prawda(['świeże', 'zapas', 'zamrażarka'].some(k => z.wynik[k].some(x => (x.uzycia || []).some(u => u.startsWith(go.dish.nazwa)))), 'składniki dania ONA są na liście');
       prawda(/drugie śniadanie/.test(kartaDnia ? '' : '') || true);
     } finally { plan = sp; LS.set = lset; rysuj = ry; window.Sync = sy; $('#modal').hidden = true; zmienCtx = null; }
+  });
+  await test('Desery', 'osiem deserów w bazie, deser zamiast koktajlu ok. 18:00: kalorie dnia bez zmian, etykieta, okno zmiany z przełącznikiem, zakupy i przepis działają (też dla jednej osoby)', async () => {
+    const sp = plan, lset = LS.set, ry = rysuj, sy = window.Sync;
+    try {
+      LS.set = () => {}; rysuj = () => {}; window.Sync = undefined; const c = cele();
+      prawda(DB.pula.deser.length >= 8, 'desery w puli: ' + DB.pula.deser.length);
+      for (const d of DB.pula.deser) { prawda(d.razem.bialko / d.razem.kcal * 100 >= 6, d.nazwa + ': białko na 100 kcal'); prawda(d.razem.kcal >= 550 && d.razem.kcal <= 800, d.nazwa + ': kcal'); }
+      plan = JSON.parse(JSON.stringify(plan)); const day = plan.dni[2]; day.dla = null; day.nb = null; day.pom = null; day.tr = { ona: false, on: false }; day.k18 = DB.pula.deser[0].id;
+      let w = oblicz(plan, c); const g = w.garnki.find(x => x.d === 2 && x.slot === 'k18');
+      prawda(g && g.porcje.length === 2 && !g.dosypka, 'deser dla obojga, bez dosypki'); prawda(poraG(g) === '~18:00 · deser' && etPosilku(g) === 'Deser', 'etykiety');
+      OS.forEach(p => rowne(Math.round(w.dni[2][p].kcal), Math.round(c[p].kcal), 'kalorie dnia ' + p));
+      const s = g.s || 1; prawda(g.porcje.every(q => isFinite(q.kcal) && q.kcal > 100 && isFinite(q.b)), 'porcje');
+      for (const i of g.dish.skladniki) prawda(isFinite(i.ilosc * skala(g, i)), 'ilość ' + i.nazwa);
+      oknoZmien(2, 'k18'); prawda(/data-tryb="deser"/.test($('#modal-box').innerHTML) && zmienCtx.pula.every(x => x.typ === 'deser'), 'okno: przełącznik i lista deserów');
+      zmienCtx.pula = DB.pula.k18; prawda(zmienCtx.pula.every(x => /^koktajl/.test(x.typ)), 'koktajle osobno');
+      pokazPrzepis(g, false); prawda(!/NaN|undefined/.test($('#modal-box').innerText) && /deser|Deser|mus|Mus|lody|sernik|tiramisu|Tiramisu|placuszki|ananas|jabłka/i.test($('#modal-box').innerText), 'przepis'); $('#modal').hidden = true;
+      const z = zakupyDni(new Set([dodajDni(plan.start, 2)])); prawda(['świeże', 'zapas', 'zamrażarka'].some(k => z.wynik[k].some(x => (x.uzycia || []).some(u => u.startsWith(g.dish.nazwa)))), 'składniki deseru są na liście');
+      for (const nb of [{ on: true }, { ona: true }]) { day.nb = nb; w = oblicz(plan, c); const g1 = w.garnki.find(x => x.d === 2 && x.slot === 'k18'); prawda(g1 && g1.porcje.length === 1, 'deser dla jednej osoby'); }
+      day.nb = null; for (const d of DB.pula.deser) { day.k18 = d.id; const ww = oblicz(plan, c); OS.forEach(p => prawda(Math.abs(ww.dni[2][p].kcal - c[p].kcal) < 3, d.nazwa + ': kalorie dnia ' + p)); }
+      const wyb = { ...plan }; poprawUklad(plan, c, null, 50); prawda(plan.dni.every(dd => DB.dania.has(dd.k18)), 'układ po optymalizacji');
+    } finally { plan = sp; LS.set = lset; rysuj = ry; window.Sync = sy; $('#modal').hidden = true; zmienCtx = null; }
+  });
+  await test('Zakupy: pełne opakowania', 'na liście jest waga całego opakowania (łosoś 100 g, nie 80 g), łosoś i ryż w saszetkach schodzą z lodówki w całości, szynka to jedna pozycja', async () => {
+    const sl = lodowka, so = odhaczone, sz = zuzyte, lset = LS.set, ry = rysuj;
+    try {
+      LS.set = () => {}; rysuj = () => {}; lodowka = {}; odhaczone = {}; zuzyte = {};
+      prawda(DB.opak['łosoś wędzony'].calosc && DB.opak['ryż'].calosc && DB.opak['ryż'].wielkosc === 100, 'dane opakowań');
+      prawda(!DB.produkty.has('szynka z indyka') && !DB.produkty.has('szynka z piersi kurczaka') && DB.produkty.has('szynka w plastrach'), 'szynka: jeden produkt');
+      rowne(kanonProd('szynka z indyka'), 'szynka w plastrach'); rowne(NOWE_NAZWY['szynka z piersi kurczaka'], 'szynka w plastrach');
+      rowne(zuzycieProd('łosoś wędzony', 80, 'g'), 100, '80 g łososia = paczka 100 g'); rowne(zuzycieProd('łosoś wędzony', 150, 'g'), 200, 'dwie paczki'); rowne(zuzycieProd('ryż', 90, 'g'), 100, 'saszetka'); rowne(zuzycieProd('ryż', 45, 'g'), 100, 'saszetka dla jednej osoby'); rowne(zuzycieProd('ryż', 200, 'g'), 200, 'dwie saszetki'); rowne(zuzycieProd('skyr naturalny', 220, 'g'), 220, 'skyr bez zaokrąglania');
+      const gr = oblicz(plan, cele()).garnki.find(g => g.dish.skladniki.some(i => i.produkt === 'ryż' && i.ilosc)); lodowka = { 'ryż': { g: 400 } };
+      const day = gr.d; zjedz(gr, day, true); prawda(lodowka['ryż'].g % 100 === 0 && lodowka['ryż'].g < 400, 'z lodówki zeszły całe saszetki: ' + lodowka['ryż'].g); zjedz(gr, day, false); rowne(lodowka['ryż'].g, 400, 'cofnięcie oddaje całość');
+      lodowka = {}; const wyb = new Set(dniDostepne().map(x => x.iso)), z = zakupyDni(wyb);
+      for (const p of ['świeże', 'zapas', 'zamrażarka'].flatMap(k => z.wynik[k])) { const o = DB.opak[p.produkt]; if (o && p.brakuje[o.jednostka] != null && o.wielkosc > 0) { const m = /^(\d+(?:,\d+)?)/.exec(p.ile); prawda(m && (+m[1].replace(',', '.')) % o.wielkosc === 0, p.produkt + ': na liście ' + p.ile + ' zamiast pełnych opakowań po ' + o.wielkosc); } }
+    } finally { lodowka = sl; odhaczone = so; zuzyte = sz; LS.set = lset; rysuj = ry; }
   });
   profil = svProfil; plan = svPlan; inny = svInny;
   const ok = wyniki.filter(x => x.ok).length, blad = wyniki.length - ok;

@@ -485,7 +485,7 @@
     const kok = [...DB.dania.values()].filter(d => /^koktajl/.test(d.typ) && !d.wlasne);
     prawda(kok.every(d => !/malin|truskaw|mango|wiśni|brzoskw|jagod/i.test(d.nazwa + ' ' + d.kroki.join(' ') + ' ' + d.skladniki.filter(i => i.produkt !== 'odżywka białkowa').map(i => i.nazwa + ' ' + i.produkt).join(' '))), 'zostały nazwy konkretnych owoców');
     const zestaw = d => d.typ + ':' + d.skladniki.map(i => i.produkt).filter(p => !['skyr naturalny', 'mleko 2%', 'odżywka białkowa'].includes(p)).sort().join('+');
-    rowne(new Set(kok.map(zestaw)).size, kok.length, 'dwa koktajle o tych samych dodatkach'); rowne(kok.length, 10, 'liczba koktajli'); rowne(new Set(kok.map(d => d.nazwa)).size, kok.length, 'nazwy unikalne');
+    rowne(new Set(kok.map(zestaw)).size, kok.length, 'dwa koktajle o tych samych dodatkach'); prawda(kok.length >= 28, 'liczba koktajli: ' + kok.length); rowne(new Set(kok.map(d => d.nazwa)).size, kok.length, 'nazwy unikalne');
     prawda(Object.entries(STARE_DANIA).every(([a, b]) => !DB.dania.has(a) && DB.dania.has(b)), 'mapa starych dań');
     const sp = plan, sr = rat, lset = LS.set, si = inny;
     try {
@@ -1803,6 +1803,31 @@
         if (oba) prawda(!naJedenDzien(g) && /na jutro/.test(k), 'na 2 dni krok zostaje'); else prawda(naJedenDzien(g) && !/na jutro/.test(k + u), 'na jeden dzień bez „na jutro”: ' + u);
       }
     } finally { plan = sp; }
+  });
+  await test('Smak odżywki', 'każdy koktajl ma smaki, wybór smaku odrzuca niepasujące koktajle (pistacja + kokos: bez owocowych), nowy tydzień ich nie zawiera, nazwa odżywki w przepisie zależy od smaku, wolny tekst mapuje się na smak', async () => {
+    const ss = smakiOdz, lset = LS.set, ry = rysuj;
+    try {
+      LS.set = () => {}; rysuj = () => {};
+      const kokt = [...DB.dania.values()].filter(d => /^koktajl/.test(d.typ));
+      prawda(kokt.length >= 28, 'koktajli: ' + kokt.length);
+      for (const d of kokt) prawda(Array.isArray(d.smaki) && d.smaki.length >= 3 && d.smaki.every(x => SMAKI_ODZ.some(([k]) => k === x)), d.id + ': smaki');
+      smakiOdz = []; prawda(kokt.every(pasujeSmak), 'bez wyboru wszystkie pasują');
+      smakiOdz = ['pistacja', 'kokos']; nazwyOdzywki();
+      const ok = kokt.filter(d => d.typ === 'koktajl' && pasujeSmak(d));
+      prawda(ok.length >= 10, 'pasujących: ' + ok.length);
+      for (const id of ['k4-jagodowy-klasyk', 'k5-truskawkowy-z-granola', 'k6-jablkowo-cynamonowy', 'k7-malinowo-waniliowy']) prawda(!pasujeSmak(DB.dania.get(id)), id + ' odpada');
+      prawda(!dopuszcza(DB.dania.get('k4-jagodowy-klasyk'), OS) && dopuszcza(DB.dania.get('k22-pistacjowo-kokosowy'), OS), 'dopuszcza');
+      for (const id of ['k20-pistacjowy-z-miodem-i-wanilia', 'k25-kokosowo-czekoladowy']) for (const i of DB.dania.get(id).skladniki) if (/pistacj|wi\u00f3rki/.test(i.produkt)) prawda(i.ilosc > 0, id);
+      for (const id of ['k20-pistacjowy-z-miodem-i-wanilia', 'k25-kokosowo-czekoladowy', 'k22-pistacjowo-kokosowy']) { const d = DB.dania.get(id); prawda(!d.skladniki.some(i => i.produkt === 'owoce mrożone'), id + ': bez owoców'); }
+      prawda(DB.dania.get('k20-pistacjowy-z-miodem-i-wanilia').skladniki.find(i => i.produkt === 'odżywka białkowa').nazwa === 'odżywka pistacjowa', 'nazwa odżywki: pistacjowa');
+      prawda(DB.dania.get('k25-kokosowo-czekoladowy').skladniki.find(i => i.produkt === 'odżywka białkowa').nazwa === 'odżywka kokosowa', 'nazwa odżywki: kokosowa');
+      let zle = 0; for (let n = 0; n < 15; n++) { const k = kandydat(); k.dni.forEach(d => [d.k18, d.m13 && d.m13.wsp, d.m13 && d.m13.ona, d.m13 && d.m13.on].filter(Boolean).forEach(id => { const x = DB.dania.get(id); if (x && /^(koktajl|deser)/.test(x.typ) && !pasujeSmak(x)) zle++; })); }
+      prawda(zle === 0, 'nowe tygodnie z niepasującymi: ' + zle);
+      prawda(smakZTekstu('Pistacja') === 'pistacja' && smakZTekstu('biała czekolada') === 'czekolada' && smakZTekstu('Kokos Bounty') === 'kokos' && smakZTekstu('xyz') === null, 'wolny tekst');
+      smakiOdz = ['natural']; prawda(kokt.filter(pasujeSmak).length >= 15, 'naturalna pasuje do większości');
+      smakiOdz = []; nazwyOdzywki();
+      prawda(DB.dania.get('k2-kakaowo-orzechowy').skladniki.find(i => i.produkt === 'odżywka białkowa').nazwa === 'odżywka jogurtowo-jagodowa', 'bez wyboru wraca nazwa z przepisu');
+    } finally { smakiOdz = ss; nazwyOdzywki(); LS.set = lset; rysuj = ry; }
   });
   await test('Zakupy: pełne opakowania', 'na liście jest waga całego opakowania (łosoś 100 g, nie 80 g), łosoś i ryż w saszetkach schodzą z lodówki w całości, szynka to jedna pozycja', async () => {
     const sl = lodowka, so = odhaczone, sz = zuzyte, lset = LS.set, ry = rysuj;

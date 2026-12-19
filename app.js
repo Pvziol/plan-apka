@@ -74,6 +74,7 @@ let zakDni = LS.get('zakDni', null);                      // daty (RRRR-MM-DD), 
 let zmienCtx = null, spontG = null, spontWroc = false, spontFiltr = { typ: 'wszystko', q: '' };
 let zakladka = 'dzis';
 let wskazowki = LS.get('wskazowki', {});                     // które podpowiedzi „Wskazówka” już zamknięto (tylko ten telefon)
+let smakiOdz = LS.get('smakiOdz', []);                         // smaki odżywki białkowej, którą macie w domu (wspólne dla pary); puste = bez ograniczeń
 let wyklucz = LS.get('wyklucz', { ona: [], on: [] });         // czego kto nie je: grupy („g:ryby”) i własne słowa; wspólne dla pary
 let rat = LS.get('rat', {});                           // rat[id dania][osoba] = { v: 1–10, t: data, n: ile razy }: ocena dania osobno dla niej i dla niego (10 = ulubione)
 let korekta = LS.get('korekta', { ona: { kcal: 0, od: null, hist: [] }, on: { kcal: 0, od: null, hist: [] } });   // adaptacyjna korekta kalorii wg trendu wagi; wspólna
@@ -787,6 +788,7 @@ async function wczytajBaze() {
   [['odżywka białkowa', 'zapas', 'g'], ['skyr naturalny', 'świeże', 'g'], ['mleko 2%', 'świeże', 'ml']].forEach(([n, kat, u]) => { if (!DB.produkty.has(n)) DB.produkty.set(n, { kat, u }); });
   const k = DB.pula.k18[0], pz = k.podzial['~18:00'];
   DB.dosypka = { kcal: pz.on_kcal - (k.razem.kcal - pz.ona_kcal), b: pz.on_bialko - (k.razem.bialko - pz.ona_bialko), odzywka: 30, skyr: 100 };
+  nazwyOdzywki();
 }
 
 // ---------- silnik: skalowanie garnka ----------
@@ -970,15 +972,32 @@ function wzorWykl(w) {
 }
 const etykietaWykl = w => w.startsWith('g:') ? (GRUPY_WYKL[w.slice(2)] || [w])[0] : w;
 // Co z listy osoby p zawiera danie (puste = można jeść).
+// Smaki odżywki białkowej: każdy koktajl (i deser z odżywką) ma w danych listę smaków, do których pasuje (d.smaki). Gdy zaznaczycie, jakie odżywki macie, koktajle bez wspólnego smaku odpadają.
+const SMAKI_ODZ = [['wanilia', 'waniliowa'], ['czekolada', 'czekoladowa'], ['truskawka', 'truskawkowa'], ['jagoda', 'jagodowa / leśna'], ['malina', 'malinowa'], ['banan', 'bananowa'], ['kokos', 'kokosowa'], ['pistacja', 'pistacjowa'], ['ciastko', 'ciasteczkowa'], ['karmel', 'karmelowa'], ['kawa', 'kawowa'], ['orzech', 'orzechowa'], ['cynamon', 'cynamonowa'], ['cytryna', 'cytrynowa / sernikowa'], ['tropik', 'mango / tropikalna'], ['natural', 'naturalna (bez smaku)']];
+const SMAKI_SLOWA = [[/wanil/, 'wanilia'], [/czekol|choco|kakao|brownie/, 'czekolada'], [/truskaw/, 'truskawka'], [/jagod|lesn|borowk/, 'jagoda'], [/malin/, 'malina'], [/banan/, 'banan'], [/kokos|bounty|raffaello/, 'kokos'], [/pistac/, 'pistacja'], [/ciastk|cookie|oreo|herbatnik/, 'ciastko'], [/karmel|toffee|kajmak/, 'karmel'], [/kaw|cappuc|latte|espresso|mocha|tiramisu/, 'kawa'], [/orzech|arachid|laskow|migdal|snickers/, 'orzech'], [/cynamon|churros|szarlot/, 'cynamon'], [/cytry|serni|limon/, 'cytryna'], [/mango|ananas|tropik|marakuj/, 'tropik'], [/natural|bez smak|neutral/, 'natural']];
+const smakZTekstu = t => { const z = znorm(t); const r = SMAKI_SLOWA.find(([w]) => w.test(z)); return r ? r[1] : null; };
+const pasujeSmak = d => !d.smaki || !smakiOdz.length || d.smaki.some(x => smakiOdz.includes(x));
+const jestZOdzywka = d => !!(d.smaki && /^(koktajl|deser)/.test(d.typ));
+// W składnikach koktajlu nazwa odżywki pokazuje smak, który macie i który do niego pasuje („odżywka pistacjowa”); bez wyboru zostaje nazwa z przepisu.
+function nazwyOdzywki() {
+  for (const d of DB.dania.values()) {
+    if (!jestZOdzywka(d)) continue;
+    const i = d.skladniki.find(x => x.produkt === 'odżywka białkowa'); if (!i) continue;
+    if (i.nazwa0 === undefined) i.nazwa0 = i.nazwa;
+    const sm = d.smaki.find(x => smakiOdz.includes(x)), et = sm && (SMAKI_ODZ.find(([k]) => k === sm) || [])[1];
+    i.nazwa = et ? 'odżywka ' + et.split(' ')[0] : i.nazwa0;
+  }
+}
 function naruszenia(d, p) {
+  const sm = pasujeSmak(d) ? [] : ['smak odżywki (nie pasuje)'];
   const lista = (wyklucz[p] || []).filter(w => znorm(w.replace(/^g:/, '')).length >= 2);
-  if (!lista.length) return [];
+  if (!lista.length) return sm;
   const t = tekstDania(d);
   return lista.filter(w => {
     if (!wzorWykl(w).test(t)) return false;
     if (p === 'ona' && /cebul/.test(w.replace(/^g:/, '')) && /uzyj pora/.test(znorm(d.uwaga || ''))) return false;   // „cebula tylko dla niego — dla niej por”
     return true;
-  }).map(etykietaWykl);
+  }).map(etykietaWykl).concat(sm);
 }
 // Nazwa dania z kodem z PDF-ów (K4, D32…) jako mała, przygaszona plakietka, żeby nie krzyczała w tytule.
 const nazwaDania = d => (d.kod ? `<span class="kod">${esc(d.kod)}</span> ` : '') + esc(d.nazwa);
@@ -3539,7 +3558,7 @@ function oknoZmien(d, slot) {
 const GRUPY_MIESO = ['Zupy', 'Kurczak', 'Indyk', 'Wołowina i wieprzowina', 'Ryby', 'Inne'];
 const GRUPY_SN = ['Jajecznica, omlety i szakszuka', 'Jajka w kanapkach, tostach i sałatkach', 'Kurczak', 'Indyk', 'Ryby i tuńczyk', 'Wędliny, ser i twaróg', 'Sałatki i bowle', 'Słodkie: owsianki, kasze i ryż', 'Słodkie: naleśniki, gofry i syrniki', 'Słodkie: skyr, puddingi i desery', 'Inne'];
 const GRUPY_DESER = ['Desery'];
-const GRUPY_KOKT = ['Owocowe', 'Kakaowe i czekoladowe', 'Z masłem orzechowym', 'Inne'];
+const GRUPY_KOKT = ['Owocowe', 'Kakaowe i czekoladowe', 'Z masłem orzechowym', 'Pistacjowe i kokosowe', 'Inne'];
 // Główny składnik = ten, który w nazwie dania występuje jako pierwszy („Sałatka z tuńczykiem i jajkiem” to ryby, „Jajecznica z szynką” to jajka).
 const SKLADNIKI_GL = [
   ['jajka', /jajk|jajec|\bjaja\b|omlet|frittat|szakszuk/], ['kurczak', /kurczak/], ['indyk', /indyk/], ['ryby', /tunczyk|losos|dorsz|\bryb|makrel|sledz/],
@@ -3554,7 +3573,7 @@ function skladnikGlowny(nazwa) {
 function grupaDania(x, slot) {
   if (x.typ === 'deser') return GRUPY_DESER[0];
   const n = znorm(x.nazwa), sk = znorm((x.skladniki || []).map(i => i.produkt || '').join(' | ')), k = skladnikGlowny(x.nazwa);
-  if (/^koktajl/.test(x.typ || '')) return /kakao|czekolad/.test(n) ? GRUPY_KOKT[1] : /maslem orzech|maslo orzech/.test(n) ? GRUPY_KOKT[2] : /owoce mrozone|malin|jagod|truskaw|mango|brzoskw|wisni|jablk|banan/.test(n + ' ' + sk) ? GRUPY_KOKT[0] : GRUPY_KOKT[3];
+  if (/^koktajl/.test(x.typ || '')) return /pistac|kokos/.test(n) ? GRUPY_KOKT[3] : /kakao|czekolad/.test(n) ? GRUPY_KOKT[1] : /orzech/.test(n) ? GRUPY_KOKT[2] : /owoce mrozone|malin|jagod|truskaw|mango|brzoskw|wisni|jablk|banan/.test(n + ' ' + sk) ? GRUPY_KOKT[0] : GRUPY_KOKT[4];
   if (bazaSlotu(slot) !== 'ob') return ({ jajka: /kanapk|tost|bulk|salatk|bowl|serek/.test(n) ? GRUPY_SN[1] : GRUPY_SN[0], kurczak: GRUPY_SN[2], indyk: GRUPY_SN[3], ryby: GRUPY_SN[4], wedliny: GRUPY_SN[5], s_owsianki: GRUPY_SN[7], s_nalesniki: GRUPY_SN[8], s_skyr: GRUPY_SN[9] })[k] || (/salatk|bowl/.test(n) ? GRUPY_SN[6] : GRUPY_SN[10]);
   if (x.typ === 'obiad_zupa' || /^(zupa|krem|barszcz|zurek|rosol|chlodnik)/.test(n) || /\b(zupa|krem z)\b/.test(n)) return GRUPY_MIESO[0];
   return ({ kurczak: GRUPY_MIESO[1], indyk: GRUPY_MIESO[2], mieso: GRUPY_MIESO[3], ryby: GRUPY_MIESO[4] })[k] || GRUPY_MIESO[5];
@@ -4186,7 +4205,7 @@ function widokUstawienia(pierwszy) {
     $('#wyczysc').onclick = async () => {
       if (!(await pytaj('Usunąć dane z tego telefonu?', 'Zniknie zapisany plan, odhaczone zakupy i lodówka.' + (window.Sync && window.Sync.kod ? ' Telefon zostanie odłączony od wspólnego planu, u drugiej osoby plan zostaje.' : ''), 'Usuń dane'))) return;
       if (window.Sync && window.Sync.kod) window.Sync.odlacz();
-      ['profil', 'plan', 'chmuraStart', 'odhaczone', 'oceny', 'rat', 'smaki', 'ulubOs', 'pozaBib', 'wyjazd', 'waga', 'obw', 'lodowka', 'zuzyte', 'inny', 'tury', 'zakWlasne', 'zakDni', 'archiwumTyg'].forEach(LS.del); archiwum = {}; profil = plan = inny = null; odhaczone = {}; oceny = {}; rat = {}; pozaBib = {}; zakWlasne = []; waga = { ona: {}, on: {} }; obw = { ona: {}, on: {} }; lodowka = {}; zuzyte = {}; rysuj();
+      ['profil', 'plan', 'chmuraStart', 'odhaczone', 'oceny', 'smakiOdz', 'rat', 'smaki', 'ulubOs', 'pozaBib', 'wyjazd', 'waga', 'obw', 'lodowka', 'zuzyte', 'inny', 'tury', 'zakWlasne', 'zakDni', 'archiwumTyg'].forEach(LS.del); archiwum = {}; profil = plan = inny = null; odhaczone = {}; oceny = {}; rat = {}; pozaBib = {}; zakWlasne = []; waga = { ona: {}, on: {} }; obw = { ona: {}, on: {} }; lodowka = {}; zuzyte = {}; rysuj();
     };
   }
 }
@@ -4376,6 +4395,21 @@ function zamienNiepasujace() {
   rysuj();
   if (zmieniono) toastCofnij(`Zamieniono ${zmieniono} ${zmieniono === 1 ? 'danie' : zmieniono < 5 ? 'dania' : 'dań'}${brak ? `, ${brak} bez zamiennika` : ''}`, sn); else pokazToast( (brak ? `Brak zamienników dla ${brak} posiłków — poluzuj wykluczenia` : 'Plan jest zgodny z listą'));
 }
+// ---------- smak odżywki białkowej ----------
+function widokSmaki() {
+  const kokt = [...DB.dania.values()].filter(d => d.typ === 'koktajl'), ok = kokt.filter(pasujeSmak), wl = smakiOdz.filter(x => !SMAKI_ODZ.some(([k]) => k === x));
+  $('#view').innerHTML = `<h1>Smak odżywki</h1><p class="mute">Zaznacz smaki odżywki białkowej, które teraz macie w domu. Koktajle i desery, do których żaden z nich nie pasuje (np. owocowy do pistacjowej), znikają z planu i z listy zamiany. Bez zaznaczeń plan używa wszystkich.</p>
+    <div class="chips">${SMAKI_ODZ.map(([k, et]) => `<button class="chip ${smakiOdz.includes(k) ? 'akt' : ''}" data-smak="${k}" aria-pressed="${smakiOdz.includes(k)}">${esc(et)}</button>`).join('')}</div>
+    <h3>Inny smak</h3><div class="lod-rzad"><input id="smak-nowy" type="text" placeholder="np. pistacja, biała czekolada, kokos" autocomplete="off" autocapitalize="off"><button class="btn glowny maly" data-smak-dodaj="1">Dodaj</button></div>
+    <p class="mute" style="margin-top:8px">Wpisz nazwę z opakowania, dobiorę najbliższy smak z listy.${smakiOdz.length ? ' <button class="link" data-smak-czysc="1">Wyczyść wybór</button>' : ''}</p>
+    <h2>Które koktajle zostają</h2><div class="karta">${smakiOdz.length ? `<p><b>${ok.length} z ${kokt.length}</b> koktajli pasuje do: ${esc(smakiOdz.map(x => (SMAKI_ODZ.find(([k]) => k === x) || [x, x])[1]).join(', '))}.</p>` : `<p>Wszystkie ${kokt.length} koktajli.</p>`}
+      ${ok.length ? `<ul class="mute" style="margin:6px 0 0;padding-left:18px">${ok.map(d => `<li>${esc(d.nazwa)}</li>`).join('')}</ul>` : ''}
+      ${smakiOdz.length && ok.length < 4 ? '<p class="mute" style="margin-top:8px">Mało pasujących koktajli, więc będą się powtarzać.</p>' : ''}</div>`;
+}
+function zmienSmaki(fn) {
+  fn(); smakiOdz = SMAKI_ODZ.map(([k]) => k).filter(k => smakiOdz.includes(k)); LS.set('smakiOdz', smakiOdz); Z([[['smakiOdz'], smakiOdz]]); nazwyOdzywki();
+  if (naruszeniaDwochTygodni().length) zamienNiepasujace(); else rysuj();
+}
 function widokWykluczone() {
   const p = wyklOsoba, l = wyklucz[p] || [], wlasne = l.filter(w => !w.startsWith('g:'));
   const pule = [['sn', 'Śniadania'], ['m13ona', '13:00 · ONA'], ['m13on', '13:00 · ON'], ['k18', 'Koktajle ~18:00'], ['ob1', 'Obiady na 1 dzień'], ['ob2', 'Zupy i obiady na 2 dni']];
@@ -4409,6 +4443,7 @@ function widokWiecej() {
     <button class="kafel" data-hist-tyg="1"><span class="kafel-ik"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8v5l3 2M3 12a9 9 0 1 0 3-6.7M3 4v4h4"/></svg></span><span class="kafel-tx"><b>Zapisane tygodnie</b><small>${Object.keys(archiwum).filter(x => archiwum[x].length).length ? 'Kopie tygodni na tym telefonie: przywrócisz zniknięty tydzień' : 'Tygodnie zapisują się tu same'}</small></span><span class="kafel-str">›</span></button>
     ${kafel('swipe', 'Oceny i ranking', Object.keys(rat).length ? 'Ocenionych dań: ' + Object.keys(rat).length + '. 10 = ulubione' : 'Oceniaj dania od 1 do 10, plan to uwzględni', 'M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z')}
     ${kafel('wlasne', 'Własne dania', wlasneDania.length ? wlasneDania.length + ' ' + mn(wlasneDania.length, 'danie', 'dania', 'dań') + ' dodanych przez Was' : 'Dodaj własny przepis', 'M12 5v14M5 12h14')}
+    ${kafel('smaki', 'Smak odżywki', smakiOdz.length ? 'Macie: ' + smakiOdz.map(x => (SMAKI_ODZ.find(([k]) => k === x) || [x, x])[1].split(' ')[0]).join(', ') : 'Dobierz koktajle do odżywki, którą macie', 'M7 3h10l-1 5a4 4 0 0 1-8 0zM12 12v6M8 21h8')}
     ${kafel('wykluczone', 'Czego nie jecie', (wyklucz.ona.length + wyklucz.on.length) ? `ONA: ${wyklucz.ona.length} · ON: ${wyklucz.on.length} wykluczeń` : 'Wyklucz składniki z planu', 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM6 6l12 12')}
     <h3>Gotowanie i zakupy</h3>
     ${kafel('prep', 'Meal prep', 'Ugotuj raz, jedz kilka razy — plan sesji gotowania', 'M5 11h14v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2zM4 8h16M9 5h6')}
@@ -4470,11 +4505,11 @@ function rysuj() {
   }
   zastosujWyjazd();
   $('#tabs').hidden = false;
-  const pod = ['waga', 'ustawienia', 'wykluczone', 'ceny', 'wydatki', 'prep', 'podsum', 'wlasne', 'swipe', 'caly'].includes(zakladka);
+  const pod = ['waga', 'ustawienia', 'wykluczone', 'smaki', 'ceny', 'wydatki', 'prep', 'podsum', 'wlasne', 'swipe', 'caly'].includes(zakladka);
   document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('akt', b.dataset.tab === (zakladka === 'wydatki' ? 'zakupy' : zakladka === 'caly' ? 'tydzien' : pod ? 'wiecej' : zakladka)));   // wydatki są schowane w Zakupach
   document.querySelectorAll('#tabs button').forEach(b => { if (b.classList.contains('akt')) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
   ustawPlame(); if (window._ostZakl !== zakladka) { setTimeout(animujLiczby, 150); window._ostZakl = zakladka; const v = $('#view'); v.classList.remove('wejscie'); void v.offsetWidth; v.classList.add('wejscie'); clearTimeout(window._wejT); window._wejT = setTimeout(() => v.classList.remove('wejscie'), 900); }
-  if (zakladka === 'dzis') widokDzis(); else if (zakladka === 'tydzien') widokTydzien(); else if (zakladka === 'caly') widokCaly(); else if (zakladka === 'zakupy') widokZakupy(); else if (zakladka === 'lodowka') widokLodowka(); else if (zakladka === 'waga') widokWaga(); else if (zakladka === 'ustawienia') widokUstawienia(false); else if (zakladka === 'wykluczone') widokWykluczone(); else if (zakladka === 'ceny') widokCeny(); else if (zakladka === 'wydatki') widokWydatki(); else if (zakladka === 'podsum') widokPodsumowanie(); else if (zakladka === 'wlasne') widokWlasne(); else if (zakladka === 'swipe') widokRanking(); else if (zakladka === 'prep') widokPrep(); else widokWiecej();
+  if (zakladka === 'dzis') widokDzis(); else if (zakladka === 'tydzien') widokTydzien(); else if (zakladka === 'caly') widokCaly(); else if (zakladka === 'zakupy') widokZakupy(); else if (zakladka === 'lodowka') widokLodowka(); else if (zakladka === 'waga') widokWaga(); else if (zakladka === 'ustawienia') widokUstawienia(false); else if (zakladka === 'wykluczone') widokWykluczone(); else if (zakladka === 'smaki') widokSmaki(); else if (zakladka === 'ceny') widokCeny(); else if (zakladka === 'wydatki') widokWydatki(); else if (zakladka === 'podsum') widokPodsumowanie(); else if (zakladka === 'wlasne') widokWlasne(); else if (zakladka === 'swipe') widokRanking(); else if (zakladka === 'prep') widokPrep(); else widokWiecej();
   if (pod) $('#view').insertAdjacentHTML('afterbegin', `<button class="wstecz" data-tab="${dokadWstecz(zakladka)}">${{ zakupy: '‹ Zakupy', tydzien: '‹ Plan' }[dokadWstecz(zakladka)] || '‹ Więcej'}</button>`);
   window._podOtwarty = pod; histZgodnosc();
   if (!LS.get('intro', false) && profil && plan) { LS.set('intro', true); pokazIntro(0); }
@@ -5360,6 +5395,9 @@ document.addEventListener('click', async e => {
   else if (t.dataset.wydWybierz) { wydMies = t.dataset.wydWybierz; rysuj(); }
   else if (t.dataset.wydMies) { const mm = wydMiesiace(), k = mm.indexOf(wydMies) + (+t.dataset.wydMies); if (k >= 0 && k < mm.length) { wydMies = mm[k]; rysuj(); } }
   else if (t.dataset.wosoba2) { wyklOsoba = t.dataset.wosoba2; rysuj(); }
+  else if (t.dataset.smak) { const k = t.dataset.smak; zmienSmaki(() => { smakiOdz = smakiOdz.includes(k) ? smakiOdz.filter(x => x !== k) : smakiOdz.concat(k); }); }
+  else if (t.dataset.smakCzysc) zmienSmaki(() => { smakiOdz = []; });
+  else if (t.dataset.smakDodaj) { const v = (($('#smak-nowy') || {}).value || '').trim(), k = v.length >= 3 ? smakZTekstu(v) : null; if (!k) { pokazToast(v ? 'Nie znam tego smaku, wybierz najbliższy z listy' : 'Wpisz smak odżywki'); return; } zmienSmaki(() => { if (!smakiOdz.includes(k)) smakiOdz = smakiOdz.concat(k); }); }
   else if (t.dataset.wgrupa) { const [pp, k] = t.dataset.wgrupa.split(':'); zmienWykl(() => { const a = wyklucz[pp], i = a.indexOf('g:' + k); if (i >= 0) a.splice(i, 1); else a.push('g:' + k); }); }
   else if (t.dataset.wdodaj) { const pp = t.dataset.wdodaj, v = (($('#wykl-nowe') || {}).value || '').trim().toLowerCase(); if (v.length < 2) { pokazToast('Wpisz co najmniej 2 litery'); return; } if (!wyklucz[pp].includes(v)) zmienWykl(() => wyklucz[pp].push(v)); else pokazToast('To słowo już jest na liście'); }
   else if (t.dataset.wusun) { const [pp, ...w] = t.dataset.wusun.split('|'), v = w.join('|'); zmienWykl(() => { wyklucz[pp] = wyklucz[pp].filter(x => x !== v); }); }
@@ -5529,7 +5567,7 @@ document.addEventListener('change', e => {
 
 // ---------- interfejs dla sync.js ----------
 window.App = {
-  stanDoChmury: () => ({ ...(wyjazd ? { wyjazd } : {}), profil, start: plan.start, dni: dniMapa(), odhaczone, oceny, rat, pozaBib, zakWlasne, waga, obw, lodowka, zuzyte, inny: paczkaDoChmury(inny), wyklucz, korekta, mapaPar, pakiety, sesje, wlasneProd, kody, historia, trasa, wlasneDania, lodData, lodMroz, zamiennik }),
+  stanDoChmury: () => ({ ...(wyjazd ? { wyjazd } : {}), profil, start: plan.start, dni: dniMapa(), odhaczone, oceny, rat, pozaBib, zakWlasne, smakiOdz, waga, obw, lodowka, zuzyte, inny: paczkaDoChmury(inny), wyklucz, korekta, mapaPar, pakiety, sesje, wlasneProd, kody, historia, trasa, wlasneDania, lodData, lodMroz, zamiennik }),
   zdalny(data) {
     archiwizuj(true);   // zanim dane z chmury nadpiszą ten telefon, zapisuję jego tygodnie
     const nowyProfil = data.profil && data.profil.ona && data.profil.on ? data.profil : profil;
@@ -5543,7 +5581,8 @@ window.App = {
     wyjazd = data.wyjazd && data.wyjazd.od && data.wyjazd.do ? data.wyjazd : null; LS.set('wyjazd', wyjazd);
     profil = nowyProfil; plan = nowyPlan; odhaczone = noweOdh;
     oceny = data.oceny || {}; rat = data.rat || {}; pozaBib = data.pozaBib || {}; zakWlasne = Array.isArray(data.zakWlasne) ? data.zakWlasne : []; zuzyte = data.zuzyte || {}; lodowka = data.lodowka || {}; inny = paczkaZChmury(data.inny);
-    wyklucz = { ona: (data.wyklucz && data.wyklucz.ona) || [], on: (data.wyklucz && data.wyklucz.on) || [] }; 
+    wyklucz = { ona: (data.wyklucz && data.wyklucz.ona) || [], on: (data.wyklucz && data.wyklucz.on) || [] }; smakiOdz = Array.isArray(data.smakiOdz) ? data.smakiOdz : []; LS.set('smakiOdz', smakiOdz); nazwyOdzywki();
+    
     mapaPar = data.mapaPar || {}; pakiety = data.pakiety || {}; sesje = data.sesje || []; historia = data.historia || []; trasa = data.trasa || {}; wlasneDania = data.wlasneDania || []; lodData = data.lodData || {}; lodMroz = data.lodMroz || {}; zamiennik = data.zamiennik || {}; LS.set('zamiennik', zamiennik); zastosujWlasneDania(); wlasneProd = data.wlasneProd || {}; kody = data.kody || {}; zastosujWlasne(); zastosujPakiety(); migrujPuszki();
     korekta = { ona: Object.assign({ kcal: 0, od: null, hist: [] }, data.korekta && data.korekta.ona), on: Object.assign({ kcal: 0, od: null, hist: [] }, data.korekta && data.korekta.on) };
     waga = { ona: (data.waga && data.waga.ona) || {}, on: (data.waga && data.waga.on) || {} };

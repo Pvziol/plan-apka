@@ -4952,6 +4952,17 @@
    [],
    [],
    []
+  ],
+  "smaki": [
+   "czekolada",
+   "orzech",
+   "wanilia",
+   "banan",
+   "karmel",
+   "ciastko",
+   "kawa",
+   "natural",
+   "kokos"
   ]
  },
  {
@@ -5313,6 +5324,14 @@
    ],
    [],
    []
+  ],
+  "smaki": [
+   "jagoda",
+   "truskawka",
+   "malina",
+   "wanilia",
+   "natural",
+   "cytryna"
   ]
  },
  {
@@ -5686,6 +5705,16 @@
    [],
    [],
    []
+  ],
+  "smaki": [
+   "wanilia",
+   "natural",
+   "banan",
+   "orzech",
+   "truskawka",
+   "jagoda",
+   "malina",
+   "karmel"
   ]
  },
  {
@@ -6067,6 +6096,15 @@
    ],
    [],
    []
+  ],
+  "smaki": [
+   "truskawka",
+   "jagoda",
+   "malina",
+   "wanilia",
+   "natural",
+   "cytryna",
+   "ciastko"
   ]
  },
  {
@@ -7651,6 +7689,14 @@
    ],
    [],
    []
+  ],
+  "smaki": [
+   "cynamon",
+   "karmel",
+   "wanilia",
+   "natural",
+   "ciastko",
+   "orzech"
   ]
  },
  {
@@ -8192,6 +8238,15 @@
    [],
    [],
    []
+  ],
+  "smaki": [
+   "wanilia",
+   "natural",
+   "banan",
+   "truskawka",
+   "jagoda",
+   "malina",
+   "ciastko"
   ]
  },
  {
@@ -8862,6 +8917,16 @@
    [],
    [],
    []
+  ],
+  "smaki": [
+   "wanilia",
+   "natural",
+   "banan",
+   "orzech",
+   "truskawka",
+   "jagoda",
+   "malina",
+   "karmel"
   ]
  },
  {
@@ -10182,6 +10247,17 @@
    [],
    [],
    []
+  ],
+  "smaki": [
+   "czekolada",
+   "orzech",
+   "wanilia",
+   "banan",
+   "karmel",
+   "ciastko",
+   "kawa",
+   "natural",
+   "kokos"
   ]
  },
  {

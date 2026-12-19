@@ -5318,7 +5318,7 @@
   "weekend": false,
   "warianty": [],
   "kroki": [
-   "KURCZAK: 700 g dopraw solą, pieprzem i papryką. Airfryer 200°C, 18–20 min. Pokrój w kostkę.",
+   "KURCZAK: 700 g dopraw solą, pieprzem i papryką. Airfryer 200°C, 18–20 min, w połowie przewróć; w środku mięso ma być białe, a sok przejrzysty (grube piersi przekrój wzdłuż). Pokrój w kostkę.",
    "W garnku rozgrzej 1 łyżkę oliwy. Smaż cebulę i marchew w kostce 5 min, dodaj czosnek, 1 łyżeczkę kminu i ½ łyżeczki kurkumy na 1 min.",
    "Soczewicę (240 g) przepłucz na sitku. Dodaj do garnka razem z pomidorami (400 g) i 1,5 l bulionu.",
    "Gotuj 20 min, aż soczewica się rozpadnie. Dopraw solą i sokiem z cytryny. Można częściowo zblendować.",
@@ -9376,11 +9376,11 @@
    "kmin, papryka wędzona, czosnek, sól, pieprz"
   ],
   "razem": {
-   "kcal": 1244,
+   "kcal": 1258,
    "bialko": 121
   },
   "na_porcje": {
-   "kcal": 622,
+   "kcal": 629,
    "bialko": 60
   },
   "tylko_wybor": false,
@@ -9861,11 +9861,11 @@
    "czosnek 2 ząbki, kmin, papryka wędzona, sól"
   ],
   "razem": {
-   "kcal": 1261,
+   "kcal": 1275,
    "bialko": 103
   },
   "na_porcje": {
-   "kcal": 630,
+   "kcal": 638,
    "bialko": 52
   },
   "tylko_wybor": false,
@@ -11873,7 +11873,7 @@
   "weekend": true,
   "warianty": [],
   "kroki": [
-   "Chleb opiecz w tosterze lub na suchej patelni. Jaja usmaż jako sadzone (lub jajecznicę) na niskim ogniu.",
+   "Chleb opiecz w tosterze lub na suchej patelni. Jaja usmaż jako sadzone (lub jajecznicę) na niskim ogniu pod przykryciem ok. 3 min, aż białko się całkiem zetnie.",
    "Na tosty rozsmaruj serek wiejski (60 g), połóż plasterki ogórka i łososia (50 g).",
    "Na wierzch jajko, koperek, kilka kropel cytryny i pieprz."
   ],
@@ -16407,7 +16407,7 @@
   "weekend": false,
   "warianty": [],
   "kroki": [
-   "KURCZAK: 700 g dopraw solą i pieprzem. Airfryer 200°C, 18–20 min (albo patelnia 6–7 min z każdej strony). Pokrój w kostkę.",
+   "KURCZAK: 700 g dopraw solą i pieprzem. Airfryer 200°C, 18–20 min, w połowie przewróć (albo patelnia 6–7 min z każdej strony); w środku mięso ma być białe, a sok przejrzysty. Pokrój w kostkę.",
    "W garnku rozgrzej oliwę (1 łyżka). Smaż cebulę 3 min, dodaj czosnek. Dodaj mrożony kalafior (800 g) prosto z woreczka i ziemniaki (400 g) w kostce.",
    "Wlej 1 l bulionu, gotuj 20 min, aż warzywa będą bardzo miękkie. Zblenduj na gładki krem, dodaj gałkę, sól i pieprz.",
    "ZDEJMIJ Z OGNIA: śmietanę (100 g) zahartuj 3 łyżkami zupy i wlej do garnka.",
@@ -18985,7 +18985,7 @@
    "Za gęsty? Dolej 30–50 ml wody (0 kcal)."
   ],
   "odgrzewanie": null,
-  "uwaga": "Bez owoców: pistacja najlepiej smakuje sama. Garść pistacji zostaw do posypania.",
+  "uwaga": "Bez owoców: pistacja najlepiej smakuje sama.",
   "wieczorem": [],
   "podzial": {
    "13:00": {
@@ -19904,7 +19904,7 @@
    "Za gęsty? Dolej 30–50 ml wody (0 kcal)."
   ],
   "odgrzewanie": null,
-  "uwaga": "Bez owoców. Garść wiórków zostaw na wierzch.",
+  "uwaga": "Bez owoców.",
   "wieczorem": [],
   "podzial": {
    "13:00": {
@@ -21757,7 +21757,9 @@
     "ref": "s5"
    }
   ],
-  "przyprawy": [],
+  "przyprawy": [
+   "cynamon"
+  ],
   "razem": {
    "kcal": 695,
    "bialko": 68
@@ -22886,7 +22888,7 @@
    "Za gęsty? Dolej 30–50 ml wody (0 kcal)."
   ],
   "odgrzewanie": null,
-  "uwaga": "Bez owoców: pistacja najlepiej smakuje sama. Garść pistacji zostaw do posypania.",
+  "uwaga": "Bez owoców: pistacja najlepiej smakuje sama.",
   "wieczorem": [],
   "podzial": {},
   "zrodlo": [
@@ -23700,7 +23702,7 @@
    "Za gęsty? Dolej 30–50 ml wody (0 kcal)."
   ],
   "odgrzewanie": null,
-  "uwaga": "Bez owoców. Garść wiórków zostaw na wierzch.",
+  "uwaga": "Bez owoców.",
   "wieczorem": [],
   "podzial": {},
   "zrodlo": [
@@ -25343,7 +25345,9 @@
     "ref": "s5"
    }
   ],
-  "przyprawy": [],
+  "przyprawy": [
+   "cynamon"
+  ],
   "razem": {
    "kcal": 378,
    "bialko": 34
@@ -25356,7 +25360,7 @@
   "weekend": false,
   "warianty": [],
   "kroki": [
-   "Do kielicha wkładaj w tej kolejności: mleko, skyr, odżywka, płatki, miód, cynamon (1 łyżeczka), na końcu banan. Tak blender nie stanie.",
+   "Do kielicha wkładaj w tej kolejności: mleko, skyr, odżywka, płatki, miód, cynamon (½ łyżeczki), na końcu banan. Tak blender nie stanie.",
    "Blenduj 30–45 s na wysokich obrotach, aż będzie gładko.",
    "Za gęsty? Dolej 30–50 ml wody (0 kcal)."
   ],
@@ -25849,7 +25853,7 @@
   "weekend": false,
   "warianty": [],
   "kroki": [
-   "Do kielicha wkładaj w tej kolejności: mleko, skyr, jogurt, odżywka, sok z połowy cytryny, miód, na końcu granola. Tak blender nie stanie.",
+   "Do kielicha wkładaj w tej kolejności: mleko, skyr, jogurt, odżywka, sok z ćwiartki cytryny, miód, na końcu granola. Tak blender nie stanie.",
    "Blenduj 30–45 s na wysokich obrotach, aż będzie gładko.",
    "Za gęsty? Dolej 30–50 ml wody (0 kcal)."
   ],

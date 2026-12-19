@@ -649,7 +649,7 @@ function kartaWlasneZakupy() {
 }
 // Wszystko w gramach: łyżki i łyżeczki z przepisów zamieniam na gramy (wg produktu), a opis „≈ 1 łyżka” zostaje jako podpowiedź.
 const G_LYZKA = { 'oliwa / olej': 10, 'miód': 20, 'sos sojowy': 15, 'sezam': 10, 'koncentrat pomidorowy': 15, 'dżem': 20, 'ketchup': 20, 'pesto bazyliowe': 15 };
-const G_LYZECZKA = { 'masło': 5, 'musztarda': 5, 'kakao gorzkie': 3, 'miód': 7, 'chrzan': 5, 'skrobia ziemniaczana': 5, 'gochujang': 6, 'olej sezamowy': 4 };
+const G_LYZECZKA = { 'masło': 5, 'musztarda': 5, 'kakao gorzkie': 3, 'miód': 7, 'chrzan': 5, 'skrobia ziemniaczana': 5, 'gochujang': 6, 'olej sezamowy': 4, 'kawa rozpuszczalna': 2 };
 const gNaLyzke = (prod, jedn) => jedn === 'łyż.' ? (G_LYZKA[prod] || 15) : (G_LYZECZKA[prod] || 5);
 // Łyżki i łyżeczki w opisach kroków („1 łyżeczkę chrzanu”, „3 łyżeczki masła”) → gramy wg produktu: „5 g chrzanu (≈ 1 łyżeczka)”.
 // Tylko produkty ze znaną wagą łyżki; reszta (np. szczypiorek, przyprawy w nawiasach) zostaje bez zmian.
@@ -838,7 +838,7 @@ const skalaPelna = (g, i) => (i.fixQ != null && !stala(i) && i.ilosc ? i.fixQ / 
 
 // ---------- silnik: cały tydzień ----------
 // Pominięty posiłek (day.pom[osoba][slot]): znika z dnia tej osoby. Jego kalorie nie przepadają:
-// 40% (max +25%) rozkładam na pozostałe posiłki tego samego dnia, reszta idzie na następny dzień (max +15% jego celu).
+// 40% (max +25%) rozkładam na pozostałe posiłki tego samego dnia. Na następny dzień nic nie przechodzi (przenoszone kalorie rozjeżdżały listę zakupów).
 const pozaKcal = (day, p) => sum((day && day.poza && day.poza[p]) || [], x => x.k || 0);
 // Sztywny cel dnia (kcal i białko): plan tego dnia BEZ pominięć i BEZ posiłków spoza planu. Zjedzone poza planem zwiększają tylko „zjedzone”, a pominięcie tylko przesuwa kalorie, nie zmienia celu.
 function bazaDnia(pl, c, d, p) {
@@ -863,15 +863,13 @@ function oblicz(pl, c) {
   const nm = x => String(x).startsWith('m13') ? 'm13' : x;
   const el = (day, p, x) => !(day.pomSl && day.pomSl[p]) || day.pomSl[p].some(y => nm(y) === nm(x));
   OS.forEach(p => {
-    let wchodzi = 0;
     pl.dni.forEach((day, d) => {
-      if (nieob(day, p)) { wchodzi = 0; return; }
+      if (nieob(day, p)) return;
       const sl = slotyOsoby(d, p), rem = sum(sl.filter(x => !pomija(day, p, x) && el(day, p, x)), x => bud0(p, d, x));
       const skp = sum(sl.filter(x => pomija(day, p, x)), x => bud0(p, d, x)) + (day.tr[p] && pomija(day, p, 'shake') ? DB.shake[p].kcal : 0);
-      const przyj = rem > 0 ? Math.min(wchodzi, 0.15 * c[p].kcal) : 0, same = rem > 0 ? Math.min(0.4 * skp, 0.25 * rem) : 0;
+      const przyj = 0, same = rem > 0 ? Math.min(0.4 * skp, 0.25 * rem) : 0;
       mnoz[d][p] = rem > 0 ? Math.min(1.4, 1 + (przyj + same) / rem) : 1;
       dni[d].przenos[p] = { przyj, same, skp };
-      wchodzi = (rem > 0 ? 0 : wchodzi) + skp - same;
     });
   });
   // Jedzenie poza planem (day.poza[osoba] = [{ n, k, sl: [posiłki, które zostały do zjedzenia w chwili wpisu] }]): te posiłki dostają mniej, żeby dzień zgadzał się z celem (nie mniej niż 50%).
@@ -973,6 +971,7 @@ function wzorWykl(w) {
 const etykietaWykl = w => w.startsWith('g:') ? (GRUPY_WYKL[w.slice(2)] || [w])[0] : w;
 // Co z listy osoby p zawiera danie (puste = można jeść).
 // Smaki odżywki białkowej: każdy koktajl (i deser z odżywką) ma w danych listę smaków, do których pasuje (d.smaki). Gdy zaznaczycie, jakie odżywki macie, koktajle bez wspólnego smaku odpadają.
+const SMAK_NAR = 'smak odżywki (nie pasuje)';
 const SMAKI_ODZ = [['wanilia', 'waniliowa'], ['czekolada', 'czekoladowa'], ['truskawka', 'truskawkowa'], ['jagoda', 'jagodowa / leśna'], ['malina', 'malinowa'], ['banan', 'bananowa'], ['kokos', 'kokosowa'], ['pistacja', 'pistacjowa'], ['ciastko', 'ciasteczkowa'], ['karmel', 'karmelowa'], ['kawa', 'kawowa'], ['orzech', 'orzechowa'], ['cynamon', 'cynamonowa'], ['cytryna', 'cytrynowa / sernikowa'], ['tropik', 'mango / tropikalna'], ['natural', 'naturalna (bez smaku)']];
 const SMAKI_SLOWA = [[/wanil/, 'wanilia'], [/czekol|choco|kakao|brownie/, 'czekolada'], [/truskaw/, 'truskawka'], [/jagod|lesn|borowk/, 'jagoda'], [/malin/, 'malina'], [/banan/, 'banan'], [/kokos|bounty|raffaello/, 'kokos'], [/pistac/, 'pistacja'], [/ciastk|cookie|oreo|herbatnik/, 'ciastko'], [/karmel|toffee|kajmak/, 'karmel'], [/kaw|cappuc|latte|espresso|mocha|tiramisu/, 'kawa'], [/orzech|arachid|laskow|migdal|snickers/, 'orzech'], [/cynamon|churros|szarlot/, 'cynamon'], [/cytry|serni|limon/, 'cytryna'], [/mango|ananas|tropik|marakuj/, 'tropik'], [/natural|bez smak|neutral/, 'natural']];
 const smakZTekstu = t => { const z = znorm(t); const r = SMAKI_SLOWA.find(([w]) => w.test(z)); return r ? r[1] : null; };
@@ -984,12 +983,13 @@ function nazwyOdzywki() {
     if (!jestZOdzywka(d)) continue;
     const i = d.skladniki.find(x => x.produkt === 'odżywka białkowa'); if (!i) continue;
     if (i.nazwa0 === undefined) i.nazwa0 = i.nazwa;
+    delete d._tw; delete d._szuk;
     const sm = d.smaki.find(x => smakiOdz.includes(x)), et = sm && (SMAKI_ODZ.find(([k]) => k === sm) || [])[1];
     i.nazwa = et ? 'odżywka ' + et.split(' ')[0] : i.nazwa0;
   }
 }
 function naruszenia(d, p) {
-  const sm = pasujeSmak(d) ? [] : ['smak odżywki (nie pasuje)'];
+  const sm = pasujeSmak(d) ? [] : [SMAK_NAR];
   const lista = (wyklucz[p] || []).filter(w => znorm(w.replace(/^g:/, '')).length >= 2);
   if (!lista.length) return sm;
   const t = tekstDania(d);
@@ -1011,7 +1011,7 @@ function naruszeniaPlanu(pl, odDnia = '') {
     if (odDnia && dodajDni(pl.start, d) < odDnia) return;
     const sloty = slotyDania(day);
     for (const [slot, id] of sloty) {
-      const dish = DB.dania.get(id); if (!dish) continue;
+      const dish = DB.dania.get(id); if (!dish || zuzyte[kluczZ(d, slot, pl.start)]) continue;
       const kto = osobySlotu(slot).filter(p => !nieob(day, p) && !pomija(day, p, slot));
       const nar = kto.map(p => [p, naruszenia(dish, p)]).filter(x => x[1].length);
       if (nar.length) out.push({ d, slot, id, nar });
@@ -1429,7 +1429,7 @@ function kartaDnia(t, c, dzisIso, nawig) {
     const moje = g.porcje.filter(q => q.d === d), ez = !!zuzyte[kluczZ(d, g.slot)];
     const liczby = moje.map(q => { const dk = g.dosypka && q.p === 'on' ? g.dosypka : { kcal: 0, b: 0 }; return `<span class="${q.p}">${ETY[q.p]} ${r0(q.kcal + dk.kcal)} kcal · ${r0(q.b + dk.b)} g</span>`; }).join('');
     let zn = '';
-    { const nar = [...new Set(moje.map(q => q.p))].map(pp => [pp, naruszenia(g.dish, pp)]).filter(x => x[1].length); if (nar.length) zn += `<span class="znaczek ostrz">Uwaga: zawiera ${esc([...new Set(nar.flatMap(x => x[1]))].map(x => x.charAt(0).toLowerCase() + x.slice(1)).join(', '))}, a ${nar.map(x => ETY[x[0]]).join(' i ')} ${nar.length > 1 ? 'tego nie jedzą' : 'tego nie je'}</span> `; }
+    { const nar = [...new Set(moje.map(q => q.p))].map(pp => [pp, naruszenia(g.dish, pp)]).filter(x => x[1].length); if (nar.length) { const wsz = [...new Set(nar.flatMap(x => x[1]))], bezSm = wsz.filter(x => x !== SMAK_NAR), ktoSm = nar.filter(x => x[1].includes(SMAK_NAR)).length; if (bezSm.length) zn += `<span class="znaczek ostrz">Uwaga: zawiera ${esc(bezSm.map(x => x.charAt(0).toLowerCase() + x.slice(1)).join(', '))}, a ${nar.filter(x => x[1].some(y => y !== SMAK_NAR)).map(x => ETY[x[0]]).join(' i ')} ${nar.filter(x => x[1].some(y => y !== SMAK_NAR)).length > 1 ? 'tego nie jedzą' : 'tego nie je'}</span> `; if (ktoSm) zn += `<span class="znaczek ostrz">Smak nie pasuje do Waszej odżywki</span> `; } }
     if (odgrzewane) zn += `<span class="znaczek">Odgrzewasz porcję z ${DNI_OD[g.d]}</span> `;
     else if (new Set(g.porcje.map(q => q.d)).size > 1) zn += `<span class="znaczek">Gotujesz raz, starcza na 2 dni</span> `;
     // po zamianie dania apka stara się utrzymać białko z poprzedniego dania; pokazuję tylko wyraźną różnicę (3 g na porcję lub więcej)
@@ -1950,7 +1950,7 @@ function pokazPrzepis(g, spont) {
     ${spont || bazaSlotu(g.slot) === 'ob' ? '' : `<div class="rzad" style="margin-top:12px"><button class="btn maly" data-nudge="${g.d}:${g.slot}:-1">− białka w daniu</button><button class="btn maly" data-nudge="${g.d}:${g.slot}:1">+ białka w daniu</button></div><p class="mute">Zmienia proporcje składników przy tych samych kcal. Przeliczy się makro, lista zakupów i lodówka.</p>`}
     <h3>Kto ile bierze</h3><div class="podzial">${pod}</div>
     ${dish.wieczorem && dish.wieczorem.length ? `<div class="uwaga wiecz-uwaga"><b>Przygotuj dzień wcześniej wieczorem</b><br>W trybie „Gotuj krok po kroku” oznaczone: ${dish.kroki.map((k, n) => /^WIECZOREM/i.test(k) ? n + 1 : 0).filter(Boolean).map(n => 'krok ' + n).join(', ')}.</div>` : ''}
-    ${dish.odgrzewanie ? `<p><b>Drugi dzień:</b> ${esc(dish.odgrzewanie)}</p>` : ''}
+    ${dish.odgrzewanie && !naJedenDzien(g) ? `<p><b>Drugi dzień:</b> ${esc(dish.odgrzewanie)}</p>` : ''}
     ${(u => u ? `<div class="uwaga">${esc(u)}</div>` : '')(dish.uwaga && naJedenDzien(g) ? bezJutra(dish.uwaga) : dish.uwaga)}
     ${spont ? `<button class="btn glowny szeroki" data-spont-gotuj="1" style="margin-top:14px">Ugotowaliśmy — zdejmij z lodówki</button>` : ''}`;
   $('#modal').hidden = false;
@@ -1960,9 +1960,10 @@ function pokazPrzepis(g, spont) {
 const liczbaZ = t => parseFloat(String(t).replace(/\s/g, '').replace(',', '.'));
 const zl = v => (Math.round(v * 100) / 100).toFixed(2).replace('.', ',') + ' zł';
 const G_SZT = { banan: 150, 'jabłko': 180, papryka: 200, 'ogórek świeży': 200, cebula: 100, marchew: 90, cukinia: 300, awokado: 200, por: 200, 'pomidorki koktajlowe': 15, 'pietruszka (korzeń)': 80, 'rzodkiewka (pęczek)': 10 };
-const NIE_JEDZENIE = /(torba|\bmata\b|pod miski|miski|kubek|szczotk|gabka|zabawk|swieczk|baterie|bateria|cola|pepsi|fanta|sprite|napoj|energy|red bull|monster|black napoj|piwo|\bipa\b|wino|whisk|wodka|vodka|likier|jameson|\bgin\b|\brum\b|lomza|kaucj|torba|reklamow|papier toal|recznik|worki?\b|mydl|plyn|detergent|proszek|tabletk|pielucha|zmywar|czekolad|baton|chips|lody\b|ciastka|wafle|zelki|cukierk|guma do zucia|papieros|gazeta|bilet|doladowanie)/;
+const NIE_JEDZENIE = /(torba|\bmata\b|pod miski|miski|kubek|szczotk|gabka|zabawk|swieczk|baterie|bateria|cola|pepsi|fanta|sprite|napoj|energy|red bull|monster|black napoj|piwo|\bipa\b|wino|whisk|wodka|vodka|likier|jameson|\bgin\b|\brum\b|lomza|kaucj|torba|reklamow|papier toal|recznik|worki?\b|mydl|plyn|detergent|proszek|tabletk|pielucha|zmywar|baton|chips|lody\b|ciastka|wafle|zelki|cukierk|guma do zucia|papieros|gazeta|bilet|doladowanie)/;
 const ALIASY = [
   ['jaja', /^jaj(a|ka)\b|^jaja/], ['mleko 2%', /^mleko(?! kokos| owsiane)/], ['jogurt naturalny', /jogurt nat|^jogurt$/], ['skyr naturalny', /skyr/], ['masło orzechowe', /maslo orzech/], ['masło', /^maslo/],
+  ['pistacje', /pistacj/], ['wiórki kokosowe', /wiorki kokos|kokos.*wiorki/], ['mleko kokosowe (puszka)', /mleko kokos|mleczko kokos/], ['daktyle', /daktyl/], ['kawa rozpuszczalna', /kawa rozpuszcz|kawa instant|nescafe/], ['gorzka czekolada', /czekolad/],
   ['ser topiony', /ser topion|serek topion/], ['serek wiejski', /serek wiejski|twarog wiejski/], ['twaróg półtłusty', /twarog/], ['feta', /\bfeta\b|ser salatk/], ['parmezan', /parmezan|grana padano|pecorino/],
   ['ser żółty', /ser (zolty|gouda|edam|tylz|cheddar|ementaler)|^gouda|^edam|plastry ser|ser w plastrach/], ['śmietana 12%', /^smietana(?!nk)|smietana \d+/],
   ['ćwiartki z kurczaka', /cwiartk|udka|podudzi|porcja rosolowa|rosolow/], ['wieprzowina mielona', /mielon.*(wieprz|indyk)|(wieprz|indyk).*mielon|mielone? z lopatki|lopatka.*mielon|mielon.*lopatk/], ['kurczak', /piers.*kurcz|filet.*kurcz|kurczak.*(piers|filet)|^kurczak\b|^kurcz\w* |filet.*indyk|piers.*indyk|^indyk\b/],
@@ -3397,7 +3398,7 @@ function rysujGot() {
     const dzien = dniGarnka(g).find(x => !zuzyte[kluczZ(x, g.slot)]), os = dzien !== undefined ? [...new Set(g.porcje.filter(q => q.d === dzien).map(q => q.p))] : [];
     tresc = `<div class="got-koniec"><div class="intro-ik"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h2>Smacznego!</h2><p class="mute">${esc(dish.nazwa)}</p>
       <h3 class="got-podz-tyt">Podziel na porcje</h3><div class="podzial got-podzial">${podzialPorcji(g)}</div>
-      ${dish.odgrzewanie ? `<p><b>Drugi dzień:</b> ${esc(dish.odgrzewanie)}</p>` : ''}
+      ${dish.odgrzewanie && !naJedenDzien(g) ? `<p><b>Drugi dzień:</b> ${esc(dish.odgrzewanie)}</p>` : ''}
       ${got.spont ? `<button class="btn glowny szeroki" data-got-spont="1">Ugotowaliśmy — zdejmij z lodówki</button>` : (dzien !== undefined && !got.zjedzone ? `<button class="btn glowny szeroki" data-got-zjedz="${dzien}">Oznacz jako zjedzone (${DNI_KR[dzien]})</button>` : '')}
       ${os.length ? `<h3 style="margin-top:18px">Jak smakowało? (1–10)</h3><div class="smak-blok" data-dish="${esc(dish.id)}">${smakWiersze(dish.id, os)}</div>` : ''}
       <button class="btn szeroki" data-got-zamknij style="margin-top:18px">Zamknij</button></div>`;
@@ -4205,7 +4206,7 @@ function widokUstawienia(pierwszy) {
     $('#wyczysc').onclick = async () => {
       if (!(await pytaj('Usunąć dane z tego telefonu?', 'Zniknie zapisany plan, odhaczone zakupy i lodówka.' + (window.Sync && window.Sync.kod ? ' Telefon zostanie odłączony od wspólnego planu, u drugiej osoby plan zostaje.' : ''), 'Usuń dane'))) return;
       if (window.Sync && window.Sync.kod) window.Sync.odlacz();
-      ['profil', 'plan', 'chmuraStart', 'odhaczone', 'oceny', 'smakiOdz', 'rat', 'smaki', 'ulubOs', 'pozaBib', 'wyjazd', 'waga', 'obw', 'lodowka', 'zuzyte', 'inny', 'tury', 'zakWlasne', 'zakDni', 'archiwumTyg'].forEach(LS.del); archiwum = {}; profil = plan = inny = null; odhaczone = {}; oceny = {}; rat = {}; pozaBib = {}; zakWlasne = []; waga = { ona: {}, on: {} }; obw = { ona: {}, on: {} }; lodowka = {}; zuzyte = {}; rysuj();
+      ['profil', 'plan', 'chmuraStart', 'odhaczone', 'oceny', 'smakiOdz', 'rat', 'smaki', 'ulubOs', 'pozaBib', 'wyjazd', 'waga', 'obw', 'lodowka', 'zuzyte', 'inny', 'tury', 'zakWlasne', 'zakDni', 'archiwumTyg'].forEach(LS.del); archiwum = {}; smakiOdz = []; nazwyOdzywki(); profil = plan = inny = null; odhaczone = {}; oceny = {}; rat = {}; pozaBib = {}; zakWlasne = []; waga = { ona: {}, on: {} }; obw = { ona: {}, on: {} }; lodowka = {}; zuzyte = {}; rysuj();
     };
   }
 }
@@ -5217,7 +5218,7 @@ function zapiszPom(d, p, slot, on) {
   LS.set('plan', plan); Z(zm);
 }
 function infoPrzeniesienia(d, osoby) {
-  const w = oblicz(plan, cele()), t = osoby.map(p => { const x = w.dni[d].przenos[p], nast = d < 6 ? w.dni[d + 1].przenos[p] : null; return `${ETY[p]}: +${r0(x.same)} kcal dziś${nast && nast.przyj > 1 ? `, +${r0(nast.przyj)} kcal jutro` : ''}`; });
+  const w = oblicz(plan, cele()), t = osoby.map(p => { const x = w.dni[d].przenos[p]; return `${ETY[p]}: +${r0(x.same)} kcal dziś`; });
   return 'Pominięto. Kalorie rozłożone — ' + t.join('; ');
 }
 function pominPosilek(d, slot, osoby) {
@@ -5234,7 +5235,7 @@ function oknoPomin(d, slot) {
   if (!kto.length) return;
   if (kto.length === 1) { pominPosilek(d, slot, kto); return; }
   $('#modal-box').innerHTML = `<div class="okno-gora"><h2>Pomiń posiłek</h2><button class="btn maly" data-zamknij>Zamknij</button></div>
-    <p class="mute">Kalorie pominiętego posiłku nie przepadają: część rozłożę na pozostałe posiłki tego dnia, a resztę dodam do następnego dnia (maks. +15% jego celu). Kto go pomija?</p>
+    <p class="mute">Kalorie pominiętego posiłku nie przepadają: część rozłożę na pozostałe posiłki tego dnia. Na następny dzień nic nie przechodzi. Kto go pomija?</p>
     <div class="rzad" style="flex-direction:column">${kto.map(p => `<button class="btn" data-pomin-kto="${d}:${slot}:${p}">${ETY[p]}</button>`).join('')}${kto.length > 1 ? `<button class="btn glowny" data-pomin-kto="${d}:${slot}:oboje">Oboje</button>` : ''}</div>`;
   $('#modal').hidden = false;
 }
@@ -5426,7 +5427,7 @@ document.addEventListener('click', async e => {
   else if ('pokazZakazane' in t.dataset && zmienCtx) { zmienCtx.pokazZakazane = !zmienCtx.pokazZakazane; listaWyboru(($('#szukaj') || {}).value || ''); }
   else if (t.dataset.tryb && zmienCtx) {
     zmienCtx.pula = t.dataset.tryb === 'deser' ? DB.pula.deser : bazaSlotu(zmienCtx.slot) === 'k18' ? DB.pula.k18 : t.dataset.tryb === 'kokt' ? (m13Os(zmienCtx.slot) ? pulaM13Os(null) : DB.pula.m13kokt) : pulaSniadan();
-    document.querySelectorAll('.seg button').forEach(b => b.classList.toggle('akt', b === t));
+    t.parentElement.querySelectorAll('button').forEach(b => b.classList.toggle('akt', b === t));
     listaWyboru(($('#szukaj') || {}).value || '');
   }
   else if (t.id === 'przeladuj') location.reload();
@@ -5577,7 +5578,7 @@ window.App = {
       if (dni.every(Boolean)) { nowyPlan = { start: data.start, dni: dni.map(d => Object.assign({ ratio: {}, tr: { ona: false, on: false } }, d)) }; chmuraStart = data.start; LS.set('chmuraStart', chmuraStart); }
     }
     const noweOdh = data.odhaczone || {};
-    const przed = stabilny({ profil, plan, odhaczone, oceny, rat, waga, obw, lodowka, zuzyte, inny, wyjazd });
+    const przed = stabilny({ profil, plan, odhaczone, oceny, rat, waga, obw, lodowka, zuzyte, inny, wyjazd, smakiOdz, wyklucz });
     wyjazd = data.wyjazd && data.wyjazd.od && data.wyjazd.do ? data.wyjazd : null; LS.set('wyjazd', wyjazd);
     profil = nowyProfil; plan = nowyPlan; odhaczone = noweOdh;
     oceny = data.oceny || {}; rat = data.rat || {}; pozaBib = data.pozaBib || {}; zakWlasne = Array.isArray(data.zakWlasne) ? data.zakWlasne : []; zuzyte = data.zuzyte || {}; lodowka = data.lodowka || {}; inny = paczkaZChmury(data.inny);
@@ -5588,7 +5589,7 @@ window.App = {
     waga = { ona: (data.waga && data.waga.ona) || {}, on: (data.waga && data.waga.on) || {} };
     obw = { ona: (data.obw && data.obw.ona) || {}, on: (data.obw && data.obw.on) || {} };
     uporzadkujTygodnie(); migrujNazwy(); migrujUjemneStany(); przeniesOceny(data.smaki, data.ulubOs);
-    if (stabilny({ profil, plan, odhaczone, oceny, rat, waga, obw, lodowka, zuzyte, inny, wyjazd }) === przed && !ekranCzekania) return;   // nic nowego (np. potwierdzenie własnej zmiany)
+    if (stabilny({ profil, plan, odhaczone, oceny, rat, waga, obw, lodowka, zuzyte, inny, wyjazd, smakiOdz, wyklucz }) === przed && !ekranCzekania) return;   // nic nowego (np. potwierdzenie własnej zmiany)
     LS.set('profil', profil); LS.set('plan', plan); LS.set('odhaczone', odhaczone);
     LS.set('wyklucz', wyklucz); LS.set('korekta', korekta); LS.set('mapaPar', mapaPar); LS.set('pakiety', pakiety); LS.set('sesje', sesje); LS.set('historia', historia); LS.set('trasa', trasa); LS.set('wlasneDania', wlasneDania); LS.set('lodData', lodData); LS.set('lodMroz', lodMroz); LS.set('wlasneProd', wlasneProd); LS.set('kody', kody);
     LS.set('oceny', oceny); LS.set('rat', rat); LS.set('pozaBib', pozaBib); LS.set('zakWlasne', zakWlasne); LS.set('waga', waga); LS.set('obw', obw); LS.set('lodowka', lodowka); LS.set('zuzyte', zuzyte); LS.set('inny', inny);

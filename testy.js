@@ -60,9 +60,9 @@
       for (const g of w.garnki) for (const i of g.dish.skladniki) if (i.ilosc) prawda(isFinite(i.ilosc * skala(g, i)), 'NaN w ' + g.dish.nazwa);
     }
   });
-  await test('Silnik', 'pominięty posiłek: część kalorii na ten sam dzień, reszta na następny (max +15%)', async () => {
+  await test('Silnik', 'pominięty posiłek: część kalorii na ten sam dzień, nic na następny', async () => {
     const k = kandydat(), w0 = oblicz(k, c); k.dni[2].pom = { ona: { sn: true } }; const w1 = oblicz(k, c);
-    prawda(w1.dni[2].ona.kcal < w0.dni[2].ona.kcal, 'dzień nie spadł'); prawda(w1.dni[3].ona.kcal > w0.dni[3].ona.kcal, 'następny dzień nie wzrósł'); prawda(w1.dni[3].ona.kcal <= c.ona.kcal * 1.151, 'ponad +15%');
+    prawda(w1.dni[2].ona.kcal < w0.dni[2].ona.kcal, 'dzień nie spadł'); rowne(Math.round(w1.dni[3].ona.kcal), Math.round(w0.dni[3].ona.kcal), 'następny dzień się zmienił');
   });
   await test('Silnik', 'goście: ilości rosną, kalorie domowników bez zmian', async () => {
     const k = kandydat(); const gi = k.dni.findIndex(d => d.ob); const w0 = oblicz(k, c); k.dni[gi].gosc = 4; const w1 = oblicz(k, c);
@@ -197,6 +197,16 @@
     prawda(Math.abs(sn1 - sn0) < 0.5, 'zjedzone śniadanie zmieniło wielkość: ' + sn0 + ' → ' + sn1);
     prawda(w1.dni[d].ona.kcal < dzien0, 'pominięty posiłek powinien zmniejszyć sumę dnia');
     const b = bazaDnia(k, c, d, 'ona'); prawda(b && Math.abs(b.kcal - dzien0) < 0.5, 'cel dnia nie jest stały: ' + (b && b.kcal) + ' vs ' + dzien0);
+  });
+  await test('Pominięcie: nic na następny dzień', 'kalorie pominiętego posiłku zostają w tym samym dniu, następny dzień (porcje i składniki) się nie zmienia', async () => {
+    const c = cele(), k = JSON.parse(JSON.stringify(plan)), d = k.dni.findIndex((x, i) => i < 6 && x.k18 && !x.m13.wsp && x.m13.ona);
+    if (d < 0) return;
+    const w0 = oblicz(k, c), jutro0 = ['ona', 'on'].map(p => w0.dni[d + 1][p].kcal);
+    k.dni[d].pom = { ona: { k18: true }, on: { k18: true } };
+    const w1 = oblicz(k, c);
+    rowne(['ona', 'on'].map(p => w1.dni[d + 1][p].kcal), jutro0, 'następny dzień nie rośnie po pominięciu');
+    prawda(w1.dni[d].przenos.ona.przyj === 0 && w1.dni[d + 1].przenos.ona.przyj === 0, 'nic nie jest przenoszone');
+    prawda(!/kcal jutro/.test(infoPrzeniesienia(d, ['ona'])), 'komunikat nie obiecuje kalorii na jutro');
   });
   await test('Biblioteki', 'skaner działa z pliku lokalnego, bez zewnętrznych serwerów, a po OCR paragonów nie ma śladu', async () => {
     const kod = await tekst('app.js');

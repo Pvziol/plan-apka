@@ -1643,7 +1643,7 @@
   "kroki": [
    "Wybierz metodę. PIECZONA (słodsza): 4 papryki przekrój, usuń gniazda i ułóż skórą do góry na blasze. Piecz w 200°C 25 min, aż skóra sczernieje. Przełóż do miski pod folię na 10 min i obierz ze skóry.",
    "DUSZONA (szybsza): 4 papryki pokrój w kostkę.",
-   "KURCZAK: 700 g natrzyj 1 łyżką oliwy, solą i papryką wędzoną. Piecz w airfryerze lub piekarniku w 200°C 18–20 min, potem pokrój w kostkę.",
+   "KURCZAK: 700 g natrzyj 1 łyżką oliwy, solą i papryką wędzoną. Piecz w airfryerze lub piekarniku w 200°C 18–20 min, w połowie przewróć; w środku mięso ma być białe, a sok przejrzysty (grube piersi przekrój wzdłuż), potem pokrój w kostkę.",
    "W garnku rozgrzej 1 łyżkę oliwy. Smaż cebulę 4 min, dodaj 3 ząbki czosnku na 1 min.",
    "Dodaj paprykę, 400 g ziemniaków w kostce, 1,2 l bulionu i ½ łyżeczki papryki wędzonej. Gotuj 20 min, aż ziemniaki będą miękkie.",
    "Zblenduj na gładko. Dopraw solą i pieprzem.",
@@ -1896,7 +1896,7 @@
   "sprzet": "garnek, blender ręczny, airfryer",
   "wystapienia": [],
   "kroki": [
-   "KURCZAK: 700 g dopraw solą i pieprzem. Airfryer 200°C, 18–20 min, bez tłuszczu. Pokrój w kostkę.",
+   "KURCZAK: 700 g dopraw solą i pieprzem. Airfryer 200°C, 18–20 min, w połowie przewróć; w środku mięso ma być białe, a sok przejrzysty (grube piersi przekrój wzdłuż), bez tłuszczu. Pokrój w kostkę.",
    "W garnku rozgrzej 1 łyżkę oliwy. Smaż pora (w półplasterkach) 4 min, dodaj czosnek.",
    "Dodaj 400 g ziemniaków w kostce i 1,2 l bulionu. Gotuj 10 min.",
    "Dodaj mrożony brokuł (800 g) prosto z woreczka, bez rozmrażania. Gotuj 8–10 min, aż zmięknie.",
@@ -2158,7 +2158,7 @@
   "kroki": [
    "Dynię (1,2 kg) obierz, usuń pestki i pokrój w kostkę 3 cm.",
    "PIECZONA: wymieszaj z 1 łyżką oliwy i solą, piecz w 200°C 30 min. GOTOWANA: od razu do garnka.",
-   "KURCZAK: 700 g dopraw solą i pieprzem. Airfryer 200°C, 18–20 min. Pokrój w kostkę.",
+   "KURCZAK: 700 g dopraw solą i pieprzem. Airfryer 200°C, 18–20 min, w połowie przewróć; w środku mięso ma być białe, a sok przejrzysty (grube piersi przekrój wzdłuż). Pokrój w kostkę.",
    "W garnku rozgrzej 1 łyżkę oliwy. Smaż por 4 min, potem czosnek i 1 łyżeczkę startego imbiru 1 min.",
    "Dodaj dynię, 2 marchewki w plasterkach i 1,2 l bulionu. Gotuj 20 min (pieczona dynia: 10 min).",
    "Zblenduj, HARTOWANIE ŚMIETANY: 200 g śmietany (całe opakowanie) wymieszaj w kubku z 3 łyżkami gorącej zupy, potem wlej do garnka, mieszając (inaczej się zwarzy), sól i pieprz.",
@@ -2414,7 +2414,7 @@
   "wystapienia": [],
   "kroki": [
    "W garnku rozgrzej 1 łyżkę oliwy. Smaż cebulę 4 min, dodaj 4 ząbki czosnku na 1 min. Wlej pomidory krojone z puszek (1,2 kg) i duś 20 min.",
-   "KURCZAK: 700 g dopraw solą i pieprzem. Airfryer 200°C, 18–20 min. Pokrój w kostkę.",
+   "KURCZAK: 700 g dopraw solą i pieprzem. Airfryer 200°C, 18–20 min, w połowie przewróć; w środku mięso ma być białe, a sok przejrzysty (grube piersi przekrój wzdłuż). Pokrój w kostkę.",
    "Do garnka z pomidorami dodaj 400 g ziemniaków w kostce i bulion (500 ml). Gotuj 15 min.",
    "Zblenduj. Dopraw solą, pieprzem i szczyptą cukru. Dodaj HARTOWANIE ŚMIETANY: 200 g śmietany (całe opakowanie) wymieszaj w kubku z 3 łyżkami gorącej zupy, potem wlej do garnka, mieszając (inaczej się zwarzy).",
    "GRZANKI: 4 kromki w kostkę, wymieszane z pozostałą łyżką oliwy. Airfryer 180°C, 5–6 min.",
@@ -10174,7 +10174,7 @@
     "dosypka": false
    },
    "~18:00": {
-    "ona_g": 307,
+    "ona_g": 295,
     "ona_kcal": 270,
     "ona_bialko": 28,
     "on_kcal": 577,
@@ -10422,7 +10422,7 @@
    "FRYTKI: 160 g mrożonych frytek wysyp prosto z zamrażarki, nie rozmrażaj. Posól i posyp ½ łyżeczki papryki słodkiej. Airfryer 200°C, 15–18 min, BEZ tłuszczu, przetrząsając co 7–8 min. Układaj jedną warstwę (partiami) — tylko wtedy są chrupiące.",
    "KOTLETY: wołowinę (350 g) dopraw ½ łyżeczki soli, pieprzem i szczyptą czosnku granulowanego. Podziel na 2 części.",
    "Uformuj kotlety grubości 1,5 cm, szersze niż bułka — skurczą się. Kciukiem zrób dołek na środku, żeby się nie wybrzuszyły. Nie ugniataj długo.",
-   "Grilluj na mocnym ogniu 3–4 min z każdej strony (medium). Nie dociskaj łopatką, bo wypłynie sok. Na ostatnią minutę połóż plaster sera (10 g na kotlet) i przykryj.",
+   "Grilluj na mocnym ogniu 5–6 min z każdej strony, aż w środku nie będzie różowo, a sok będzie przejrzysty (min. 71°C). Nie dociskaj łopatką, bo wypłynie sok. Na ostatnią minutę połóż plaster sera (10 g na kotlet) i przykryj.",
    "SOS: 200 g jogurtu (reszta z sobotniego opakowania), 1 łyżeczka musztardy, szczypta soli. Połowa do burgerów, połowa jako dip do frytek.",
    "Bułki przekrój i opiecz przekrojem 1 min na grillu.",
    "SKŁADANIE: dół bułki, sos, sałata (po 30 g), kotlet z serem, plastry pomidora i ogórka kiszonego, cebula, góra bułki."
@@ -13132,8 +13132,8 @@
   "kroki": [
    "200 g skyru wymieszaj z 1 przeciśniętym ząbkiem czosnku i szczyptą soli. Rozsmaruj na 2 talerze (po 100 g) i odstaw, żeby doszły do temperatury pokojowej.",
    "W szerokim garnku zagotuj ok. 1,5 l wody. Zmniejsz ogień tak, żeby woda ledwo drgała, i dodaj 1 łyżkę octu.",
-   "Każde jajko wbij najpierw do filiżanki. Zakręć łyżką wir w wodzie i wlej jajko na środek. Gotuj 3 min, wyjmij łyżką cedzakową na papier. Rób po kilka naraz.",
-   "Łatwiejsza wersja: jajka sadzone na patelni.",
+   "Każde jajko wbij najpierw do filiżanki. Zakręć łyżką wir w wodzie i wlej jajko na środek. Gotuj 3 min, aż białko się całkiem zetnie, wyjmij łyżką cedzakową na papier. Rób po kilka naraz.",
+   "Łatwiejsza wersja: jajka sadzone na patelni, smażone pod przykryciem ok. 3 min, aż białko się całkiem zetnie.",
    "W rondelku roztop 2 łyżeczki masła z ½ łyżeczki papryki słodkiej i szczyptą chili (dla niej mniej), 30 s.",
    "Rozłóż jajka po równo na talerze ze skyrem, polej masłem i posyp koperkiem.",
    "Awokado, pomidora i ogórka pokrój w plastry. Podaj z 4 kromkami chleba żytniego."

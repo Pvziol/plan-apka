@@ -1,4 +1,7 @@
 'use strict';
+// Ikony liniowe (stroke 1.75) zamiast znaków tekstowych w przyciskach.
+const SVGI = d => `<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+const IK = { x: SVGI('M6 6l12 12M18 6L6 18'), lewo: SVGI('M15 6l-6 6 6 6'), prawo: SVGI('M9 6l6 6-6 6'), dol: SVGI('M6 9l6 6 6-6'), gora: SVGI('M6 15l6-6 6 6'), play: SVGI('M8 5l11 7-11 7z'), pauza: SVGI('M9 5v14M15 5v14'), kropki: '<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18.5" cy="12" r="1.6"/></svg>' };
 /* Plan żywieniowy — PWA dla pary. Baza dań: data/dania.json (z PDF-ów) + data/dania-dodane.json (dopisywane). */
 
 // ---------- pomocnicze ----------
@@ -1422,9 +1425,9 @@ function kartaDnia(t, c, dzisIso, nawig) {
   const sr = p => sredniaOsoby(w, p, 'b'), srK = p => sredniaOsoby(w, p, 'kcal');
   const biez = biezPon(), znacz = t.start === biez ? 'bieżący' : t.start === dodajDni(biez, 7) ? 'następny' : t.start < biez ? 'miniony' : '';
   let h = `<section data-wk="${t.start}"><div data-d="${d}">`;
-  h += `<div class="dnia-gora"><button class="strz" data-pdzien="${nawig.prev || ''}" ${nawig.prev ? '' : 'disabled'} aria-label="Poprzedni dzień">‹</button>
+  h += `<div class="dnia-gora"><button class="strz" data-pdzien="${nawig.prev || ''}" ${nawig.prev ? '' : 'disabled'} aria-label="Poprzedni dzień">${IK.lewo}</button>
     <div class="dnia-tyt"><h2>${DNI[d]}${jestDzis ? '<span class="dzis-znacz">dziś</span>' : ''}</h2><small>${dataDnia(d).toLocaleDateString('pl-PL', { day: 'numeric', month: 'long' })}${stanKto(day) !== 'oboje' ? ` · tylko ${stanKto(day) === 'bezon' ? 'ONA' : 'ON'}` : ''}</small></div>
-    <button class="strz" data-pdzien="${nawig.next || ''}" ${nawig.next ? '' : 'disabled'} aria-label="Następny dzień">›</button></div>`;
+    <button class="strz" data-pdzien="${nawig.next || ''}" ${nawig.next ? '' : 'disabled'} aria-label="Następny dzień">${IK.prawo}</button></div>`;
   x.sloty.forEach(({ g, odgrzewane }) => {
     const moje = g.porcje.filter(q => q.d === d), ez = !!zuzyte[kluczZ(d, g.slot)];
     const liczby = moje.map(q => { const dk = g.dosypka && q.p === 'on' ? g.dosypka : { kcal: 0, b: 0 }; return `<span class="${q.p}">${ETY[q.p]} ${r0(q.kcal + dk.kcal)} kcal · ${r0(q.b + dk.b)} g</span>`; }).join('');
@@ -1448,7 +1451,7 @@ function kartaDnia(t, c, dzisIso, nawig) {
   h += `<div class="dnia-liczby">${OS.filter(p => !nieob(day, p)).map(p => `<div class="${p}"><b>${ETY[p]}</b><span>${r0((bazaDnia(plan, c, d, p) || x[p]).kcal)} kcal</span><small>${r0((bazaDnia(plan, c, d, p) || x[p]).b)} g białka</small>${bazaDnia(plan, c, d, p) ? `<small>w posiłkach z planu: ${r0(x[p].kcal)} kcal</small>` : ''}${pozaKcal(day, p) ? `<small class="poza-nota">+${r0(pozaKcal(day, p))} kcal poza planem</small>` : ''}${x.przenos[p].przyj > 1 ? `<small class="przen">w tym +${r0(x.przenos[p].przyj)} kcal z poprzedniego dnia</small>` : ''}${x.przenos[p].skp > 1 ? `<small class="przen">pominięte ${r0(x.przenos[p].skp)} kcal: +${r0(x.przenos[p].same)} dziś, reszta jutro</small>${x[p].b < c[p].bMin - 3 ? `<small class="ostrz-txt">brakuje ${r0(c[p].bMin - x[p].b)} g białka do celu — dopij np. skyr lub odżywkę</small>` : ''}` : ''}</div>`).join('')}</div>`;
   h += `<details class="karta dzien-ustaw" ${ustawOtw ? 'open' : ''}><summary><span>Trening, kto je, goście</span><small>${[stanKto(day) === 'oboje' ? 'oboje' : stanKto(day) === 'bezon' ? 'bez niego' : 'bez niej', OS.filter(p => day.tr[p]).length ? 'trening: ' + OS.filter(p => day.tr[p]).map(p => ETY[p]).join(' i ') : '', day.gosc ? day.gosc + ' ' + mn(day.gosc, 'gość', 'gości', 'gości') : ''].filter(Boolean).join(' · ')}</small></summary><div class="dnia-ust"><div class="trening"><span class="mute">Trening:</span>${OS.map(p => `<label class="${p}"><input type="checkbox" data-tr="${d}:${p}" ${day.tr[p] ? 'checked' : ''}> ${ETY[p]}</label>`).join('')}</div>
       <div class="kto-dnia"><span class="mute">Kto je w tym dniu:</span><div class="seg mini">${[['oboje', 'Oboje'], ['bezon', 'Bez niego'], ['bezona', 'Bez niej']].map(([k, et]) => `<button data-kto="${d}:${k}" class="${stanKto(day) === k ? 'akt' : ''}">${et}</button>`).join('')}</div></div>
-      <button class="btn maly dop-toggle" data-dop-toggle="1" aria-expanded="${dopDzien}">Dopasuj dzień i goście ${dopDzien ? '▴' : '▾'}${day.gosc ? ` · ${day.gosc} ${mn(day.gosc, 'gość', 'gości', 'gości')}` : ''}</button><div class="dop-panel" ${dopDzien ? '' : 'hidden'}><div class="dop-dnia"><span class="mute">Dopasuj dzień:</span><div class="chips">${[['szybko', 'Szybko'], ['bezMiesa', 'Bez mięsa'], ['zimno', 'Bez gotowania'], ['lekko', 'Lekko']].map(([k, et]) => `<button class="chip" data-dop="${d}:${k}">${et}</button>`).join('')}</div></div>
+      <button class="btn maly dop-toggle" data-dop-toggle="1" aria-expanded="${dopDzien}">Dopasuj dzień i goście ${dopDzien ? IK.gora : IK.dol}${day.gosc ? ` · ${day.gosc} ${mn(day.gosc, 'gość', 'gości', 'gości')}` : ''}</button><div class="dop-panel" ${dopDzien ? '' : 'hidden'}><div class="dop-dnia"><span class="mute">Dopasuj dzień:</span><div class="chips">${[['szybko', 'Szybko'], ['bezMiesa', 'Bez mięsa'], ['zimno', 'Bez gotowania'], ['lekko', 'Lekko']].map(([k, et]) => `<button class="chip" data-dop="${d}:${k}">${et}</button>`).join('')}</div></div>
       <div class="gosc-dnia"><span class="mute">Goście na obiad:</span><div class="gosc-ster"><button class="stp" data-gosc="${d}:-1" aria-label="Mniej gości" ${day.gosc ? '' : 'disabled'}>−</button><b>${day.gosc || 0}</b><button class="stp" data-gosc="${d}:1" aria-label="Więcej gości">+</button></div></div></div></div></details>`;
   const sh = OS.filter(p => shakeAkt(day, p));
   if (sh.length) h += `<div class="pk"><div class="pk-pora">po treningu · shake</div><div class="liczby">${sh.map(p => `<span class="${p}">${ETY[p]}: odżywka ${DB.shake[p].odzywka_g} g + mleko ${DB.shake[p].mleko_ml} ml · ${DB.shake[p].kcal} kcal · ${DB.shake[p].bialko} g</span>`).join('')}</div></div>`;
@@ -2245,7 +2248,7 @@ function wydatkiMiesiaca(ym) {
 function kartaWydatkiLink() {
   if (!wydatki.length) return '';
   const ym = wydMiesiace().pop(), m = wydatkiMiesiaca(ym);
-  return `<button class="kafel wyd-link" data-tab="wydatki"><span class="kafel-ik"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18v12H3zM3 7l2-3h14l2 3M16 13h3"/></svg></span><span class="kafel-tx"><b>Wydatki</b><small>${esc(MIES_N[+ym.slice(5) - 1])}: ${zl(m.suma)} · ${m.n} ${mn(m.n, 'paragon', 'paragony', 'paragonów')}</small></span><span class="kafel-str">›</span></button>`;
+  return `<button class="kafel wyd-link" data-tab="wydatki"><span class="kafel-ik"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18v12H3zM3 7l2-3h14l2 3M16 13h3"/></svg></span><span class="kafel-tx"><b>Wydatki</b><small>${esc(MIES_N[+ym.slice(5) - 1])}: ${zl(m.suma)} · ${m.n} ${mn(m.n, 'paragon', 'paragony', 'paragonów')}</small></span><span class="kafel-str">${IK.prawo}</span></button>`;
 }
 function widokWydatki() {
   const mies = wydMiesiace(), dzis = isoDzis(), teraz = dzis.slice(0, 7);
@@ -2253,7 +2256,7 @@ function widokWydatki() {
   const idx = mies.indexOf(wydMies), m = wydatkiMiesiaca(wydMies), poprz = idx > 0 ? wydatkiMiesiaca(mies[idx - 1]) : null;
   const trwa = wydMies === teraz, dzienN = iso => `${+iso.slice(8)}.${iso.slice(5, 7)}`;
   let h = `<h1>Wydatki</h1>` + wskazowka('wydatki', 'Sumy biorę z paragonów, które przekazujecie do aktualizacji bazy. Szacunek kosztu listy zakupów jest w Zakupach.');
-  h += `<div class="wyd-mies"><button class="strz" data-wyd-mies="-1" aria-label="Poprzedni miesiąc" ${idx <= 0 ? 'disabled' : ''}>‹</button><b>${esc(miesNazwa(wydMies))}</b><button class="strz" data-wyd-mies="1" aria-label="Następny miesiąc" ${idx < 0 || idx >= mies.length - 1 ? 'disabled' : ''}>›</button></div>`;
+  h += `<div class="wyd-mies"><button class="strz" data-wyd-mies="-1" aria-label="Poprzedni miesiąc" ${idx <= 0 ? 'disabled' : ''}>${IK.lewo}</button><b>${esc(miesNazwa(wydMies))}</b><button class="strz" data-wyd-mies="1" aria-label="Następny miesiąc" ${idx < 0 || idx >= mies.length - 1 ? 'disabled' : ''}>${IK.prawo}</button></div>`;
   if (mies.length > 1) { const mxM = Math.max(...mies.map(x => wydatkiMiesiaca(x).suma), 1); h += `<div class="wyd-pasek" role="group" aria-label="Miesiące">${mies.map(x => { const v = wydatkiMiesiaca(x).suma; return `<button class="${x === wydMies ? 'akt' : ''}" data-wyd-wybierz="${x}" aria-label="${esc(miesNazwa(x))}: ${zl(v)}"><i style="height:${Math.max(8, Math.round(v / mxM * 100))}%"></i><small>${MIES_N[+x.slice(5) - 1].slice(0, 3)}</small></button>`; }).join('')}</div>`; }
   if (!m.n) {
     h += `<div class="karta pusta-karta"><b>Brak paragonów w tym miesiącu</b><p class="mute">Prześlijcie paragony do aktualizacji bazy, a pojawią się tu wydatki.</p></div>`;
@@ -2278,7 +2281,7 @@ function widokCeny() {
   h += `<div class="lod-kafle"><div><b>${prod.length}</b><small>${mn(prod.length, 'produkt z ceną', 'produkty z cenami', 'produktów z cenami')}</small></div><div><b>${sk.length}</b><small>${mn(sk.length, 'sklep', 'sklepy', 'sklepów')}</small></div></div>`;
   h += `<h2>Promocje (${aktywne.length})</h2>` + (aktywne.length ? `<div class="karta">${aktywne.map(x => `<div class="par-pw"><span><b>${esc(x.produkt)}</b><br><span class="mute">${esc(x.sklep)}${x.opis ? ' · ' + esc(x.opis) : ''}${x.do ? ' · do ' + new Date(x.do + 'T12:00:00').toLocaleDateString('pl-PL', { day: 'numeric', month: 'numeric' }) : ''}</span></span><b>${zl(x.cena)}/${jednCeny(x.u)}</b></div>`).join('')}</div>` : '<div class="karta pusta-karta"><p class="mute">Brak aktualnych promocji w bazie. Promocje nie wpływają na porównanie sklepów.</p></div>');
   const wl = Object.entries(wlasneProd).sort((a, b) => a[0].localeCompare(b[0], 'pl'));
-  if (wl.length) h += `<h2>Moje produkty (${wl.length})</h2><div class="karta"><p class="mute" style="margin:0 0 6px">Dodane przez Was (np. ze skanera). Dotknij kategorii, żeby ją zmienić.</p>${wl.map(([n, x]) => `<div class="wpis"><span>${esc(n)}<br><span class="mute">${esc(x.u)}</span></span><span class="rzad" style="flex:none;flex-wrap:nowrap"><button class="chip" data-wlasny-kat="${esc(n)}">${x.kat === 'zamrażarka' ? 'Mrożone' : x.kat === 'zapas' ? 'Zapasy' : 'Świeże'}</button><button class="chip" data-wlasny-usun="${esc(n)}" aria-label="Usuń">✕</button></span></div>`).join('')}</div>`;
+  if (wl.length) h += `<h2>Moje produkty (${wl.length})</h2><div class="karta"><p class="mute" style="margin:0 0 6px">Dodane przez Was (np. ze skanera). Dotknij kategorii, żeby ją zmienić.</p>${wl.map(([n, x]) => `<div class="wpis"><span>${esc(n)}<br><span class="mute">${esc(x.u)}</span></span><span class="rzad" style="flex:none;flex-wrap:nowrap"><button class="chip" data-wlasny-kat="${esc(n)}">${x.kat === 'zamrażarka' ? 'Mrożone' : x.kat === 'zapas' ? 'Zapasy' : 'Świeże'}</button><button class="chip" data-wlasny-usun="${esc(n)}" aria-label="Usuń">${IK.x}</button></span></div>`).join('')}</div>`;
   h += `<h2>Ceny produktów (${prod.length})</h2>`;
   if (prod.length) h += `<div class="lod-filtr"><div class="lod-rzad"><input id="cena-szukaj" type="search" placeholder="Szukaj produktu…" autocomplete="off"></div></div><div class="karta ceny-karta">${prod.slice(0, 400).map(pr => { const e = ceny[pr], naj = Math.min(...Object.values(e).map(v => cenaX(v))); return `<div class="cena-w" data-nm="${esc(znorm(pr))}"><b>${esc(pr)}</b><div class="cena-sk">${Object.entries(e).map(([k, v]) => `<span class="${cenaX(v) === naj && Object.keys(e).length > 1 ? 'naj' : ''}">${esc(k)} ${zl(cenaX(v))}/${jednCeny(v.u)}</span>`).join('')}</div></div>`; }).join('')}</div>`;
   else h += `<div class="karta pusta-karta"><b>Baza cen jest jeszcze pusta</b><p class="mute">Prześlijcie paragony do aktualizacji bazy, a pojawią się tu ceny w poszczególnych sklepach.</p></div>`;
@@ -2520,7 +2523,7 @@ function krokZSesji(g, tekst) {
 function wskazPrepuPrzepis(g) {
   if (!g || g.prep || sesjaDla(g).length) return '';
   const k = g.dish.skladniki.find(i => PREP[i.produkt] && i.ilosc && gotowaneOsobno(g.dish, i.produkt)); if (!k) return '';
-  return `<button class="prep-wsk" data-szybka="prep"><b>${esc(PREP[k.produkt].nazwa)} możesz ugotować na zapas</b><small>Zobacz, czy meal prep się opłaca ›</small></button>`;
+  return `<button class="prep-wsk" data-szybka="prep"><b>${esc(PREP[k.produkt].nazwa)} możesz ugotować na zapas</b><small>Zobacz, czy meal prep się opłaca</small></button>`;
 }
 function notaPominietych(g) {
   const pom = g.dish.pominiete || []; if (!pom.length) return '';
@@ -2777,7 +2780,7 @@ function oknoWlasne(krok) {
       <div class="dwa"><label class="pole"><span>Rodzaj</span><select id="wd-typ">${Object.entries(TYPY_WLASNE).map(([k, [et]]) => `<option value="${k}" ${wd.typ === k ? 'selected' : ''}>${et}</option>`).join('')}</select></label>
       <label class="pole"><span>Czas (min)</span><input id="wd-czas" type="text" inputmode="numeric" value="${esc(wd.czas)}" placeholder="np. 30"></label></div>
       <h3>Składniki — kalorie i białko policzyłem z bazy, popraw jeśli trzeba</h3>
-      <div class="karta wd-skl">${wd.skl.map((x, i) => `<div class="wd-w ${x.znane ? '' : 'nowe'}"><div class="wd-n"><b>${esc(x.nazwa)}</b><small>${x.ilosc} ${esc(x.jednostka)}${x.znane ? '' : ' · nie znam tego produktu, wpisz kalorie'}</small></div><label class="wd-pole"><input data-wd-k="${i}" type="text" inputmode="decimal" value="${x.kcal}" aria-label="Kalorie ${esc(x.nazwa)}"><span>kcal</span></label><label class="wd-pole"><input data-wd-b="${i}" type="text" inputmode="decimal" value="${x.bialko}" aria-label="Białko ${esc(x.nazwa)}"><span>g białka</span></label><button class="pos-pomin" data-wd-usun="${i}" aria-label="Usuń składnik">✕</button></div>`).join('') || '<p class="mute">Nie rozpoznałem składników. Wróć i wpisz je w liniach typu „kurczak 300 g”.</p>'}</div>
+      <div class="karta wd-skl">${wd.skl.map((x, i) => `<div class="wd-w ${x.znane ? '' : 'nowe'}"><div class="wd-n"><b>${esc(x.nazwa)}</b><small>${x.ilosc} ${esc(x.jednostka)}${x.znane ? '' : ' · nie znam tego produktu, wpisz kalorie'}</small></div><label class="wd-pole"><input data-wd-k="${i}" type="text" inputmode="decimal" value="${x.kcal}" aria-label="Kalorie ${esc(x.nazwa)}"><span>kcal</span></label><label class="wd-pole"><input data-wd-b="${i}" type="text" inputmode="decimal" value="${x.bialko}" aria-label="Białko ${esc(x.nazwa)}"><span>g białka</span></label><button class="pos-pomin" data-wd-usun="${i}" aria-label="Usuń składnik">${IK.x}</button></div>`).join('') || '<p class="mute">Nie rozpoznałem składników. Wróć i wpisz je w liniach typu „kurczak 300 g”.</p>'}</div>
       <p class="wd-suma" id="wd-suma"></p>
       <label class="pole"><span>Kroki (po jednym w linii)</span><textarea id="wd-kroki" rows="6">${esc(wd.kroki)}</textarea></label>
       <button class="btn glowny szeroki" data-wlasne-zapisz="1" style="margin-top:12px">Zapisz danie</button>`;
@@ -2988,7 +2991,7 @@ function oknoOpisz() {
 }
 let dopOtw = false;
 function kartaOpisTygodnia(otwarta) {
-  if (!dopOtw && !otwarta) return `<button class="kafel dop-zwin" data-dop-pokaz="1"><span class="kafel-ik"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9l-4.7 1.8L12 15.5l-1.8-4.7L5.5 9l4.7-1.3zM18 15l.9 2.1L21 18l-2.1.9L18 21l-.9-2.1L15 18l2.1-.9z"/></svg></span><span class="kafel-tx"><b>Opisz tydzień</b><small>np. „wtorek lekki, piątek bez mięsa, sobota goście”</small></span><span class="kafel-str">›</span></button>`;
+  if (!dopOtw && !otwarta) return `<button class="kafel dop-zwin" data-dop-pokaz="1"><span class="kafel-ik"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9l-4.7 1.8L12 15.5l-1.8-4.7L5.5 9l4.7-1.3zM18 15l.9 2.1L21 18l-2.1.9L18 21l-.9-2.1L15 18l2.1-.9z"/></svg></span><span class="kafel-tx"><b>Opisz tydzień</b><small>np. „wtorek lekki, piątek bez mięsa, sobota goście”</small></span><span class="kafel-str">${IK.prawo}</span></button>`;
   const ex = ['wtorek lekki', 'piątek bez mięsa', 'sobota goście 4 osoby', 'środa nie mam czasu'];
   return `<div class="karta dop-karta"><b>Opisz tydzień</b><p class="mute" style="margin:4px 0 10px">Napisz po swojemu, a dopasuję dania (kalorie zostają).</p>
     <div class="lod-rzad"><input id="dop-tekst" type="text" autocomplete="off" placeholder="np. wtorek lekki, piątek bez mięsa"><button class="btn glowny maly" data-dop-tekst="1">Dopasuj</button></div>
@@ -3222,7 +3225,7 @@ const kartaJutroLink = () => {
   window._jutro = j;
   const ok = (LS.get('wieczOk', {}) || {})[isoDzis()] || [], doZrobienia = jutroDoZrobienia(j);
   const ik = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11h14v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2zM4 8h16M9 5h6"/></svg>';
-  return `<div class="karta jutro-link"><button class="jutro-gora" data-jutro-otworz="1"><small class="mute">Jutro · ${j.sl.length > 1 ? 'śniadania' : 'śniadanie'}</small><span class="mute" aria-hidden="true">›</span></button>${j.sl.map((g, i) => {
+  return `<div class="karta jutro-link"><button class="jutro-gora" data-jutro-otworz="1"><small class="mute">Jutro · ${j.sl.length > 1 ? 'śniadania' : 'śniadanie'}</small><span class="mute" aria-hidden="true">${IK.prawo}</span></button>${j.sl.map((g, i) => {
     const kto = etG(g) ? ` <small class="mute">${esc(etG(g).replace(' · ', ''))}</small>` : '', nazwa = `<button class="jutro-nazwa" data-jutro-przepis="${i}">${esc(g.dish.nazwa)}${kto}</button>`;
     if (!doZrobienia.includes(g)) return `<div class="jutro-wiersz">${nazwa}</div>`;
     const z = ok.includes(jutroKlucz(g));
@@ -3252,7 +3255,7 @@ function widokPrep() {
   } else {
     h += `<div class="hero prep-hero"><span class="hero-et">${dzienKrotki(pl.od)}</span><div class="hero-dan"><div><b>Ugotuj raz: ${pl.komp.map(c => esc(c.nazwa.toLowerCase())).join(', ')}</b><small>${sum(pl.komp, c => c.uzycia.length)} posiłków z jednego gotowania</small></div></div>
       <div class="hero-liczby"><span>ok. ${pl.oszczMin} min mniej przy kuchni</span><span>${pl.oszczGar} ${pl.oszczGar === 1 ? 'garnek' : pl.oszczGar < 5 ? 'garnki' : 'garnków'} mniej</span><span>sesja ok. ${pl.czas} min</span></div>
-      <div class="rzad"><button class="btn hero-btn" data-prep-start="1">Zacznij sesję</button><button class="btn hero-btn jasny" data-prep-zapisz="1">${sesjaZapisana ? 'Zapisane ✓' : 'Zapisz plan'}</button></div></div>`;
+      <div class="rzad"><button class="btn hero-btn" data-prep-start="1">Zacznij sesję</button><button class="btn hero-btn jasny" data-prep-zapisz="1">${sesjaZapisana ? 'Zapisano' : 'Zapisz plan'}</button></div></div>`;
     h += pl.komp.map(c => {
       const cc = PREP[c.prod];
       return `<div class="karta prep-komp"><div class="prep-gora"><b>${esc(c.nazwa)}</b><span class="znaczek">${c.uzycia.length} ${c.uzycia.length < 5 ? 'porcje' : 'porcji'}</span></div>
@@ -3264,7 +3267,7 @@ function widokPrep() {
     if (pl.pojedyncze.length) h += `<p class="mute">Tylko w jednym posiłku (gotuj na bieżąco): ${pl.pojedyncze.map(x => esc(x.nazwa)).join(', ')}.</p>`;
     h += `<h2>Kolejność w sesji</h2><div class="karta"><ol class="kroki">${pl.kroki.map(k => `<li>${esc(k)}</li>`).join('')}</ol><p class="mute" style="margin:6px 0 0">Orientacyjny czas: ${pl.czas} min. „Zacznij sesję” prowadzi krok po kroku z timerami.</p></div>`;
   }
-  if (sesje.length) h += `<h2>Zapisane sesje</h2>${sesje.map(se => `<div class="karta prep-se"><div class="rzad-nag"><div><b>${dzienKrotki(se.od)}</b><br><span class="mute">${se.komp.map(k => esc(k.nazwa)).join(', ')} · ${se.h} dni</span></div><span class="chips"><button class="chip ${se.zrobione ? 'akt' : ''}" data-prep-zrobione="${esc(se.id)}">${se.zrobione ? 'Zrobione ✓' : 'Oznacz jako zrobione'}</button><button class="chip" data-prep-usun="${esc(se.id)}">✕</button></span></div></div>`).join('')}`;
+  if (sesje.length) h += `<h2>Zapisane sesje</h2>${sesje.map(se => `<div class="karta prep-se"><div class="rzad-nag"><div><b>${dzienKrotki(se.od)}</b><br><span class="mute">${se.komp.map(k => esc(k.nazwa)).join(', ')} · ${se.h} dni</span></div><span class="chips"><button class="chip ${se.zrobione ? 'akt' : ''}" data-prep-zrobione="${esc(se.id)}">${se.zrobione ? 'Zrobione' : 'Oznacz jako zrobione'}</button><button class="chip" data-prep-usun="${esc(se.id)}" aria-label="Usuń sesję">${IK.x}</button></span></div></div>`).join('')}`;
   $('#view').innerHTML = h;
 }
 
@@ -3380,7 +3383,7 @@ function rysujGot() {
   const { g, kroki, i } = got, N = kroki.length, dish = g.dish;
   const pasek = `<div class="got-postep">${Array.from({ length: N + 2 }, (_, k) => `<i class="${k < i ? 'zrob' : k === i ? 'akt' : ''}"></i>`).join('')}</div>`;
   const aktywne = timery.filter(t => !t.zrobiony).length;
-  const tim = timery.length ? `<div class="got-timery">${navigator.vibrate ? '' : '<p class="got-vib mute">Ten telefon nie wibruje z przeglądarki (iPhone), więc timer przypomni dźwiękiem, a alarm powtarza się, dopóki nie klikniesz OK. Sprawdź, czy głośność jest włączona.</p>'}${timery.map(t => `<div class="got-t ${t.zrobiony ? 'koniec' : ''}"><span class="got-t-et">${esc(t.et)}</span><b data-tid="${t.id}">${t.zrobiony ? 'Czas minął!' : fmtCzas(t.pauza ? (t.koniec - t.pauza) / 1000 : (t.koniec - Date.now()) / 1000)}</b>${t.zrobiony ? `<button data-got-tx="${t.id}">OK</button>` : `<button data-got-tp="${t.id}" aria-label="${t.pauza ? 'Wznów' : 'Pauza'}">${t.pauza ? '▶' : '❚❚'}</button><button data-got-t1="${t.id}" aria-label="Dodaj minutę">+1′</button><button data-got-tx="${t.id}" aria-label="Usuń">✕</button>`}</div>`).join('')}</div>` : '';
+  const tim = timery.length ? `<div class="got-timery">${navigator.vibrate ? '' : '<p class="got-vib mute">Ten telefon nie wibruje z przeglądarki (iPhone), więc timer przypomni dźwiękiem, a alarm powtarza się, dopóki nie klikniesz OK. Sprawdź, czy głośność jest włączona.</p>'}${timery.map(t => `<div class="got-t ${t.zrobiony ? 'koniec' : ''}"><span class="got-t-et">${esc(t.et)}</span><b data-tid="${t.id}">${t.zrobiony ? 'Czas minął' : fmtCzas(t.pauza ? (t.koniec - t.pauza) / 1000 : (t.koniec - Date.now()) / 1000)}</b>${t.zrobiony ? `<button data-got-tx="${t.id}">OK</button>` : `<button data-got-tp="${t.id}" aria-label="${t.pauza ? 'Wznów' : 'Pauza'}">${t.pauza ? IK.play : IK.pauza}</button><button data-got-t1="${t.id}" aria-label="Dodaj minutę">+1′</button><button data-got-tx="${t.id}" aria-label="Usuń">${IK.x}</button>`}</div>`).join('')}</div>` : '';
   let tresc = '';
   if (i === 0) {
     const spr = przyprawyWiersze(dish);
@@ -3392,19 +3395,19 @@ function rysujGot() {
       ${tm.length ? `<div class="got-tm">${tm.map(x => `<button class="btn" data-got-timer="${x.sek}|${esc(x.et)}">Timer ${esc(x.et)}</button>`).join('')}</div>` : ''}
       ${sk.length ? `<div class="got-sk-krok"><b>W tym kroku</b>${sk.map(x => `<span>${esc(x)}</span>`).join('')}</div>` : ''}`;
   } else if (got.prep) {
-    tresc = `<div class="got-koniec"><div class="intro-ik"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h2>Sesja gotowa!</h2><p class="mute">Pojemniki w lodówce. Podczas gotowania w tygodniu apka pokaże, ile ugotowanego składnika wziąć i które kroki pominąć.</p>${got.sesja && !got.sesja.zrobione ? `<button class="btn glowny szeroki" data-got-prep-ok="1">Zapisz jako zrobioną</button>` : ''}<button class="btn szeroki" data-got-zamknij style="margin-top:10px">Zamknij</button></div>`;
+    tresc = `<div class="got-koniec"><div class="intro-ik"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h2>Sesja gotowa</h2><p class="mute">Pojemniki w lodówce. Podczas gotowania w tygodniu apka pokaże, ile ugotowanego składnika wziąć i które kroki pominąć.</p>${got.sesja && !got.sesja.zrobione ? `<button class="btn glowny szeroki" data-got-prep-ok="1">Zapisz jako zrobioną</button>` : ''}<button class="btn szeroki" data-got-zamknij style="margin-top:10px">Zamknij</button></div>`;
   } else {
     const dzien = dniGarnka(g).find(x => !zuzyte[kluczZ(x, g.slot)]), os = dzien !== undefined ? [...new Set(g.porcje.filter(q => q.d === dzien).map(q => q.p))] : [];
-    tresc = `<div class="got-koniec"><div class="intro-ik"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h2>Smacznego!</h2><p class="mute">${esc(dish.nazwa)}</p>
+    tresc = `<div class="got-koniec"><div class="intro-ik"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h2>Smacznego</h2><p class="mute">${esc(dish.nazwa)}</p>
       <h3 class="got-podz-tyt">Podziel na porcje</h3><div class="podzial got-podzial">${podzialPorcji(g)}</div>
       ${dish.odgrzewanie && !naJedenDzien(g) ? `<p><b>Drugi dzień:</b> ${esc(dish.odgrzewanie)}</p>` : ''}
       ${got.spont ? `<button class="btn glowny szeroki" data-got-spont="1">Ugotowaliśmy — zdejmij z lodówki</button>` : (dzien !== undefined && !got.zjedzone ? `<button class="btn glowny szeroki" data-got-zjedz="${dzien}">Oznacz jako zjedzone (${DNI_KR[dzien]})</button>` : '')}
       ${os.length ? `<h3 style="margin-top:18px">Jak smakowało? (1–10)</h3><div class="smak-blok" data-dish="${esc(dish.id)}">${smakWiersze(dish.id, os)}</div>` : ''}
       <button class="btn szeroki" data-got-zamknij style="margin-top:18px">Zamknij</button></div>`;
   }
-  $('#gotuj').innerHTML = `<div class="got-gora"><button class="got-x" data-got-zamknij aria-label="Zamknij tryb gotowania">✕</button><div class="got-nazwa">${esc(dish.nazwa)}</div>${document.fullscreenEnabled ? `<button class="got-pelny" data-got-pelny aria-label="${document.fullscreenElement ? 'Wyjdź z pełnego ekranu' : 'Pełny ekran'}"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${document.fullscreenElement ? '<path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/>' : '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>'}</svg></button>` : ''}${GLOS_SR ? `<button class="got-mic ${glosRec ? 'on' : ''}" data-got-mic aria-pressed="${glosRec ? 'true' : 'false'}" aria-label="${glosRec ? 'Wyłącz komendy głosowe' : 'Włącz komendy głosowe'}"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>` : ''}<button class="got-skl" data-got-skl>Składniki</button></div>${pasek}${tim}
+  $('#gotuj').innerHTML = `<div class="got-gora"><button class="got-x" data-got-zamknij aria-label="Zamknij tryb gotowania">${IK.x}</button><div class="got-nazwa">${esc(dish.nazwa)}</div>${document.fullscreenEnabled ? `<button class="got-pelny" data-got-pelny aria-label="${document.fullscreenElement ? 'Wyjdź z pełnego ekranu' : 'Pełny ekran'}"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${document.fullscreenElement ? '<path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/>' : '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>'}</svg></button>` : ''}${GLOS_SR ? `<button class="got-mic ${glosRec ? 'on' : ''}" data-got-mic aria-pressed="${glosRec ? 'true' : 'false'}" aria-label="${glosRec ? 'Wyłącz komendy głosowe' : 'Włącz komendy głosowe'}"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>` : ''}<button class="got-skl" data-got-skl>Składniki</button></div>${pasek}${tim}
     <div class="got-main">${got.skl && i > 0 && i <= N ? `<div class="got-panel"><h3>Składniki — ${opisGarnka(g)}</h3>${dish.skladniki.filter(x => x.ilosc).map(x => `<div class="got-pw"><span>${esc(x.nazwa)}</span><b>${fqS(x, x.ilosc * skala(g, x))}</b></div>`).join('')}</div>` : ''}${tresc}</div>
-    <div class="got-dol">${i > 0 ? `<button class="btn" data-got-idz="${i - 1}">‹ Wstecz</button>` : '<span></span>'}${i <= N ? `<button class="btn glowny" data-got-idz="${i + 1}">${i === 0 ? 'Zaczynamy' : i === N ? 'Gotowe, podział porcji' : 'Dalej'} ›</button>` : ''}</div>`;
+    <div class="got-dol">${i > 0 ? `<button class="btn" data-got-idz="${i - 1}">${IK.lewo}Wstecz</button>` : '<span></span>'}${i <= N ? `<button class="btn glowny" data-got-idz="${i + 1}">${i === 0 ? 'Zaczynamy' : i === N ? 'Gotowe, podział porcji' : 'Dalej'}${IK.prawo}</button>` : ''}</div>`;
   if (got._ostI !== i) { const kier = got._ostI === undefined ? 0 : (i > got._ostI ? 1 : -1); got._ostI = i; const m = $('#gotuj .got-main'); if (m && kier) m.dataset.kier = kier; if (m) m.scrollTop = 0; }
 }
 document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target && e.target.id === 'dop-tekst') oknoDopasuj(rozumiemTekst(e.target.value)); });
@@ -3595,7 +3598,7 @@ function wierszWyboru(x, teraz, d, slot) {
   const uzyte = zmienCtx && zmienCtx.uz && zmienCtx.uz.get(rodzinaDania(x)), mniej = [x.id === teraz ? 'obecnie w planie' : '', uzyte ? 'już w tym tygodniu: ' + uzyte.map(i => DNI_KR[i]).join(', ') : '', ukryte(x.id) ? 'usunięte z listy' : '', x.czas ? esc(x.czas) : '', `${String(r0(x.razem.bialko / x.razem.kcal * 1000) / 10).replace('.', ',')} g białka / 100 kcal`, x.dodane ? 'dodane' : ''].filter(Boolean).join(' · ');
   return `<div class="wiersz wyb-w ${ukryte(x.id) ? 'ukryte' : ''}"><div class="wyb-rz"><button class="wybor ${x.id === teraz ? 'teraz' : ''}" data-wybierz="${d}:${slot}:${esc(x.id)}">${Obr.html(x)}<span class="tx"><b>${gwiazdki(x.id)}${nazwaDania(x)}</b>
       <span class="mute">${mniej}</span>${smakTagi(x.id) || (x.tylko_wybor && bazaSlotu(slot) !== 'm13') ? `<span class="mute wyb-tagi">${[smakTagi(x.id), x.tylko_wybor && bazaSlotu(slot) !== 'm13' ? 'na świeżo, nie na wieczór wcześniej' : ''].filter(Boolean).join(' · ')}</span>` : ''}</span></button>
-      <button class="wyb-wiecej ${otw ? 'akt' : ''}" data-wyb-wiecej="${esc(x.id)}" aria-expanded="${otw}" aria-label="Więcej: zdjęcie i usuwanie z listy">⋯</button></div>
+      <button class="wyb-wiecej ${otw ? 'akt' : ''}" data-wyb-wiecej="${esc(x.id)}" aria-expanded="${otw}" aria-label="Więcej: zdjęcie i usuwanie z listy">${IK.kropki}</button></div>
       ${otw ? `<div class="oceny">${przyciskiOceny(x.id)}</div>` : ''}</div>`;
 }
 function listaWyboru(q) {
@@ -3998,9 +4001,11 @@ function usunStareZazn() {
   if (zm.length) { LS.set('odhaczone', odhaczone); Z(zm); }
 }
 const ticksWyprawy = () => Object.entries(Object.assign({}, inny && inny.odhaczone, odhaczone)).filter(([k, v]) => k.startsWith('zak|') && v && typeof v === 'object');
+// Przełącznik u góry Zakupów i Lodówki: dolny pasek ma cztery zakładki, a lista zakupów i lodówka to dwie strony jednej.
+const przelaczZapasy = akt => `<div class="seg przelacz" role="tablist"><button data-tab="zakupy" role="tab" aria-selected="${akt === 'zakupy'}" class="${akt === 'zakupy' ? 'akt' : ''}">Lista zakupów</button><button data-tab="lodowka" role="tab" aria-selected="${akt === 'lodowka'}" class="${akt === 'lodowka' ? 'akt' : ''}">Lodówka</button></div>`;
 function widokZakupyBramka() {
   const dzis = isoDzis(), idx = (new Date(dzis + 'T12:00:00').getDay() + 6) % 7, iso = dodajDni(dzis, idx <= 4 ? 4 - idx : 7 - idx), pt = new Date(iso + 'T12:00:00').getDay() === 5;
-  let h = `<h1>Zakupy</h1><div class="karta zk-bramka"><b>Następne zakupy: ${pt ? 'piątek' : 'poniedziałek'} ${krotkaData(iso)}</b><p class="mute">Lista na ${pt ? 'sobotę–poniedziałek' : 'wtorek–piątek'} pojawi się w ten dzień.</p>`;
+  let h = `<h1>Zakupy</h1>${przelaczZapasy('zakupy')}<div class="karta zk-bramka"><b>Następne zakupy: ${pt ? 'piątek' : 'poniedziałek'} ${krotkaData(iso)}</b><p class="mute">Lista na ${pt ? 'sobotę–poniedziałek' : 'wtorek–piątek'} pojawi się w ten dzień.</p>`;
   h += `<button class="btn szeroki" id="zakPokaz" style="margin-top:12px">Pokaż listę zakupów mimo to</button></div>`;
   h += kartaWlasneZakupy() + kartaMiesa() + paskAkcji(['skan']) + kartaWydatkiLink();
   $('#view').innerHTML = h;
@@ -4014,7 +4019,7 @@ function widokZakupy() {
   const kupioneWyprawa = ticksWyprawy(), nazwyKupione = new Set(kupioneWyprawa.map(([k]) => k.slice(4)));
   usunStareZazn();
   const razemPoz = wszystkie.length, kupione = kupioneWyprawa.length, zazn = wszystkie.filter(p => zaznaczone(p.produkt)).length, lacznie = razemPoz + kupione, cmp = porownajSklepy(z);
-  let h = `<h1>Zakupy</h1>${wskazowka('zakupy', 'Zaznacz dni, na które kupujecie — lista sama się policzy i jest ułożona jak w sklepie. Odhaczone pozycje zostają na liście i spadają na koniec działu. Do lodówki trafiają dopiero po przycisku „Dopisz do lodówki” na dole, więc lista nie znika, dopóki sami o tym nie zdecydujecie.')}`;
+  let h = `<h1>Zakupy</h1>${przelaczZapasy('zakupy')}${wskazowka('zakupy', 'Zaznacz dni, na które kupujecie — lista sama się policzy i jest ułożona jak w sklepie. Odhaczone pozycje zostają na liście i spadają na koniec działu. Do lodówki trafiają dopiero po przycisku „Dopisz do lodówki” na dole, więc lista nie znika, dopóki sami o tym nie zdecydujecie.')}`;
   h += `<details class="zk-hero" data-zakdni ${zakOtw || !wyb.size ? 'open' : ''}><summary><span class="wd-tx"><small>Zakupy na</small><b>${zakresDni(wyb)}</b></span><span class="wd-zmien">Zmień dni</span>
     <span class="zk-prog"><span class="pasek"><i id="zkPasek" style="width:${lacznie ? Math.round((kupione + zazn) / lacznie * 100) : 0}%"></i></span><small id="zkLicz" data-kb="${kupione}">${lacznie ? `Kupione ${kupione + zazn} z ${lacznie}` : 'Brak pozycji'}</small></span></summary><div class="zk-wybor">
     <div class="rzad-nag"><h3 style="margin:0">Na które dni kupujecie?</h3><span class="chips"><button class="chip" data-zakpreset="auto">Najbliższe zakupy</button><button class="chip" data-zakpreset="zero">Wyczyść</button></span></div>
@@ -4051,7 +4056,7 @@ function widokZakupy() {
         const k = klucz(p.produkt), on = zaznaczone(p.produkt);
         const ci = cmp.info[p.produkt], cenyTxt = ci && Object.keys(ci.c).length > 1 ? Object.entries(ceny[p.produkt] || {}).filter(([sk]) => ci.c[sk] != null).sort((a, b) => cenaX(a[1]) - cenaX(b[1])).map(([sk, v]) => `${sk} ${zl(cenaX(v))}/${jednCeny(v.u)}`).join(' · ') : '';
         const info = [p.dop, p.stan ? `masz w lodówce ${p.stan}, a potrzeba razem ${p.potrzebaTxt}` : '', p.stanInna ? `w lodówce masz ${p.stanInna}, ale w innej jednostce niż w przepisach, więc tego nie odliczam` : '', cenyTxt ? `taniej: ${cenyTxt}` : '', p.uwagaAuto, p.uzycia && p.uzycia.length ? 'potrzebne do: ' + p.uzycia.slice(0, 4).join(', ') + (p.uzycia.length > 4 ? ` i ${p.uzycia.length - 4} ${mn(p.uzycia.length - 4, 'innego', 'innych', 'innych')}` : '') : ''].filter(Boolean).join(' · ');
-        const mam = `<span class="zk-pozakcje"><button class="zuzyj-btn mam-btn" data-mam="${esc(p.produkt)}">Mam to w domu</button><button class="zuzyj-btn mam-btn" data-brak="${esc(p.produkt)}">Brak w sklepie</button></span>`, zw = (rs => rs ? `<button class="zuzyj-btn" data-reszta-okno="${esc(p.produkt)}">Zostanie ${esc(fmtStan(Math.round(rs.q * 10) / 10, rs.u))} — jak zużyć? ›</button>` : '')(resztaDoZuzycia(p, wyb, gp));
+        const mam = `<span class="zk-pozakcje"><button class="zuzyj-btn mam-btn" data-mam="${esc(p.produkt)}">Mam to w domu</button><button class="zuzyj-btn mam-btn" data-brak="${esc(p.produkt)}">Brak w sklepie</button></span>`, zw = (rs => rs ? `<button class="zuzyj-btn" data-reszta-okno="${esc(p.produkt)}">Zostanie ${esc(fmtStan(Math.round(rs.q * 10) / 10, rs.u))} — jak zużyć</button>` : '')(resztaDoZuzycia(p, wyb, gp));
         return `<label class="zk-poz ${on ? 'kupione' : ''}"><input type="checkbox" data-kup="${esc(k)}" ${on ? 'checked' : ''}><span class="zk-ptak"></span><span class="zk-tx"><b>${esc(p.produkt)}${SEZON[p.produkt] && SEZON[p.produkt].includes(miesiac()) ? ' <i class="sezon-lisc" title="w sezonie" aria-label="w sezonie">sezon</i>' : ''}</b>${info ? `<small>${esc(info)}</small>` : ''}${zw}${mam}</span><span class="zk-ile">${esc(p.ile)}</span></label>`;
       }).join('') + `</div></section>`;
   }
@@ -4216,7 +4221,7 @@ function opisSync() {
   if (!S) return '';
   const t = {
     brak: 'Plan zapisany tylko na tym telefonie.', lokalny: 'Plan zapisany tylko na tym telefonie.', start: '',
-    laczenie: 'Łączę ze wspólnym planem…', polaczony: '✓ Wspólny plan — zmiany widać na obu telefonach na bieżąco.',
+    laczenie: 'Łączę ze wspólnym planem…', polaczony: 'Wspólny plan — zmiany widać na obu telefonach na bieżąco.',
     offline: 'Wspólny plan — brak sieci, zmiany wyślę, gdy wróci.', blad: 'Problem z połączeniem.'
   }[S.stan] || '';
   const kiedy = S.kod && S.ostatni ? ` Ostatnia synchronizacja: ${new Date(S.ostatni).toLocaleTimeString('pl-PL', { hour: '2-digit', minute: '2-digit' })}.` : '';
@@ -4300,7 +4305,7 @@ function widokDzis() {
   const t = tygodnieZapisane().find(x => dzis >= x.start && dzis <= dodajDni(x.start, 6));
   window._wBy = {};
   const wskDzis = wskazowka('dzis', 'Tu jest Twój dzień: co jeść teraz i co przygotować. Zaznacz „zjedzone” przy posiłku, a apka sama odejmie składniki z lodówki. Cały plan jest w zakładce „Plan”.');
-  let h = `<div class="hero-gora"><small>${esc(dataTxt)}</small><h1>${pow}!</h1></div>`;
+  let h = `<div class="hero-gora"><small>${esc(dataTxt)}</small><h1>${pow}</h1></div>`;
   if (naWyjezdzie(dzis)) { $('#view').innerHTML = h + kartaWyjazdDzis() + paskAkcji(['skan', 'waga']); return; }
   if (wyjazd && wyjazd.od > dzis && wyjazd.od <= dodajDni(dzis, 3)) h += `<button class="karta zad wyj-przed" data-szybka="wyjazd"><b>Wyjazd od ${krotkaData(wyjazd.od)}</b><span class="mute">Zobacz, co ze świeżych rzeczy zjeść albo zamrozić przed wyjazdem</span></button>`;
   if (!t) {
@@ -4419,7 +4424,7 @@ function widokWykluczone() {
     <div class="seg">${OS.map(x => `<button data-wosoba2="${x}" class="${p === x ? 'akt' : ''}">${ETY[x]}${(wyklucz[x] || []).length ? ` · ${(wyklucz[x] || []).length}` : ''}</button>`).join('')}</div>
     <h3>Szybki wybór</h3><div class="chips">${Object.entries(GRUPY_WYKL).map(([k, [et]]) => `<button class="chip ${l.includes('g:' + k) ? 'akt' : ''}" data-wgrupa="${p}:${k}">${esc(et)}</button>`).join('')}</div>
     <h3>Własne słowa</h3><div class="lod-rzad"><input id="wykl-nowe" type="text" placeholder="np. kolendra, tuńczyk, rodzynki" autocomplete="off" autocapitalize="off"><button class="btn glowny maly" data-wdodaj="${p}">Dodaj</button></div>
-    ${wlasne.length ? `<div class="chips" style="margin-top:10px">${wlasne.map(w => `<button class="chip akt" data-wusun="${p}|${esc(w)}">${esc(w)} ✕</button>`).join('')}</div>` : '<p class="mute" style="margin-top:8px">Wpisz składnik albo słowo z nazwy dania. Wystarczy początek słowa (np. „kurcz”).</p>'}
+    ${wlasne.length ? `<div class="chips" style="margin-top:10px">${wlasne.map(w => `<button class="chip akt" data-wusun="${p}|${esc(w)}">${esc(w)} ${IK.x}</button>`).join('')}</div>` : '<p class="mute" style="margin-top:8px">Wpisz składnik albo słowo z nazwy dania. Wystarczy początek słowa (np. „kurcz”).</p>'}
     ${(() => { const nie = Object.entries(rat).filter(([id, x]) => DB.dania.has(id) && OS.some(pp => x[pp] && x[pp].v <= 3)); return nie.length ? `<h2>Nisko ocenione</h2><div class="karta"><p class="mute" style="margin:0 0 6px">Dania z oceną 1–3 wracają rzadko. Możesz je ukryć całkiem albo wyczyścić ocenę.</p>${nie.map(([id, x]) => `<div class="wpis"><span>${esc(DB.dania.get(id).nazwa)}<br><span class="mute">${OS.filter(pp => x[pp] && x[pp].v <= 3).map(pp => ETY[pp] + ' ' + x[pp].v).join(', ')}</span></span><span class="rzad" style="flex:none;flex-wrap:nowrap"><button class="btn maly" data-smak-ukryj="${esc(id)}">Ukryj</button><button class="btn maly" data-smak-czysc="${esc(id)}">Wyczyść</button></span></div>`).join('')}</div>` : ''; })()}
     <h2>Ile dań zostaje</h2><div class="karta wykl-stat">${dost.map(x => `<div class="wykl-w ${x.ok < 2 ? 'zle' : x.ok < 4 ? 'malo' : ''}"><span>${x.et}</span><b>${x.ok} z ${x.wsz}</b>${x.ok < 2 ? '<small>za mało — użyję też dań z wykluczonymi składnikami</small>' : x.ok < 4 ? '<small>mało — plan będzie się powtarzał</small>' : ''}</div>`).join('')}</div>
     ${nar ? `<div class="przyp"><b>${nar} ${nar === 1 ? 'posiłek w planie zawiera' : 'posiłków w planie zawiera'} wykluczone składniki.</b> <button class="btn maly" data-zamien-wykl>Zamień automatycznie</button></div>` : ''}`;
@@ -4434,24 +4439,24 @@ function motywWiersz() {
   return `<div class="motyw-wiersz"><span class="mute">Wygląd</span><div class="seg mini" role="group" aria-label="Wygląd aplikacji">${[['auto', 'Jak system'], ['jasny', 'Jasny'], ['ciemny', 'Ciemny']].map(([k, et]) => `<button data-motyw="${k}" class="${motyw === k ? 'akt' : ''}" aria-pressed="${motyw === k}">${et}</button>`).join('')}</div></div>`;
 }
 function widokWiecej() {
-  const kafel = (tab, tytul, opis, ik) => `<button class="kafel" data-tab="${tab}"><span class="kafel-ik"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ik}"/></svg></span><span class="kafel-tx"><b>${tytul}</b><small>${opis}</small></span><span class="kafel-str">›</span></button>`;
+  const kafel = (tab, tytul, opis, ik) => `<button class="kafel" data-tab="${tab}"><span class="kafel-ik"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ik}"/></svg></span><span class="kafel-tx"><b>${tytul}</b><small>${opis}</small></span><span class="kafel-str">${IK.prawo}</span></button>`;
   const q = (pyt, odp) => `<details class="faq"><summary>${pyt}</summary><p>${odp}</p></details>`;
   $('#view').innerHTML = `<h1>Więcej</h1>${motywWiersz()}
     <h3>Ty i plan</h3>
     ${kafel('podsum', 'Podsumowanie tygodnia', 'Posiłki, kalorie, białko i wydatki', 'M5 20V10M12 20V4M19 20v-7')}
     ${kafel('waga', 'Waga i pomiary ciała', 'Waga, obwody i trend dla obojga', 'M3 6h18v12H3zM8.5 11a4 4 0 0 1 7 0M12 14l2-2.5')}
-    <button class="kafel" data-hist-tyg="1"><span class="kafel-ik"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8v5l3 2M3 12a9 9 0 1 0 3-6.7M3 4v4h4"/></svg></span><span class="kafel-tx"><b>Zapisane tygodnie</b><small>${Object.keys(archiwum).filter(x => archiwum[x].length).length ? 'Kopie tygodni na tym telefonie: przywrócisz zniknięty tydzień' : 'Tygodnie zapisują się tu same'}</small></span><span class="kafel-str">›</span></button>
+    <button class="kafel" data-hist-tyg="1"><span class="kafel-ik"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8v5l3 2M3 12a9 9 0 1 0 3-6.7M3 4v4h4"/></svg></span><span class="kafel-tx"><b>Zapisane tygodnie</b><small>${Object.keys(archiwum).filter(x => archiwum[x].length).length ? 'Kopie tygodni na tym telefonie: przywrócisz zniknięty tydzień' : 'Tygodnie zapisują się tu same'}</small></span><span class="kafel-str">${IK.prawo}</span></button>
     ${kafel('swipe', 'Oceny i ranking', Object.keys(rat).length ? 'Ocenionych dań: ' + Object.keys(rat).length + '. 10 = ulubione' : 'Oceniaj dania od 1 do 10, plan to uwzględni', 'M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z')}
     ${kafel('wlasne', 'Własne dania', wlasneDania.length ? wlasneDania.length + ' ' + mn(wlasneDania.length, 'danie', 'dania', 'dań') + ' dodanych przez Was' : 'Dodaj własny przepis', 'M12 5v14M5 12h14')}
     ${kafel('smaki', 'Smak odżywki', smakiOdz.length ? 'Macie: ' + smakiOdz.map(x => (SMAKI_ODZ.find(([k]) => k === x) || [x, x])[1].split(' ')[0]).join(', ') : 'Dobierz koktajle do odżywki, którą macie', 'M7 3h10l-1 5a4 4 0 0 1-8 0zM12 12v6M8 21h8')}
     ${kafel('wykluczone', 'Czego nie jecie', (wyklucz.ona.length + wyklucz.on.length) ? `ONA: ${wyklucz.ona.length} · ON: ${wyklucz.on.length} wykluczeń` : 'Wyklucz składniki z planu', 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM6 6l12 12')}
     <h3>Gotowanie i zakupy</h3>
     ${kafel('prep', 'Meal prep', 'Ugotuj raz, jedz kilka razy', 'M5 11h14v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2zM4 8h16M9 5h6')}
-    <button class="kafel" data-szybka="skan"><span class="kafel-ik"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${AKCJE.skan[1]}"/></svg></span><span class="kafel-tx"><b>Skanuj kod produktu</b><small>Dodaj do lodówki z aparatu</small></span><span class="kafel-str">›</span></button>
+    <button class="kafel" data-szybka="skan"><span class="kafel-ik"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${AKCJE.skan[1]}"/></svg></span><span class="kafel-tx"><b>Skanuj kod produktu</b><small>Dodaj do lodówki z aparatu</small></span><span class="kafel-str">${IK.prawo}</span></button>
     ${kafel('ceny', 'Ceny i sklepy', Object.keys(ceny).length ? `${Object.keys(ceny).length} ${mn(Object.keys(ceny).length, 'produkt', 'produkty', 'produktów')} z cenami · promocje osobno` : 'Ceny z paragonów, gdzie taniej, promocje', 'M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6')}
     <h3>Aplikacja</h3>
     ${kafel('ustawienia', 'Ustawienia', 'Profile, cele i wspólny plan', 'M4 7h9M17 7h3M4 17h3M11 17h9')}
-    <button class="kafel" data-intro="0"><span class="kafel-ik"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 9a2.5 2.5 0 1 1 3.6 2.2c-.7.4-1.1 1-1.1 1.8M12 17h.01"/><circle cx="12" cy="12" r="9"/></svg></span><span class="kafel-tx"><b>Jak to działa</b><small>Krótkie wprowadzenie</small></span><span class="kafel-str">›</span></button>
+    <button class="kafel" data-intro="0"><span class="kafel-ik"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 9a2.5 2.5 0 1 1 3.6 2.2c-.7.4-1.1 1-1.1 1.8M12 17h.01"/><circle cx="12" cy="12" r="9"/></svg></span><span class="kafel-tx"><b>Jak to działa</b><small>Krótkie wprowadzenie</small></span><span class="kafel-str">${IK.prawo}</span></button>
     <h2>Najczęstsze pytania</h2>
     ${q('Jak zrobić zakupy?', 'Wejdź w „Zakupy”, zaznacz dni, na które kupujecie, i odhaczaj w sklepie. Danie na dwa dni kupujesz w całości. Odhaczone pozycje trafiają do lodówki.')}
     ${q('Jak zmienić jedzenie na inne?', 'W „Planie” rozwiń dzień i kliknij „zmień” przy posiłku. Możesz szukać po nazwie lub składniku. Gramatury nowego dania dopasują się do tych samych kalorii.')}
@@ -4506,11 +4511,11 @@ function rysuj() {
   zastosujWyjazd();
   $('#tabs').hidden = false;
   const pod = ['waga', 'ustawienia', 'wykluczone', 'smaki', 'ceny', 'wydatki', 'prep', 'podsum', 'wlasne', 'swipe', 'caly'].includes(zakladka);
-  document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('akt', b.dataset.tab === (zakladka === 'wydatki' ? 'zakupy' : zakladka === 'caly' ? 'tydzien' : pod ? 'wiecej' : zakladka)));   // wydatki są schowane w Zakupach
+  document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('akt', b.dataset.tab === (zakladka === 'wydatki' || zakladka === 'lodowka' ? 'zakupy' : zakladka === 'caly' ? 'tydzien' : pod ? 'wiecej' : zakladka)));   // wydatki są schowane w Zakupach
   document.querySelectorAll('#tabs button').forEach(b => { if (b.classList.contains('akt')) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
   ustawPlame(); if (window._ostZakl !== zakladka) { setTimeout(animujLiczby, 150); window._ostZakl = zakladka; const v = $('#view'); v.classList.remove('wejscie'); void v.offsetWidth; v.classList.add('wejscie'); clearTimeout(window._wejT); window._wejT = setTimeout(() => v.classList.remove('wejscie'), 900); }
   if (zakladka === 'dzis') widokDzis(); else if (zakladka === 'tydzien') widokTydzien(); else if (zakladka === 'caly') widokCaly(); else if (zakladka === 'zakupy') widokZakupy(); else if (zakladka === 'lodowka') widokLodowka(); else if (zakladka === 'waga') widokWaga(); else if (zakladka === 'ustawienia') widokUstawienia(false); else if (zakladka === 'wykluczone') widokWykluczone(); else if (zakladka === 'smaki') widokSmaki(); else if (zakladka === 'ceny') widokCeny(); else if (zakladka === 'wydatki') widokWydatki(); else if (zakladka === 'podsum') widokPodsumowanie(); else if (zakladka === 'wlasne') widokWlasne(); else if (zakladka === 'swipe') widokRanking(); else if (zakladka === 'prep') widokPrep(); else widokWiecej();
-  if (pod) $('#view').insertAdjacentHTML('afterbegin', `<button class="wstecz" data-tab="${dokadWstecz(zakladka)}">${{ zakupy: '‹ Zakupy', tydzien: '‹ Plan' }[dokadWstecz(zakladka)] || '‹ Więcej'}</button>`);
+  if (pod) $('#view').insertAdjacentHTML('afterbegin', `<button class="wstecz" data-tab="${dokadWstecz(zakladka)}">${{ zakupy: IK.lewo + 'Zakupy', tydzien: IK.lewo + 'Plan' }[dokadWstecz(zakladka)] || IK.lewo + 'Więcej'}</button>`);
   window._podOtwarty = pod; histZgodnosc();
   if (!LS.get('intro', false) && profil && plan) { LS.set('intro', true); pokazIntro(0); }
 }
@@ -4663,7 +4668,7 @@ function widokWaga() {
   if (e.length) {
     const pokaz = e.slice(-10), wv = pokaz.map(q => q[1]), mn = Math.min(...wv), mx = Math.max(...wv), swiezy = wagaSwiezy; wagaSwiezy = null;
     h += `<h2>Historia</h2><div class="karta hist ${p}">` + pokaz.slice().reverse().map(([d, v], i) => { const idx = e.length - 1 - i, prev = e[idx - 1], zm = prev ? Math.round((v - prev[1]) * 10) / 10 : null, dn = Math.round((ms(isoDzis()) - ms(d)) / 864e5), kl = zm == null ? '' : dobry((profil[p] || {}).cel, zm) ? 'dobry' : 'zly', sz = mx > mn ? 14 + Math.round(86 * (v - mn) / (mx - mn)) : 60;
-      return `<div class="hist-w${swiezy === d ? ' swiezy' : ''}"><div class="hist-l"><span class="hist-d">${new Date(d + 'T12:00:00').toLocaleDateString('pl-PL', { weekday: 'short', day: 'numeric', month: 'short' })}</span><small>${dn <= 0 ? 'dziś' : dn === 1 ? 'wczoraj' : dn < 14 ? dn + ' dni temu' : Math.round(dn / 7) + ' tyg. temu'}</small></div><div class="hist-m"><b>${kgTxt(v)} kg</b><i class="hist-pasek"><u style="width:${sz}%"></u></i></div><span class="hist-zm ${zm === 0 ? 'rowne' : kl}">${zm == null ? '' : zm === 0 ? '=' : (zm > 0 ? '▲ ' : '▼ ') + kgTxt(Math.abs(zm))}</span><button class="hist-x" data-usun-wage="${p}|${d}" aria-label="Usuń pomiar z ${d}">✕</button></div>`; }).join('') + `</div>`;
+      return `<div class="hist-w${swiezy === d ? ' swiezy' : ''}"><div class="hist-l"><span class="hist-d">${new Date(d + 'T12:00:00').toLocaleDateString('pl-PL', { weekday: 'short', day: 'numeric', month: 'short' })}</span><small>${dn <= 0 ? 'dziś' : dn === 1 ? 'wczoraj' : dn < 14 ? dn + ' dni temu' : Math.round(dn / 7) + ' tyg. temu'}</small></div><div class="hist-m"><b>${kgTxt(v)} kg</b><i class="hist-pasek"><u style="width:${sz}%"></u></i></div><span class="hist-zm ${zm === 0 ? 'rowne' : kl}">${zm == null ? '' : zm === 0 ? '=' : (zm > 0 ? '▲ ' : '▼ ') + kgTxt(Math.abs(zm))}</span><button class="hist-x" data-usun-wage="${p}|${d}" aria-label="Usuń pomiar z ${d}">${IK.x}</button></div>`; }).join('') + `</div>`;
   }
   h += kartaImportHistorii();
   $('#view').innerHTML = h;
@@ -4825,7 +4830,7 @@ function widokCialo(p) {
     <div class="seg mini wpm-data" role="group" aria-label="Data pomiaru"><button data-obdata="${p}:0">Dziś</button><button data-obdata="${p}:1">Wczoraj</button><button data-obdata="${p}:x">Inny dzień</button></div>
     <label class="pole wpm-inna" id="obw-${p}" hidden><span>Data pomiaru</span><input type="date" id="ob-d-${p}" value="${isoDzis()}" max="${isoDzis()}"></label>
     <button class="btn glowny szeroki wpm-zapisz" data-zapisz-obw="${p}">Zapisz pomiary</button></div>`;
-  if (daty.length) h += `<h2>Historia pomiarów</h2><div class="karta hist ${p}">` + daty.slice(-8).reverse().map(dd => { const dn = Math.round((new Date(isoDzis() + 'T12:00:00') - new Date(dd + 'T12:00:00')) / 864e5); return `<div class="hist-w ob-w"><div class="hist-l"><span class="hist-d">${new Date(dd + 'T12:00:00').toLocaleDateString('pl-PL', { day: 'numeric', month: 'short' })}</span><small>${dn <= 0 ? 'dziś' : dn === 1 ? 'wczoraj' : dn < 14 ? dn + ' dni temu' : Math.round(dn / 7) + ' tyg. temu'}</small></div><div class="ob-wart">${SITY.filter(q => obw[p][dd][q.k] != null).map(q => `<span class="ob-chip">${q.n} <b>${cm1(obw[p][dd][q.k])}</b></span>`).join('')}</div><button class="hist-x" data-usun-obw="${p}|${dd}" aria-label="Usuń pomiar z ${dd}">✕</button></div>`; }).join('') + `</div>`;
+  if (daty.length) h += `<h2>Historia pomiarów</h2><div class="karta hist ${p}">` + daty.slice(-8).reverse().map(dd => { const dn = Math.round((new Date(isoDzis() + 'T12:00:00') - new Date(dd + 'T12:00:00')) / 864e5); return `<div class="hist-w ob-w"><div class="hist-l"><span class="hist-d">${new Date(dd + 'T12:00:00').toLocaleDateString('pl-PL', { day: 'numeric', month: 'short' })}</span><small>${dn <= 0 ? 'dziś' : dn === 1 ? 'wczoraj' : dn < 14 ? dn + ' dni temu' : Math.round(dn / 7) + ' tyg. temu'}</small></div><div class="ob-wart">${SITY.filter(q => obw[p][dd][q.k] != null).map(q => `<span class="ob-chip">${q.n} <b>${cm1(obw[p][dd][q.k])}</b></span>`).join('')}</div><button class="hist-x" data-usun-obw="${p}|${dd}" aria-label="Usuń pomiar z ${dd}">${IK.x}</button></div>`; }).join('') + `</div>`;
   return h;
 }
 // Formularz obwodów: podgląd zmiany przy każdym polu, przyciski daty i podpis przycisku zapisu.
@@ -5068,10 +5073,10 @@ function widokLodowka() {
   const katNazwa = { 'świeże': 'Świeże', 'zamrażarka': 'Mrożone', 'zapas': 'Zapasy' }, grupy = { 'świeże': new Map(), 'zamrażarka': new Map(), 'zapas': new Map() };
   for (const [pp, us] of Object.entries(lodowka)) { const jed = Object.entries(us); if (!jed.length) continue; const k = lodMroz[pp] ? 'zamrażarka' : (DB.produkty.get(pp) || {}).kat; grupy[k in grupy ? k : 'zapas'].set(pp, jed); }
   const razem = Object.values(grupy).reduce((a, m) => a + m.size, 0);
-  let h = `<h1>Lodówka</h1>` + wskazowka('lodowka', 'Lodówka liczy się sama: zakupy ją dopisują, a „zjedzone” odejmuje. Przyciskami − i + poprawisz ilość, a „+ Dodaj” wpisze nowe produkty.');
+  let h = `<h1>Lodówka</h1>` + przelaczZapasy('lodowka') + wskazowka('lodowka', 'Lodówka liczy się sama: zakupy ją dopisują, a „zjedzone” odejmuje. Przyciskami − i + poprawisz ilość, a „+ Dodaj” wpisze nowe produkty.');
   h += `<div class="lod-kafle" style="grid-template-columns:1fr"><div><b>${razem}</b><small>${mn(razem, 'produkt w domu', 'produkty w domu', 'produktów w domu')}</small></div></div>
     <div class="rzad" style="margin:10px 0"><button class="btn glowny" data-szybka="skan">Skanuj kod</button><button class="btn" data-szybka="dodaj">+ Dodaj ręcznie</button></div>
-    <button class="spont-cta" id="spont"><span class="spont-ik"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9l-4.7 1.8L12 15.5l-1.8-4.7L5.5 9l4.7-1.3zM18 15l.9 2.1L21 18l-2.1.9L18 21l-.9-2.1L15 18l2.1-.9z"/></svg></span><span class="spont-tx"><b>Co ugotować z tego, co mamy?</b><small>Spontaniczne gotowanie z Waszej lodówki</small></span><span class="spont-str">›</span></button>`;
+    <button class="spont-cta" id="spont"><span class="spont-ik"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9l-4.7 1.8L12 15.5l-1.8-4.7L5.5 9l4.7-1.3zM18 15l.9 2.1L21 18l-2.1.9L18 21l-.9-2.1L15 18l2.1-.9z"/></svg></span><span class="spont-tx"><b>Co ugotować z tego, co mamy?</b><small>Spontaniczne gotowanie z Waszej lodówki</small></span><span class="spont-str">${IK.prawo}</span></button>`;
   { const zp = zapasPrepu(isoDzis()); if (zp.zapas.length) h += `<div class="karta prep-radar tak"><div class="prep-r-gora"><span class="prep-r-ik"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11h14v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2zM4 8h16M9 5h6"/></svg></span><div><b>Ugotowane na zapas</b><small>z sesji meal prep, w pojemnikach</small></div></div>${zp.html}</div>`; }
   h += `<h2>W lodówce</h2><div class="lod-filtr"><div class="lod-rzad"><input id="lod-szukaj" type="search" placeholder="Szukaj w lodówce…" autocomplete="off" value="${esc(lodSzukaj)}"><button class="btn glowny maly" data-dodaj>+ Dodaj</button></div>
     <div class="seg mini">${[['wszystko', 'Wszystko'], ['świeże', 'Świeże'], ['zamrażarka', 'Mrożone'], ['zapas', 'Zapasy']].map(([k, et]) => `<button data-lodkat="${k}" class="${lodKat === k ? 'akt' : ''}">${et}</button>`).join('')}</div></div>`;
@@ -5195,7 +5200,7 @@ function listaSpont() {
   const slowa = slowaZ(spontFiltr.q), typy = TYPY_SPONT[spontFiltr.typ];
   const lista = mozliwosci().filter(x => (!typy || typy.includes(x.d.typ)) && slowa.every(w => szukany(x.d).includes(w))).filter(x => x.brak.length <= 3).slice(0, 40);
   $('#spont-lista').innerHTML = lista.length ? lista.map(x => `<div class="wiersz"><button class="wybor" data-przepis-spont="${esc(x.d.id)}">${Obr.html(x.d)}<span class="tx"><b>${gwiazdki(x.d.id)}${esc(x.d.nazwa)}</b>
-      <span class="${x.brak.length ? 'mute' : 'ok-txt'}">${x.brak.length ? 'brakuje: ' + esc(x.brak.join(', ')) : '✓ masz wszystko'}${x.skala < 0.95 ? ` · porcja ×${x.skala.toFixed(1).replace('.', ',')}` : ''}</span></span></button></div>`).join('')
+      <span class="${x.brak.length ? 'mute' : 'ok-txt'}">${x.brak.length ? 'brakuje: ' + esc(x.brak.join(', ')) : 'masz wszystko'}${x.skala < 0.95 ? ` · porcja ×${x.skala.toFixed(1).replace('.', ',')}` : ''}</span></span></button></div>`).join('')
     : '<div class="pusty"><b>Nic nie pasuje</b><span>Dopisz więcej rzeczy do lodówki albo zmień filtr.</span><button class="btn glowny" data-szybka="dodaj">+ Dodaj do lodówki</button></div>';
 }
 

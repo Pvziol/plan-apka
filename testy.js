@@ -1433,6 +1433,20 @@
       rowne(pozycje().map(x => x.produkt), [], 'po odhaczeniu wszystkiego lista jest pusta');
     } finally { lodowka = sl; lodData = sd; odhaczone = so; LS.set = lset; rysuj = ry; }
   });
+  await test('Lista zakupów: stabilna w sklepie', 'odhaczanie kupionych rzeczy nie zmienia wyboru zamienników (lista po „Kupione wszystko” jest pusta, nic nowego się nie pojawia)', async () => {
+    const sp = plan, sl = lodowka, sd = lodData, so = odhaczone, lset = LS.set, ry = rysuj;
+    try {
+      LS.set = () => {}; rysuj = () => {};
+      for (let k = 0; k < 25; k++) {
+        plan = kandydat(); plan.start = biezPon(); lodowka = {}; lodData = {}; odhaczone = {};
+        const wyb = new Set(dniDostepne().map(x => x.iso)), poz = () => ['świeże', 'zamrażarka', 'zapas'].flatMap(c => zakupyDni(wyb).wynik[c]);
+        window._z = zakupyDni(wyb); const przed = JSON.stringify(liczAuto(tygodnieZapisane()));
+        for (const x of poz()) odhaczKup('zak|' + x.produkt, true);
+        rowne(JSON.stringify(liczAuto(tygodnieZapisane())), przed, 'wybór zamienników po odhaczeniu zakupów (plan ' + k + ')');
+        rowne(poz().map(x => x.produkt), [], 'lista po odhaczeniu wszystkiego (plan ' + k + ')');
+      }
+    } finally { plan = sp; lodowka = sl; lodData = sd; odhaczone = so; LS.set = lset; rysuj = ry; }
+  });
   await test('Pomijanie posiłku', 'pominięty posiłek nie zdejmuje niczego z lodówki', async () => {
     const sl = lodowka, sp = plan, lset = LS.set, ry = rysuj, pt = pokazToast;
     try {
@@ -1721,9 +1735,9 @@
     } finally { plan = sp; }
   });
   await test('Reszta po opakowaniu: podpowiedzi', 'reszta po opakowaniu jest wykrywana, da się ją dołożyć do dania (lista pokazuje pełne opakowania) albo zamienić inny składnik w kolejnych dniach', async () => {
-    const sp = plan, sl = lodowka, so = odhaczone, lset = LS.set, ry = rysuj, pt = pokazToast;
+    const sp = plan, sl = lodowka, so = odhaczone, sz = zuzyte, lset = LS.set, ry = rysuj, pt = pokazToast;
     try {
-      LS.set = () => {}; rysuj = () => {}; pokazToast = () => {}; plan = JSON.parse(JSON.stringify(plan)); lodowka = {}; odhaczone = {};
+      LS.set = () => {}; rysuj = () => {}; pokazToast = () => {}; plan = JSON.parse(JSON.stringify(plan)); lodowka = {}; odhaczone = {}; zuzyte = {};
       const wyb = new Set([dodajDni(plan.start, 5)]), lista = () => { const z = zakupyDni(wyb); return ['świeże', 'zamrażarka', 'zapas'].flatMap(k => z.wynik[k]); };
       const pusty = (pula, p) => pula.find(d => !d.skladniki.some(i => i.produkt === p));
       let znalezione = null;
@@ -1744,7 +1758,7 @@
       prawda(zam.some(o => o.x.g.dish.id === dk.id && o.j.produkt === 'kalafior mrożony'), 'kalafior → brokuł w opcjach: ' + zam.map(o => o.j.produkt).join(','));
       window._reszta = { prod: 'brokuł mrożony', dol: [], zam }; const iz = zam.findIndex(o => o.x.g.dish.id === dk.id); zastosujZamianeReszty(iz);
       const g2 = oblicz(plan, cele()).garnki.find(x => x.d === dz && x.slot === 'ob'); prawda(g2.dish.skladniki.some(i => i.produkt === 'brokuł mrożony' && i.zam), 'zamiana zastosowana'); prawda(g2.dish.kroki.some(k => /brokuł/i.test(krokPrzeliczony(g2, k))) && !g2.dish.kroki.some(k => /kalafior/i.test(krokPrzeliczony(g2, k))), 'teksty kroków mówią o brokule');
-    } finally { plan = sp; lodowka = sl; odhaczone = so; LS.set = lset; rysuj = ry; pokazToast = pt; }
+    } finally { plan = sp; lodowka = sl; odhaczone = so; zuzyte = sz; LS.set = lset; rysuj = ry; pokazToast = pt; }
   });
   await test('Zakupy: własne pozycje', 'można dopisać rzeczy spoza przepisów (chusteczki), odhaczyć, usunąć; nie dublują się, są na liście do udostępnienia i na ekranie zakupów', async () => {
     const sw = zakWlasne, lset = LS.set, ry = rysuj, pt = pokazToast, sl = lodowka;

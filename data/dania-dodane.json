@@ -1738,8 +1738,8 @@
   "kroki": [
    "WIECZOREM: kuskus (50 g) zalej 80 ml wrzątku ze szczyptą soli, przykryj na 5 min i rozdrobnij widelcem.",
    "WIECZOREM: kurczaka (175 g) pokrój w paski, dopraw solą, pieprzem i papryką. Usmaż na suchej patelni 6–7 min (albo airfryer 190°C 10 min). Ostudź.",
-   "Ogórka pokrój w kostkę, pomidorki na pół, fetę (30 g) pokrusz.",
-   "Wymieszaj wszystko z ½ łyżki oliwy i łyżką soku z cytryny. Przełóż do pojemnika."
+   "WIECZOREM: ogórka pokrój w kostkę, pomidorki na pół, fetę (30 g) pokrusz.",
+   "WIECZOREM: wymieszaj wszystko z ½ łyżki oliwy i łyżką soku z cytryny. Przełóż do pojemnika."
   ],
   "odgrzewanie": null,
   "uwaga": null,
@@ -1939,9 +1939,9 @@
   "warianty": [],
   "kroki": [
    "WIECZOREM: kurczaka (175 g) pokrój w paski, dopraw solą, pieprzem i papryką. Usmaż na suchej patelni 6–7 min. Ostudź.",
-   "Skyr (40 g) wymieszaj z odrobiną czosnku i solą — to sos.",
-   "Tortillę posmaruj sosem. Ułóż sałatę, kurczaka, paprykę w paskach, kukurydzę (40 g) i starty ser (20 g).",
-   "Zwiń ciasno, zawiń w folię. Do pracy bierzesz w całości."
+   "WIECZOREM: skyr (40 g) wymieszaj z odrobiną czosnku i solą — to sos.",
+   "WIECZOREM: tortillę posmaruj sosem. Ułóż sałatę, kurczaka, paprykę w paskach, kukurydzę (40 g) i starty ser (20 g).",
+   "WIECZOREM: zwiń ciasno, zawiń w folię. Do pracy bierzesz w całości."
   ],
   "odgrzewanie": null,
   "uwaga": "Najlepszy na świeżo (weekend). Zrobiony dzień wcześniej mięknie, dlatego apka nie układa go sama w tygodniu — możesz go wybrać ręcznie.",
@@ -2656,8 +2656,8 @@
   "kroki": [
    "WIECZOREM: ryż (50 g) ugotuj w osolonej wodzie wg opakowania, odcedź i ostudź.",
    "WIECZOREM: kurczaka (175 g) pokrój w kostkę, dopraw solą, pieprzem i papryką. Usmaż na suchej patelni 6–7 min. Ostudź.",
-   "Paprykę i ser (15 g) pokrój w kostkę, kukurydzę (60 g) odsącz.",
-   "DRESSING: 50 g skyru z 1 łyżeczką musztardy, solą i pieprzem. Wymieszaj wszystko i przełóż do pojemnika."
+   "WIECZOREM: paprykę i ser (15 g) pokrój w kostkę, kukurydzę (60 g) odsącz.",
+   "WIECZOREM: dRESSING: 50 g skyru z 1 łyżeczką musztardy, solą i pieprzem. Wymieszaj wszystko i przełóż do pojemnika."
   ],
   "odgrzewanie": null,
   "uwaga": null,
@@ -2674,7 +2674,7 @@
    [
     [
      "50 g",
-     null,
+     "s0",
      1
     ]
    ],
@@ -3745,7 +3745,7 @@
    [
     [
      "100 g",
-     null,
+     "s3",
      1
     ]
    ],
@@ -5549,7 +5549,7 @@
   "warianty": [],
   "kroki": [
    "W garnku rozgrzej 1 łyżkę oliwy. Smaż mięso (700 g) na mocnym ogniu 8 min, rozbijając łopatką. Dopraw solą, kminem i papryką.",
-   "Dodaj cebulę, papryki w kostce i czosnek. Smaż 5 min.",
+   "Dodaj cebulę, papryki w kostce, posiekane chili i czosnek. Smaż 5 min.",
    "Wlej passatę (700 g) i 1 l bulionu. Dodaj odsączoną fasolę (480 g — 2 puszki) i kukurydzę (200 g). Gotuj 20 min.",
    "Zdejmij z ognia. HARTOWANIE ŚMIETANY: 200 g śmietany (całe opakowanie) wymieszaj w kubku z 3 łyżkami gorącej zupy, potem wlej do garnka, mieszając."
   ],
@@ -5608,17 +5608,7 @@
      0
     ],
     [
-     "s4",
-     1.0,
-     0
-    ],
-    [
      "s6",
-     1.0,
-     0
-    ],
-    [
-     "s8",
      1.0,
      0
     ]
@@ -5626,6 +5616,16 @@
    [
     [
      "s5",
+     1.0,
+     0
+    ],
+    [
+     "s4",
+     1.0,
+     0
+    ],
+    [
+     "s8",
      1.0,
      0
     ]
@@ -7452,8 +7452,8 @@
   "kroki": [
    "WIECZOREM: makaron (60 g) ugotuj al dente w osolonej wodzie, odcedź i przepłucz zimną wodą.",
    "WIECZOREM: kurczaka (175 g) pokrój w paski, dopraw solą i pieprzem. Usmaż na suchej patelni 6–7 min (albo airfryer 190°C, 10 min). Ostudź.",
-   "Pomidorki (8 szt.) przekrój na pół. Wymieszaj makaron z pesto (1½ łyżki), kurczakiem i pomidorkami.",
-   "Przełóż do pojemnika, parmezan (10 g) zetrzyj na wierzch."
+   "WIECZOREM: pomidorki (8 szt.) przekrój na pół. Wymieszaj makaron z pesto (1½ łyżki), kurczakiem i pomidorkami.",
+   "WIECZOREM: przełóż do pojemnika, parmezan (10 g) zetrzyj na wierzch."
   ],
   "odgrzewanie": null,
   "uwaga": null,
@@ -7820,8 +7820,8 @@
   "kroki": [
    "WIECZOREM: 2 jaja ugotuj na twardo (9 min od wrzenia), schłodź, obierz i pokrój w ćwiartki.",
    "WIECZOREM: skyr (100 g) wymieszaj z odrobiną startego czosnku, oregano, sokiem z cytryny, solą i pieprzem — to tzatziki.",
-   "Ciecierzycę (120 g) odsącz na sitku. Ogórka pokrój w kostkę, pomidorki na pół, fetę (50 g) pokrusz.",
-   "Warzywa, ciecierzycę i fetę przełóż do pojemnika, jajka połóż na wierzchu. Tzatziki zabierz w osobnym pojemniczku i polej sałatkę tuż przed jedzeniem."
+   "WIECZOREM: ciecierzycę (120 g) odsącz na sitku. Ogórka pokrój w kostkę, pomidorki na pół, fetę (50 g) pokrusz.",
+   "WIECZOREM: warzywa, ciecierzycę i fetę przełóż do pojemnika, jajka połóż na wierzchu. Tzatziki zabierz w osobnym pojemniczku i polej sałatkę tuż przed jedzeniem."
   ],
   "odgrzewanie": null,
   "uwaga": null,
@@ -8214,8 +8214,8 @@
   "kroki": [
    "WIECZOREM: kaszę (50 g) wsyp do 125 ml wrzącej osolonej wody, gotuj pod przykryciem 12 min, odstaw na 5 min. Przestudź.",
    "WIECZOREM: 2 jaja ugotuj na twardo (9 min od wrzenia), schłodź i obierz.",
-   "Paprykę, ogórka i szynkę (60 g) pokrój w kostkę, pomidorki przekrój na pół.",
-   "Wymieszaj kaszę z warzywami, szynką, serkiem wiejskim (80 g), natką, solą i pieprzem. Przełóż do pojemnika, jajka w ćwiartkach połóż na wierzchu."
+   "WIECZOREM: paprykę, ogórka i szynkę (60 g) pokrój w kostkę, pomidorki przekrój na pół.",
+   "WIECZOREM: wymieszaj kaszę z warzywami, szynką, serkiem wiejskim (80 g), natką, solą i pieprzem. Przełóż do pojemnika, jajka w ćwiartkach połóż na wierzchu."
   ],
   "odgrzewanie": null,
   "uwaga": null,
@@ -8445,8 +8445,8 @@
   "kroki": [
    "WIECZOREM: makaron ryżowy (50 g) zalej wrzątkiem na czas z opakowania (zwykle 4–5 min), odcedź i przepłucz zimną wodą.",
    "WIECZOREM: kurczaka (175 g) pokrój w paski i usmaż na suchej patelni 6–7 min (albo airfryer 190°C, 10 min). Ostudź.",
-   "SOS: masło orzechowe (10 g), sos sojowy (1½ łyżki), sok z limonki, ½ drobno posiekanej papryczki chili i odrobinę czosnku wymieszaj z 1 łyżką ciepłej wody.",
-   "Ogórka i marchew zetrzyj na tarce w słupki. Wymieszaj wszystko z makaronem i sosem, posyp orzeszkami (15 g). Przełóż do pojemnika."
+   "WIECZOREM: sOS: masło orzechowe (10 g), sos sojowy (1½ łyżki), sok z limonki, ½ drobno posiekanej papryczki chili i odrobinę czosnku wymieszaj z 1 łyżką ciepłej wody.",
+   "WIECZOREM: ogórka i marchew zetrzyj na tarce w słupki. Wymieszaj wszystko z makaronem i sosem, posyp orzeszkami (15 g). Przełóż do pojemnika."
   ],
   "odgrzewanie": null,
   "uwaga": null,
@@ -8463,7 +8463,7 @@
    [
     [
      "50 g",
-     null,
+     "s0",
      1
     ]
    ],
@@ -8631,7 +8631,7 @@
   "kroki": [
    "WIECZOREM: twaróg (150 g) rozgnieć widelcem ze skyrem (150 g) i miodem (1 łyżeczka) na gładki krem.",
    "WIECZOREM: do słoika wsyp 50 g mrożonych malin i wyłóż krem. Na wierzch daj resztę mieszanki (50 g). Do rana się rozmrożą.",
-   "Granolę (40 g) weź w osobnym woreczku i dosyp tuż przed jedzeniem."
+   "WIECZOREM: granolę (40 g) weź w osobnym woreczku i dosyp tuż przed jedzeniem."
   ],
   "odgrzewanie": null,
   "uwaga": null,
@@ -8882,7 +8882,7 @@
   "warianty": [],
   "kroki": [
    "Makaron ryżowy (100 g) zalej gorącą (nie wrzącą) wodą na 8–10 min, aż będzie miękki, ale sprężysty. Odcedź.",
-   "SOS: masło orzechowe (20 g), sos sojowy (3 łyżki), sok z limonki, szczyptę cukru i chili wymieszaj z 3 łyżkami wody.",
+   "SOS: masło orzechowe (20 g), sos sojowy (3 łyżki), sok z limonki (ćwiartkę zostaw do podania), szczyptę cukru i chili wymieszaj z 3 łyżkami wody.",
    "Kurczaka (350 g) pokrój w cienkie paski. Marchew zetrzyj w słupki, paprykę pokrój w paski.",
    "Na bardzo mocnym ogniu rozgrzej oliwę (1 łyżka). Smaż kurczaka 4–5 min, dodaj czosnek, marchew i paprykę na 2 min. Zepchnij na bok patelni.",
    "Wbij 2 jaja i mieszaj 1 min, aż się zetną. Dodaj makaron i sos, mieszaj 1–2 min, żeby wszystko się połączyło.",
@@ -8948,18 +8948,13 @@
      0
     ],
     [
-     "s9",
-     1.0,
-     0
-    ],
-    [
      "s10",
      1.0,
      0
     ],
     [
-     "s11",
-     1.0,
+     "s9",
+     0.75,
      0
     ]
    ],
@@ -8998,6 +8993,16 @@
     [
      "s7",
      1.0,
+     0
+    ],
+    [
+     "s11",
+     1.0,
+     0
+    ],
+    [
+     "s9",
+     0.25,
      0
     ]
    ]
@@ -10820,7 +10825,7 @@
   "warianty": [],
   "kroki": [
    "RYŻ: 100 g przepłucz i ugotuj w osolonej wodzie wg opakowania.",
-   "Polędwiczkę (350 g) pokrój w cienkie plastry. SOS: sos sojowy (3 łyżki), miód (1 łyżka), starty imbir, czosnek i 3 łyżki wody wymieszaj.",
+   "Polędwiczkę (350 g) pokrój w cienkie plastry. SOS: sos sojowy (3 łyżki), miód (1 łyżka), starty imbir, posiekane chili, czosnek i 3 łyżki wody wymieszaj.",
    "Paprykę i marchew pokrój w paski. Mrożony brokuł zostaw w woreczku do smażenia.",
    "Na bardzo mocnym ogniu rozgrzej oliwę (1 łyżka). Smaż mięso 3 min, odłóż. Wrzuć marchew i mrożony brokuł (bez rozmrażania) na 4 min, dodaj paprykę na 2 min.",
    "Wróć z mięsem, wlej sos, mieszaj 1–2 min. Podaj na ryżu, posyp sezamem (1 łyżka)."
@@ -10880,6 +10885,11 @@
      "s9",
      1.0,
      0
+    ],
+    [
+     "s10",
+     1.0,
+     0
     ]
    ],
    [
@@ -10895,11 +10905,6 @@
     ],
     [
      "s4",
-     1.0,
-     0
-    ],
-    [
-     "s10",
      1.0,
      0
     ]
@@ -12126,16 +12131,16 @@
      "s6",
      1.0,
      0
-    ],
-    [
-     "s7",
-     1.0,
-     0
     ]
    ],
    [
     [
      "s1",
+     1.0,
+     0
+    ],
+    [
+     "s7",
      1.0,
      0
     ]
@@ -13632,7 +13637,7 @@
   "warianty": [],
   "kroki": [
    "WIECZOREM: ciecierzycę (100 g) odsącz i rozgnieć widelcem lub zblenduj ze skyrem (80 g), odrobiną czosnku, sokiem z cytryny, papryką, solą i pieprzem na gładką pastę.",
-   "Chleb (2 krom.) zabierz osobno, żeby nie zmiękł. Ogórka pokrój w plastry, pomidorki przekrój na pół.",
+   "WIECZOREM: chleb (2 krom.) zabierz osobno, żeby nie zmiękł. Ogórka pokrój w plastry, pomidorki przekrój na pół.",
    "Na miejscu posmaruj chleb hummusem, dołóż szynkę (80 g) i warzywa."
   ],
   "odgrzewanie": null,
@@ -13848,8 +13853,8 @@
   "kroki": [
    "WIECZOREM: bulgur (50 g) wsyp do 100 ml wrzącej osolonej wody, gotuj pod przykryciem 10–12 min, odstaw na 5 min i rozdrobnij widelcem. Przestudź.",
    "WIECZOREM: kurczaka (175 g) pokrój w kostkę, dopraw solą, pieprzem i papryką słodką. Usmaż na suchej patelni 6–7 min (albo airfryer 190°C, 10 min). Ostudź.",
-   "Paprykę i ogórka pokrój w kostkę, pomidorki na pół, fetę (30 g) pokrusz.",
-   "Wymieszaj wszystko z ½ łyżki oliwy, sokiem z cytryny i natką. Przełóż do pojemnika."
+   "WIECZOREM: paprykę i ogórka pokrój w kostkę, pomidorki na pół, fetę (30 g) pokrusz.",
+   "WIECZOREM: wymieszaj wszystko z ½ łyżki oliwy, sokiem z cytryny i natką. Przełóż do pojemnika."
   ],
   "odgrzewanie": null,
   "uwaga": null,
@@ -14071,7 +14076,7 @@
   "kroki": [
    "WIECZOREM: 3 jaja ugotuj na twardo (9 min od wrzenia), schłodź, obierz i przekrój wzdłuż na pół.",
    "WIECZOREM: żółtka wyjmij do miski, rozgnieć ze skyrem (80 g), musztardą, szczypiorkiem, solą i pieprzem. Napełnij białka tą masą i posyp papryką.",
-   "Ogórka pokrój w słupki, pomidorki zostaw w całości. Pieczywo chrupkie (4 szt.) i szynkę (40 g) zabierz osobno.",
+   "WIECZOREM: ogórka pokrój w słupki, pomidorki zostaw w całości. Pieczywo chrupkie (4 szt.) i szynkę (40 g) zabierz osobno.",
    "Na miejscu jedz jajka z warzywami i szynką na pieczywie."
   ],
   "odgrzewanie": null,
@@ -14265,7 +14270,7 @@
   "kroki": [
    "WIECZOREM: kaszę jaglaną (40 g) przepłucz gorącą wodą, wsyp do garnka ze 100 ml mleka i 60 ml wody, szczyptą soli i cynamonem. Gotuj pod przykryciem 12 min, odstaw i ostudź.",
    "WIECZOREM: skyr (200 g) wymieszaj z odżywką (15 g) i miodem. Do słoika daj kaszę, na to krem ze skyru i owoce (100 g).",
-   "Orzechy (10 g) zabierz w woreczku i dosyp tuż przed jedzeniem."
+   "WIECZOREM: orzechy (10 g) zabierz w woreczku i dosyp tuż przed jedzeniem."
   ],
   "odgrzewanie": null,
   "uwaga": null,
@@ -14282,7 +14287,7 @@
    [
     [
      "40 g",
-     null,
+     "s0",
      1
     ],
     [
@@ -14490,8 +14495,8 @@
   "kroki": [
    "WIECZOREM: ryż (40 g) ugotuj w osolonej wodzie wg opakowania, odcedź i ostudź.",
    "WIECZOREM: kurczaka (175 g) pokrój w kostkę, dopraw kminem, papryką wędzoną, solą i pieprzem. Usmaż na suchej patelni 6–7 min (albo airfryer 190°C, 10 min). Ostudź.",
-   "Fasolę (100 g) i kukurydzę (50 g) odsącz. Paprykę pokrój w kostkę, sałatę porwij.",
-   "SOS: jogurt (60 g) z sokiem z limonki, solą i pieprzem. Wymieszaj wszystko, sos zabierz osobno."
+   "WIECZOREM: fasolę (100 g) i kukurydzę (50 g) odsącz. Paprykę pokrój w kostkę, sałatę porwij.",
+   "WIECZOREM: sOS: jogurt (60 g) z sokiem z limonki, solą i pieprzem. Wymieszaj wszystko, sos zabierz osobno."
   ],
   "odgrzewanie": null,
   "uwaga": null,
@@ -14508,7 +14513,7 @@
    [
     [
      "40 g",
-     null,
+     "s3",
      1
     ]
    ],
@@ -15967,7 +15972,8 @@
    "Na patelni rozgrzej oliwę (1 łyżka). Smaż cebulę 3 min, dodaj mięso (700 g) i smaż 8 min, rozbijając łopatką. Dopraw solą, pieprzem i majerankiem.",
    "SOS: śmietanę (200 g) wymieszaj ze 100 ml wody i przeciśniętym czosnkiem.",
    "W naczyniu ułóż połowę ziemniaków, mięso, resztę ziemniaków. Polej sosem i posyp serem (120 g).",
-   "Piecz 25 min, aż ser się zarumieni. Odstaw na 5 min i pokrój na 4 porcje."
+   "Piecz 25 min, aż ser się zarumieni. Odstaw na 5 min i pokrój na 4 porcje.",
+   "Połowę zapiekanki przełóż do pojemnika na jutro."
   ],
   "odgrzewanie": "Porcję odgrzej w piekarniku lub airfryerze 170°C 10 min (albo w mikrofali 3 min).",
   "uwaga": null,
@@ -16011,6 +16017,7 @@
      1
     ]
    ],
+   [],
    []
   ],
   "kroki_skl": [
@@ -16052,6 +16059,7 @@
      0
     ]
    ],
+   [],
    []
   ]
  },
@@ -16062,7 +16070,7 @@
   "kod": null,
   "nazwa": "Zupa gulaszowa z wołowiną, fasolą i ziemniakami",
   "dodane": true,
-  "czas": "1 h 15 min",
+  "czas": "1 h 45 min",
   "sprzet": "garnek 5 l",
   "skladniki": [
    {
@@ -16180,8 +16188,8 @@
    "WIECZOREM: mięso (700 g) wyjmij z zamrażarki do lodówki.",
    "Wołowinę pokrój w kostkę 2 cm, dopraw solą i pieprzem. W garnku rozgrzej oliwę (1 łyżka), obsmaż mięso w 2 partiach po 4 min, odłóż.",
    "W tym samym garnku smaż cebulę 4 min, dodaj czosnek, paprykę słodką i kmin na 1 min.",
-   "Wlej passatę (300 g) i 1,2 l bulionu, wróć z mięsem, dodaj liść laurowy i majeranek. Gotuj pod przykryciem 40 min.",
-   "Dodaj ziemniaki (800 g) w kostce, papryki w kostce i odsączoną fasolę (240 g). Gotuj 20 min, aż mięso i ziemniaki będą miękkie.",
+   "Wlej passatę (300 g) i 1,2 l bulionu, wróć z mięsem, dodaj liść laurowy i majeranek. Gotuj pod przykryciem 60 min.",
+   "Dodaj ziemniaki (800 g) w kostce, papryki w kostce i odsączoną fasolę (240 g). Gotuj 30 min, aż mięso i ziemniaki będą miękkie.",
    "Podaj z kromką chleba (po 1 na porcję)."
   ],
   "odgrzewanie": "W garnku 5–7 min, w razie potrzeby dolej wody.",
@@ -22945,7 +22953,7 @@
    [],
    []
   ],
-  "masa_g": 0
+  "masa_g": 300
  },
  {
   "id": "k21-pistacjowo-czekoladowy-maly",
@@ -23110,7 +23118,7 @@
    [],
    []
   ],
-  "masa_g": 0
+  "masa_g": 305
  },
  {
   "id": "k22-pistacjowo-kokosowy-maly",
@@ -23274,7 +23282,7 @@
    [],
    []
   ],
-  "masa_g": 0
+  "masa_g": 305
  },
  {
   "id": "k23-pistacjowe-latte-maly",
@@ -23439,7 +23447,7 @@
    [],
    []
   ],
-  "masa_g": 0
+  "masa_g": 300
  },
  {
   "id": "k24-pistacjowy-z-daktylami-maly",
@@ -23587,7 +23595,7 @@
    [],
    []
   ],
-  "masa_g": 0
+  "masa_g": 310
  },
  {
   "id": "k25-kokosowo-czekoladowy-maly",
@@ -23769,7 +23777,7 @@
    [],
    []
   ],
-  "masa_g": 0
+  "masa_g": 300
  },
  {
   "id": "k26-kokosowy-z-ananasem-maly",
@@ -23934,7 +23942,7 @@
    [],
    []
   ],
-  "masa_g": 0
+  "masa_g": 350
  },
  {
   "id": "k27-kokosowo-mango-maly",
@@ -24099,7 +24107,7 @@
    [],
    []
   ],
-  "masa_g": 0
+  "masa_g": 345
  },
  {
   "id": "k28-kokosowo-bananowy-maly",
@@ -24264,7 +24272,7 @@
    [],
    []
   ],
-  "masa_g": 0
+  "masa_g": 290
  },
  {
   "id": "k29-kokosowy-waniliowy-maly",
@@ -24427,7 +24435,7 @@
    [],
    []
   ],
-  "masa_g": 0
+  "masa_g": 300
  },
  {
   "id": "k30-czekoladowo-malinowy-maly",
@@ -24594,7 +24602,7 @@
    [],
    []
   ],
-  "masa_g": 0
+  "masa_g": 370
  },
  {
   "id": "k31-ciasteczkowy-z-granola-maly",
@@ -24760,7 +24768,7 @@
    [],
    []
   ],
-  "masa_g": 0
+  "masa_g": 305
  },
  {
   "id": "k32-slony-karmel-z-daktylami-maly",
@@ -24909,7 +24917,7 @@
    [],
    []
   ],
-  "masa_g": 0
+  "masa_g": 310
  },
  {
   "id": "k33-kawowy-z-bananem-maly",
@@ -25093,7 +25101,7 @@
    [],
    []
   ],
-  "masa_g": 0
+  "masa_g": 295
  },
  {
   "id": "k34-orzechowy-z-platkami-maly",
@@ -25260,7 +25268,7 @@
    [],
    []
   ],
-  "masa_g": 0
+  "masa_g": 285
  },
  {
   "id": "k35-cynamonowy-churros-maly",
@@ -25428,7 +25436,7 @@
    [],
    []
   ],
-  "masa_g": 0
+  "masa_g": 305
  },
  {
   "id": "k36-truskawkowo-bananowy-maly",
@@ -25577,7 +25585,7 @@
    [],
    []
   ],
-  "masa_g": 0
+  "masa_g": 365
  },
  {
   "id": "k37-jagodowy-z-platkami-maly",
@@ -25743,7 +25751,7 @@
    [],
    []
   ],
-  "masa_g": 0
+  "masa_g": 380
  },
  {
   "id": "k38-sernikowy-z-cytryna-maly",
@@ -25926,7 +25934,7 @@
    [],
    []
   ],
-  "masa_g": 0
+  "masa_g": 305
  },
  {
   "id": "k39-tropikalny-z-chia-maly",
@@ -26091,7 +26099,7 @@
    [],
    []
   ],
-  "masa_g": 0
+  "masa_g": 370
  },
  {
   "id": "k40-bananowo-czekoladowy-z-orzechami-wloskimi-maly",
@@ -26259,6 +26267,6 @@
    [],
    []
   ],
-  "masa_g": 0
+  "masa_g": 300
  }
 ]

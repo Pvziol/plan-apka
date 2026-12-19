@@ -1920,11 +1920,60 @@ details.dzien-ustaw { padding: 0 18px; }
 details.dzien-ustaw > summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 1fr auto; align-items: center; min-height: 60px; font-weight: 700; }
 details.dzien-ustaw > summary::-webkit-details-marker { display: none; }
 details.dzien-ustaw > summary small { grid-column: 1; font-weight: 500; color: var(--mute); font-size: 12.5px; }
-details.dzien-ustaw > summary::after { content: '＋'; grid-column: 2; grid-row: 1 / span 2; color: var(--mute); font-size: 20px; }
-details.dzien-ustaw[open] > summary::after { content: '－'; }
+details.dzien-ustaw > summary::after { content: '+'; grid-column: 2; grid-row: 1 / span 2; color: var(--mute); font-size: 20px; }
+details.dzien-ustaw[open] > summary::after { content: '–'; }
 details.dzien-ustaw > summary span { grid-column: 1; }
 details.dzien-ustaw .dnia-ust { margin: 0; padding: 4px 0 16px; background: none; box-shadow: none; border: 0; }
 .pk { margin: 10px 0; }
 .pk-gora .obr { width: 80px; height: 80px; border-radius: 20px; }
 .pk-akcje .btn.maly { font-size: 13px; }
 .wpis > .btn { flex: none; white-space: nowrap; }
+
+/* ───── v229 · porządek: jedna skala promieni, spójne przyciski, kolory ze zmiennych, czytelne rozmiary, symetria siatek ───── */
+:root { --r-s: 12px; --r-m: 16px; --r-l: 22px; --bad: #c0372d; --hero-bg: #101513; }
+@media (prefers-color-scheme: dark) { :root { --bad: #e5675d; --hero-bg: #0a0d0c; } }
+h1 { font-size: 28px; letter-spacing: -.03em; }
+h2 { font-weight: 700; margin-top: 24px; }
+h2.h-posilki { margin-top: 22px; }
+/* przyciski i pola w jednej rodzinie promieni; małe przyciski zawsze o tym samym kształcie */
+.btn, input, select, textarea, input[type=search] { border-radius: var(--r-m); }
+.btn.maly, .plan-gora .btn, .pk-akcje .btn.maly { border-radius: var(--r-s); }
+.btn.maly { min-height: 40px; font-size: 14px; font-weight: 600; }
+.btn.glowny, .got-dol .btn.glowny { box-shadow: none; }
+.btn.grozne { background: var(--bad); color: #fff; }
+.rzad > .btn:only-child { flex: 1 1 100%; }
+.wykl-w.zle b, .wykl-w.zle small, .sito-et span.zly, .oc-b.nis, .oc-b.akt.nis { color: var(--bad); }
+/* zielone plakietki: czytelny tekst w obu motywach */
+.sk-dwa em, .sk-werdykt.tanio .sk-ik { color: #fff; box-shadow: none; }
+@media (prefers-color-scheme: dark) { .sk-dwa em, .sk-werdykt.tanio .sk-ik { color: #08140e; } }
+/* karta główna: ciemniejsza płyta także w ciemnym motywie */
+.hero, details.zk-hero { background: radial-gradient(120% 100% at 100% 0%, rgba(78, 203, 156, .2), transparent 58%), var(--hero-bg); }
+.hero.ok { background: radial-gradient(120% 100% at 100% 0%, rgba(110, 150, 255, .26), transparent 58%), #10131a; }
+.hero-et { letter-spacing: .1em; }
+/* nagłówki-etykiety: jeden rozmiar i odstęp liter */
+.wskazowka .wsk-et, .pk-pora, .hero-et, .postep b, .dnia-liczby b { font-size: 11px; font-weight: 700; letter-spacing: .09em; }
+/* siatka narzędzi: zawsze równe rzędy po 3 kafelki */
+.narzedzia .szybkie { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.narzedzia .szybka { border-radius: var(--r-m); font-size: 12px; font-weight: 600; }
+@media (min-width: 560px) { .narzedzia .szybkie { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+/* kafelki w „Więcej”: jednakowa wysokość i najwyżej dwie linie opisu */
+.kafel { min-height: 72px; }
+.kafel-tx small { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+/* małe plakietki bez przerywanych ramek i bez ostrego kontrastu */
+.pomin-shake { border: 0; border-radius: var(--r-s); background: var(--pole); box-shadow: none; }
+.pusta-karta { border: 0; box-shadow: var(--cien); }
+.zk-poz { padding: 14px 0; }
+/* komunikat chwilowy: ta sama czarna kapsuła co reszta, bez szkła */
+#toast { background: var(--moc); color: var(--moc-ink); border: 0; border-radius: var(--r-m); box-shadow: var(--cien); -webkit-backdrop-filter: none; backdrop-filter: none; }
+#toast button { color: inherit; text-decoration: underline; font-size: 14px; }
+/* cele dotyku w trybie gotowania (używane brudnymi rękami) */
+.got-x, .got-mic, .got-pelny { min-width: 44px; min-height: 44px; }
+.stp { min-width: 40px; min-height: 40px; }
+/* Cały tydzień: obramowanie dnia „dziś” nie przesuwa kolumny, równe paddingi */
+.ct-dzien { padding: 2px 8px; }
+.ct-dzien.dzis { border: 0; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--zielony) 60%, transparent); }
+/* tryb gotowania: pierwszy ekran ma jeden szeroki przycisk, bez dziury po lewej */
+.got-dol:has(> span:empty:first-child) { grid-template-columns: 1fr; }
+.got-dol > span:empty:first-child { display: none; }
+.hero .rzad > .btn { flex: 1 1 0; min-width: 0; }
+.dnia-liczby > div:only-child { grid-column: 1 / -1; }

@@ -185,7 +185,7 @@
    [
     [
      "600 g",
-     null,
+     "s0",
      1
     ]
    ],
@@ -942,7 +942,7 @@
    [
     [
      "300 g",
-     null,
+     "s1",
      1
     ]
    ],
@@ -3912,7 +3912,8 @@
    "Dodaj 1 łyżkę oliwy i pieczarki. Smaż 7–8 min, aż woda całkiem odparuje i zaczną się rumienić.",
    "Włóż kurczaka z powrotem. Dodaj 2 łyżki koncentratu, 1 łyżeczkę papryki i 150 ml wody, duś 5 min.",
    "ZDEJMIJ Z OGNIA i odczekaj 1 min. HARTOWANIE: 200 g śmietany (całe opakowanie) i 2 łyżeczki musztardy wymieszaj w kubku z 3 łyżkami sosu z patelni, potem wlej na patelnię, mieszając. Już nie gotuj, bo się zwarzy.",
-   "Posyp ogórkiem kiszonym i natką."
+   "Posyp ogórkiem kiszonym i natką.",
+   "Połowę strogonowa z kaszą przełóż do pojemnika na jutro."
   ],
   "odgrzewanie": "Na patelni na małym ogniu z łyżką wody, mieszając. Nie doprowadzaj do wrzenia.",
   "uwaga": null,
@@ -3962,6 +3963,7 @@
      1
     ]
    ],
+   [],
    []
   ],
   "kroki_skl": [
@@ -4042,7 +4044,8 @@
      1.0,
      0
     ]
-   ]
+   ],
+   []
   ]
  },
  {
@@ -5220,7 +5223,7 @@
     "ref": "s4"
    },
    {
-    "nazwa": "orzechy (posypka)",
+    "nazwa": "orzechy włoskie",
     "produkt": "orzechy włoskie",
     "ilosc": 10.0,
     "jednostka": "g",
@@ -5838,8 +5841,8 @@
    "A:wto"
   ],
   "kroki": [
-   "50 g makaronu (świderki albo penne) wrzuć do 1 l wrzącej wody z 1 łyżeczką soli. Gotuj al dente wg opakowania (ok. 9–10 min).",
-   "Odcedź i przepłucz zimną wodą. Najwygodniej ugotować go wieczorem razem z obiadem.",
+   "WIECZOREM: 50 g makaronu (świderki albo penne) wrzuć do 1 l wrzącej wody z 1 łyżeczką soli. Gotuj al dente wg opakowania (ok. 9–10 min).",
+   "WIECZOREM: odcedź i przepłucz zimną wodą.",
    "Tuńczyka odsącz, 2 ogórki kiszone pokrój w kostkę, 20 g cebuli czerwonej (kawałek jednej sztuki) posiekaj drobno. Kukurydzę (40 g) odsącz.",
    "Wymieszaj makaron, tuńczyka, kukurydzę, cebulę, ogórki, 40 g skyru, ½ łyżki oliwy i pieprz. Przełóż do pojemnika."
   ],
@@ -5992,7 +5995,7 @@
     "ref": "s4"
    },
    {
-    "nazwa": "granola (posypka)",
+    "nazwa": "granola",
     "produkt": "granola",
     "ilosc": 20.0,
     "jednostka": "g",
@@ -6254,9 +6257,9 @@
   ],
   "kroki": [
    "WIECZOREM: 6 jaj włóż do garnka i zalej zimną wodą tak, żeby przykrywała je o 2 cm. Zagotuj i od wrzenia gotuj 9 min na średnim ogniu.",
-   "Odlej wrzątek, zalej jajka zimną wodą i zostaw na 5 min — łatwiej się obiorą. Obierz.",
-   "Jaja rozgnieć widelcem w misce. Dodaj 60 g skyru, 1 łyżeczkę musztardy, 2 łyżki posiekanego szczypiorku, sól i pieprz.",
-   "Wymieszaj — pasta ma być kremowa. Przełóż do 2 pojemników i wstaw do lodówki.",
+   "WIECZOREM: odlej wrzątek, zalej jajka zimną wodą i zostaw na 5 min — łatwiej się obiorą. Obierz.",
+   "WIECZOREM: jaja rozgnieć widelcem w misce. Dodaj 60 g skyru, 1 łyżeczkę musztardy, 2 łyżki posiekanego szczypiorku, sól i pieprz.",
+   "WIECZOREM: wymieszaj — pasta ma być kremowa. Przełóż do 2 pojemników i wstaw do lodówki.",
    "RANO: na kromki rozłóż po równo sałatę (razem 50 g), całą pastę i szynkę (60 g).",
    "Awokado przekrój dopiero rano (pokrojone wcześniej ściemnieje) i rozłóż plastry po równo. Na wierzch plaster pomidora.",
    "Do pracy: pasta w pojemniku, kanapki składasz na miejscu — chleb nie rozmięknie."
@@ -6281,7 +6284,7 @@
    [
     [
      "50 g",
-     null,
+     "s7",
      1
     ],
     [
@@ -6847,7 +6850,7 @@
    [
     [
      "140 g",
-     null,
+     "s6",
      1
     ]
    ],
@@ -6865,7 +6868,7 @@
    [
     [
      "140 g",
-     null,
+     "s6",
      1
     ]
    ]
@@ -6905,11 +6908,6 @@
      "s6",
      1.0,
      0
-    ],
-    [
-     "s8",
-     1.0,
-     0
     ]
    ],
    [
@@ -6925,6 +6923,11 @@
     ],
     [
      "s11",
+     1.0,
+     0
+    ],
+    [
+     "s8",
      1.0,
      0
     ]
@@ -7460,7 +7463,7 @@
    [
     [
      "100 g",
-     null,
+     "s1",
      1
     ],
     [
@@ -7841,8 +7844,8 @@
    [
     [
      "7 g",
-     null,
-     1
+     "s3",
+     2
     ],
     [
      "20 g",
@@ -8003,7 +8006,7 @@
    "B:pia"
   ],
   "kroki": [
-   "3 jaja ugotuj na twardo (9 min) wieczorem i obierz.",
+   "WIECZOREM: 3 jaja ugotuj na twardo (9 min) i obierz.",
    "Rozgnieć je z 30 g skyru, 1 łyżeczką musztardy, szczypiorkiem, solą i pieprzem.",
    "Bułkę przekrój, nałóż pastę i 60 g szynki."
   ],
@@ -8133,7 +8136,7 @@
     "ref": "s4"
    },
    {
-    "nazwa": "granola (posypka)",
+    "nazwa": "granola",
     "produkt": "granola",
     "ilosc": 20.0,
     "jednostka": "g",
@@ -9978,7 +9981,7 @@
    "on_kcal": 617,
    "on_bialko": 35
   },
-  "nazwa": "Szakszuka z chlebem (testowe)",
+  "nazwa": "Szakszuka z chlebem",
   "tytul_kcal": 608,
   "tytul_bialko": 34,
   "czas": "25 min",
@@ -10676,7 +10679,7 @@
   "kroki": [
    "FRYTKI: 370 g mrożonych frytek wysyp prosto z zamrażarki, nie rozmrażaj. Posól i posyp ½ łyżeczki papryki słodkiej. Airfryer 200°C, 15–18 min, BEZ tłuszczu, przetrząsając co 7–8 min. Układaj jedną warstwę (partiami) — tylko wtedy są chrupiące.",
    "Gotowe frytki trzymaj w piekarniku w 80°C, gdy pieczesz łososia.",
-   "ŁOSOŚ: osusz ręcznikiem i podziel na 2 kawałki po 175 g. Dopraw solą, pieprzem i sokiem z ½ cytryny.",
+   "ŁOSOŚ: osusz ręcznikiem i podziel na 2 kawałki po 175 g. Dopraw solą, pieprzem i łyżką soku z cytryny (łyżeczkę zostaw do sosu).",
    "Airfryer 180°C, 10–12 min, skórą do dołu (albo piekarnik 200°C, 12–15 min). Gotowy, gdy w najgrubszym miejscu rozchodzi się widelcem na płatki.",
    "SOS: 200 g jogurtu (reszta z sobotniego opakowania), 2 łyżki posiekanego koperku, 1 łyżeczka soku z cytryny, ½ ząbka czosnku, sól.",
    "SURÓWKA: sałatę (60 g) porwij, pomidora i 2 ogórki kiszone pokrój w kostkę."
@@ -10734,7 +10737,7 @@
     ],
     [
      "s7",
-     1.0,
+     0.75,
      0
     ]
    ],
@@ -10748,6 +10751,11 @@
     [
      "s6",
      1.0,
+     0
+    ],
+    [
+     "s7",
+     0.25,
      0
     ]
    ],
@@ -11110,7 +11118,7 @@
   "sprzet": "sitko, miska",
   "wystapienia": [],
   "kroki": [
-   "Jajko ugotuj na twardo (9 min) wieczorem, razem z jajkami do śniadania. Obierz i posiekaj.",
+   "WIECZOREM: jajko ugotuj na twardo (9 min), razem z jajkami do śniadania. Obierz i posiekaj.",
    "Tuńczyka odsącz na sitku. Rozgnieć widelcem z 30 g skyru, dodaj jajko, 40 g odsączonej kukurydzy, 20 g drobno posiekanej cebuli czerwonej (kawałek jednej sztuki) i pieprz.",
    "2 kromki posmaruj masłem (po ½ łyżeczki). Nałóż pastę i plasterki ogórka kiszonego.",
    "Do pracy: pastę weź w pojemniku i złóż kanapki na miejscu."
@@ -11460,7 +11468,7 @@
    "B:wto"
   ],
   "kroki": [
-   "50 g makaronu (świderki albo penne) wrzuć do 1 l wrzącej wody z 1 łyżeczką soli. Gotuj al dente wg opakowania (ok. 9–10 min). Odcedź i przepłucz zimną wodą — najwygodniej z wieczora.",
+   "WIECZOREM: 50 g makaronu (świderki albo penne) wrzuć do 1 l wrzącej wody z 1 łyżeczką soli. Gotuj al dente wg opakowania (ok. 9–10 min). Odcedź i przepłucz zimną wodą.",
    "Szynkę (100 g) pokrój w paski, ser (30 g) w kostkę, 2 ogórki kiszone w kostkę, 20 g cebuli czerwonej (kawałek jednej sztuki) posiekaj drobno. Kukurydzę (40 g) odsącz.",
    "Wymieszaj makaron, szynkę, ser, kukurydzę, cebulę i ogórki z 40 g skyru, solą i pieprzem. Przełóż do pojemnika."
   ],
@@ -11736,10 +11744,10 @@
   ],
   "kroki": [
    "WIECZOREM: 2 jaja gotuj 9 min od wrzenia, schłodź w zimnej wodzie, obierz i drobno posiekaj.",
-   "Tuńczyka odsącz na sitku, dociskając łyżką.",
-   "W misce rozgnieć tuńczyka widelcem z 60 g skyru. Dodaj jaja, 60 g odsączonej kukurydzy, 1 łyżkę soku z cytryny, 2 łyżki szczypiorku i pieprz.",
-   "Cebulę czerwoną (20 g, kawałek jednej sztuki) posiekaj drobno i trzymaj OSOBNO w małym pojemniku — tylko na jego kanapki.",
-   "Przełóż do 2 pojemników i wstaw do lodówki.",
+   "WIECZOREM: tuńczyka odsącz na sitku, dociskając łyżką.",
+   "WIECZOREM: w misce rozgnieć tuńczyka widelcem z 60 g skyru. Dodaj jaja, 60 g odsączonej kukurydzy, 1 łyżkę soku z cytryny, 2 łyżki szczypiorku i pieprz.",
+   "WIECZOREM: cebulę czerwoną (20 g, kawałek jednej sztuki) posiekaj drobno i trzymaj OSOBNO w małym pojemniku — tylko na jego kanapki.",
+   "WIECZOREM: przełóż do 2 pojemników i wstaw do lodówki.",
    "RANO: na kromki rozłóż po równo pastę, szynkę (80 g) i ser (30 g). Cebulą czerwoną posyp tylko jego kanapki.",
    "Na wierzch plastry awokado (kroisz rano) i pomidora."
   ],
@@ -12232,7 +12240,7 @@
   ],
   "kroki": [
    "WIECZOREM: 6 jaj zalej zimną wodą, zagotuj i gotuj 9 min od wrzenia. Schłodź w zimnej wodzie 5 min i obierz.",
-   "Jaja rozgnieć widelcem, dodaj 60 g skyru, 1 łyżeczkę musztardy, 2 łyżki posiekanego szczypiorku, sól i pieprz. Przełóż do 2 pojemników i wstaw do lodówki.",
+   "WIECZOREM: jaja rozgnieć widelcem, dodaj 60 g skyru, 1 łyżeczkę musztardy, 2 łyżki posiekanego szczypiorku, sól i pieprz. Przełóż do 2 pojemników i wstaw do lodówki.",
    "RANO: 10 rzodkiewek (cały pęczek) umyj i pokrój w plasterki, pomidora w plastry.",
    "Na kromki rozłóż po równo: sałatę (razem 50 g), całą pastę, szynkę (85 g) i ser (40 g), na wierzch rzodkiewka i pomidor.",
    "Do pracy: pasta w pojemniku, kanapki składasz na miejscu — chleb nie rozmięknie."
@@ -12256,12 +12264,12 @@
    [
     [
      "50 g",
-     null,
+     "s7",
      1
     ],
     [
      "85 g",
-     null,
+     "s4",
      1
     ],
     [
@@ -12885,7 +12893,7 @@
    "on_kcal": 601,
    "on_bialko": 40
   },
-  "nazwa": "Frittata ziemniaczana z papryką, szynką i serem (testowe)",
+  "nazwa": "Frittata ziemniaczana z papryką, szynką i serem",
   "tytul_kcal": 592,
   "tytul_bialko": 39,
   "czas": "35 min (ziemniaki można ugotować dzień wcześniej)",
@@ -13121,7 +13129,7 @@
    "on_kcal": 602,
    "on_bialko": 37
   },
-  "nazwa": "Jajka po turecku na skyrze czosnkowym (testowe)",
+  "nazwa": "Jajka po turecku na skyrze czosnkowym",
   "tytul_kcal": 602,
   "tytul_bialko": 37,
   "czas": "15 min",

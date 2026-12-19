@@ -2265,7 +2265,7 @@ function promocjeAktywne() { const d = isoDzis(); return promocje.filter(x => x 
 function kartaPromocje(c) {
   const nazwy = new Set((c.poz || []).map(p => p.produkt)), l = promocjeAktywne().filter(x => nazwy.has(x.produkt));
   if (!l.length) return '';
-  return `<details class="karta zk-zwin" open><summary>Promocje na liście <span class="licznik">${l.length}</span></summary>${l.map(x => `<div class="zk-masz"><span><b>${esc(x.produkt)}</b> <span class="mute">${esc(x.sklep)}${x.opis ? ' · ' + esc(x.opis) : ''}${x.do ? ' · do ' + new Date(x.do + 'T12:00:00').toLocaleDateString('pl-PL', { day: 'numeric', month: 'numeric' }) : ''}</span></span><b>${zl(x.cena)}/${jednCeny(x.u)}</b></div>`).join('')}<p class="mute" style="margin:6px 0 0">Promocje nie są liczone w porównaniu sklepów.</p></details>`;
+  return `<details class="karta zk-zwin" data-zw="promo" ${zwOtw.promo !== false ? 'open' : ''}><summary>Promocje na liście <span class="licznik">${l.length}</span></summary>${l.map(x => `<div class="zk-masz"><span><b>${esc(x.produkt)}</b> <span class="mute">${esc(x.sklep)}${x.opis ? ' · ' + esc(x.opis) : ''}${x.do ? ' · do ' + new Date(x.do + 'T12:00:00').toLocaleDateString('pl-PL', { day: 'numeric', month: 'numeric' }) : ''}</span></span><b>${zl(x.cena)}/${jednCeny(x.u)}</b></div>`).join('')}<p class="mute" style="margin:6px 0 0">Promocje nie są liczone w porównaniu sklepów.</p></details>`;
 }
 // Porównanie sklepów dla listy zakupów (ceny półkowe z bazy, do 180 dni wstecz; bez promocji).
 function porownajSklepy(z) {
@@ -2307,7 +2307,7 @@ function kartaSklepy(c) {
       <p class="sk-pokr">Porównanie na ${w.n} produktach z listy, które mają ceny w obu sklepach.${w.zysk >= 2 ? ` Kupując każdą rzecz tam, gdzie taniej, zaoszczędzisz jeszcze ok. <b>${zl(w.zysk)}</b>.` : ''}</p>`;
   } else h += `<div class="sk-werdykt brak"><b>Porównanie sklepów jeszcze niedostępne</b><span>Potrzebuję min. 3 produktów z tej listy z cenami w dwóch sklepach. Kolejne paragony to uzupełnią.</span></div>`;
   h += `</div>`;
-  h += `<details class="karta zk-zwin sklepy-karta"><summary>Gdzie kupić taniej: lista wg sklepów <span class="licznik">${sk.length}</span></summary>` + sk.map(([s2, e]) => `<div class="okazja"><span><b>${esc(s2)}</b> · ${e.n} ${mn(e.n, 'pozycja', 'pozycje', 'pozycji')}<br><small class="mute">${esc(e.poz.join(', '))}</small></span><b>${zl(e.zl)}</b></div>`).join('')
+  h += `<details class="karta zk-zwin sklepy-karta" data-zw="sklepy" ${zwOtw.sklepy ? 'open' : ''}><summary>Gdzie kupić taniej: lista wg sklepów <span class="licznik">${sk.length}</span></summary>` + sk.map(([s2, e]) => `<div class="okazja"><span><b>${esc(s2)}</b> · ${e.n} ${mn(e.n, 'pozycja', 'pozycje', 'pozycji')}<br><small class="mute">${esc(e.poz.join(', '))}</small></span><b>${zl(e.zl)}</b></div>`).join('')
     + (c.bez.length ? `<p class="mute" style="margin:10px 0 0"><b>Bez ceny w bazie (${c.bez.length}):</b> ${esc(c.bez.join(', '))}</p>` : '') + `</details>`;
   return h;
 }
@@ -3893,6 +3893,7 @@ function kartaMiesa() {
   return h + `<details class="miesc-tipy"><summary>Jak pakować i rozmrażać</summary><ul class="mute"><li>Woreczek 350 g to obiad dla pary. Danie gotowane na dwa dni (np. zupa, gar na dwa dni) ma jeden woreczek 700 g. Sałatki mają własne woreczki po 175 g: jedna sałatka to jeden woreczek, dwie sałatki to dwa. Połowa (175 g) to też porcja na jedną osobę, np. lunch jego o 13:00.</li><li>Ryby (łosoś, dorsz) pakuj tak samo, po 350 g. Paluszki rybne i inne gotowe produkty zostają w oryginalnych opakowaniach.</li><li>Woreczki strunowe, mięso rozpłaszczone na płasko, podpisane nazwą i datą; ważysz na wadze kuchennej.</li><li>Rozmrażanie w lodówce wieczorem dzień wcześniej (apka przypomni w „Wieczorem na jutro”). Przy daniach robionych wieczorem dzień wcześniej mięso wyjmujesz dwa dni przed jedzeniem. Rozmrożonego surowego mięsa nie mrozisz ponownie.</li><li>Mięso i ryby zjadaj w ciągu ok. 3 miesięcy.</li></ul></details></section>`;
 }
 let zakOtw = false;
+const zwOtw = {};   // zapamiętane rozwinięcia zwijanych kart na liście zakupów (nie otwieraj ich same po każdym odświeżeniu)
 // „sob 21.11 – pon 23.11” zamiast listy dat (zakresy ciągłe, reszta po przecinku)
 function zakresDni(wyb) {
   const d = [...wyb].sort(); if (!d.length) return 'nic nie zaznaczono';
@@ -4032,9 +4033,9 @@ function widokZakupy() {
         return `<label class="zk-poz ${on ? 'kupione' : ''}"><input type="checkbox" data-kup="${esc(k)}" ${on ? 'checked' : ''}><span class="zk-ptak"></span><span class="zk-tx"><b>${esc(p.produkt)}${SEZON[p.produkt] && SEZON[p.produkt].includes(miesiac()) ? ' <i class="sezon-lisc" title="w sezonie" aria-label="w sezonie">sezon</i>' : ''}</b>${info ? `<small>${esc(info)}</small>` : ''}${zw}${mam}</span><span class="zk-ile">${esc(p.ile)}</span></label>`;
       }).join('') + `</div></section>`;
   }
-  const zwin = (tyt, n, tresc, kl = '') => `<details class="karta zk-zwin ${kl}"><summary>${tyt} <span class="licznik">${n}</span></summary>${tresc}</details>`;
+  const zwin = (tyt, n, tresc, kl = '') => `<details class="karta zk-zwin ${kl}" data-zw="${esc(tyt)}" ${zwOtw[tyt] ? 'open' : ''}><summary>${tyt} <span class="licznik">${n}</span></summary>${tresc}</details>`;
   const mamJuz = z.wynik.masz.filter(p => !nazwyKupione.has(p.produkt));
-  if (mamJuz.length) h += `<details class="karta zk-zwin zk-mam" open><summary>Masz już w lodówce — sprawdź <span class="licznik">${mamJuz.length}</span></summary><p class="mute" style="margin:4px 0">Tych rzeczy nie ma na liście, bo aplikacja widzi je w lodówce. Jeśli czegoś nie macie, dotknij „Nie mam”, a trafi na listę.</p>${mamJuz.map(p => `<div class="zk-masz"><span><b>${esc(p.produkt)}</b> <span class="mute">potrzeba ${esc(p.ile)}, masz ${esc(p.stan)}</span></span><button class="btn maly" data-niemam="${esc(p.produkt)}">Nie mam</button></div>`).join('')}</details>`;
+  if (mamJuz.length) h += `<details class="karta zk-zwin zk-mam" data-zw="mam" ${zwOtw.mam ? 'open' : ''}><summary>Masz już w lodówce — sprawdź <span class="licznik">${mamJuz.length}</span></summary><p class="mute" style="margin:4px 0">Tych rzeczy nie ma na liście, bo aplikacja widzi je w lodówce. Jeśli czegoś nie macie, dotknij „Nie mam”, a trafi na listę.</p>${mamJuz.map(p => `<div class="zk-masz"><span><b>${esc(p.produkt)}</b> <span class="mute">potrzeba ${esc(p.ile)}, masz ${esc(p.stan)}</span></span><button class="btn maly" data-niemam="${esc(p.produkt)}">Nie mam</button></div>`).join('')}</details>`;
   if (kupioneWyprawa.length) h += zwin('Kupione w tej wyprawie', kupioneWyprawa.length, kupioneWyprawa.map(([k, kup]) => `<div class="zk-masz"><span><b>${esc(k.slice(4))}</b> <span class="mute">${esc(Object.entries(kup).map(([u, q]) => fmtStan(q, u)).join(' + '))}</span></span><button class="link" data-kup-cofnij="${esc(k)}">Cofnij</button></div>`).join(''));
   if (z.przyprawy.length) h += zwin('Przyprawy i dodatki — sprawdź w szafce', z.przyprawy.length, `<div class="chips zk-przyp">${z.przyprawy.map(t => `<span class="chip stat">${esc(t)}</span>`).join('')}</div>`);
   if (z.inne.length) h += zwin('Bez gramatury', z.inne.length, z.inne.map(t => `<p class="mute" style="margin:6px 0">${esc(t)}</p>`).join(''));
@@ -5463,6 +5464,7 @@ document.addEventListener('click', async e => {
   else if (t.dataset.przepisSpont) { const x = mozliwosci().find(m => m.d.id === t.dataset.przepisSpont); if (x) pokazPrzepis(garnekSpont(x.d, x.skala), true); }
   else if (t.dataset.spontGotuj) { const g = spontG; if (g) { for (const [pp, , q, uu] of skladGarnka(g)) if (lodowka[pp] && lodowka[pp][uu] != null) zmienLodowke(pp, uu, -zuzycieProd(pp, q, uu)); } spontWroc = false; spontG = null; $('#modal').hidden = true; rysuj(); }
   else if (t.tagName === 'SUMMARY' && t.parentElement.dataset.zakdni !== undefined) { zakOtw = !t.parentElement.open; }
+  else if (t.tagName === 'SUMMARY' && t.parentElement.dataset.zw) { zwOtw[t.parentElement.dataset.zw] = !t.parentElement.open; }
   else if (t.tagName === 'SUMMARY') { const d = +t.parentElement.dataset.d, sek = t.closest('[data-wk]'); otwartyTyg = sek ? sek.dataset.wk : plan.start; otwartyDzien = t.parentElement.open ? -1 : d; }
 });
 document.addEventListener('input', e => {

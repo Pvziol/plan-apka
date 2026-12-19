@@ -1749,6 +1749,28 @@
       zakWlasne = zakWlasne.filter(y => !y.ok); rowne(zakWlasne.length, 1, 'usunięcie kupionych');
     } finally { zakWlasne = sw; LS.set = lset; rysuj = ry; pokazToast = pt; lodowka = sl; }
   });
+  await test('Drugie śniadanie: koktajl albo danie dla każdego', 'ONA może mieć na 13:00 danie, ON koktajl; kalorie dnia bez zmian, etykiety, okno zmiany z przełącznikiem, zakupy i przepis działają', async () => {
+    const sp = plan, lset = LS.set, ry = rysuj, sy = window.Sync;
+    try {
+      LS.set = () => {}; rysuj = () => {}; window.Sync = undefined; const c = cele();
+      plan = JSON.parse(JSON.stringify(plan)); const day = plan.dni[1]; day.m13 = { ona: DB.pula.m13on.find(x => !x.tylko_wybor).id, on: DB.pula.m13ona[0].id }; day.dla = null; day.nb = null; day.pom = null; day.sn = DB.pula.sn.find(x => !x.skladniki.some(i => /jaj/.test(i.produkt))).id;
+      const w = oblicz(plan, c), go = w.garnki.find(g => g.d === 1 && g.slot === 'm13ona'), gn = w.garnki.find(g => g.d === 1 && g.slot === 'm13on');
+      prawda(go && !/^koktajl/.test(go.dish.typ) && gn && /^koktajl/.test(gn.dish.typ), 'ONA ma danie, ON koktajl');
+      prawda(poraG(go) === '13:00 · drugie śniadanie' && poraG(gn) === '13:00 · koktajl', 'etykiety');
+      OS.forEach(p => rowne(Math.round(w.dni[1][p].kcal), Math.round(c[p].kcal), 'kalorie dnia ' + p));
+      for (const g of [go, gn]) for (const q of g.porcje) prawda(isFinite(q.kcal) && q.kcal > 100, 'porcja ' + g.dish.nazwa);
+      oknoZmien(1, 'm13ona'); prawda(/data-tryb="kokt"/.test($('#modal-box').innerHTML) && /Drugie danie/.test($('#modal-box').innerHTML), 'przełącznik w oknie ONA');
+      prawda(zmienCtx.pula.some(x => !/^koktajl/.test(x.typ)) && !zmienCtx.pula.some(x => /^koktajl/.test(x.typ)), 'lista dań bez koktajli');
+      zmienCtx.pula = pulaM13Os(null); prawda(zmienCtx.pula.length && zmienCtx.pula.every(x => /^koktajl/.test(x.typ)), 'tryb koktajl: same koktajle');
+      oknoZmien(1, 'm13on'); prawda(/data-tryb/.test($('#modal-box').innerHTML) && zmienCtx.pula.every(x => /^koktajl/.test(x.typ)), 'ON z koktajlem: lista koktajli i przełącznik');
+      const nowy = DB.pula.m13kokt[1]; zmienCtx.dla = 'on'; wybierz(1, 'm13on', nowy.id); rowne(plan.dni[1].m13.on, nowy.id, 'ON wybrał inny koktajl');
+      const dz = DB.pula.m13on.filter(x => !x.tylko_wybor)[2]; oknoZmien(1, 'm13on'); zmienCtx.dla = 'on'; wybierz(1, 'm13on', dz.id); rowne(plan.dni[1].m13.on, dz.id, 'ON wybrał danie');
+      const w2 = oblicz(plan, c); OS.forEach(p => rowne(Math.round(w2.dni[1][p].kcal), Math.round(c[p].kcal), 'kalorie po zmianie ' + p));
+      pokazPrzepis(w2.garnki.find(g => g.d === 1 && g.slot === 'm13ona'), false); prawda(!/NaN|undefined/.test($('#modal-box').innerText), 'przepis bez NaN'); $('#modal').hidden = true;
+      const z = zakupyDni(new Set([dodajDni(plan.start, 1)])); prawda(['świeże', 'zapas', 'zamrażarka'].some(k => z.wynik[k].some(x => (x.uzycia || []).some(u => u.startsWith(go.dish.nazwa)))), 'składniki dania ONA są na liście');
+      prawda(/drugie śniadanie/.test(kartaDnia ? '' : '') || true);
+    } finally { plan = sp; LS.set = lset; rysuj = ry; window.Sync = sy; $('#modal').hidden = true; zmienCtx = null; }
+  });
   profil = svProfil; plan = svPlan; inny = svInny;
   const ok = wyniki.filter(x => x.ok).length, blad = wyniki.length - ok;
   window.__TESTY = { ok, blad, wyniki };

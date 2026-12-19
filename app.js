@@ -1127,7 +1127,7 @@ function poprawUklad(k, c, blok, limitMs) {
   k.dni.forEach((day, d) => {
     const dod = (slot, id, pula, ustaw) => { if (id && !(blok && blok[d] && blok[d][slot])) pola.push({ d, slot, id, pula, ustaw }); };
     dod('sn', day.sn, P.sn, v => { day.sn = v; });
-    if (day.m13.wsp) dod('m13', day.m13.wsp, P.m13, v => { day.m13.wsp = v; }); else { dod('m13ona', day.m13.ona, P.m13ona, v => { day.m13.ona = v; }); dod('m13on', day.m13.on, P.m13on, v => { day.m13.on = v; }); }
+    if (day.m13.wsp) dod('m13', day.m13.wsp, P.m13, v => { day.m13.wsp = v; }); else { dod('m13ona', day.m13.ona, jestKokt(day.m13.ona) ? P.m13ona : P.m13on, v => { day.m13.ona = v; }); dod('m13on', day.m13.on, pulaM13Os(day.m13.on).filter(x => !x.tylko_wybor), v => { day.m13.on = v; }); }
     dod('ob', day.ob, day.ob2 ? P.ob2.concat(P.ob1) : P.ob1, v => { day.ob = v; });
     dod('k18', day.k18, P.k18, v => { day.k18 = v; });
   });
@@ -1413,7 +1413,7 @@ function kartaDnia(t, c, dzisIso, nawig) {
     if (g.ratio && !g.wyrownane) { const rb = Math.round(Math.abs(g.roznica) / g.porcje.length); if (rb >= 3) zn += `<span class="znaczek ${g.roznica < 0 ? 'ostrz' : ''}">Białko: o ${rb} g ${g.roznica > 0 ? 'więcej' : 'mniej'} na porcję niż w daniu, które tu było wcześniej</span> `; }
     if (g.dodatek) zn += `<span class="znaczek">+ skyr ${fq(g.dodatek.g, 'g')} obok dania</span> `;
     if (((g.sw || g.s) > 1.7 || (g.sw || g.s) < 0.55) && new Set(g.porcje.map(q => q.p)).size > 1) zn += `<span class="znaczek ostrz">Porcja ${(g.sw || g.s) > 1 ? 'większa' : 'mniejsza'} niż w przepisie (${(g.sw || g.s).toFixed(1).replace('.', ',')}×), dopasowana do Waszych kalorii</span>`;
-    h += `<div class="pk ${ez ? 'zjedzone' : ''}"><div class="pk-pora">${bazaSlotu(g.slot) === 'm13' && g.dish.typ !== 'koktajl' ? '13:00 · drugie danie' : PORA[g.slot]}${etG(g)}</div>
+    h += `<div class="pk ${ez ? 'zjedzone' : ''}"><div class="pk-pora">${poraG(g)}${etG(g)}</div>
       <div class="pk-gora">${Obr.html(g.dish)}<div class="pk-tx"><button class="nazwa" data-przepis="${w.garnki.indexOf(g)}:${d}">${gwiazdki(g.dish.id)}${nazwaDania(g.dish)}</button><div class="liczby">${liczby}</div></div></div>
       ${zn ? `<div class="pk-zn">${zn}</div>` : ''}
       ${owoceWybor(g)}
@@ -1551,6 +1551,11 @@ const kartaWyjazdDzis = () => `<div class="karta wyj-karta"><div class="wyj-ik" 
 // Zwarty podgląd: dzień w wąskiej kolumnie, każde danie w jednej linii, dotknięcie linii otwiera wybór dania. Koktajle można schować (przełącznik).
 // Dania (poza koktajlami), które są w tygodniu więcej niż raz, mają znaczek ×N.
 let calyTyg = null, calyKokt = true;
+const m13Os = slot => slot === 'm13ona' || slot === 'm13on';
+const jestKokt = id => /^koktajl/.test((DB.dania.get(id) || {}).typ || '');
+// Pula dla drugiego śniadania jednej osoby: koktajle albo dania, zależnie od tego, co ta osoba ma teraz (każda z osób może mieć jedno albo drugie).
+const pulaM13Os = id => id && !jestKokt(id) ? DB.pula.m13on : DB.pula.m13ona.concat(DB.pula.m13kokt.filter(x => !DB.pula.m13ona.includes(x)));
+const poraG = g => m13Os(g.slot) ? (/^koktajl/.test(g.dish.typ || '') ? '13:00 · koktajl' : '13:00 · drugie śniadanie') : (bazaSlotu(g.slot) === 'm13' && g.dish.typ !== 'koktajl' ? '13:00 · drugie danie' : PORA[g.slot]);
 const etPosilku = g => { const b = bazaSlotu(g.slot); return b === 'sn' ? 'Śniadanie' : b === 'ob' ? 'Obiad' : /^koktajl/.test(g.dish.typ || '') ? 'Koktajl' : 'II śniadanie'; };
 const skrotPosilku = g => ({ 'Śniadanie': 'Śn', 'II śniadanie': 'II śn', 'Obiad': 'Ob', 'Koktajl': 'Kokt' })[etPosilku(g)];
 const liczyPowtorki = g => !/^koktajl/.test(g.dish.typ || '');
@@ -2852,7 +2857,7 @@ function dopasujDzien(start, d, tryby, o) {
     if (day.blok && day.blok[g.slot]) { if (!akt.every(k => TRYBY[k].ok(g.dish, g.slot, o || {}))) uw.push(`${nazwaSlotu(g.slot)}: zablokowane, więc zostaje bez zmian.`); continue; }
     if (g.slot === 'ob' && day.ob2) { if (!ok(g.dish, g.slot)) uw.push('Obiad na dwa dni zostawiam bez zmian (garnek jest na dwa dni).'); continue; }
     if (ok(g.dish, g.slot)) continue;
-    const kto = osobySlotu(g.slot), pula = puleDlaSlotu(day, g.slot);
+    const kto = osobySlotu(g.slot), pula = puleDlaSlotu(day, g.slot, g.dish);
     let kand = pula.filter(x => x.id !== g.dish.id && !ukryte(x.id) && dopuszcza(x, kto) && ok(x, g.slot) && (g.slot !== 'm13on' || !x.tylko_wybor));
     const tenSam = kand.filter(x => x.typ === g.dish.typ); if (tenSam.length) kand = tenSam;
     if (!kand.length) { uw.push(`${nazwaSlotu(g.slot)}: w bazie nie ma dania spełniającego te warunki.`); continue; }
@@ -2984,7 +2989,7 @@ function oknoDZ(prod) {
     <button class="btn glowny szeroki" data-dz-uz="${esc(prod)}">Zużyte — usuń z lodówki</button>
     <button class="btn szeroki" data-dz-zam="${esc(prod)}" style="margin-top:8px">Zamroź (nie liczę terminu)</button>
     ${ok ? `<h3 style="margin-top:18px">Dodaj do dzisiejszego posiłku</h3><p class="mute">Kalorie i białko doliczę do dnia, a składnik zdejmę z lodówki. Kolejne dzisiejsze posiłki będą odpowiednio mniejsze.</p>
-    <label class="pole"><span>Do którego dania</span><select id="dz-sl">${sl.map((g, i) => `<option value="${i}">${esc((PORA[g.slot] || '').split(' · ')[1] || g.slot)}: ${esc(g.dish.nazwa)}</option>`).join('')}<option value="-1">Osobno, poza planem</option></select></label>
+    <label class="pole"><span>Do którego dania</span><select id="dz-sl">${sl.map((g, i) => `<option value="${i}">${esc((poraG(g) || '').split(' · ')[1] || g.slot)}: ${esc(g.dish.nazwa)}</option>`).join('')}<option value="-1">Osobno, poza planem</option></select></label>
     <div class="poza-osoby">${OS.filter(p => !nieob(plan.dni[d], p)).map(p => `<div class="poza-os ${p}"><label class="poza-et"><input type="checkbox" data-dz-os="${p}" ${sl.length && osSl(sl[0]).includes(p) ? 'checked' : ''}><span>${ETY[p]}</span></label></div>`).join('')}</div>
     <div class="dwa"><label class="pole"><span>Ile (${esc(u0)})</span><input id="dz-q" type="text" inputmode="decimal" value="${String(Math.round(q0 * 10) / 10).replace('.', ',')}"></label><label class="pole"><span>kcal (puste = policzę)</span><input id="dz-k" type="text" inputmode="decimal" placeholder="auto"></label></div>
     <button class="btn glowny szeroki" data-dz-dodaj="${esc(prod)}|${esc(u0)}" style="margin-top:10px">Dodaj do dnia i zdejmij z lodówki</button>` : ''}`;
@@ -3504,18 +3509,18 @@ const slowaZ = q => znorm(q).split(/[^a-z0-9]+/).filter(Boolean);
 function oknoZmien(d, slot) {
   const day = plan.dni[d];
   const teraz = slot === 'm13' ? day.m13.wsp : slot === 'm13ona' ? day.m13.ona : slot === 'm13on' ? day.m13.on : osobaSlotu(slot) ? dlaOsoby(day, osobaSlotu(slot), bazaSlotu(slot)) : day[slot];
-  const tryb = bazaSlotu(slot) === 'm13' && ((DB.dania.get(teraz) || {}).typ !== 'koktajl') ? 'dania' : 'kokt';
-  const pula = bazaSlotu(slot) === 'ob' ? (puleOb(day)) : bazaSlotu(slot) === 'm13' ? (tryb === 'kokt' ? DB.pula.m13kokt : pulaSniadan()) : (bazaSlotu(slot) === 'sn' || slot === 'm13on') ? pulaSniadan() : DB.pula[bazaSlotu(slot)];
+  const tryb = (bazaSlotu(slot) === 'm13' || m13Os(slot)) && ((DB.dania.get(teraz) || {}).typ !== 'koktajl' && !jestKokt(teraz)) ? 'dania' : 'kokt';
+  const pula = bazaSlotu(slot) === 'ob' ? (puleOb(day)) : bazaSlotu(slot) === 'm13' ? (tryb === 'kokt' ? DB.pula.m13kokt : pulaSniadan()) : m13Os(slot) ? (tryb === 'kokt' ? pulaM13Os(null) : pulaSniadan()) : bazaSlotu(slot) === 'sn' ? pulaSniadan() : DB.pula[bazaSlotu(slot)];
   const moznaDla = BAZY_OS.includes(bazaSlotu(slot)) && !(bazaSlotu(slot) === 'ob' && day.ob2) && !(bazaSlotu(slot) === 'm13' && !day.m13.wsp);
   const solo = BAZY_OS.includes(bazaSlotu(slot)) ? OS.filter(p => !dlaOsoby(day, p, bazaSlotu(slot))) : OS;
   zmienCtx = { d, slot, teraz, pula, start: plan.start, dla: osobaSlotu(slot) || (moznaDla && solo.length === 1 ? solo[0] : 'oboje') };
-  $('#modal-box').innerHTML = `<div class="okno-gora"><h2>Zmień: ${bazaSlotu(slot) === 'm13' ? 'drugie śniadanie' : esc(PORA[slot].split(' · ')[1])}${esc(etSlotu(slot))}</h2><button class="btn maly" data-zamknij>Zamknij</button></div>
+  $('#modal-box').innerHTML = `<div class="okno-gora"><h2>Zmień: ${bazaSlotu(slot) === 'm13' || m13Os(slot) ? 'drugie śniadanie' : esc(PORA[slot].split(' · ')[1])}${esc(etSlotu(slot))}</h2><button class="btn maly" data-zamknij>Zamknij</button></div>
     <label class="szukaj-poz"><input id="szukaj" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Szukaj dania lub składnika" aria-label="Szukaj dania lub składnika"></label>
     ${moznaDla ? `<div class="dla-kogo"><span class="mute">Dla kogo:</span><div class="seg" id="dla-seg" role="group" aria-label="Dla kogo">${[['oboje', 'Oboje'], ['ona', 'Tylko ONA'], ['on', 'Tylko ON']].map(([k, et]) => `<button data-dla="${k}" class="${zmienCtx.dla === k ? 'akt' : ''}">${et}</button>`).join('')}</div>${osobaSlotu(slot) ? `<button class="btn maly" data-dla-wspolne="${d}:${slot}">Wróć do wspólnego dania</button>` : ''}</div>` : ''}
-    ${bazaSlotu(slot) === 'm13' ? `<p class="mute" style="margin-bottom:6px">Na 13:00 pijecie koktajl czy jecie drugie danie?</p><div class="seg"><button data-tryb="kokt" class="${tryb === 'kokt' ? 'akt' : ''}">Koktajl</button><button data-tryb="dania" class="${tryb === 'dania' ? 'akt' : ''}">Drugie danie</button></div>` : ''}
+    ${bazaSlotu(slot) === 'm13' || m13Os(slot) ? `<p class="mute" style="margin-bottom:6px">Na 13:00 ${m13Os(slot) ? 'pijesz koktajl czy jesz drugie danie?' : 'pijecie koktajl czy jecie drugie danie?'}</p><div class="seg"><button data-tryb="kokt" class="${tryb === 'kokt' ? 'akt' : ''}">Koktajl</button><button data-tryb="dania" class="${tryb === 'dania' ? 'akt' : ''}">Drugie danie</button></div>` : ''}
     <div id="lista-wyboru"></div>
     <button class="btn szeroki" data-wlasne-nowe="1" style="margin:12px 0 6px">＋ Dodaj własne danie</button>
-    <p class="mute wyb-opis">${DNI[d]}. Kalorie zostają takie same, a gramatury nowego dania dobiorę tak, żeby białko też się zgadzało.${(bazaSlotu(slot) === 'sn' || slot === 'm13on' || (bazaSlotu(slot) === 'm13' && tryb === 'dania')) ? ' Śniadanie i drugie śniadanie wybierasz z tej samej listy; danie, które jest już w drugim z nich, nie pokazuje się tutaj.' : ''}</p>`;
+    <p class="mute wyb-opis">${DNI[d]}. Kalorie zostają takie same, a gramatury nowego dania dobiorę tak, żeby białko też się zgadzało.${(bazaSlotu(slot) === 'sn' || (m13Os(slot) && tryb === 'dania') || (bazaSlotu(slot) === 'm13' && tryb === 'dania')) ? ' Śniadanie i drugie śniadanie wybierasz z tej samej listy; danie, które jest już w drugim z nich, nie pokazuje się tutaj.' : ''}</p>`;
   listaWyboru('');
   $('#modal').hidden = false;
 }
@@ -3546,10 +3551,10 @@ function grupyDlaSlotu(x, slot) { return /^koktajl/.test(x.typ || '') ? GRUPY_KO
 const puleOb = day => day.ob2 ? DB.pula.ob2.concat(DB.pula.ob1.filter(x => !DB.pula.ob2.includes(x))) : DB.pula.ob1;   // obiad na 2 dni: dowolne danie (składników jest wtedy więcej), nie tylko zupy
 const pulaSniadan = () => DB.pula.sn.concat(DB.pula.m13dania.filter(x => !DB.pula.sn.includes(x)));
 function zajeteSniadania(d, slot) {
-  const day = plan.dni[d], b = bazaSlotu(slot), mojeSn = b === 'sn', moje13 = b === 'm13' || slot === 'm13on';
+  const day = plan.dni[d], b = bazaSlotu(slot), mojeSn = b === 'sn', moje13 = b === 'm13' || m13Os(slot);
   if (!day || (!mojeSn && !moje13)) return new Set();
   const dl = OS.map(p => day.dla && day.dla[p]).filter(Boolean), m = day.m13 || {};
-  const sn = [day.sn, ...dl.map(q => q.sn)], m13 = [m.wsp, m.on, ...dl.map(q => q.m13)];
+  const sn = [day.sn, ...dl.map(q => q.sn)], m13 = [m.wsp, m.on, m.ona, ...dl.map(q => q.m13)];
   return new Set((mojeSn ? m13 : sn).filter(Boolean));
 }
 document.addEventListener('toggle', e => { const d = e.target; if (d && d.matches && d.matches('details.wyb-grp') && zmienCtx) { zmienCtx.otw = zmienCtx.otw || {}; zmienCtx.otw[d.dataset.grp] = d.open; } }, true);
@@ -3657,7 +3662,7 @@ function uzyteObiady(bez) {
 function jajkaTegoDnia(d, slot) {
   const day = plan.dni[d], b = bazaSlotu(slot); if (!day || !(b === 'sn' || b === 'm13' || slot === 'm13on' || slot === 'm13ona')) return false;
   const dl = OS.map(pp => day.dla && day.dla[pp]).filter(Boolean), m = day.m13 || {};
-  const ids = b === 'sn' ? [m.wsp, m.on, ...dl.map(q => q.m13)] : [day.sn, ...dl.map(q => q.sn)];
+  const ids = b === 'sn' ? [m.wsp, m.on, m.ona, ...dl.map(q => q.m13)] : [day.sn, ...dl.map(q => q.sn)];
   return ids.filter(Boolean).some(id => { const x = DB.dania.get(id); return x && skladnikGlowny(x.nazwa) === 'jajka'; });
 }
 // Dzień objęty ostatnimi zakupami (znacznik wyprawy odhaczone.zakTrip = dni, na które kupiliście): jego dań nie zamieniam automatycznie, bo nowe danie nie byłoby w zakupach.
@@ -3682,12 +3687,12 @@ function przelosujPowtorzone(d) {
 }
 // To samo co przelosujPowtorzone, ale dla śniadania (slot 'sn') i drugiego śniadania dla niego (slot 'm13on'): powtórzone danie z losowego dnia tygodnia zamieniam na inne.
 function przelosujSniadania(d, slot) {
-  const pobierz = dd => slot === 'sn' ? dd.sn : (dd.m13 && !dd.m13.wsp ? dd.m13.on : null);
+  const pobierz = dd => slot === 'sn' ? dd.sn : (dd.m13 && !dd.m13.wsp ? (slot === 'm13ona' ? dd.m13.ona : dd.m13.on) : null);
   const id = pobierz(plan.dni[d]); if (!id) return null;
   const owsianka = x => /^owsianka/.test(x || ''), bokOws = (i, j) => slot === 'sn' && owsianka(id) && Math.abs(i - j) === 1;   // owsianka nie dwa dni po sobie
   const dni = []; plan.dni.forEach((dd, i) => { if (i !== d && !dzienKupiony(dodajDni(plan.start, i)) && (pobierz(dd) === id || (bokOws(i, d) && owsianka(pobierz(dd)))) && !zuzyte[kluczZ(i, slot)] && !(dd.blok && dd.blok[slot]) && !(dd.reczne && dd.reczne[slot])) dni.push(i); });
   if (!dni.length) return null;
-  const sn = snapStanu(), opisy = [], baza = slot === 'sn' ? pulaSniadan() : DB.pula.m13on;
+  const sn = snapStanu(), opisy = [], baza = slot === 'sn' || slot === 'm13ona' ? pulaSniadan() : DB.pula.m13on;
   for (const i of dni) {
     const dd = plan.dni[i], uz = new Set(plan.dni.map(pobierz).filter(Boolean));
     const kand = baza.filter(y => !ukryte(y.id) && !y.tylko_wybor && !uz.has(y.id) && dopuszcza(y, OS) && !zajeteSniadania(i, slot).has(y.id) && !(skladnikGlowny(y.nazwa) === 'jajka' && jajkaTegoDnia(i, slot)) && !(slot === 'sn' && owsianka(y.id) && [i - 1, i + 1].some(j => plan.dni[j] && owsianka(plan.dni[j].sn))));
@@ -3721,7 +3726,7 @@ function wybierz(d, slot, id) {
   const zmiana = stary && id !== stary.dish.id;
   ustawDanie(d, slot, id, zmiana ? stary.P / stary.K : null);      // nowe danie dostaje białko na kcal jak poprzednie
   { const dz = plan.dni[d]; dz.reczne = dz.reczne || {}; dz.reczne[slot] = true; LS.set('plan', plan); Z([[['dni', d, 'reczne', slot], true]]); }   // ręczny wybór: przy kolejnych losowaniach powtórzeń ten dzień zostaje
-  const powt = slot === 'ob' ? przelosujPowtorzone(d) : (slot === 'sn' || slot === 'm13on') ? przelosujSniadania(d, slot) : null;
+  const powt = slot === 'ob' ? przelosujPowtorzone(d) : (slot === 'sn' || (m13Os(slot) && !jestKokt(id))) ? przelosujSniadania(d, slot) : null;
   odroczone = false; zmienCtx = null;
   $('#modal').hidden = true;
   rysuj();
@@ -3731,8 +3736,8 @@ function wybierz(d, slot, id) {
 
 // ---------- podpowiedzi: „za mało białka” ----------
 let sugOsoba = null;
-const opisPosilku = g => `${DNI_KR[g.d]} · ${PORA[g.slot].split(' · ')[1]}${etSlotu(g.slot) ? ' (' + etSlotu(g.slot).slice(3) + ')' : ''}`;
-const puleDla = g => { const day = plan.dni[g.d]; return bazaSlotu(g.slot) === 'ob' ? (puleOb(day)) : bazaSlotu(g.slot) === 'm13' ? DB.pula.m13kokt.concat(DB.pula.m13dania) : DB.pula[bazaSlotu(g.slot)]; };
+const opisPosilku = g => `${DNI_KR[g.d]} · ${poraG(g).split(' · ')[1]}${etSlotu(g.slot) ? ' (' + etSlotu(g.slot).slice(3) + ')' : ''}`;
+const puleDla = g => { const day = plan.dni[g.d]; return m13Os(g.slot) ? pulaM13Os(g.dish.id) : bazaSlotu(g.slot) === 'ob' ? (puleOb(day)) : bazaSlotu(g.slot) === 'm13' ? DB.pula.m13kokt.concat(DB.pula.m13dania) : DB.pula[bazaSlotu(g.slot)]; };
 function opcjeBialka(p, w) {
   const dostepne = w.garnki.filter(g => g.porcje.some(q => q.p === p) && !dniGarnka(g).some(dd => zuzyte[kluczZ(dd, g.slot)]));
   const prop = [], zamiany = [];
@@ -3793,7 +3798,7 @@ function oknoSugestie(p, ile) {
 // Opcje „zużyj resztkę”: dla każdej możliwej zamiany dania w planie liczę całą symulację zapasów od nowa i pokazuję tylko te, które naprawdę zmniejszają straty.
 async function opcjeZuzycia(st, tyg0 = tygodnieZapisane()) {
   const c = cele(), baza = kosztCalkowity(tyg0), grupa = GRUPY_ROWNOW.find(g => g.has(st.prod)) || new Set([st.prod]), kand = [];
-  const pulaSlotu = (day, slot) => bazaSlotu(slot) === 'sn' ? DB.pula.sn : slot === 'm13ona' ? DB.pula.m13ona : slot === 'm13on' ? DB.pula.m13on : bazaSlotu(slot) === 'm13' ? DB.pula.m13kokt.concat(DB.pula.m13dania) : bazaSlotu(slot) === 'k18' ? DB.pula.k18 : (puleOb(day));
+  const pulaSlotu = (day, slot) => bazaSlotu(slot) === 'sn' ? DB.pula.sn : m13Os(slot) ? pulaM13Os(((day.m13 || {})[slot === 'm13ona' ? 'ona' : 'on'])) : bazaSlotu(slot) === 'm13' ? DB.pula.m13kokt.concat(DB.pula.m13dania) : bazaSlotu(slot) === 'k18' ? DB.pula.k18 : (puleOb(day));
   for (const t of tyg0) t.dni.forEach((day, d) => {
     const ti = dzienIdx(dodajDni(t.start, d)); if (ti < 0 || ti < st.t0 || ti > st.wygasa) return;
     for (const [slot, teraz] of slotyDania(day)) {
@@ -4293,7 +4298,7 @@ function widokDzis() {
     }
     // lista posiłków
     o += `<h2 class="h-posilki">Dzisiejsze posiłki</h2><div class="karta posilki-dnia">` + sloty.map(({ g, odgrzewane }) => {
-      const moje = g.porcje.filter(q => q.d === d), ez = zjedz_(g), gl = bazaSlotu(g.slot) === 'm13' && g.dish.typ !== 'koktajl' ? '13:00 · drugie danie' : PORA[g.slot];
+      const moje = g.porcje.filter(q => q.d === d), ez = zjedz_(g), gl = poraG(g);
       return `<div class="pos-wiersz ${ez ? 'zjedzone' : ''} ${nast && nast.g === g ? 'nast' : ''}"><label class="pos-ptak"><input type="checkbox" data-zuz="${d}:${g.slot}" ${ez ? 'checked' : ''} aria-label="zjedzone"><span></span></label>
         <button class="pos-tx" data-przepis="${w.garnki.indexOf(g)}:${d}"><small>${gl}${etG(g)}${odgrzewane ? ' · odgrzewasz' : ''}</small><b>${esc(g.dish.nazwa)}</b><span class="mute">${moje.map(q => `${ETY[q.p]} ${r0(q.kcal + (g.dosypka && q.p === 'on' ? g.dosypka.kcal : 0))} kcal`).join(' · ')}</span></button>${ez ? '' : `<button class="pos-pomin" data-pomin="${d}:${g.slot}">Pomiń</button>`}</div>`;
     }).join('') + `</div>`;
@@ -4333,7 +4338,7 @@ function widokDzis() {
 let wyklOsoba = 'ona';
 const zapiszWykl = () => { LS.set('wyklucz', wyklucz); Z([[['wyklucz'], wyklucz]]); };
 const naruszeniaDwochTygodni = () => tygodnieZapisane().flatMap(t => naruszeniaPlanu({ start: t.start, dni: t.dni }, isoDzis()).map(n => Object.assign({ start: t.start }, n)));
-function puleDlaSlotu(day, slot) { slot = bazaSlotu(slot); return slot === 'ob' ? (puleOb(day)) : slot === 'm13' ? DB.pula.m13kokt.concat(DB.pula.m13dania) : DB.pula[slot]; }
+function puleDlaSlotu(day, slot, dish) { if (m13Os(slot)) return pulaM13Os(dish && dish.id); slot = bazaSlotu(slot); return slot === 'ob' ? (puleOb(day)) : slot === 'm13' ? DB.pula.m13kokt.concat(DB.pula.m13dania) : DB.pula[slot]; }
 // Zamienia w obecnym i następnym tygodniu (od dziś, bez zjedzonych) dania z wykluczonymi składnikami na podobne: ten sam rodzaj, najbliższe białko na kcal.
 function zamienNiepasujace() {
   const sn = snapStanu();
@@ -4342,7 +4347,7 @@ function zamienNiepasujace() {
     if (t.start !== plan.start) { if (inny && inny.start === t.start) przelaczTydzien(); else continue; }
     for (const n of naruszeniaPlanu(plan, dzis)) {
       if (zuzyte[kluczZ(n.d, n.slot)]) continue;
-      const day = plan.dni[n.d], stary = DB.dania.get(n.id), kto = osobySlotu(n.slot), pula = puleDlaSlotu(day, n.slot);
+      const day = plan.dni[n.d], stary = DB.dania.get(n.id), kto = osobySlotu(n.slot), pula = puleDlaSlotu(day, n.slot, stary);
       let kand = pula.filter(x => x.id !== n.id && !ukryte(x.id) && dopuszcza(x, kto) && (n.slot !== 'm13on' || !x.tylko_wybor));
       const tenSam = kand.filter(x => x.typ === stary.typ); if (tenSam.length) kand = tenSam;
       if (!kand.length) { brak++; continue; }
@@ -5368,7 +5373,7 @@ document.addEventListener('click', async e => {
   else if ('pokazUkryte' in t.dataset && zmienCtx) { zmienCtx.pokazUkryte = !zmienCtx.pokazUkryte; listaWyboru(($('#szukaj') || {}).value || ''); }
   else if ('pokazZakazane' in t.dataset && zmienCtx) { zmienCtx.pokazZakazane = !zmienCtx.pokazZakazane; listaWyboru(($('#szukaj') || {}).value || ''); }
   else if (t.dataset.tryb && zmienCtx) {
-    zmienCtx.pula = t.dataset.tryb === 'kokt' ? DB.pula.m13kokt : pulaSniadan();
+    zmienCtx.pula = t.dataset.tryb === 'kokt' ? (m13Os(zmienCtx.slot) ? pulaM13Os(null) : DB.pula.m13kokt) : pulaSniadan();
     document.querySelectorAll('.seg button').forEach(b => b.classList.toggle('akt', b === t));
     listaWyboru(($('#szukaj') || {}).value || '');
   }

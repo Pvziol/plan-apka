@@ -1899,6 +1899,9 @@ function przelaczOwoce(d, slot, p) {
   const on = !day.bezOw[slot][p]; if (on) day.bezOw[slot][p] = true; else delete day.bezOw[slot][p];
   LS.set('plan', plan); Z([[['dni', d, 'bezOw', slot, p], on ? true : undefined]]);
 }
+// Danie „na 2 dni” wybrane na jeden dzień: wyrzuca zdania o przełożeniu połowy do pojemnika na jutro (kroki i uwaga).
+const naJedenDzien = g => !!(g && g.dish && g.dish.typ === 'obiad_2dni' && Array.isArray(g.porcje) && g.porcje.length && dniGarnka(g).length === 1);
+const bezJutra = t => String(t).split(/(?<=[.!?])\s+/).filter(z => !(/jutro/i.test(z) && /(pojemnik|przełóż|przełóż)/i.test(z))).join(' ').trim();
 function pokazPrzepis(g, spont) {
   const dish = g.dish; window._przepisG = g;
   spontG = spont ? g : null; spontWroc = !!spont;
@@ -1929,7 +1932,7 @@ function pokazPrzepis(g, spont) {
     <h3>Kto ile bierze</h3><div class="podzial">${pod}</div>
     ${dish.wieczorem && dish.wieczorem.length ? `<div class="uwaga wiecz-uwaga"><b>Przygotuj dzień wcześniej wieczorem</b><br>W trybie „Gotuj krok po kroku” oznaczone: ${dish.kroki.map((k, n) => /^WIECZOREM/i.test(k) ? n + 1 : 0).filter(Boolean).map(n => 'krok ' + n).join(', ')}.</div>` : ''}
     ${dish.odgrzewanie ? `<p><b>Drugi dzień:</b> ${esc(dish.odgrzewanie)}</p>` : ''}
-    ${dish.uwaga ? `<div class="uwaga">${esc(dish.uwaga)}</div>` : ''}
+    ${(u => u ? `<div class="uwaga">${esc(u)}</div>` : '')(dish.uwaga && naJedenDzien(g) ? bezJutra(dish.uwaga) : dish.uwaga)}
     ${spont ? `<button class="btn glowny szeroki" data-spont-gotuj="1" style="margin-top:14px">Ugotowaliśmy — zdejmij z lodówki</button>` : ''}`;
   $('#modal').hidden = false;
 }
@@ -3341,7 +3344,7 @@ function tykTimerow() {
 }
 function otworzGotowanie(g, spont) {
   if (!g || !g.dish.kroki || !g.dish.kroki.length) return;
-  got = { g, spont: !!spont, kroki: g.dish.kroki.map(k => krokPrzeliczony(g, k)), i: 0, odhacz: {}, skl: false, zjedzone: false };
+  got = { g, spont: !!spont, kroki: g.dish.kroki.map(k => krokPrzeliczony(g, k)).map(k => naJedenDzien(g) ? bezJutra(k) : k).filter(Boolean), i: 0, odhacz: {}, skl: false, zjedzone: false };
   timery = []; $('#gotuj').hidden = false; document.body.classList.add('got-otwarte');
   blokujEkran(); rysujGot(); const m = $('#gotuj .got-main'); if (m) m.scrollTop = 0;
 }

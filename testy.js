@@ -1792,6 +1792,18 @@
       const wyb = { ...plan }; poprawUklad(plan, c, null, 50); prawda(plan.dni.every(dd => DB.dania.has(dd.k18)), 'układ po optymalizacji');
     } finally { plan = sp; LS.set = lset; rysuj = ry; window.Sync = sy; $('#modal').hidden = true; zmienCtx = null; }
   });
+  await test('Gołąbki na jeden dzień', 'danie „na 2 dni” wybrane na jeden dzień nie każe przekładać połowy do pojemnika na jutro (kroki i uwaga); na 2 dni zostaje', async () => {
+    const sp = plan;
+    try {
+      plan = JSON.parse(JSON.stringify(plan)); const id = 'golabki-z-wieprzowina-mielona-w-sosie-pomidorowym';
+      for (const oba of [false, true]) {
+        plan.dni[1].ob = id; plan.dni[1].ob2 = oba; if (oba) plan.dni[2].ob = null; else plan.dni[2].ob2 = false;
+        const g = oblicz({ start: plan.start, dni: plan.dni }, cele()).dni[1].sloty.filter(x => x.g.slot === 'ob' && !x.odgrzewane)[0].g;
+        const k = (naJedenDzien(g) ? g.dish.kroki.map(bezJutra).filter(Boolean) : g.dish.kroki).join(' '), u = naJedenDzien(g) ? bezJutra(g.dish.uwaga) : g.dish.uwaga;
+        if (oba) prawda(!naJedenDzien(g) && /na jutro/.test(k), 'na 2 dni krok zostaje'); else prawda(naJedenDzien(g) && !/na jutro/.test(k + u), 'na jeden dzień bez „na jutro”: ' + u);
+      }
+    } finally { plan = sp; }
+  });
   await test('Zakupy: pełne opakowania', 'na liście jest waga całego opakowania (łosoś 100 g, nie 80 g), łosoś i ryż w saszetkach schodzą z lodówki w całości, szynka to jedna pozycja', async () => {
     const sl = lodowka, so = odhaczone, sz = zuzyte, lset = LS.set, ry = rysuj;
     try {

@@ -2826,7 +2826,7 @@ function zastosujMotyw() {
       }
     }
     document.documentElement.style.colorScheme = motyw === 'ciemny' ? 'dark' : motyw === 'jasny' ? 'light' : '';
-    document.querySelectorAll('meta[name=theme-color]').forEach(m => { m.removeAttribute('media'); m.content = motyw === 'ciemny' ? '#0f1311' : motyw === 'jasny' ? '#f3f7f2' : (matchMedia('(prefers-color-scheme: dark)').matches ? '#0f1311' : '#f3f7f2'); });
+    document.querySelectorAll('meta[name=theme-color]').forEach(m => { m.removeAttribute('media'); m.content = motyw === 'ciemny' ? '#0F1626' : motyw === 'jasny' ? '#F4F2EF' : (matchMedia('(prefers-color-scheme: dark)').matches ? '#0F1626' : '#F4F2EF'); });
   } catch (e) { /* motyw nie może blokować aplikacji */ }
 }
 zastosujMotyw();

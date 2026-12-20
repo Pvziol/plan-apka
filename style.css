@@ -2380,3 +2380,17 @@ details.zk-hero > summary { padding: 16px; }
 .smak-wiersz:last-child { border-bottom: 0; }
 .karta > h2.h-os { margin-top: 0; }
 .zk-poz .zk-tx .zk-tan { display: none; }
+/* pola formularza w kartach: tło jak reszta, strzałka listy rozwijanej, bez spinerów liczb */
+.pole input, .pole select, .stan-ster input { background-color: var(--pole); }
+.pole select { padding-right: 44px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235b6472' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; background-size: 20px; }
+@media (prefers-color-scheme: dark) { .pole select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239aa3b2' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E"); } }
+input[type=number]::-webkit-inner-spin-button, input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+input[type=number] { -moz-appearance: textfield; appearance: textfield; }
+.seg.przelacz { display: grid; grid-template-columns: 1fr 1fr; }
+/* linki w listach jako zwykły tekst, odznaka „najlepszy” w kolorze akcentu */
+.rk-nazwa { text-decoration: none; color: var(--ink); font-weight: 600; text-align: left; }
+.prep-naj { top: -10px; background: var(--zielony); color: var(--moc-ink); padding: 2px 8px; }
+.prep-dz.akt { background: var(--moc); color: var(--moc-ink); }
+details.faq > summary::after, details.faq summary::after { color: var(--mute); }
+button.link.rk-nazwa, .rk-tx .link { text-decoration: none !important; color: var(--ink) !important; font-weight: 600; }
+.prep-dz:first-child { margin-left: 12px; }

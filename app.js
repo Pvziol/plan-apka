@@ -604,7 +604,7 @@ function oknoReszta(prod) {
   const dol = opcjeDolozenia(prod, r.q, r.u, gp), zam = opcjeZamiany(prod, r.q, r.u, gp);
   window._reszta = { prod, dol, zam };
   const jed = x => fmtStan(Math.round(x * 10) / 10, r.u);
-  $('#modal-box').innerHTML = `<div class="okno-gora"><h2>Zostanie ${esc(jed(r.q))}: ${esc(prod)}</h2><button class="btn maly" data-zamknij>Zamknij</button></div>
+  $('#modal-box').innerHTML = `<div class="okno-gora"><h2>Zostanie ${esc(jed(r.q))}: ${esc(prod)}</h2><button class="strz" data-zamknij aria-label="Zamknij">${IK.x}</button></div>
     <p class="mute">Kupisz ${esc(p.dop || p.ile)}, a w planie potrzeba ${esc(p.potrzebaTxt)}. Żeby nic się nie zmarnowało, możesz wykorzystać całe opakowanie (${esc(prod)}):</p>
     ${dol.length ? `<h3>Dołóż do dania</h3>${dol.map((o, n) => `<div class="wiersz"><button class="wybor" data-reszta-dol="${n}"><span class="tx"><b>${esc(o.x.g.dish.nazwa)}</b><span class="mute">${esc(dzienTxt(o.x.dt))} · ${esc(jed(o.a))} → ${esc(jed(o.nowa))}. Kalorie dania zostają, reszta składników się lekko zmniejszy, makro się przelicza.</span></span></button></div>`).join('')}` : ''}
     ${zam.length ? `<h3>Zamień inny składnik na ${esc(prod)}</h3>${zam.map((o, n) => `<div class="wiersz"><button class="wybor" data-reszta-zam="${n}"><span class="tx"><b>${esc(o.x.g.dish.nazwa)}</b><span class="mute">${esc(dzienTxt(o.x.dt))} · ${esc(o.j.produkt)} → ${esc(prod)} (${esc(jed(o.q))}). Zamiana jest przeliczona na te same kalorie.</span></span></button></div>`).join('')}` : ''}
@@ -1128,7 +1128,7 @@ async function przywrocTydzien(start, i) {
 }
 function oknoHistoriaTygodni() {
   const kl = Object.keys(archiwum).filter(x => archiwum[x].length).sort().reverse();
-  $('#modal-box').innerHTML = `<div class="okno-gora"><h2>Zapisane tygodnie</h2><button class="btn maly" data-zamknij>Zamknij</button></div>
+  $('#modal-box').innerHTML = `<div class="okno-gora"><h2>Zapisane tygodnie</h2><button class="strz" data-zamknij aria-label="Zamknij">${IK.x}</button></div>
     <p class="mute">Tygodnie zapisują się same na tym telefonie (nie w chmurze). Jeśli któryś zniknie, przywrócisz go stąd.</p>
     ${kl.length ? kl.map(st => `<div class="karta"><b>${zakresTyg(st)}</b>${archiwum[st].map((w, i) => `<div class="wpis"><span>${i === 0 ? 'Najnowsza wersja' : 'Starsza wersja'} · ${czasArch(w.t)}<br><span class="mute">zjedzone posiłki: ${Object.keys(w.zuzyte || {}).length}</span></span><button class="btn maly" data-przywroc="${st}:${i}">Przywróć</button></div>`).join('')}</div>`).join('') : '<div class="pusty"><b>Brak zapisanych tygodni</b><span>Pojawią się po ułożeniu pierwszego tygodnia.</span></div>'}`;
   $('#modal').hidden = false;
@@ -1550,7 +1550,7 @@ const doZuzyciaPrzedWyjazdem = () => Object.entries(lodowka).map(([p, us]) => [p
 function oknoWyjazd() {
   const dzis = isoDzis(), akt = wyjazd && wyjazd.do >= dzis ? wyjazd : null, od = akt ? akt.od : dodajDni(dzis, 1), doo = akt ? akt.do : dodajDni(dzis, 3), trwa = akt && akt.od <= dzis;
   const psuje = doZuzyciaPrzedWyjazdem();
-  $('#modal-box').innerHTML = `<div class="okno-gora"><h2>Tryb wyjazdowy</h2><button class="btn maly" data-zamknij>Zamknij</button></div>
+  $('#modal-box').innerHTML = `<div class="okno-gora"><h2>Tryb wyjazdowy</h2><button class="strz" data-zamknij aria-label="Zamknij">${IK.x}</button></div>
     <p class="mute">W te dni nie ma dań, zakupów ani przypomnień, a produkty zostają w lodówce. Po powrocie wszystko wraca samo.</p>
     <div class="wyj-daty"><label class="pole"><span>Od</span><input type="date" id="wyj-od" value="${od}"></label><label class="pole"><span>Do (włącznie)</span><input type="date" id="wyj-do" value="${doo}"></label></div>
     <button class="btn glowny szeroki" data-wyj-zapisz="1">${akt ? 'Zapisz nowe daty' : 'Włącz tryb wyjazdowy'}</button>
@@ -1885,7 +1885,7 @@ function oknoZamiany(g, prod, zawsze) {
   const kand = kandydatyZamiany(g, i), sk = skala(g, i), znak = v => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(Math.round(v * sk * 10) / 10).toString().replace('.', ',');
   zamCtx = { g, prod, kand, zawsze: !!zawsze };
   const ilosc0 = (i.zam ? i.zam.ilosc : i.ilosc) * sk;
-  $('#modal-box').innerHTML = `<div class="okno-gora"><h2>Zamień: ${esc(prod)}</h2><button class="btn maly" data-zamknij>Zamknij</button></div>
+  $('#modal-box').innerHTML = `<div class="okno-gora"><h2>Zamień: ${esc(prod)}</h2><button class="strz" data-zamknij aria-label="Zamknij">${IK.x}</button></div>
     <p class="mute">W przepisie jest ${fqS({ jednostka: 'g' }, ilosc0)}${i.zam ? ` (teraz: <b>${esc(i.produkt)}</b>)` : ''}. Zamiennik ma te same kalorie, a białko w daniu się zmienia. Przeliczą się przepis, lista zakupów i lodówka.</p>
     <div class="seg" id="zam-zakres" role="group" aria-label="Zakres zamiany"><button data-zam-zakres="raz" class="${zamCtx.zawsze ? '' : 'akt'}">Tylko ten posiłek</button><button data-zam-zakres="zawsze" class="${zamCtx.zawsze ? 'akt' : ''}">Zawsze w tym daniu</button></div>
     ${i.zam ? `<div class="wiersz"><button class="wybor" data-zam-wybierz="-1"><span class="tx"><b>Wróć do oryginału: ${esc(prod)}</b><span class="mute">${fqS({ jednostka: 'g' }, ilosc0)}</span></span></button></div>` : ''}
@@ -1941,7 +1941,7 @@ function pokazPrzepis(g, spont) {
   if (spr.length) wiersze += `<tr class="grupa"><td colspan="2">PRZYPRAWY I DODATKI</td></tr>` + spr.map(x => `<tr><td>${esc(x.nazwa)}${x.nota ? `<br><span class="mute">${esc(x.nota)}</span>` : ''}</td><td>${x.ilosc ? esc(x.ilosc) : '<span class="mute">do smaku</span>'}</td></tr>`).join('');
   if (g.dodatek) wiersze += `<tr class="grupa"><td colspan="2">DODATEK BIAŁKOWY — OBOK DANIA</td></tr><tr><td>skyr naturalny<br><span class="mute">wyrównuje białko po zamianie dania; dzielicie jak danie</span></td><td>${fq(g.dodatek.g, 'g')}</td></tr>`;
   const pod = podzialPorcji(g);
-  $('#modal-box').innerHTML = `<div class="okno-gora"><h2>${nazwaDania(dish)}</h2><button class="btn maly" data-zamknij>Zamknij</button></div>
+  $('#modal-box').innerHTML = `<div class="okno-gora"><h2>${nazwaDania(dish)}</h2><button class="strz" data-zamknij aria-label="Zamknij">${IK.x}</button></div>
     <div class="przepis-gora">${Obr.html(dish, 'duzy')}<div class="oceny">${przyciskiOceny(dish.id)}</div></div>
     ${sezonChipy(g.dish)}${notaPominietych(g)}${notaPrepu(g)}${wskazPrepuPrzepis(g)}
     ${dish.kroki && dish.kroki.length ? `<button class="btn glowny szeroki" data-gotuj="1" style="margin-bottom:6px">Gotuj krok po kroku</button>` : ''}
@@ -2986,7 +2986,7 @@ function zastosujDopasowanie() {
   toastCofnij(n ? `Zmieniono ${n} ${mn(n, 'posiłek', 'posiłki', 'posiłków')}` : 'Zapisano ustawienia dnia', sn);
 }
 function oknoOpisz() {
-  $('#modal-box').innerHTML = `<div class="okno-gora"><h2>Opisz tydzień</h2><button class="btn maly" data-zamknij>Zamknij</button></div>${kartaOpisTygodnia(true)}`;
+  $('#modal-box').innerHTML = `<div class="okno-gora"><h2>Opisz tydzień</h2><button class="strz" data-zamknij aria-label="Zamknij">${IK.x}</button></div>${kartaOpisTygodnia(true)}`;
   $('#modal').hidden = false; setTimeout(() => { const i = $('#dop-tekst'); if (i) i.focus(); }, 120);
 }
 let dopOtw = false;
@@ -3015,7 +3015,7 @@ function oknoDZ(prod) {
   if (!us.length) { pokazToast('Tego już nie ma w lodówce'); return; }
   const w = ok ? oblicz(plan, cele()) : null, sl = ok ? w.dni[d].sloty.filter(({ g, odgrzewane }) => !odgrzewane && !zuzyte[kluczZ(d, g.slot)]).map(({ g }) => g) : [], [u0, q0] = us[0];
   window._dzSl = sl; const osSl = g => OS.filter(p => !nieob(plan.dni[d], p) && g.porcje.some(x => x.d === d && x.p === p));
-  $('#modal-box').innerHTML = `<div class="okno-gora"><h2>${esc(prod)}</h2><button class="btn maly" data-zamknij>Zamknij</button></div>
+  $('#modal-box').innerHTML = `<div class="okno-gora"><h2>${esc(prod)}</h2><button class="strz" data-zamknij aria-label="Zamknij">${IK.x}</button></div>
     <p class="mute">W lodówce: <b>${us.map(([u, q]) => esc(fmtStan(q, u))).join(', ')}</b>${f ? ' · ' + esc(swiezoscTxt(f)) : ''}</p>
     <button class="btn glowny szeroki" data-dz-uz="${esc(prod)}">Zużyte — usuń z lodówki</button>
     <button class="btn szeroki" data-dz-zam="${esc(prod)}" style="margin-top:8px">Zamroź (nie liczę terminu)</button>
@@ -3208,7 +3208,7 @@ function oknoJutro() {
       ${wi.length ? `<div class="jutro-wiecz"><b>Przygotuj dziś wieczorem</b><ol>${wi.map(k => `<li>${esc(k.charAt(0).toUpperCase() + k.slice(1))}</li>`).join('')}</ol></div>` : '<p class="jutro-nic">Nic nie trzeba przygotowywać wcześniej.</p>'}
       <div class="rzad"><button class="btn hero-btn" data-jutro-przepis="${i}">Zobacz przepis</button>${wi.length ? `<button class="btn hero-btn" data-jutro-gotuj="${i}">Gotuj teraz</button>` : ''}${j.biezacy ? `<button class="btn hero-btn jasny" data-jutro-zmien="${i}">Zmień danie</button>` : ''}</div></div>`;
   };
-  $('#modal-box').innerHTML = `<div class="okno-gora"><h2>Śniadania na jutro</h2><button class="btn maly" data-zamknij>Zamknij</button></div><p class="mute">${esc(dt.charAt(0).toUpperCase() + dt.slice(1))}</p>${j.sl.map(karta).join('')}`;
+  $('#modal-box').innerHTML = `<div class="okno-gora"><h2>Śniadania na jutro</h2><button class="strz" data-zamknij aria-label="Zamknij">${IK.x}</button></div><p class="mute">${esc(dt.charAt(0).toUpperCase() + dt.slice(1))}</p>${j.sl.map(karta).join('')}`;
   $('#modal').hidden = false;
 }
 // Odhaczanie wieczornych rzeczy (wspólne dla karty „Jutro · śniadania” i listy „Wieczorem na jutro”): klucze w LS 'wieczOk', osobno dla każdej daty (tylko ten telefon).
@@ -3546,7 +3546,7 @@ function oknoZmien(d, slot) {
   const moznaDla = BAZY_OS.includes(bazaSlotu(slot)) && !(bazaSlotu(slot) === 'ob' && day.ob2) && !(bazaSlotu(slot) === 'm13' && !day.m13.wsp);
   const solo = BAZY_OS.includes(bazaSlotu(slot)) ? OS.filter(p => !dlaOsoby(day, p, bazaSlotu(slot))) : OS;
   zmienCtx = { d, slot, teraz, pula, start: plan.start, dla: osobaSlotu(slot) || (moznaDla && solo.length === 1 ? solo[0] : 'oboje') };
-  $('#modal-box').innerHTML = `<div class="okno-gora"><h2>Zmień: ${bazaSlotu(slot) === 'm13' || m13Os(slot) ? 'drugie śniadanie' : k18Wyb ? 'koktajl lub deser' : esc(PORA[slot].split(' · ')[1])}${esc(etSlotu(slot))}</h2><button class="btn maly" data-zamknij>Zamknij</button></div>
+  $('#modal-box').innerHTML = `<div class="okno-gora"><h2>Zmień: ${bazaSlotu(slot) === 'm13' || m13Os(slot) ? 'drugie śniadanie' : k18Wyb ? 'koktajl lub deser' : esc(PORA[slot].split(' · ')[1])}${esc(etSlotu(slot))}</h2><button class="strz" data-zamknij aria-label="Zamknij">${IK.x}</button></div>
     <label class="szukaj-poz"><input id="szukaj" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Szukaj dania lub składnika" aria-label="Szukaj dania lub składnika"></label>
     ${moznaDla ? `<div class="dla-kogo"><span class="mute">Dla kogo:</span><div class="seg" id="dla-seg" role="group" aria-label="Dla kogo">${[['oboje', 'Oboje'], ['ona', 'Tylko ONA'], ['on', 'Tylko ON']].map(([k, et]) => `<button data-dla="${k}" class="${zmienCtx.dla === k ? 'akt' : ''}">${et}</button>`).join('')}</div>${osobaSlotu(slot) ? `<button class="btn maly" data-dla-wspolne="${d}:${slot}">Wróć do wspólnego dania</button>` : ''}</div>` : ''}
     ${k18Wyb ? `<p class="mute" style="margin-bottom:6px">Na ~18:00 koktajl czy deser?</p><div class="seg"><button data-tryb="kokt" class="${tryb === 'kokt' ? 'akt' : ''}">Koktajl</button><button data-tryb="deser" class="${tryb === 'deser' ? 'akt' : ''}">Deser</button></div>` : ''}
@@ -3817,7 +3817,7 @@ function autoPopraw(p) {
 function oknoSugestie(p, ile) {
   sugOsoba = p;
   const c = cele(), w = oblicz(plan, c), sr = sredniaOsoby(w, p, 'b'), brak = c[p].bMin - sr, o = opcjeBialka(p, w);
-  let h = `<div class="okno-gora"><h2 class="${p}">Białko — ${ETY[p]}</h2><button class="btn maly" data-zamknij>Zamknij</button></div>`;
+  let h = `<div class="okno-gora"><h2 class="${p}">Białko — ${ETY[p]}</h2><button class="strz" data-zamknij aria-label="Zamknij">${IK.x}</button></div>`;
   if (ile !== undefined) h += `<div class="uwaga">${ile.prop || ile.zam ? `Dopasowałem proporcje w ${ile.prop} ${ile.prop === 1 ? 'daniu' : 'daniach'}${ile.zam ? ` i wymieniłem ${ile.zam} ${ile.zam === 1 ? 'danie' : 'dania'}` : ''}.` : 'Nie ma już czego poprawić.'}</div>`;
   if (brak <= 0) h += `<p>Średnio ${r0(sr)} g dziennie — to już w celu (min. ${c[p].bMin} g).</p>`;
   else h += `<p>Średnio ${r0(sr)} g dziennie, cel min. ${c[p].bMin} g. Brakuje ok. <b>${r0(brak)} g</b> dziennie. Kalorie zostają bez zmian, a przeliczą się gramatury, lista zakupów i lodówka.</p>
@@ -3854,7 +3854,7 @@ async function opcjeZuzycia(st, tyg0 = tygodnieZapisane()) {
 }
 async function oknoZuzyj(prod) {
   const poz = Object.values(window._z.wynik).flat().find(x => x.produkt === prod && x.pomysly); if (!poz) return;
-  const st = poz.pomysly.strata, naglowek = `<div class="okno-gora"><h2>Zużyj: ${esc(prod)}</h2><button class="btn maly" data-zamknij>Zamknij</button></div><p class="mute">Po zakupie zostanie ok. <b>${esc(fmtStan(Math.round(st.q * 10) / 10, st.u))}</b>, a produkt psuje się po ${OTWARTE_DNI[prod] || '?'} dniach od otwarcia. Sprawdzam, które zamiany dań w planie zmniejszą straty (każdą liczę od nowa, razem z resztą zakupów).</p>`;
+  const st = poz.pomysly.strata, naglowek = `<div class="okno-gora"><h2>Zużyj: ${esc(prod)}</h2><button class="strz" data-zamknij aria-label="Zamknij">${IK.x}</button></div><p class="mute">Po zakupie zostanie ok. <b>${esc(fmtStan(Math.round(st.q * 10) / 10, st.u))}</b>, a produkt psuje się po ${OTWARTE_DNI[prod] || '?'} dniach od otwarcia. Sprawdzam, które zamiany dań w planie zmniejszą straty (każdą liczę od nowa, razem z resztą zakupów).</p>`;
   $('#modal-box').innerHTML = naglowek + '<p class="pusty" style="padding:24px 0">Szukam…</p>'; $('#modal').hidden = false;
   const op = await opcjeZuzycia(st);
   if ($('#modal').hidden) return;
@@ -3955,6 +3955,17 @@ function mamWDomu(prod) {
   pokazToast(`Masz ${prod}: dopisano do lodówki ${dod.map(([u, q]) => fmtStan(q, u)).join(' + ')}`, 'Cofnij', () => { dod.forEach(([u, q]) => zmienLodowke(prod, u, -q)); rysuj(); }, 7000);
 }
 // „Mam to w domu”: pokazuje, ile tego jest w lodówce i ile potrzeba. Gdy produktu nie ma w lodówce, pyta, ile dodać.
+// Arkusz pozycji z listy zakupów: wszystkie drugorzędne informacje i akcje, żeby wiersz listy zostawał czysty.
+function oknoZakup(prod) {
+  const z = window._z, p = z && ['świeże', 'zamrażarka', 'zapas'].flatMap(k => z.wynik[k]).find(x => x.produkt === prod);
+  if (!p) return;
+  const dod = (window._zkDod || {})[prod] || [];
+  $('#modal-box').innerHTML = `<div class="okno-gora"><h2>${esc(prod)}</h2><button class="strz" data-zamknij aria-label="Zamknij">${IK.x}</button></div>
+    <p class="zk-sh-ile"><b>${esc(p.ile)}</b>${p.dop ? ` <span class="mute">· ${esc(p.dop)}</span>` : ''}</p>
+    ${dod.map(x => `<p class="mute">${esc(x)}</p>`).join('')}
+    <div class="zk-sh-akcje"><button class="btn glowny szeroki" data-mam="${esc(prod)}">Mam to w domu</button><button class="btn szeroki" data-brak="${esc(prod)}">Brak w sklepie</button></div>`;
+  $('#modal').hidden = false;
+}
 function oknoMamWDomu(prod) {
   const z = window._z, p = z && ['świeże', 'zamrażarka', 'zapas'].flatMap(k => z.wynik[k]).find(x => x.produkt === prod);
   if (!p || !p.brakuje) return;
@@ -3962,13 +3973,13 @@ function oknoMamWDomu(prod) {
   const poz = Math.round(wLod ? ma : potrzeba);
   const pole = `<div class="wpisz"><label class="wpisz-pole"><input type="text" inputmode="decimal" id="mam-q" value="${String(poz).replace('.', ',')}" aria-label="Ile ${wLod ? 'masz' : 'dodać'}"><span>${esc(u)}</span></label></div><input type="hidden" id="mam-p" value="${esc(prod)}"><input type="hidden" id="mam-u" value="${esc(u)}"><input type="hidden" id="mam-s" value="${ma}">`;
   $('#modal-box').innerHTML = wLod
-    ? `<div class="okno-gora"><h2>${esc(prod)}</h2><button class="btn maly" data-zamknij>Zamknij</button></div>
+    ? `<div class="okno-gora"><h2>${esc(prod)}</h2><button class="strz" data-zamknij aria-label="Zamknij">${IK.x}</button></div>
       <p class="mute">W lodówce masz <b>${fmtStan(ma, u)}</b>. Na wybrane dni potrzeba razem <b>${fmtStan(potrzeba, u)}</b>, więc do kupienia zostaje <b>${esc(p.ile)}</b>${p.dop ? ` (${esc(p.dop)})` : ''}.</p>
       ${p.reszta && p.reszta.ulamek > 0.6 ? `<p class="mute"><b>Brakuje tylko ok. ${fmtStan(brak, u)}, a trzeba by kupić całe opakowanie</b>, z którego zostanie ${fmtStan(p.reszta.q, p.reszta.u)}. Jeśli wystarczy Ci to, co masz, wybierz „Mam wystarczająco”, żeby tego nie kupować na zapas.</p>` : ''}
       <p class="mute">Jeśli w domu masz więcej, wpisz, ile masz naprawdę:</p>${pole}
       <button class="btn glowny szeroki" id="mamZapisz">Zapisz ilość</button>
       <button class="btn szeroki" data-mam-dopisz="${esc(prod)}" style="margin-top:8px">Mam wystarczająco (uzupełnij brakujące)</button>`
-    : `<div class="okno-gora"><h2>${esc(prod)}</h2><button class="btn maly" data-zamknij>Zamknij</button></div>
+    : `<div class="okno-gora"><h2>${esc(prod)}</h2><button class="strz" data-zamknij aria-label="Zamknij">${IK.x}</button></div>
       <p class="mute"><b>Tego nie ma w lodówce.</b>${p.stanInna ? ` Masz ${esc(p.stanInna)}, ale w innej jednostce niż w przepisach.` : ''} Na wybrane dni potrzeba <b>${fmtStan(potrzeba, u)}</b>. Ile chcesz dodać do lodówki?</p>${pole}
       <button class="btn glowny szeroki" id="mamZapisz">Dodaj do lodówki</button>`;
   $('#modal').hidden = false;
@@ -4056,8 +4067,8 @@ function widokZakupy() {
         const k = klucz(p.produkt), on = zaznaczone(p.produkt);
         const ci = cmp.info[p.produkt], cenyTxt = ci && Object.keys(ci.c).length > 1 ? Object.entries(ceny[p.produkt] || {}).filter(([sk]) => ci.c[sk] != null).sort((a, b) => cenaX(a[1]) - cenaX(b[1])).map(([sk, v]) => `${sk} ${zl(cenaX(v))}/${jednCeny(v.u)}`).join(' · ') : '';
         const info = [p.dop, p.stan ? `masz w lodówce ${p.stan}, a potrzeba razem ${p.potrzebaTxt}` : '', p.stanInna ? `w lodówce masz ${p.stanInna}, ale w innej jednostce niż w przepisach, więc tego nie odliczam` : '', p.uwagaAuto].filter(Boolean).join(' · '), dod = [cenyTxt ? `taniej: ${cenyTxt}` : '', p.uzycia && p.uzycia.length ? 'potrzebne do: ' + p.uzycia.slice(0, 4).join(', ') + (p.uzycia.length > 4 ? ` i ${p.uzycia.length - 4} ${mn(p.uzycia.length - 4, 'innego', 'innych', 'innych')}` : '') : ''].filter(Boolean);
-        const mam = `<span class="zk-pozakcje"><button class="zuzyj-btn mam-btn" data-mam="${esc(p.produkt)}">Mam to w domu</button><button class="zuzyj-btn mam-btn" data-brak="${esc(p.produkt)}">Brak w sklepie</button></span>`, zw = (rs => rs ? `<button class="zuzyj-btn" data-reszta-okno="${esc(p.produkt)}">Zostanie ${esc(fmtStan(Math.round(rs.q * 10) / 10, rs.u))} — jak zużyć</button>` : '')(resztaDoZuzycia(p, wyb, gp));
-        return `<label class="zk-poz ${on ? 'kupione' : ''}"><input type="checkbox" data-kup="${esc(k)}" ${on ? 'checked' : ''}><span class="zk-ptak"></span><span class="zk-tx"><b>${esc(p.produkt)}${SEZON[p.produkt] && SEZON[p.produkt].includes(miesiac()) ? ' <i class="sezon-lisc" title="w sezonie" aria-label="w sezonie">sezon</i>' : ''}</b>${info ? `<small>${esc(info)}</small>` : ''}${dod.map(x => `<small class="zk-dod">${esc(x)}</small>`).join('')}${zw}${mam}</span><span class="zk-ile">${esc(p.ile)}</span></label>`;
+        const mam = `<button type="button" class="zk-menu" data-zk-menu="${esc(p.produkt)}" aria-label="Więcej: ${esc(p.produkt)}">${IK.kropki}</button>`, zw = (rs => rs ? `<button class="zuzyj-btn" data-reszta-okno="${esc(p.produkt)}">Zostanie ${esc(fmtStan(Math.round(rs.q * 10) / 10, rs.u))} — jak zużyć</button>` : '')(resztaDoZuzycia(p, wyb, gp));
+        (window._zkDod = window._zkDod || {})[p.produkt] = dod; return `<label class="zk-poz ${on ? 'kupione' : ''}"><input type="checkbox" data-kup="${esc(k)}" ${on ? 'checked' : ''}><span class="zk-ptak"></span><span class="zk-tx"><b>${esc(p.produkt)}${SEZON[p.produkt] && SEZON[p.produkt].includes(miesiac()) ? ' <i class="sezon-lisc" title="w sezonie" aria-label="w sezonie">sezon</i>' : ''}</b>${info ? `<small>${esc(info)}</small>` : ''}${dod.map(x => `<small class="zk-dod${/^taniej/.test(x) ? ' zk-tan' : ''}">${esc(x)}</small>`).join('')}${zw}</span><span class="zk-ile">${esc(p.ile)}</span>${mam}</label>`;
       }).join('') + `</div></section>`;
   }
   const zwin = (tyt, n, tresc, kl = '') => `<details class="karta zk-zwin ${kl}" data-zw="${esc(tyt)}" ${zwOtw[tyt] ? 'open' : ''}><summary>${tyt} <span class="licznik">${n}</span></summary>${tresc}</details>`;
@@ -4138,7 +4149,7 @@ function oknoBrak(prod) {
   const hity = posilkiZProduktem(prod);
   if (!hity.length) { pokazToast('Tego składnika nie ma w posiłkach z wybranych dni'); return; }
   const kand = kandydatyZamiany(hity[0].g, hity[0].i); window._brak = { prod, hity, kand };
-  $('#modal-box').innerHTML = `<div class="okno-gora"><h2>Brak w sklepie</h2><button class="btn maly" data-zamknij>Zamknij</button></div>
+  $('#modal-box').innerHTML = `<div class="okno-gora"><h2>Brak w sklepie</h2><button class="strz" data-zamknij aria-label="Zamknij">${IK.x}</button></div>
     <p class="mute"><b>${esc(prod)}</b> jest w ${hity.length} ${mn(hity.length, 'posiłku', 'posiłkach', 'posiłkach')} z wybranych dni:</p>
     <div class="zk-brak-lista">${hity.map(({ t, g }) => `<div><b>${esc(dzienKrotki(dodajDni(t.start, Math.min(...dniGarnka(g)))))}</b> · ${esc(nazwaSlotu(g.slot))}<br><span class="mute">${esc(g.dish.nazwa)}</span></div>`).join('')}</div>
     <button class="btn glowny szeroki" data-brak-pomin="1" style="margin-top:12px">Pomiń w tych posiłkach</button>
@@ -4167,12 +4178,12 @@ function tekstListy() {
 function widokUstawienia(pierwszy) {
   const p0 = profil ? { ona: profilEf('ona'), on: profilEf('on') } : { ona: { plec: 'k', akt: '1.375', cel: 'redukcja' }, on: { plec: 'm', akt: '1.375', cel: 'redukcja' } };
   const pole = (p, k, et, typ = 'number', dod = '') => `<label class="pole"><span>${et}</span><input type="${typ}" inputmode="decimal" data-p="${p}" data-k="${k}" value="${esc(p0[p][k] ?? '')}" ${dod || `placeholder="${{ wiek: 'np. 30', waga: 'np. 62', wzrost: 'np. 168' }[k] || ''}"`}></label>`;
-  const blok = p => `<div class="karta"><h2 class="${p}" style="margin-top:0">${ETY[p]}</h2>
-    <div class="dwa">${pole(p, 'wiek', 'Wiek (lata)')}${pole(p, 'waga', 'Waga (kg)')}</div>
-    <div class="dwa">${pole(p, 'wzrost', 'Wzrost (cm)')}<label class="pole"><span>Płeć</span><select data-p="${p}" data-k="plec"><option value="k" ${p0[p].plec === 'k' ? 'selected' : ''}>kobieta</option><option value="m" ${p0[p].plec === 'm' ? 'selected' : ''}>mężczyzna</option></select></label></div>
+  const blok = p => `<div class="karta"><h2 class="${p} h-os">${ETY[p]}</h2>
+    <div class="dwa">${pole(p, 'wiek', 'Wiek')}${pole(p, 'waga', 'Waga, kg')}</div>
+    <div class="dwa">${pole(p, 'wzrost', 'Wzrost, cm')}<label class="pole"><span>Płeć</span><select data-p="${p}" data-k="plec"><option value="k" ${p0[p].plec === 'k' ? 'selected' : ''}>kobieta</option><option value="m" ${p0[p].plec === 'm' ? 'selected' : ''}>mężczyzna</option></select></label></div>
     <label class="pole"><span>Aktywność</span><select data-p="${p}" data-k="akt">${AKT.map(([v, t]) => `<option value="${v}" ${p0[p].akt === v ? 'selected' : ''}>${t}</option>`).join('')}</select></label>
     <label class="pole"><span>Cel diety</span><select data-p="${p}" data-k="cel">${Object.entries(CEL).map(([v, t]) => `<option value="${v}" ${p0[p].cel === v ? 'selected' : ''}>${t[0]}</option>`).join('')}</select></label>
-    ${pole(p, 'wlasne', 'Własny cel kcal (opcjonalnie — zastępuje wyliczenie)', 'number', 'placeholder="np. 1750"')}
+    ${pole(p, 'wlasne', 'Własny cel, kcal (opcjonalnie)', 'number', 'placeholder="np. 1750"')}
     <div class="wynik ${p}" data-wynik="${p}"></div></div>`;
   $('#view').innerHTML = `${pierwszy ? `<div class="witaj"><div class="logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h1>Plan</h1><p class="lead">Jedzenie dla Was dwojga. Układam tydzień pod Wasze kalorie i białko, a do tego lista zakupów i lodówka.</p>
       <ul class="plusy"><li><b>Bez liczenia.</b> Wpisujesz wzrost i wagę, resztę robi apka.</li><li><b>Zakupy w minutę.</b> Lista sama się liczy, mięso dostaje instrukcję podziału.</li><li><b>Zero marnowania.</b> Lodówka podpowiada, co ugotować z tego, co macie.</li></ul></div>
@@ -4335,7 +4346,7 @@ function widokDzis() {
       o += `<div class="hero ok"><span class="hero-et">Dziś</span><div class="hero-dan"><div><b>${pw.gotowe ? 'Wszystko na dziś zrobione!' : 'Wszystko zjedzone. Dobra robota!'}</b><small>${pw.gotowe ? 'Do zobaczenia jutro.' : esc(pw.zostalo)}</small></div></div></div>`;
     }
     // lista posiłków
-    o += `<h2 class="h-posilki">Dzisiejsze posiłki</h2><div class="karta posilki-dnia">` + sloty.map(({ g, odgrzewane }) => {
+    o += `<h2 class="h-posilki">Dzisiejsze posiłki<span class="h-licznik">${sloty.filter(({ g }) => zjedz_(g)).length} z ${sloty.length}</span></h2><div class="karta posilki-dnia">` + sloty.map(({ g, odgrzewane }) => {
       const moje = g.porcje.filter(q => q.d === d), ez = zjedz_(g), gl = poraG(g);
       return `<div class="pos-wiersz ${ez ? 'zjedzone' : ''} ${nast && nast.g === g ? 'nast' : ''}"><label class="pos-ptak"><input type="checkbox" data-zuz="${d}:${g.slot}" ${ez ? 'checked' : ''} aria-label="zjedzone"><span></span></label>
         <button class="pos-tx" data-przepis="${w.garnki.indexOf(g)}:${d}"><small>${gl}${etG(g)}${odgrzewane ? ' · odgrzewasz' : ''}</small><b>${esc(g.dish.nazwa)}</b><span class="mute">${moje.map(q => `${ETY[q.p]} ${r0(q.kcal + (g.dosypka && q.p === 'on' ? g.dosypka.kcal : 0))} kcal`).join(' · ')}</span></button>${ez ? '' : `<button class="pos-pomin" data-pomin="${d}:${g.slot}">Pomiń</button>`}</div>`;
@@ -4345,7 +4356,7 @@ function widokDzis() {
     // postęp dnia
     const zjed = p => sum(sloty.filter(({ g }) => zjedz_(g)), ({ g }) => sum(g.porcje.filter(q => q.d === d && q.p === p), q => q.kcal + (g.dosypka && p === 'on' ? g.dosypka.kcal : 0)));
     const zjedB = p => sum(sloty.filter(({ g }) => zjedz_(g)), ({ g }) => sum(g.porcje.filter(q => q.d === d && q.p === p), q => q.b + (g.dosypka && p === 'on' ? g.dosypka.b : 0)));
-    o += `<div class="postep">${OS.filter(p => !nieob(day, p)).map(p => { const baza = bazaDnia(plan, c, d, p), cel = baza ? baza.kcal : x[p].kcal, bCel = baza ? baza.b : x[p].b, z = zjed(p) + pozaKcal(day, p), pr = cel ? Math.round(z / cel * 100) : 0; return `<div class="${p}"><div class="kolo ${pr > 100 ? 'ponad' : ''}" style="--d:${(Math.min(100, pr) * 1.1938).toFixed(1)}"><svg viewBox="0 0 44 44" aria-hidden="true"><circle class="t" r="19" cx="22" cy="22"/><circle class="w" r="19" cx="22" cy="22"/></svg><span><span data-licz="${pr}">${pr}</span><small>%</small></span></div><div class="kolo-tx"><b>${ETY[p]}</b><span>${r0(z)} <em>/ ${r0(cel)} kcal</em></span><small>białko <span class="bbk">${r0(zjedB(p))}</span> <span class="nb">/ ${r0(bCel)} g</span></small></div></div>`; }).join('')}</div>`;
+    o += `<div class="postep">${OS.filter(p => !nieob(day, p)).map(p => { const baza = bazaDnia(plan, c, d, p), cel = baza ? baza.kcal : x[p].kcal, bCel = baza ? baza.b : x[p].b, z = zjed(p) + pozaKcal(day, p), pr = cel ? Math.round(z / cel * 100) : 0; return `<div class="${p}"><div class="kolo ${pr > 100 ? 'ponad' : ''}" style="--d:${(Math.min(100, pr) * 1.1938).toFixed(1)}"><svg viewBox="0 0 44 44" aria-hidden="true"><circle class="t" r="19" cx="22" cy="22"/><circle class="w" r="19" cx="22" cy="22"/></svg><span>${pr > 100 ? `<span>+${r0(z - cel)}</span><small>ponad</small>` : `<span data-licz="${Math.max(0, r0(cel - z))}">${Math.max(0, r0(cel - z))}</span><small>zostało</small>`}</span></div><div class="kolo-tx"><b>${ETY[p]}</b><span>${r0(z)} <em>/ ${r0(cel)} kcal</em></span><small>białko <span class="bbk">${r0(zjedB(p))}</span> <span class="nb">/ ${r0(bCel)} g</span></small></div></div>`; }).join('')}</div>`;
     o += `<h2>Narzędzia</h2><div class="narzedzia">${paskAkcji(['czas', 'poza', 'skan', 'spont', 'waga', 'zakupy'])}</div>`;
     o += kartaJutroLink();
     o += kartaWieczor(wiecz, dzis);
@@ -4402,14 +4413,14 @@ function zamienNiepasujace() {
 }
 // ---------- smak odżywki białkowej ----------
 function widokSmaki() {
-  const kokt = [...DB.dania.values()].filter(d => d.typ === 'koktajl'), ok = kokt.filter(pasujeSmak), wl = smakiOdz.filter(x => !SMAKI_ODZ.some(([k]) => k === x));
-  $('#view').innerHTML = `<h1>Smak odżywki</h1><p class="mute">Zaznacz smaki odżywki białkowej, które teraz macie w domu. Koktajle i desery, do których żaden z nich nie pasuje (np. owocowy do pistacjowej), znikają z planu i z listy zamiany. Bez zaznaczeń plan używa wszystkich.</p>
-    <div class="chips">${SMAKI_ODZ.map(([k, et]) => `<button class="chip ${smakiOdz.includes(k) ? 'akt' : ''}" data-smak="${k}" aria-pressed="${smakiOdz.includes(k)}">${esc(et)}</button>`).join('')}</div>
-    <h3>Inny smak</h3><div class="lod-rzad"><input id="smak-nowy" type="text" placeholder="np. pistacja, biała czekolada, kokos" autocomplete="off" autocapitalize="off"><button class="btn glowny maly" data-smak-dodaj="1">Dodaj</button></div>
-    <p class="mute" style="margin-top:8px">Wpisz nazwę z opakowania, dobiorę najbliższy smak z listy.${smakiOdz.length ? ' <button class="link" data-smak-czysc="1">Wyczyść wybór</button>' : ''}</p>
-    <h2>Które koktajle zostają</h2><div class="karta">${smakiOdz.length ? `<p><b>${ok.length} z ${kokt.length}</b> koktajli pasuje do: ${esc(smakiOdz.map(x => (SMAKI_ODZ.find(([k]) => k === x) || [x, x])[1]).join(', '))}.</p>` : `<p>Wszystkie ${kokt.length} koktajli.</p>`}
-      ${ok.length ? `<ul class="mute" style="margin:6px 0 0;padding-left:18px">${ok.map(d => `<li>${esc(d.nazwa)}</li>`).join('')}</ul>` : ''}
-      ${smakiOdz.length && ok.length < 4 ? '<p class="mute" style="margin-top:8px">Mało pasujących koktajli, więc będą się powtarzać.</p>' : ''}</div>`;
+  const kokt = [...DB.dania.values()].filter(d => d.typ === 'koktajl'), ok = kokt.filter(pasujeSmak);
+  $('#view').innerHTML = `<h1>Smak odżywki</h1><p class="mute">Zaznacz smaki, które macie. Koktajle i desery, które do nich nie pasują, znikają z planu. Bez zaznaczeń plan używa wszystkich.</p>
+    <div class="chips smaki">${SMAKI_ODZ.map(([k, et]) => `<button class="chip ${smakiOdz.includes(k) ? 'akt' : ''}" data-smak="${k}" aria-pressed="${smakiOdz.includes(k)}">${esc(et)}</button>`).join('')}</div>
+    <h2>Inny smak</h2><div class="lod-rzad"><input id="smak-nowy" type="text" placeholder="np. pistacja, biała czekolada" autocomplete="off" autocapitalize="off"><button class="btn glowny maly" data-smak-dodaj="1">Dodaj</button></div>
+    <p class="mute pomoc">Wpisz nazwę z opakowania, dobiorę najbliższy smak z listy.${smakiOdz.length ? ' <button class="link" data-smak-czysc="1">Wyczyść wybór</button>' : ''}</p>
+    <h2>Które koktajle zostają</h2><div class="karta smaki-wynik"><p class="smaki-licz"><b>${ok.length}</b> z ${kokt.length}</p><p class="mute">${smakiOdz.length ? `Pasują do: ${esc(smakiOdz.map(x => (SMAKI_ODZ.find(([k]) => k === x) || [x, x])[1]).join(', '))}.` : 'Nic nie jest wykluczone.'}</p>
+      ${smakiOdz.length && ok.length < 4 ? '<p class="mute">Mało pasujących koktajli, więc będą się powtarzać.</p>' : ''}</div>
+    ${ok.length ? `<div class="karta smaki-lista">${ok.map(d => `<div class="smak-wiersz">${esc(d.nazwa)}</div>`).join('')}</div>` : ''}`;
 }
 function zmienSmaki(fn) {
   fn(); smakiOdz = SMAKI_ODZ.map(([k]) => k).filter(k => smakiOdz.includes(k)); LS.set('smakiOdz', smakiOdz); Z([[['smakiOdz'], smakiOdz]]); nazwyOdzywki();
@@ -5073,12 +5084,12 @@ function widokLodowka() {
   const katNazwa = { 'świeże': 'Świeże', 'zamrażarka': 'Mrożone', 'zapas': 'Zapasy' }, grupy = { 'świeże': new Map(), 'zamrażarka': new Map(), 'zapas': new Map() };
   for (const [pp, us] of Object.entries(lodowka)) { const jed = Object.entries(us); if (!jed.length) continue; const k = lodMroz[pp] ? 'zamrażarka' : (DB.produkty.get(pp) || {}).kat; grupy[k in grupy ? k : 'zapas'].set(pp, jed); }
   const razem = Object.values(grupy).reduce((a, m) => a + m.size, 0);
-  let h = `<h1>Lodówka</h1>` + przelaczZapasy('lodowka') + wskazowka('lodowka', 'Lodówka liczy się sama: zakupy ją dopisują, a „zjedzone” odejmuje. Przyciskami − i + poprawisz ilość, a „+ Dodaj” wpisze nowe produkty.');
+  let h = `<h1>Lodówka</h1>` + przelaczZapasy('lodowka') + wskazowka('lodowka', 'Lodówka liczy się sama: zakupy ją dopisują, a „zjedzone” odejmuje. Przyciskami − i + poprawisz ilość, a „Dodaj” wpisze nowe produkty.');
   h += `<div class="lod-kafle" style="grid-template-columns:1fr"><div><b>${razem}</b><small>${mn(razem, 'produkt w domu', 'produkty w domu', 'produktów w domu')}</small></div></div>
-    <div class="rzad" style="margin:10px 0"><button class="btn glowny" data-szybka="skan">Skanuj kod</button><button class="btn" data-szybka="dodaj">+ Dodaj ręcznie</button></div>
+    <div class="rzad" style="margin:10px 0"><button class="btn glowny" data-szybka="skan">Skanuj kod</button></div>
     <button class="spont-cta" id="spont"><span class="spont-ik"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9l-4.7 1.8L12 15.5l-1.8-4.7L5.5 9l4.7-1.3zM18 15l.9 2.1L21 18l-2.1.9L18 21l-.9-2.1L15 18l2.1-.9z"/></svg></span><span class="spont-tx"><b>Co ugotować z tego, co mamy?</b><small>Spontaniczne gotowanie z Waszej lodówki</small></span><span class="spont-str">${IK.prawo}</span></button>`;
   { const zp = zapasPrepu(isoDzis()); if (zp.zapas.length) h += `<div class="karta prep-radar tak"><div class="prep-r-gora"><span class="prep-r-ik"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11h14v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2zM4 8h16M9 5h6"/></svg></span><div><b>Ugotowane na zapas</b><small>z sesji meal prep, w pojemnikach</small></div></div>${zp.html}</div>`; }
-  h += `<h2>W lodówce</h2><div class="lod-filtr"><div class="lod-rzad"><input id="lod-szukaj" type="search" placeholder="Szukaj w lodówce…" autocomplete="off" value="${esc(lodSzukaj)}"><button class="btn glowny maly" data-dodaj>+ Dodaj</button></div>
+  h += `<h2>W lodówce</h2><div class="lod-filtr"><div class="lod-rzad"><input id="lod-szukaj" type="search" placeholder="Szukaj w lodówce…" autocomplete="off" value="${esc(lodSzukaj)}"><button class="btn glowny maly" data-dodaj>Dodaj</button></div>
     <div class="seg mini">${[['wszystko', 'Wszystko'], ['świeże', 'Świeże'], ['zamrażarka', 'Mrożone'], ['zapas', 'Zapasy']].map(([k, et]) => `<button data-lodkat="${k}" class="${lodKat === k ? 'akt' : ''}">${et}</button>`).join('')}</div></div>`;
   const kontrolka = (pp, u, q) => q < 0.5
     ? `<div class="stan-ster"><span class="ostrz-txt jedn-k">skończone</span><button class="btn maly" data-stanusun="${esc(pp)}|${esc(u)}">Usuń</button><button class="stp" data-stpm="${esc(pp)}|${esc(u)}|1" aria-label="Więcej">+</button></div>`
@@ -5187,7 +5198,7 @@ function garnekSpont(dish, s) {
 }
 const TYPY_SPONT = { wszystko: null, sniadania: ['sniadanie'], obiady: ['obiad', 'obiad_zupa', 'obiad_2dni', 'obiad_sroda', 'obiad_sobota', 'obiad_niedziela'], przekaski: ['drugie_on'], koktajle: ['koktajl', 'koktajl_maly'] };
 function oknoSpont() {
-  $('#modal-box').innerHTML = `<div class="okno-gora"><h2>Spontaniczne gotowanie</h2><button class="btn maly" data-zamknij>Zamknij</button></div>
+  $('#modal-box').innerHTML = `<div class="okno-gora"><h2>Spontaniczne gotowanie</h2><button class="strz" data-zamknij aria-label="Zamknij">${IK.x}</button></div>
     <p class="mute">Dania z bazy, które da się zrobić z tego, co jest w lodówce. Zakładam, że sól, oliwę i przyprawy macie. Nie ma Waszej rzeczy na liście? Dodaj ją w lodówce.</p>
     <div class="dwa"><label class="pole"><span>Rodzaj</span><select data-spont-typ="1"><option value="wszystko">wszystko</option><option value="sniadania">śniadania</option><option value="obiady">obiady i zupy</option><option value="przekaski">drugie śniadania</option><option value="koktajle">koktajle</option></select></label>
     <label class="pole"><span>Szukaj</span><input id="szukaj-sp" type="search" autocomplete="off" placeholder="np. kurczak"></label></div><div id="spont-lista"></div>`;
@@ -5238,7 +5249,7 @@ function oknoPomin(d, slot) {
   const kto = (jedna || OS).filter(p => !nieob(day, p) && !pomija(day, p, slot));
   if (!kto.length) return;
   if (kto.length === 1) { pominPosilek(d, slot, kto); return; }
-  $('#modal-box').innerHTML = `<div class="okno-gora"><h2>Pomiń posiłek</h2><button class="btn maly" data-zamknij>Zamknij</button></div>
+  $('#modal-box').innerHTML = `<div class="okno-gora"><h2>Pomiń posiłek</h2><button class="strz" data-zamknij aria-label="Zamknij">${IK.x}</button></div>
     <p class="mute">Kalorie pominiętego posiłku nie przepadają: część rozłożę na pozostałe posiłki tego dnia. Na następny dzień nic nie przechodzi. Kto go pomija?</p>
     <div class="rzad" style="flex-direction:column">${kto.map(p => `<button class="btn" data-pomin-kto="${d}:${slot}:${p}">${ETY[p]}</button>`).join('')}${kto.length > 1 ? `<button class="btn glowny" data-pomin-kto="${d}:${slot}:oboje">Oboje</button>` : ''}</div>`;
   $('#modal').hidden = false;
@@ -5342,6 +5353,7 @@ document.addEventListener('click', async e => {
   if (t.dataset.pominShake) { const [d, pp] = t.dataset.pominShake.split(':'); zapiszPom(+d, pp, 'shake', true); otwartyDzien = +d; rysuj(); pokazToast(infoPrzeniesienia(+d, [pp]), 'Cofnij', () => { zapiszPom(+d, pp, 'shake', false); rysuj(); }); return; }
   if (t.dataset.przywroc) { const [d, pp, sl] = t.dataset.przywroc.split(':'); zapiszPom(+d, pp, sl, false); otwartyDzien = +d; rysuj(); pokazToast('Przywrócono posiłek'); return; }
   if (t.dataset.zuzyj) { e.preventDefault(); oknoZuzyj(t.dataset.zuzyj); return; }
+  if (t.dataset.zkMenu) { e.preventDefault(); oknoZakup(t.dataset.zkMenu); return; }
   if (t.dataset.mam) { e.preventDefault(); oknoMamWDomu(t.dataset.mam); return; }
   if (t.dataset.brak) { e.preventDefault(); oknoBrak(t.dataset.brak); return; }
   if (t.dataset.brakPomin !== undefined) { zastosujBrak(null); return; }

@@ -1854,9 +1854,9 @@
     } finally { smakiOdz = ss; nazwyOdzywki(); LS.set = lset; rysuj = ry; }
   });
   await test('Zakupy: pełne opakowania', 'na liście jest waga całego opakowania (łosoś 100 g, nie 80 g), łosoś i ryż w saszetkach schodzą z lodówki w całości, szynka to jedna pozycja', async () => {
-    const sl = lodowka, so = odhaczone, sz = zuzyte, lset = LS.set, ry = rysuj;
+    const sl = lodowka, so = odhaczone, sz = zuzyte, sp = plan, lset = LS.set, ry = rysuj;
     try {
-      LS.set = () => {}; rysuj = () => {}; lodowka = {}; odhaczone = {}; zuzyte = {};
+      LS.set = () => {}; rysuj = () => {}; lodowka = {}; odhaczone = {}; zuzyte = {}; plan = JSON.parse(JSON.stringify(plan)); plan.dni[2].ob = 'chili-con-carne-z-ryzem'; plan.dni[2].ob2 = false;   // plan losowy: bez dania z ryżem test nie miałby czego sprawdzić
       prawda(DB.opak['łosoś wędzony'].calosc && DB.opak['ryż'].calosc && DB.opak['ryż'].wielkosc === 100, 'dane opakowań');
       prawda(!DB.produkty.has('szynka z indyka') && !DB.produkty.has('szynka z piersi kurczaka') && DB.produkty.has('szynka w plastrach'), 'szynka: jeden produkt');
       rowne(kanonProd('szynka z indyka'), 'szynka w plastrach'); rowne(NOWE_NAZWY['szynka z piersi kurczaka'], 'szynka w plastrach');
@@ -1865,7 +1865,7 @@
       const day = gr.d; zjedz(gr, day, true); prawda(lodowka['ryż'].g % 100 === 0 && lodowka['ryż'].g < 400, 'z lodówki zeszły całe saszetki: ' + lodowka['ryż'].g); zjedz(gr, day, false); rowne(lodowka['ryż'].g, 400, 'cofnięcie oddaje całość');
       lodowka = {}; const wyb = new Set(dniDostepne().map(x => x.iso)), z = zakupyDni(wyb);
       for (const p of ['świeże', 'zapas', 'zamrażarka'].flatMap(k => z.wynik[k])) { const o = DB.opak[p.produkt]; if (o && p.brakuje[o.jednostka] != null && o.wielkosc > 0) { const m = /^(\d+(?:,\d+)?)/.exec(p.ile); prawda(m && (+m[1].replace(',', '.')) % o.wielkosc === 0, p.produkt + ': na liście ' + p.ile + ' zamiast pełnych opakowań po ' + o.wielkosc); } }
-    } finally { lodowka = sl; odhaczone = so; zuzyte = sz; LS.set = lset; rysuj = ry; }
+    } finally { lodowka = sl; odhaczone = so; zuzyte = sz; plan = sp; LS.set = lset; rysuj = ry; }
   });
   profil = svProfil; plan = svPlan; inny = svInny;
   const ok = wyniki.filter(x => x.ok).length, blad = wyniki.length - ok;

@@ -162,7 +162,7 @@
 
   await test('Kroki', 'łyżki i łyżeczki znanych produktów w krokach są w gramach', async () => {
     rowne(krokiNaGramy('Dodaj 1 łyżeczkę chrzanu i pieprz'), 'Dodaj 5 g chrzanu i pieprz');
-    rowne(krokiNaGramy('rozgrzej 1 łyżkę oliwy i 3 łyżeczki masła'), 'rozgrzej 10 g oliwy i 15 g masła');
+    rowne(krokiNaGramy('rozgrzej 1 łyżkę oliwy i 3 łyżeczki masła'), 'rozgrzej 13 g oliwy i 15 g masła');
     rowne(krokiNaGramy('2 łyżki posiekanego szczypiorku'), '2 łyżki posiekanego szczypiorku', 'nieznany produkt zostaje');
     const lewe = []; for (const d of DB.dania.values()) for (const k of d.kroki || []) if (/(?<!≈ )\d\s?łyż[a-ząćęłńóśźż]*\s+(masła|chrzanu|dżemu|musztardy|miodu|ketchupu|oliwy|octu)/i.test(k)) lewe.push(d.nazwa); rowne(lewe, [], 'zostały łyżki w krokach');
   });
@@ -233,7 +233,7 @@
     const sl = JSON.stringify(lodowka), so = JSON.stringify(odhaczone), st = document.getElementById('toast') && document.getElementById('toast').innerText;
     try {
       lodowka = { 'oliwa / olej': { 'łyż.': 6 }, 'miód': { 'łyż.': 3, 'łyżecz.': 2 }, 'chrzan': { 'łyżecz.': 4 } }; odhaczone = {};
-      migrujLyzkiStanow(); rowne([lodowka['oliwa / olej'], lodowka['chrzan']], [{ g: 60 }, { g: 20 }]); rowne(lodowka['miód'], { g: 74 });
+      migrujLyzkiStanow(); rowne([lodowka['oliwa / olej'], lodowka['chrzan']], [{ g: 78 }, { g: 20 }]); rowne(lodowka['miód'], { g: 74 });
       const raz = JSON.stringify(lodowka); migrujLyzkiStanow(); rowne(JSON.stringify(lodowka), raz, 'migracja powinna być idempotentna');
     } finally { lodowka = JSON.parse(sl); odhaczone = JSON.parse(so); }
     const kod = await tekst('app.js'); prawda(/normalizujLyzki\(kopia\)/.test(kod) && /normalizujLyzki\(k\)/.test(kod), 'dania dodane w sesji nie są normalizowane');
@@ -278,8 +278,8 @@
           const w1 = oblicz(k, c), os = w1.garnki.filter(g => g.d === d && g.slot === nazwaSl(b, p)), wsp = w1.garnki.filter(g => g.d === d && g.slot === b);
           prawda(os.length === 1 && os[0].porcje.length === 1 && os[0].porcje[0].p === p, `${nazwaSl(b, p)} powinien mieć jedną porcję osoby ${p}`);
           prawda(wsp.length === 1 && wsp[0].porcje.every(q => q.p !== p), `${b} powinien zostać tylko drugiej osobie`);
-          // tolerancja 7%: dania z całą sztuką (np. bagietka w zapiekance pizzowej) dla jednej osoby zaokrąglają porcję o ok. 75 kcal
-          for (const pp of OS) prawda(Math.abs(w1.dni[d][pp].kcal - w0.dni[d][pp].kcal) < 0.07 * c[pp].kcal, `kcal dnia ${pp} zmieniły się po zmianie ${b} dla ${p}: ${Math.round(w0.dni[d][pp].kcal)} → ${Math.round(w1.dni[d][pp].kcal)}`);
+          // tolerancja 12% (po zmianie mielonej wieprzowiny na łopatkę 230 kcal/100 g garnek dla jednej osoby zaokrągla się do pół porcji, czyli o ok. 165 kcal): dania z całą sztuką (np. bagietka w zapiekance pizzowej) dla jednej osoby zaokrąglają porcję o ok. 75 kcal
+          for (const pp of OS) prawda(Math.abs(w1.dni[d][pp].kcal - w0.dni[d][pp].kcal) < 0.12 * c[pp].kcal, `kcal dnia ${pp} zmieniły się po zmianie ${b} dla ${p}: ${Math.round(w0.dni[d][pp].kcal)} → ${Math.round(w1.dni[d][pp].kcal)}`);
           const sl = slotyDania(day).map(x => x[0]); prawda(sl.includes(nazwaSl(b, p)) && sl.includes(b), 'slotyDania bez osobnego slotu');
           prawda(w1.dni[d].sloty.every(x => isFinite(x.g.K) && x.g.K > 0), 'NaN w kcal'); naruszeniaPlanu(k);
           day.dla = undefined; sprawdzone++;

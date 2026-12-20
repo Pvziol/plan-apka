@@ -109,7 +109,7 @@
   "weekend": false,
   "warianty": [],
   "kroki": [
-   "Kuskus (120 g) wsyp do miski ze szczyptą soli, zalej 100 ml gorącego mleka i 100 ml wrzątku. Przykryj talerzem na 5 min, potem rozdrobnij widelcem.",
+   "Kuskus (120 g) wsyp do miski ze szczyptą soli. Mleko (100 ml) zagrzej w rondelku albo 40 s w mikrofalówce, wodę zagotuj w czajniku. Zalej kuskus 100 ml gorącego mleka i 100 ml wrzątku. Przykryj talerzem na 5 min, potem rozdrobnij widelcem.",
    "Skyr (300 g) wymieszaj z odżywką (30 g) i miodem na gładki krem.",
    "Jabłko pokrój w kostkę, orzechy posiekaj.",
    "Do dwóch misek: kuskus, krem ze skyru, jabłko i orzechy. Posyp cynamonem."
@@ -715,7 +715,7 @@
    "Szynkę (80 g) pokrój w paski, fetę (60 g) pokrusz, pomidorki przekrój na pół.",
    "Na patelni rozgrzej ½ łyżki oliwy. Wrzuć mrożony szpinak (100 g) z przeciśniętym ząbkiem czosnku i smaż 3–4 min, aż się rozmrozi i woda odparuje. Dodaj szynkę.",
    "6 jaj roztrzep z solą i pieprzem, wylej na patelnię. Smaż pod przykryciem na małym ogniu 5–6 min, aż wierzch się zetnie.",
-   "Posyp fetą, złóż na pół i podziel na 2 części. Podaj z chlebem i pomidorkami."
+   "Posyp fetą, podziel omlet łopatką na 2 części i każdą złóż na pół. Podaj z chlebem i pomidorkami."
   ],
   "odgrzewanie": null,
   "uwaga": null,
@@ -919,7 +919,7 @@
    "Paprykę i szynkę (80 g) pokrój w kostkę, pomidora w plasterki. Ser (40 g) zetrzyj.",
    "Na patelni rozgrzej ½ łyżki oliwy, podsmaż paprykę i szynkę 3 min.",
    "Wlej roztrzepane jaja z solą i pieprzem. Mieszaj szpatułką 2–3 min, zdejmij, gdy jajecznica jest jeszcze lekko wilgotna.",
-   "Tortille podgrzej 20 s na suchej patelni. Na każdą połóż połowę jajecznicy, ser, pomidora i szczypiorek, zwiń ciasno."
+   "Tortille podgrzej 20 s na suchej patelni. Na każdą połóż w środku pasek połowy jajecznicy, ser, pomidora i szczypiorek. Zagnij dolny brzeg i boki do środka, zwiń ciasno."
   ],
   "odgrzewanie": null,
   "uwaga": null,
@@ -1306,7 +1306,7 @@
    {
     "nazwa": "cytryna (sok)",
     "produkt": "cytryna",
-    "ilosc": 0.5,
+    "ilosc": 0.25,
     "jednostka": "szt.",
     "kcal": 0,
     "bialko": 0,
@@ -1321,7 +1321,7 @@
   ],
   "razem": {
    "kcal": 1074,
-   "bialko": 79
+   "bialko": 80
   },
   "na_porcje": {
    "kcal": 537,
@@ -1940,8 +1940,8 @@
   "kroki": [
    "WIECZOREM: kurczaka (175 g) pokrój w paski, dopraw solą, pieprzem i papryką. Usmaż na suchej patelni 6–7 min. Ostudź.",
    "WIECZOREM: skyr (40 g) wymieszaj z odrobiną czosnku i solą — to sos.",
-   "WIECZOREM: tortillę posmaruj sosem. Ułóż sałatę, kurczaka, paprykę w paskach, kukurydzę (40 g) i starty ser (20 g).",
-   "WIECZOREM: zwiń ciasno, zawiń w folię. Do pracy bierzesz w całości."
+   "WIECZOREM: tortillę (ok. 25–30 cm) rozłóż na desce i posmaruj sosem, zostawiając 3 cm wolnego brzegu. Ułóż pośrodku pasem sałatę, kurczaka, paprykę w paskach, kukurydzę (40 g) i starty ser (20 g).",
+   "WIECZOREM: zagnij boki tortilli do środka, zwiń ciasno od dołu jak burrito, zawiń w folię (szwem do dołu). Do pracy bierzesz w całości."
   ],
   "odgrzewanie": null,
   "uwaga": "Najlepszy na świeżo (weekend). Zrobiony dzień wcześniej mięknie, dlatego apka nie układa go sama w tygodniu — możesz go wybrać ręcznie.",
@@ -2657,7 +2657,7 @@
    "WIECZOREM: ryż (50 g) ugotuj w osolonej wodzie wg opakowania, odcedź i ostudź.",
    "WIECZOREM: kurczaka (175 g) pokrój w kostkę, dopraw solą, pieprzem i papryką. Usmaż na suchej patelni 6–7 min. Ostudź.",
    "WIECZOREM: paprykę i ser (15 g) pokrój w kostkę, kukurydzę (60 g) odsącz.",
-   "WIECZOREM: dRESSING: 50 g skyru z 1 łyżeczką musztardy, solą i pieprzem. Wymieszaj wszystko i przełóż do pojemnika."
+   "WIECZOREM: DRESSING: 50 g skyru z 1 łyżeczką musztardy, solą i pieprzem. Wymieszaj wszystko i przełóż do pojemnika."
   ],
   "odgrzewanie": null,
   "uwaga": null,
@@ -2836,7 +2836,7 @@
    {
     "nazwa": "cytryna (sok)",
     "produkt": "cytryna",
-    "ilosc": 0.5,
+    "ilosc": 0.25,
     "jednostka": "szt.",
     "kcal": 0,
     "bialko": 0,
@@ -2851,19 +2851,19 @@
   ],
   "razem": {
    "kcal": 1169,
-   "bialko": 105
+   "bialko": 106
   },
   "na_porcje": {
    "kcal": 584,
-   "bialko": 52
+   "bialko": 53
   },
   "tylko_wybor": false,
   "weekend": false,
   "warianty": [],
   "kroki": [
-   "Kurczaka (350 g) pokrój w kostkę 2–3 cm. Wymieszaj z ½ łyżki oliwy, czosnkiem, papryką wędzoną, solą i pieprzem.",
+   "Kurczaka (350 g) pokrój w kostkę 2–3 cm. Wymieszaj z ½ łyżki oliwy, przeciśniętym czosnkiem, papryką wędzoną, solą i pieprzem.",
    "Cukinię i paprykę pokrój w kostkę 2 cm, wymieszaj z 1 łyżką oliwy, oregano i solą.",
-   "Airfryer 200°C: warzywa 12–15 min, potem kurczak 12 min (albo wszystko na jednej blasze w piekarniku 200°C, 20–25 min).",
+   "Airfryer 200°C: warzywa 12–15 min, potem dorzuć kurczaka, wymieszaj i piecz razem jeszcze 12 min (albo wszystko na jednej blasze w piekarniku 200°C, 20–25 min, w połowie wymieszaj).",
    "Kuskus (120 g) zalej 200 ml wrzątku ze szczyptą soli, przykryj na 5 min, rozdrobnij widelcem.",
    "Na talerze: kuskus, warzywa, kurczak. Posyp pokruszoną fetą (40 g) i skrop sokiem z cytryny."
   ],
@@ -3066,7 +3066,7 @@
    {
     "nazwa": "cytryna (sok)",
     "produkt": "cytryna",
-    "ilosc": 0.5,
+    "ilosc": 0.25,
     "jednostka": "szt.",
     "kcal": 0,
     "bialko": 0,
@@ -3091,10 +3091,10 @@
   "weekend": false,
   "warianty": [],
   "kroki": [
-   "Ziemniaki (600 g) obierz i ugotuj w osolonej wodzie 20 min. Odcedź, dodaj 2 łyżeczki masła i koperek.",
+   "Ziemniaki (600 g) obierz, większe przekrój na połówki i ugotuj w osolonej wodzie 20 min (aż nożyk wejdzie bez oporu). Odcedź, dodaj 2 łyżeczki masła i posiekany koperek.",
    "Dorsza (350 g) osusz ręcznikiem, podziel na 2 porcje. Natrzyj 1 łyżką oliwy, solą, pieprzem i sokiem z cytryny.",
-   "Airfryer 180°C, 10–12 min (albo piekarnik 200°C, 15 min). Gotowy, gdy rozchodzi się widelcem na płatki.",
-   "SURÓWKA: 2 marchewki zetrzyj na drobnej tarce, dodaj 2 ogórki kiszone w kostce, 100 g jogurtu, sól i pieprz."
+   "Airfryer 180°C, 10–12 min (albo piekarnik 200°C, 15 min); kawałki ułóż na kawałku papieru do pieczenia, żeby się nie przykleiły i nie rozpadły przy wyjmowaniu. Gotowy, gdy rozchodzi się widelcem na płatki.",
+   "SURÓWKA: 2 marchewki zetrzyj na drobnej tarce, dodaj 2 ogórki kiszone w kostce (odciśnięte z soku), 100 g jogurtu, przeciśnięty czosnek, sól i pieprz."
   ],
   "odgrzewanie": null,
   "uwaga": null,
@@ -3307,8 +3307,8 @@
   "kroki": [
    "KASZA: 120 g wsyp do 300 ml wrzącej osolonej wody, gotuj pod przykryciem 15 min, odstaw na 5 min.",
    "Polędwiczkę (350 g) pokrój w plastry 1,5 cm, lekko rozbij dłonią, dopraw solą, pieprzem i majerankiem.",
-   "Na mocnym ogniu rozgrzej 1 łyżkę oliwy. Smaż mięso po 2 min z każdej strony, odłóż na talerz.",
-   "Na tej samej patelni smaż cebulę 3 min, dodaj pieczarki (250 g) w plastrach i smaż 6–7 min, aż odparują.",
+   "Na mocnym ogniu rozgrzej 1 łyżkę oliwy. Smaż mięso w 2 partiach, po 2 min z każdej strony (w tłoku się dusi i puszcza wodę), odłóż na talerz.",
+   "Na tej samej patelni smaż pokrojoną w piórka cebulę 3 min, dodaj pieczarki (250 g) w plastrach i smaż 6–7 min, aż odparują.",
    "Wlej 100 ml wody, włóż mięso i duś 5 min. ZDEJMIJ Z OGNIA: śmietanę (100 g) z 2 łyżeczkami musztardy zahartuj 3 łyżkami sosu i wlej na patelnię. Posyp natką."
   ],
   "odgrzewanie": null,
@@ -3513,7 +3513,7 @@
   "kroki": [
    "Makaron (140 g) ugotuj al dente w osolonej wodzie. Przed odcedzeniem odlej pół szklanki wody z gotowania.",
    "Kurczaka (350 g) pokrój w paski, dopraw solą i pieprzem. Na mocnym ogniu rozgrzej 1 łyżkę oliwy i smaż 5–6 min.",
-   "Dodaj 3 przeciśnięte ząbki czosnku na 30 s, potem mrożony szpinak (150 g) — mieszaj 3–4 min, aż się rozmrozi.",
+   "Dodaj 3 przeciśnięte ząbki czosnku na 30 s, potem mrożony szpinak (150 g) — mieszaj pod przykryciem 3–4 min, aż się rozmrozi, potem odkryj i odparuj wodę (ok. 2 min), żeby sos nie wyszedł rzadki.",
    "Zdejmij z ognia. Śmietanę (100 g) zahartuj 3 łyżkami wody z makaronu i wlej na patelnię ze szczyptą gałki.",
    "Wmieszaj makaron, w razie potrzeby rozrzedź wodą z gotowania. Posyp parmezanem (20 g)."
   ],
@@ -3620,8 +3620,8 @@
     "produkt": "wieprzowina mielona",
     "ilosc": 350,
     "jednostka": "g",
-    "kcal": 525,
-    "bialko": 70,
+    "kcal": 805,
+    "bialko": 60,
     "grupa": null,
     "uwaga": null,
     "kategoria": "zamrażarka",
@@ -3716,12 +3716,12 @@
    "czosnek 2 ząbki, kmin, papryka słodka i wędzona, sól"
   ],
   "razem": {
-   "kcal": 1345,
-   "bialko": 101
+   "kcal": 1625,
+   "bialko": 91
   },
   "na_porcje": {
-   "kcal": 672,
-   "bialko": 50
+   "kcal": 812,
+   "bialko": 46
   },
   "tylko_wybor": false,
   "weekend": false,
@@ -3729,7 +3729,7 @@
   "kroki": [
    "RYŻ: 100 g ugotuj w osolonej wodzie wg opakowania.",
    "W garnku rozgrzej ½ łyżki oliwy. Smaż cebulę i paprykę w kostce 4 min, dodaj czosnek na 30 s.",
-   "Dodaj mięso (350 g) i smaż na mocnym ogniu 6–7 min, rozbijając łopatką. Dopraw 1 łyżeczką kminu, 1 łyżeczką papryki, solą i chili.",
+   "Dodaj mięso (350 g) i smaż na mocnym ogniu 6–7 min, rozbijając łopatką. Dopraw 1 łyżeczką kminu, 1 łyżeczką papryki, solą i drobno posiekaną papryczką chili (połową — nasiona wyrzuć, jeśli wolisz łagodniej).",
    "Wlej pomidory (400 g) i 100 ml wody, dodaj odsączoną fasolę (240 g — cała puszka). Duś bez przykrycia 15 min, aż zgęstnieje.",
    "Podaj na ryżu."
   ],
@@ -3925,7 +3925,7 @@
    {
     "nazwa": "limonka (sok)",
     "produkt": "limonka",
-    "ilosc": 0.5,
+    "ilosc": 0.25,
     "jednostka": "szt.",
     "kcal": 0,
     "bialko": 0,
@@ -3950,11 +3950,11 @@
   "weekend": false,
   "warianty": [],
   "kroki": [
-   "Kurczaka (350 g) pokrój w paski. Wymieszaj z ½ łyżki oliwy, kminem, papryką wędzoną, czosnkiem i solą, odstaw na 10 min.",
+   "Kurczaka (350 g) pokrój w paski grubości ok. 1 cm. Wymieszaj z ½ łyżki oliwy, kminem, papryką wędzoną, czosnkiem i solą, odstaw na 10 min.",
    "Papryki pokrój w paski, cebulę w piórka (cebula tylko na jego porcję — smaż ją osobno z boku patelni).",
-   "Na mocnym ogniu smaż kurczaka 5–6 min, odłóż. Na tej samej patelni smaż paprykę 4 min — ma zostać jędrna.",
+   "Na mocnym ogniu smaż kurczaka 5–6 min, odłóż. Na tej samej patelni smaż paprykę 4 min — ma zostać jędrna — a cebulę (tylko na jego porcję) smaż obok, z boku patelni, tyle samo.",
    "SOS: 100 g jogurtu z przeciśniętym czosnkiem, sokiem z limonki i solą.",
-   "Tortille podgrzej po 20 s na suchej patelni. Sałatę, kurczaka, paprykę i sos rozłóż po równo na wszystkie tortille."
+   "Tortille podgrzej po 20 s na suchej patelni. Na każdą tortillę połóż pośrodku sałatę, kurczaka, paprykę i sos (po równo), zagnij dolny brzeg i zwiń."
   ],
   "odgrzewanie": null,
   "uwaga": null,
@@ -4120,7 +4120,7 @@
    {
     "nazwa": "cytryna (sok)",
     "produkt": "cytryna",
-    "ilosc": 0.5,
+    "ilosc": 0.25,
     "jednostka": "szt.",
     "kcal": 0,
     "bialko": 0,
@@ -4267,8 +4267,8 @@
     "produkt": "wieprzowina mielona",
     "ilosc": 350,
     "jednostka": "g",
-    "kcal": 525,
-    "bialko": 70,
+    "kcal": 805,
+    "bialko": 60,
     "grupa": null,
     "uwaga": null,
     "kategoria": "zamrażarka",
@@ -4375,21 +4375,21 @@
    "czosnek, majeranek, sól, pieprz"
   ],
   "razem": {
-   "kcal": 1312,
-   "bialko": 94
+   "kcal": 1592,
+   "bialko": 84
   },
   "na_porcje": {
-   "kcal": 656,
-   "bialko": 47
+   "kcal": 796,
+   "bialko": 42
   },
   "tylko_wybor": false,
   "weekend": false,
   "warianty": [],
   "kroki": [
-   "PUREE: ziemniaki (500 g) obierz i gotuj w osolonej wodzie 20 min. Odcedź, utłucz z 50 ml ciepłego mleka i 2 łyżeczkami masła.",
-   "Mięso (350 g) wymieszaj z jajkiem, czosnkiem, majerankiem, ½ łyżeczki soli i pieprzem. Mokrymi dłońmi uformuj 6 płaskich kotlecików.",
+   "PUREE: ziemniaki (500 g) obierz i gotuj w osolonej wodzie 20 min. Odcedź, utłucz z 50 ml ciepłego mleka i 2 łyżeczkami masła; przykryj garnek, żeby puree nie wystygło (kotleciki smażą się jeszcze kilkanaście minut).",
+   "Mięso (350 g) wymieszaj z jajkiem, przeciśniętym czosnkiem, majerankiem, ½ łyżeczki soli i pieprzem. Mokrymi dłońmi uformuj 6 płaskich kotlecików (średnica ok. 7–8 cm, grubość 1,5 cm).",
    "Na średnim ogniu rozgrzej 1 łyżkę oliwy. Smaż kotleciki 4–5 min z każdej strony, aż będą rumiane i ścięte w środku.",
-   "MIZERIA: 2 ogórki pokrój w cienkie plasterki, posól, po 5 min odlej wodę. Wymieszaj ze 100 g jogurtu i koperkiem."
+   "MIZERIA: 2 ogórki pokrój w cienkie plasterki, posól, po 5 min odciśnij wodę. Wymieszaj ze 100 g jogurtu i koperkiem."
   ],
   "odgrzewanie": null,
   "uwaga": null,
@@ -4608,7 +4608,7 @@
   "kroki": [
    "Kurczaka (700 g) pokrój w kostkę 2–3 cm, dopraw solą i 1 łyżką curry.",
    "Na mocnym ogniu rozgrzej 1 łyżkę oliwy. Smaż kurczaka w 2 partiach po 5 min, odłóż.",
-   "Na drugiej łyżce oliwy smaż cebulę 4 min, dodaj czosnek, imbir i drugą łyżkę curry na 1 min.",
+   "Na drugiej łyżce oliwy smaż pokrojoną w kostkę cebulę 4 min, dodaj czosnek, imbir, kurkumę i drugą łyżkę curry na 1 min.",
    "Wlej pomidory (400 g) i 200 ml wody, dodaj odsączoną ciecierzycę (240 g — cała puszka) i kurczaka. Duś 15 min.",
    "RYŻ (w czasie duszenia): 120 g ugotuj dziś, 120 g jutro świeży.",
    "ZDEJMIJ Z OGNIA i odczekaj 1 min. Jogurt (200 g) zahartuj 3 łyżkami sosu i wmieszaj. Połowę curry przełóż do pojemnika."
@@ -4969,8 +4969,8 @@
     "produkt": "wieprzowina mielona",
     "ilosc": 700,
     "jednostka": "g",
-    "kcal": 1050,
-    "bialko": 140,
+    "kcal": 1610,
+    "bialko": 119,
     "grupa": null,
     "uwaga": null,
     "kategoria": "zamrażarka",
@@ -5065,19 +5065,19 @@
    "czosnek 3 ząbki, oregano, bazylia, szczypta cukru, sól, pieprz"
   ],
   "razem": {
-   "kcal": 2627,
-   "bialko": 202
+   "kcal": 3187,
+   "bialko": 181
   },
   "na_porcje": {
-   "kcal": 657,
-   "bialko": 50
+   "kcal": 797,
+   "bialko": 45
   },
   "tylko_wybor": false,
   "weekend": false,
   "warianty": [],
   "kroki": [
-   "Mięso (700 g) wymieszaj z jajkiem, 20 g parmezanu, 1 ząbkiem czosnku, ¾ łyżeczki soli i pieprzem. Mokrymi dłońmi uformuj ok. 20 pulpetów.",
-   "Na patelni rozgrzej 1 łyżkę oliwy. Smaż cebulę i startą marchew 4 min, dodaj resztę czosnku.",
+   "Mięso (700 g) wymieszaj z jajkiem, 20 g parmezanu, 1 ząbkiem czosnku, ¾ łyżeczki soli i pieprzem. Mokrymi dłońmi uformuj ok. 20 pulpetów (każdy wielkości piłeczki pingpongowej, ok. 4 cm).",
+   "Na patelni (min. 28 cm albo szerokim garnku) rozgrzej 1 łyżkę oliwy. Smaż pokrojoną w kostkę cebulę i startą marchew 4 min, dodaj resztę czosnku.",
    "Wlej passatę (700 g) i 150 ml wody, dodaj oregano, bazylię, szczyptę cukru i sól. Zagotuj.",
    "Włóż pulpety do sosu, przykryj i duś 20 min na małym ogniu, raz delikatnie obracając.",
    "KUSKUS: 120 g zalej 200 ml wrzątku ze szczyptą soli, przykryj na 5 min. Drugie 120 g zrób jutro.",
@@ -5429,8 +5429,8 @@
     "produkt": "wieprzowina mielona",
     "ilosc": 700,
     "jednostka": "g",
-    "kcal": 1050,
-    "bialko": 140,
+    "kcal": 1610,
+    "bialko": 119,
     "grupa": null,
     "uwaga": null,
     "kategoria": "zamrażarka",
@@ -5537,19 +5537,19 @@
    "czosnek 3 ząbki, kmin, papryka słodka i wędzona, bulion 1 l (1 kostka na 1 l wody)"
   ],
   "razem": {
-   "kcal": 2428,
-   "bialko": 199
+   "kcal": 2988,
+   "bialko": 178
   },
   "na_porcje": {
-   "kcal": 607,
-   "bialko": 50
+   "kcal": 747,
+   "bialko": 44
   },
   "tylko_wybor": false,
   "weekend": false,
   "warianty": [],
   "kroki": [
    "W garnku rozgrzej 1 łyżkę oliwy. Smaż mięso (700 g) na mocnym ogniu 8 min, rozbijając łopatką. Dopraw solą, kminem i papryką.",
-   "Dodaj cebulę, papryki w kostce, posiekane chili i czosnek. Smaż 5 min.",
+   "Dodaj pokrojoną w kostkę cebulę, papryki w kostce, posiekane chili i czosnek. Smaż 5 min.",
    "Wlej passatę (700 g) i 1 l bulionu. Dodaj odsączoną fasolę (480 g — 2 puszki) i kukurydzę (200 g). Gotuj 20 min.",
    "Zdejmij z ognia. HARTOWANIE ŚMIETANY: 200 g śmietany (całe opakowanie) wymieszaj w kubku z 3 łyżkami gorącej zupy, potem wlej do garnka, mieszając."
   ],
@@ -5753,7 +5753,7 @@
   "warianty": [],
   "kroki": [
    "Do kielicha wkładaj w tej kolejności: mleko, skyr, odżywka, kakao gorzkie, miód, na końcu owoce mrożone. Tak blender nie stanie.",
-   "Blenduj 30–45 s na wysokich obrotach, aż będzie gładko.",
+   "Blenduj 30–45 s na wysokich obrotach, aż będzie gładko. Całość to ok. litra — jeśli kielich jest mniejszy niż 1,5 l, zrób w 2 partiach.",
    "Za gęsty? Dolej 30–50 ml wody (0 kcal)."
   ],
   "odgrzewanie": null,
@@ -6621,9 +6621,9 @@
   "weekend": false,
   "warianty": [],
   "kroki": [
-   "Piekarnik nagrzej do 180°C (albo airfryer do 170°C). Dwa małe naczynia żaroodporne wyłóż papierem do pieczenia.",
+   "Piekarnik nagrzej do 180°C (albo airfryer do 170°C). Dwa małe naczynia żaroodporne (każde jak duży kubek lub większe) wyłóż papierem do pieczenia.",
    "Płatki (100 g), jaja, banana, mleko (200 ml), odżywkę (30 g), kakao (2 łyżeczki), cynamon, proszek do pieczenia i szczyptę soli zblenduj albo rozgnieć widelcem na gęste ciasto.",
-   "Przełóż po połowie do naczyń. Piecz 22–25 min, aż wierzch się zetnie, a środek będzie jeszcze lekko wilgotny.",
+   "Przełóż po połowie do naczyń (do ⅔ wysokości — ciasto wyrośnie). Piecz 22–25 min, aż wierzch się zetnie, a środek będzie jeszcze lekko wilgotny.",
    "KREM: skyr (200 g) wymieszaj z masłem orzechowym (20 g). Połóż na ciepłej owsiance."
   ],
   "odgrzewanie": null,
@@ -6839,9 +6839,9 @@
   "warianty": [],
   "kroki": [
    "WIECZOREM: odsyp 150 g mrożonych malin do miseczki i wstaw do lodówki.",
-   "Twaróg (300 g) rozgnieć widelcem z jajkami, mąką (50 g) i szczyptą soli. Ciasto ma być gęste, ale lepkie.",
-   "Mokrymi dłońmi formuj małe placki (ok. 8 szt., grubość 1,5 cm).",
-   "Na patelni rozgrzej 1 łyżkę oleju. Smaż syrniki na średnim ogniu po 3 min z każdej strony, aż będą złote.",
+   "Twaróg (300 g) — jeśli jest mokry, odsącz go chwilę na sitku i odciśnij w ściereczce — rozgnieć widelcem z jajkami, mąką (50 g) i szczyptą soli. Ciasto ma być gęste, ale lepkie.",
+   "Mokrymi dłońmi formuj małe placki (ok. 8 szt., średnica ok. 6 cm, grubość 1,5 cm).",
+   "Na patelni rozgrzej 1 łyżkę oleju. Smaż syrniki w 2 partiach na średnim ogniu po 3 min z każdej strony, aż będą złote i ścięte w środku.",
    "MUS: owoce rozgnieć widelcem z miodem. Syrniki podaj z jogurtem (100 g), musem i granolą (40 g)."
   ],
   "odgrzewanie": null,
@@ -7793,7 +7793,7 @@
    {
     "nazwa": "cytryna (sok)",
     "produkt": "cytryna",
-    "ilosc": 0.5,
+    "ilosc": 0.125,
     "jednostka": "szt.",
     "kcal": 0,
     "bialko": 0,
@@ -7987,7 +7987,7 @@
    {
     "nazwa": "cytryna (sok)",
     "produkt": "cytryna",
-    "ilosc": 0.5,
+    "ilosc": 0.125,
     "jednostka": "szt.",
     "kcal": 0,
     "bialko": 0,
@@ -8012,9 +8012,9 @@
   "weekend": true,
   "warianty": [],
   "kroki": [
-   "Tuńczyka odsącz i rozgnieć widelcem z serkiem wiejskim (80 g), kukurydzą (40 g), sokiem z cytryny i pieprzem.",
+   "Tuńczyka odsącz i rozgnieć widelcem z serkiem wiejskim (80 g), odsączoną kukurydzą (40 g), sokiem z cytryny i pieprzem.",
    "Ogórka pokrój w cienkie paski. Tortillę podgrzej 20 s na suchej patelni.",
-   "Na tortillę połóż sałatę (25 g), pastę z tuńczyka i ogórka. Zwiń ciasno i zawiń w folię."
+   "Na środek tortilli połóż sałatę (25 g), pastę z tuńczyka i ogórka, zostawiając 3 cm wolnego brzegu. Zagnij boki do środka, zwiń ciasno i zawiń w folię."
   ],
   "odgrzewanie": null,
   "uwaga": "Najlepszy na świeżo (weekend). Zrobiony dzień wcześniej mięknie, dlatego apka nie układa go sama w tygodniu — możesz go wybrać ręcznie.",
@@ -8406,7 +8406,7 @@
    {
     "nazwa": "limonka (sok)",
     "produkt": "limonka",
-    "ilosc": 0.5,
+    "ilosc": 0.25,
     "jednostka": "szt.",
     "kcal": 0,
     "bialko": 0,
@@ -8445,7 +8445,7 @@
   "kroki": [
    "WIECZOREM: makaron ryżowy (50 g) zalej wrzątkiem na czas z opakowania (zwykle 4–5 min), odcedź i przepłucz zimną wodą.",
    "WIECZOREM: kurczaka (175 g) pokrój w paski i usmaż na suchej patelni 6–7 min (albo airfryer 190°C, 10 min). Ostudź.",
-   "WIECZOREM: sOS: masło orzechowe (10 g), sos sojowy (1½ łyżki), sok z limonki, ½ drobno posiekanej papryczki chili i odrobinę czosnku wymieszaj z 1 łyżką ciepłej wody.",
+   "WIECZOREM: SOS: masło orzechowe (10 g), sos sojowy (1½ łyżki), sok z limonki, ½ drobno posiekanej papryczki chili i odrobinę czosnku wymieszaj z 1 łyżką ciepłej wody.",
    "WIECZOREM: ogórka i marchew zetrzyj na tarce w słupki. Wymieszaj wszystko z makaronem i sosem, posyp orzeszkami (15 g). Przełóż do pojemnika."
   ],
   "odgrzewanie": null,
@@ -9146,7 +9146,7 @@
    "RYŻ: 100 g przepłucz i ugotuj w osolonej wodzie wg opakowania.",
    "Na patelni rozgrzej oliwę (1 łyżka). Smaż cebulę 4 min, dodaj resztę czosnku, imbir, garam masalę i kurkumę na 1 min.",
    "Wlej passatę (300 g) i 100 ml wody, gotuj 5 min.",
-   "Kurczaka z marynaty obsmaż osobno na suchej patelni po 2–3 min z każdej strony (albo airfryer 200°C, 10 min), przełóż do sosu i duś 8 min.",
+   "Kurczaka z marynaty otrzyj z nadmiaru jogurtu (żeby się nie przypalił) i obsmaż osobno na drugiej suchej patelni albo w garnku, bo pierwsza patelnia jest zajęta sosem, po 2–3 min z każdej strony (albo airfryer 200°C, 10 min), przełóż do sosu i duś 8 min.",
    "ZDEJMIJ Z OGNIA: śmietanę (100 g) zahartuj 3 łyżkami sosu i wlej na patelnię, mieszając. Podaj na ryżu, posyp natką."
   ],
   "odgrzewanie": null,
@@ -9367,7 +9367,7 @@
    {
     "nazwa": "limonka (sok)",
     "produkt": "limonka",
-    "ilosc": 0.5,
+    "ilosc": 0.25,
     "jednostka": "szt.",
     "kcal": 0,
     "bialko": 0,
@@ -9382,7 +9382,7 @@
   ],
   "razem": {
    "kcal": 1258,
-   "bialko": 121
+   "bialko": 120
   },
   "na_porcje": {
    "kcal": 629,
@@ -9394,7 +9394,7 @@
   "kroki": [
    "Kurczaka (350 g) pokrój w cienkie paski, dopraw kminem, papryką wędzoną, czosnkiem, solą i pieprzem. Usmaż na suchej patelni 6–7 min (albo airfryer 190°C, 10 min). Odstaw.",
    "Paprykę pokrój w cienkie paski i podsmaż 3 min na tej samej patelni z ½ łyżki oliwy.",
-   "SALSA: pomidory krojone (200 g) wymieszaj z cebulą czerwoną (40 g, kawałek jednej sztuki) posiekaną drobno, sokiem z limonki i solą. Nadmiar soku z puszki odlej.",
+   "SALSA: pomidory krojone (200 g) odcedź z nadmiaru soku z puszki i wymieszaj z cebulą czerwoną (40 g, kawałek jednej sztuki) posiekaną drobno, sokiem z limonki i solą.",
    "Na połowie każdej tortilli ułóż kurczaka, paprykę i starty ser (90 g), złóż na pół.",
    "Smaż na suchej patelni po 2–3 min z każdej strony, aż ser się roztopi, a tortilla zrumieni. Dociskaj szpatułką.",
    "Pokrój na trójkąty. Podaj z salsą i jogurtem (100 g) wymieszanym z solą i czosnkiem."
@@ -9617,7 +9617,7 @@
    "Na patelni rozgrzej oliwę (½ łyżki). Obsmaż klopsiki na złoto, 5 min, obracając, i odłóż.",
    "Na tej samej patelni smaż cebulę 4 min, dodaj resztę czosnku. Wlej passatę (400 g) i 100 ml wody, dodaj oregano, bazylię, szczyptę cukru i sól.",
    "Włóż klopsiki do sosu, przykryj i duś 15 min na małym ogniu.",
-   "Makaron (120 g) ugotuj al dente. Podaj z klopsikami w sosie, posyp resztą parmezanu (10 g)."
+   "Wodę na makaron nastaw, gdy klopsiki zaczną się dusić. Makaron (120 g) ugotuj al dente. Podaj z klopsikami w sosie, posyp resztą parmezanu (10 g)."
   ],
   "odgrzewanie": null,
   "uwaga": null,
@@ -9852,7 +9852,7 @@
    {
     "nazwa": "limonka (sok)",
     "produkt": "limonka",
-    "ilosc": 0.5,
+    "ilosc": 0.25,
     "jednostka": "szt.",
     "kcal": 0,
     "bialko": 0,
@@ -9867,7 +9867,7 @@
   ],
   "razem": {
    "kcal": 1275,
-   "bialko": 103
+   "bialko": 104
   },
   "na_porcje": {
    "kcal": 638,
@@ -9880,8 +9880,8 @@
    "Na patelni rozgrzej oliwę (½ łyżki). Smaż cebulę 3 min, dodaj czosnek na 30 s.",
    "Dodaj mięso (350 g) i smaż na mocnym ogniu 7 min, rozbijając łopatką. Dopraw kminem, papryką wędzoną, chili i solą.",
    "Dodaj odsączoną fasolę (100 g) i 50 ml wody, duś 5 min, lekko rozgniatając część fasoli.",
-   "SALSA: pomidory krojone (200 g) wymieszaj z sokiem z limonki i solą. Nadmiar soku z puszki odlej. SOS: jogurt (100 g) z solą i odrobiną czosnku.",
-   "Tortille podgrzej 20 s na suchej patelni. Na każdą nałóż mięso z fasolą, sałatę (40 g), ser (30 g), salsę i sos. Zegnij boki do środka i zwiń burrito."
+   "SALSA: pomidory krojone (200 g) odcedź z nadmiaru soku z puszki i wymieszaj z sokiem z limonki i solą. SOS: jogurt (100 g) z solą i odrobiną czosnku.",
+   "Tortille (duże, ok. 30 cm, takie „burrito” – mniejsze się nie zamkną) podgrzej 20 s na suchej patelni. Na każdą nałóż mięso z fasolą, sałatę (40 g), ser (30 g), salsę i sos w pasie na środku, zostawiając ok. 5 cm wolnego brzegu. Zegnij boki do środka i zwiń burrito."
   ],
   "odgrzewanie": null,
   "uwaga": null,
@@ -10143,7 +10143,7 @@
    "SOS TERIYAKI: sos sojowy (2 łyżki), miód (1 łyżka), starty imbir, przeciśnięty czosnek i 2 łyżki wody wymieszaj.",
    "Łososia (350 g) osusz, podziel na 2 kawałki i polej połową sosu na 10 min.",
    "Mrożony brokuł (300 g) gotuj prosto z woreczka na parze lub we wrzątku 4–5 min, odcedź.",
-   "Łososia smaż na patelni z oliwą (½ łyżki) skórą do dołu 4 min, odwróć na 3 min, wlej resztę sosu i gotuj 1 min, aż zgęstnieje (albo airfryer 180°C, 10 min).",
+   "Łososia wyjmij z marynaty i lekko otrzyj (miód z marynaty by się przypalił; zalewę z miski wylej). Smaż na patelni z oliwą (½ łyżki) skórą do dołu (jeśli filet ma skórę) 4 min, odwróć na 3 min, wlej resztę sosu i gotuj 1 min, aż zgęstnieje (albo airfryer 180°C, 10 min).",
    "Podaj na ryżu z brokułem, polej sosem z patelni i posyp sezamem (1 łyżka). Skrop sokiem z ½ limonki."
   ],
   "odgrzewanie": null,
@@ -10350,7 +10350,7 @@
   "weekend": false,
   "warianty": [],
   "kroki": [
-   "Makaron (120 g) ugotuj al dente w osolonej wodzie, odcedź.",
+   "Wodę na makaron zagotuj, gdy kurczak się smaży, a makaron (120 g) ugotuj al dente w osolonej wodzie i odcedź tak, by był gotowy na koniec – nie wcześniej, bo wystygnie.",
    "Kurczaka (350 g) pokrój w kostkę 2 cm, dopraw solą i pieprzem. Na patelni rozgrzej oliwę (1 łyżka) i smaż 5 min na złoto. Odłóż.",
    "Na tej samej patelni smaż cebulę 3 min, dodaj pieczarki (250 g) w plasterkach i smaż 6 min, aż odparuje woda. Dodaj czosnek i tymianek.",
    "Wlej 100 ml bulionu, wróć z kurczakiem, dusz 5 min. ZDEJMIJ Z OGNIA: śmietanę (100 g) zahartuj łyżką sosu i wlej do patelni.",
@@ -10463,8 +10463,8 @@
     "produkt": "wieprzowina mielona",
     "ilosc": 350,
     "jednostka": "g",
-    "kcal": 525,
-    "bialko": 70,
+    "kcal": 805,
+    "bialko": 60,
     "grupa": null,
     "uwaga": null,
     "kategoria": "zamrażarka",
@@ -10533,7 +10533,7 @@
    {
     "nazwa": "cytryna (sok)",
     "produkt": "cytryna",
-    "ilosc": 0.5,
+    "ilosc": 0.25,
     "jednostka": "szt.",
     "kcal": 0,
     "bialko": 0,
@@ -10559,20 +10559,20 @@
    "czosnek 2 ząbki, papryka wędzona, sól, pieprz"
   ],
   "razem": {
-   "kcal": 1197,
-   "bialko": 89
+   "kcal": 1477,
+   "bialko": 78
   },
   "na_porcje": {
-   "kcal": 598,
-   "bialko": 44
+   "kcal": 738,
+   "bialko": 39
   },
   "tylko_wybor": false,
   "weekend": false,
   "warianty": [],
   "kroki": [
    "Bataty (400 g) pokrój w słupki, wymieszaj z ½ łyżki oliwy, papryką wędzoną i solą. Piecz 25 min w 210°C (albo airfryer 200°C, 18 min), przewracając w połowie.",
-   "Mięso (350 g) wymieszaj z jajkiem, 1 ząbkiem czosnku, solą i pieprzem. Uformuj 4 kotlety.",
-   "Smaż na patelni z ½ łyżki oliwy po 5 min z każdej strony, aż będą ścięte w środku.",
+   "Mięso (350 g) wymieszaj z jajkiem, 1 ząbkiem czosnku, solą i pieprzem. Uformuj 4 kotlety okrągłe lub owalne, ok. 9 cm, grubości ok. 2 cm (nie za grube, bo środek się nie zetnie).",
+   "Smaż na patelni z ½ łyżki oliwy na średnim ogniu, po 5 min z każdej strony, pod przykryciem, aż będą ścięte w środku (bez różowego miąższu).",
    "SURÓWKA: marchew zetrzyj na tarce, wymieszaj z jogurtem (100 g), sokiem z cytryny, natką i solą.",
    "Podaj kotlety z batatami i surówką."
   ],
@@ -11010,7 +11010,7 @@
    {
     "nazwa": "cytryna (sok)",
     "produkt": "cytryna",
-    "ilosc": 0.5,
+    "ilosc": 0.25,
     "jednostka": "szt.",
     "kcal": 0,
     "bialko": 0,
@@ -11037,11 +11037,11 @@
   ],
   "razem": {
    "kcal": 944,
-   "bialko": 86
+   "bialko": 87
   },
   "na_porcje": {
    "kcal": 472,
-   "bialko": 43
+   "bialko": 44
   },
   "tylko_wybor": false,
   "weekend": false,
@@ -11050,7 +11050,7 @@
    "Piekarnik 200°C. Cukinię pokrój w półplasterki, pomidorki na pół, wymieszaj z oliwą (1 łyżka), czosnkiem, oregano i solą. Rozłóż na blasze.",
    "Dorsza (350 g) osusz, dopraw solą, pieprzem i sokiem z cytryny. Połóż na warzywach.",
    "Piecz 15 min, aż ryba będzie biała i łatwo się rozpada.",
-   "KUSKUS: 100 g zalej 100 ml wrzątku, przykryj na 5 min, rozdrobnij widelcem.",
+   "KUSKUS (zrób w trakcie pieczenia ryby): 100 g zalej 100 ml wrzątku, przykryj na 5 min, rozdrobnij widelcem.",
    "Podaj rybę z warzywami i kuskusem, posyp pokruszoną fetą (40 g) i natką."
   ],
   "odgrzewanie": null,
@@ -11158,8 +11158,8 @@
     "produkt": "wieprzowina mielona",
     "ilosc": 350,
     "jednostka": "g",
-    "kcal": 525,
-    "bialko": 70,
+    "kcal": 805,
+    "bialko": 60,
     "grupa": null,
     "uwaga": null,
     "kategoria": "zamrażarka",
@@ -11242,12 +11242,12 @@
    "czosnek 2 ząbki, oregano, bazylia, sól, pieprz"
   ],
   "razem": {
-   "kcal": 1540,
-   "bialko": 114
+   "kcal": 1820,
+   "bialko": 104
   },
   "na_porcje": {
-   "kcal": 770,
-   "bialko": 57
+   "kcal": 910,
+   "bialko": 52
   },
   "tylko_wybor": false,
   "weekend": false,
@@ -11256,7 +11256,7 @@
    "Makaron (120 g) ugotuj 2 min krócej niż na opakowaniu, odcedź. Piekarnik 190°C.",
    "Na patelni rozgrzej oliwę (1 łyżka). Smaż cebulę 3 min, dodaj czosnek i mięso (350 g), smaż 7 min, rozbijając.",
    "Dodaj cukinię w kostce, smaż 4 min. Wlej passatę (300 g), dopraw oregano, bazylią, solą i pieprzem, gotuj 5 min.",
-   "Wymieszaj z makaronem, przełóż do naczynia i posyp startym serem (80 g).",
+   "Wymieszaj z makaronem, przełóż do naczynia do zapiekania (ok. 20×30 cm) i posyp startym serem (80 g).",
    "Zapiekaj 15–20 min, aż ser się zarumieni."
   ],
   "odgrzewanie": null,
@@ -11482,7 +11482,7 @@
    "RYŻ: 100 g przepłucz i ugotuj w osolonej wodzie wg opakowania.",
    "W garnku rozgrzej oliwę (1 łyżka). Smaż cebulę 3 min, dodaj czosnek i mięso (350 g), smaż 7 min, rozbijając łopatką.",
    "Dodaj kmin, paprykę wędzoną, chili i oregano. Wlej passatę (300 g) i 100 ml wody.",
-   "Dodaj paprykę w kostce, fasolę (200 g) i kukurydzę (60 g). Gotuj pod przykryciem 20 min.",
+   "Dodaj paprykę w kostce, odsączoną fasolę (200 g) i kukurydzę (60 g). Gotuj pod przykryciem 20 min, od czasu do czasu mieszając.",
    "Podaj z ryżem."
   ],
   "odgrzewanie": null,
@@ -11853,7 +11853,7 @@
    {
     "nazwa": "cytryna (sok)",
     "produkt": "cytryna",
-    "ilosc": 0.5,
+    "ilosc": 0.125,
     "jednostka": "szt.",
     "kcal": 0,
     "bialko": 0,
@@ -12047,7 +12047,7 @@
    {
     "nazwa": "papryczka chili",
     "produkt": "papryczka chili",
-    "ilosc": 0.5,
+    "ilosc": 0.25,
     "jednostka": "szt.",
     "kcal": 0,
     "bialko": 0,
@@ -12074,11 +12074,11 @@
   ],
   "razem": {
    "kcal": 671,
-   "bialko": 38
+   "bialko": 37
   },
   "na_porcje": {
    "kcal": 671,
-   "bialko": 38
+   "bialko": 37
   },
   "tylko_wybor": true,
   "weekend": true,
@@ -12443,8 +12443,8 @@
   "kroki": [
    "WIECZOREM: odsyp 150 g mrożonych malin do miseczki i wstaw do lodówki.",
    "Mąkę (80 g), jaja, mleko (200 ml), odżywkę (30 g) i szczyptę soli zmiksuj lub wymieszaj rózgą na gładkie ciasto bez grudek. Odstaw na 5 min.",
-   "Patelnię posmaruj cienko oliwą (½ łyżki łącznie). Smaż cienkie naleśniki po ok. 1 min z każdej strony (wyjdzie ok. 6 sztuk).",
-   "NADZIENIE: twaróg (200 g) rozgnieć widelcem z połową miodu. MUS: owoce rozgnieć z resztą miodu.",
+   "Patelnię (ok. 24 cm) posmaruj cienko oliwą (½ łyżki łącznie). Wlewaj małą chochlę ciasta i obracaj patelnię, by ciasto rozlało się cienko na całe dno. Smaż cienkie naleśniki po ok. 1 min z każdej strony (wyjdzie ok. 6 sztuk).",
+   "NADZIENIE: twaróg (200 g) rozgnieć widelcem z połową miodu i szczyptą wanilii lub cynamonu. MUS: owoce rozgnieć z resztą miodu.",
    "Na każdy naleśnik połóż twarożek, zawiń i polej musem malinowym."
   ],
   "odgrzewanie": null,
@@ -12629,7 +12629,7 @@
    {
     "nazwa": "cytryna (sok)",
     "produkt": "cytryna",
-    "ilosc": 0.5,
+    "ilosc": 0.25,
     "jednostka": "szt.",
     "kcal": 0,
     "bialko": 0,
@@ -12644,11 +12644,11 @@
   ],
   "razem": {
    "kcal": 1076,
-   "bialko": 70
+   "bialko": 69
   },
   "na_porcje": {
    "kcal": 538,
-   "bialko": 35
+   "bialko": 34
   },
   "tylko_wybor": false,
   "weekend": false,
@@ -12656,8 +12656,8 @@
   "kroki": [
    "Chleb (4 krom.) opiecz w tosterze lub na suchej patelni.",
    "Awokado rozgnieć widelcem z sokiem z cytryny, solą i pieprzem.",
-   "Na patelni (bez tłuszczu na nieprzywierającej, albo z kroplą oleju) usmaż 4 jajka sadzone, 2–3 min, aż białko się zetnie.",
-   "Na tosty: awokado, plasterki szynki (80 g), jajko. Obok serek wiejski (150 g) i pomidorki przekrojone na pół."
+   "Na patelni (bez tłuszczu na nieprzywierającej, albo z kroplą oleju) usmaż 4 jajka sadzone, 2–3 min, aż białko się zetnie (jeśli się nie mieszczą – w dwóch partiach).",
+   "Na tosty: awokado, plasterki szynki (80 g), jajko, na wierzch płatki chili, jeśli lubisz ostre. Obok serek wiejski (150 g) i pomidorki przekrojone na pół."
   ],
   "odgrzewanie": null,
   "uwaga": null,
@@ -12842,7 +12842,7 @@
   "kroki": [
    "WIECZOREM: odsyp 150 g mrożonych malin do miseczki i wstaw do lodówki.",
    "Płatki (100 g), twaróg (150 g), jaja, banana, odżywkę (20 g), cynamon, proszek do pieczenia i szczyptę soli zblenduj na gęste ciasto. Odstaw na 5 min.",
-   "Gofrownicę nagrzej i lekko natłuść. Piecz porcje ciasta po 3–4 min, aż będą złote (wyjdą ok. 4 gofry).",
+   "Gofrownicę nagrzej i lekko natłuść (pędzelkiem z kroplą oleju; w nieprzywierającej można pominąć). Piecz porcje ciasta po 3–4 min, aż będą złote i dadzą się odkleić (wyjdą ok. 4 gofry).",
    "Podaj z jogurtem (150 g) i malinami."
   ],
   "odgrzewanie": null,
@@ -13034,7 +13034,7 @@
   "kroki": [
    "Cukinię (2 szt.) zetrzyj na tarce na grubych oczkach, posól, po 5 min odciśnij wodę. Szynkę (100 g) pokrój w kostkę, fetę (80 g) pokrusz.",
    "Na patelni rozgrzej ½ łyżki oliwy. Smaż cukinię i szynkę z czosnkiem 3 min.",
-   "5 jaj roztrzep z oregano, solą i pieprzem, wylej na patelnię, posyp fetą. Smaż pod przykryciem na małym ogniu 8–10 min, aż się zetnie.",
+   "5 jaj roztrzep z oregano, solą i pieprzem, wylej na patelnię (ok. 26–28 cm, z pokrywką – w mniejszej będzie za gruba i nie zetnie się w środku), posyp fetą. Smaż pod przykryciem na małym ogniu 8–10 min, aż wierzch się zetnie, a środek nie będzie płynny. Podziel na kliny, po połowie na porcję.",
    "Podziel na porcje. Podaj z chlebem."
   ],
   "odgrzewanie": null,
@@ -13435,7 +13435,7 @@
   "kroki": [
    "Cukinie (3 szt.) zetrzyj na tarce, posól i po 5 min mocno odciśnij wodę. Ser (60 g) zetrzyj, szynkę (100 g) pokrój w drobną kostkę.",
    "Wymieszaj cukinię z jajkami, mąką (80 g), serem, szynką, pieprzem i czosnkiem.",
-   "Na patelni rozgrzej oliwę (1 łyżka). Smaż małe placki (po 2 łyżki ciasta) 3 min z każdej strony na średnim ogniu.",
+   "Na patelni rozgrzej oliwę (1 łyżka). Smaż małe placki (po 2 łyżki ciasta, rozsmaruj na płasko do ok. 7 cm) 3 min z każdej strony na średnim ogniu; odwracaj dopiero, gdy spód jest ścięty. Smaż partiami po kilka naraz, gotowe trzymaj pod przykryciem.",
    "SOS: jogurt (150 g) z koperkiem, solą i odrobiną czosnku. Podaj z plackami."
   ],
   "odgrzewanie": null,
@@ -13611,7 +13611,7 @@
    {
     "nazwa": "cytryna (sok)",
     "produkt": "cytryna",
-    "ilosc": 0.5,
+    "ilosc": 0.25,
     "jednostka": "szt.",
     "kcal": 0,
     "bialko": 0,
@@ -13626,11 +13626,11 @@
   ],
   "razem": {
    "kcal": 438,
-   "bialko": 37
+   "bialko": 38
   },
   "na_porcje": {
    "kcal": 438,
-   "bialko": 37
+   "bialko": 38
   },
   "tylko_wybor": false,
   "weekend": false,
@@ -13814,7 +13814,7 @@
    {
     "nazwa": "cytryna (sok)",
     "produkt": "cytryna",
-    "ilosc": 0.5,
+    "ilosc": 0.25,
     "jednostka": "szt.",
     "kcal": 0,
     "bialko": 0,
@@ -14468,7 +14468,7 @@
    {
     "nazwa": "limonka (sok)",
     "produkt": "limonka",
-    "ilosc": 0.5,
+    "ilosc": 0.25,
     "jednostka": "szt.",
     "kcal": 0,
     "bialko": 0,
@@ -14496,7 +14496,7 @@
    "WIECZOREM: ryż (40 g) ugotuj w osolonej wodzie wg opakowania, odcedź i ostudź.",
    "WIECZOREM: kurczaka (175 g) pokrój w kostkę, dopraw kminem, papryką wędzoną, solą i pieprzem. Usmaż na suchej patelni 6–7 min (albo airfryer 190°C, 10 min). Ostudź.",
    "WIECZOREM: fasolę (100 g) i kukurydzę (50 g) odsącz. Paprykę pokrój w kostkę, sałatę porwij.",
-   "WIECZOREM: sOS: jogurt (60 g) z sokiem z limonki, solą i pieprzem. Wymieszaj wszystko, sos zabierz osobno."
+   "WIECZOREM: SOS: jogurt (60 g) z sokiem z limonki, solą i pieprzem. Wymieszaj wszystko, sos zabierz osobno."
   ],
   "odgrzewanie": null,
   "uwaga": null,
@@ -15012,8 +15012,8 @@
     "produkt": "wieprzowina mielona",
     "ilosc": 350,
     "jednostka": "g",
-    "kcal": 525,
-    "bialko": 70,
+    "kcal": 805,
+    "bialko": 60,
     "grupa": null,
     "uwaga": null,
     "kategoria": "zamrażarka",
@@ -15084,18 +15084,18 @@
    "czosnek 2 ząbki, oregano, bazylia, sól, pieprz"
   ],
   "razem": {
-   "kcal": 1297,
-   "bialko": 101
+   "kcal": 1577,
+   "bialko": 91
   },
   "na_porcje": {
-   "kcal": 648,
-   "bialko": 50
+   "kcal": 788,
+   "bialko": 46
   },
   "tylko_wybor": false,
   "weekend": false,
   "warianty": [],
   "kroki": [
-   "Makaron (120 g) ugotuj al dente w osolonej wodzie.",
+   "Makaron (120 g) ugotuj al dente w osolonej wodzie – wrzuć go dopiero, gdy sos zacznie się dusić, żeby był ciepły na koniec.",
    "Na patelni rozgrzej oliwę (½ łyżki). Smaż mięso (350 g) na mocnym ogniu 6 min, rozbijając łopatką. Dopraw solą i pieprzem.",
    "Dodaj cebulę i cukinię w kostce, smaż 3 min, dodaj czosnek na 30 s.",
    "Wlej passatę (350 g) i 100 ml wody, dodaj oregano i bazylię. Duś bez przykrycia 12 min.",
@@ -15306,7 +15306,7 @@
    "Dorsza (350 g) osusz, podziel na 2 porcje, dopraw solą i pieprzem.",
    "Na patelni rozgrzej oliwę (1 łyżka). Smaż cebulę 3 min, dodaj czosnek na 30 s. Wlej pomidory (400 g), dodaj oregano i paprykę, gotuj 5 min.",
    "Włóż dorsza i mrożony szpinak (100 g). Przykryj i duś na małym ogniu 8 min, aż ryba będzie się rozchodzić.",
-   "KUSKUS: 120 g zalej 200 ml wrzątku ze szczyptą soli, przykryj na 5 min, rozdrobnij widelcem.",
+   "KUSKUS (w czasie ostatnich 5 min duszenia ryby, żeby był gorący na talerzu): 120 g zalej 200 ml wrzątku ze szczyptą soli, przykryj talerzem na 5 min, rozdrobnij widelcem.",
    "Podaj dorsza z sosem na kuskusie, posyp pokruszoną fetą (30 g)."
   ],
   "odgrzewanie": null,
@@ -15517,7 +15517,7 @@
   "weekend": false,
   "warianty": [],
   "kroki": [
-   "MAKARON: dziś ugotuj 140 g al dente w osolonej wodzie, jutro drugie 140 g świeże.",
+   "MAKARON: dziś ugotuj 140 g al dente w osolonej wodzie (ok. 10 min, wstaw wodę, gdy kurczak się dusi, żeby makaron nie stygł pół godziny), jutro drugie 140 g świeże.",
    "Kurczaka (700 g) pokrój w kostkę 2–3 cm, dopraw solą, pieprzem i tymiankiem.",
    "Na mocnym ogniu rozgrzej 1 łyżkę oliwy. Smaż kurczaka w 2 partiach po 5 min, odłóż.",
    "Na drugiej łyżce oliwy smaż cebulę 4 min, dodaj pieczarki (500 g) w plasterkach i smaż 7 min, aż odparują. Dodaj czosnek.",
@@ -15650,8 +15650,8 @@
     "produkt": "wieprzowina mielona",
     "ilosc": 700,
     "jednostka": "g",
-    "kcal": 1050,
-    "bialko": 140,
+    "kcal": 1610,
+    "bialko": 119,
     "grupa": null,
     "uwaga": null,
     "kategoria": "zamrażarka",
@@ -15746,12 +15746,12 @@
    "czosnek 3 ząbki, papryka słodka i wędzona, majeranek, sól, pieprz"
   ],
   "razem": {
-   "kcal": 2590,
-   "bialko": 188
+   "kcal": 3150,
+   "bialko": 166
   },
   "na_porcje": {
-   "kcal": 648,
-   "bialko": 47
+   "kcal": 788,
+   "bialko": 42
   },
   "tylko_wybor": false,
   "weekend": false,
@@ -15760,7 +15760,7 @@
    "Na mocnym ogniu rozgrzej 1 łyżkę oliwy. Smaż mięso (700 g) 8 min, rozbijając łopatką. Dopraw solą, pieprzem i papryką wędzoną, odłóż.",
    "Na drugiej łyżce oliwy smaż cebulę 4 min, dodaj czosnek. Dodaj papryki i cukinie w kostce, smaż 5 min.",
    "Wróć z mięsem, wlej passatę (400 g) i 200 ml wody, dodaj paprykę słodką i majeranek. Duś bez przykrycia 15 min.",
-   "RYŻ (w czasie duszenia): 100 g ugotuj dziś, 100 g jutro świeży.",
+   "RYŻ (w czasie duszenia): 100 g ugotuj dziś w osolonej wodzie (ok. 12 min, na 2 szklanki wody), odcedź, 100 g jutro świeży.",
    "Do porcji dodaj starty ser (po 15 g). Połowę leczo przełóż do pojemnika."
   ],
   "odgrzewanie": "Leczo w garnku 5–7 min na małym ogniu z łyżką wody. Ryż ugotuj świeży.",
@@ -15885,8 +15885,8 @@
     "produkt": "wieprzowina mielona",
     "ilosc": 700,
     "jednostka": "g",
-    "kcal": 1050,
-    "bialko": 140,
+    "kcal": 1610,
+    "bialko": 119,
     "grupa": null,
     "uwaga": null,
     "kategoria": "zamrażarka",
@@ -15957,21 +15957,21 @@
    "czosnek 3 ząbki, majeranek, sól, pieprz"
   ],
   "razem": {
-   "kcal": 2730,
-   "bialko": 198
+   "kcal": 3290,
+   "bialko": 177
   },
   "na_porcje": {
-   "kcal": 682,
-   "bialko": 50
+   "kcal": 822,
+   "bialko": 44
   },
   "tylko_wybor": false,
   "weekend": false,
   "warianty": [],
   "kroki": [
-   "Piekarnik nagrzej do 200°C. Ziemniaki (1000 g) obierz, pokrój w cienkie plasterki i gotuj we wrzątku 6 min, odcedź.",
+   "Piekarnik nagrzej do 200°C. Ziemniaki (1000 g) obierz, pokrój w cienkie plasterki (ok. 3 mm) i gotuj w osolonym wrzątku 6 min, odcedź.",
    "Na patelni rozgrzej oliwę (1 łyżka). Smaż cebulę 3 min, dodaj mięso (700 g) i smaż 8 min, rozbijając łopatką. Dopraw solą, pieprzem i majerankiem.",
    "SOS: śmietanę (200 g) wymieszaj ze 100 ml wody i przeciśniętym czosnkiem.",
-   "W naczyniu ułóż połowę ziemniaków, mięso, resztę ziemniaków. Polej sosem i posyp serem (120 g).",
+   "W dużym głębokim naczyniu żaroodpornym (ok. 25×35 cm, wysokie na 6 cm) ułóż połowę ziemniaków, mięso, resztę ziemniaków. Polej sosem i posyp serem (120 g).",
    "Piecz 25 min, aż ser się zarumieni. Odstaw na 5 min i pokrój na 4 porcje.",
    "Połowę zapiekanki przełóż do pojemnika na jutro."
   ],
@@ -16187,9 +16187,9 @@
   "kroki": [
    "WIECZOREM: mięso (700 g) wyjmij z zamrażarki do lodówki.",
    "Wołowinę pokrój w kostkę 2 cm, dopraw solą i pieprzem. W garnku rozgrzej oliwę (1 łyżka), obsmaż mięso w 2 partiach po 4 min, odłóż.",
-   "W tym samym garnku smaż cebulę 4 min, dodaj czosnek, paprykę słodką i kmin na 1 min.",
+   "W tym samym garnku smaż cebulę 4 min, dodaj czosnek, paprykę słodką i kmin na 1 min, na średnim ogniu, ciągle mieszając (papryka przypalona robi gorzką zupę).",
    "Wlej passatę (300 g) i 1,2 l bulionu, wróć z mięsem, dodaj liść laurowy i majeranek. Gotuj pod przykryciem 60 min.",
-   "Dodaj ziemniaki (800 g) w kostce, papryki w kostce i odsączoną fasolę (240 g). Gotuj 30 min, aż mięso i ziemniaki będą miękkie.",
+   "Dodaj ziemniaki (800 g) w kostce 2 cm, papryki w kostce i odsączoną fasolę (240 g). Gotuj 30 min, aż mięso i ziemniaki będą miękkie.",
    "Podaj z kromką chleba (po 1 na porcję)."
   ],
   "odgrzewanie": "W garnku 5–7 min, w razie potrzeby dolej wody.",
@@ -16415,7 +16415,7 @@
   "weekend": false,
   "warianty": [],
   "kroki": [
-   "KURCZAK: 700 g dopraw solą i pieprzem. Airfryer 200°C, 18–20 min, w połowie przewróć (albo patelnia 6–7 min z każdej strony); w środku mięso ma być białe, a sok przejrzysty. Pokrój w kostkę.",
+   "KURCZAK: 700 g (grube piersi przekrój wzdłuż na pół, żeby miały ok. 2 cm grubości) dopraw solą i pieprzem. Airfryer 200°C, 18–20 min w jednej warstwie (jak się nie mieści, w 2 partiach), w połowie przewróć (albo patelnia 6–7 min z każdej strony); w środku mięso ma być białe, a sok przejrzysty. Pokrój w kostkę.",
    "W garnku rozgrzej oliwę (1 łyżka). Smaż cebulę 3 min, dodaj czosnek. Dodaj mrożony kalafior (800 g) prosto z woreczka i ziemniaki (400 g) w kostce.",
    "Wlej 1 l bulionu, gotuj 20 min, aż warzywa będą bardzo miękkie. Zblenduj na gładki krem, dodaj gałkę, sól i pieprz.",
    "ZDEJMIJ Z OGNIA: śmietanę (100 g) zahartuj 3 łyżkami zupy i wlej do garnka.",
@@ -16538,8 +16538,8 @@
     "produkt": "wieprzowina mielona",
     "ilosc": 700,
     "jednostka": "g",
-    "kcal": 1050,
-    "bialko": 140,
+    "kcal": 1610,
+    "bialko": 119,
     "grupa": null,
     "uwaga": null,
     "kategoria": "zamrażarka",
@@ -16634,19 +16634,19 @@
    "czosnek 3 ząbki, oregano, bazylia, szczypta cukru, sól, pieprz, bulion 800 ml (1 kostka na 1 l wody)"
   ],
   "razem": {
-   "kcal": 2323,
-   "bialko": 192
+   "kcal": 2883,
+   "bialko": 171
   },
   "na_porcje": {
-   "kcal": 581,
-   "bialko": 48
+   "kcal": 721,
+   "bialko": 43
   },
   "tylko_wybor": false,
   "weekend": false,
   "warianty": [],
   "kroki": [
    "WIECZOREM: mięso (700 g) wyjmij z zamrażarki do lodówki.",
-   "Mięso wymieszaj z jajkiem, połową parmezanu (20 g), 1 ząbkiem czosnku, ½ łyżeczki soli i pieprzem. Mokrymi dłońmi uformuj ok. 30 małych pulpecików.",
+   "Mięso wymieszaj z jajkiem, połową parmezanu (20 g), 1 ząbkiem czosnku, ½ łyżeczki soli i pieprzem. Mokrymi dłońmi uformuj ok. 30 małych pulpecików (każdy wielkości orzecha włoskiego, ok. 3 cm).",
    "W garnku rozgrzej oliwę (1 łyżka). Smaż cebulę i startą marchew 4 min, dodaj resztę czosnku. Wlej passatę (700 g) i 800 ml bulionu, dodaj oregano, bazylię, cukier i sól. Zagotuj.",
    "Wrzuć pulpeciki do zupy i gotuj na małym ogniu 15 min.",
    "MAKARON: 80 g ugotuj dziś w osobnym garnku, drugie 80 g jutro świeże. Do misek makaron, zupa z pulpecikami i reszta parmezanu."
@@ -16891,9 +16891,9 @@
    "Piekarnik 220°C (góra-dół). Kurczaka (350 g) pokrój w drobną kostkę, oprósz papryką słodką, solą i pieprzem.",
    "Na patelni rozgrzej oliwę (1 łyżka). Smaż kurczaka 5 min na mocnym ogniu, odłóż na talerz.",
    "Na tej samej patelni podsmaż cebulę w kostce 2 min, dodaj pieczarki (250 g) w plasterkach i smaż 6–7 min, aż odparują. Dodaj majeranek, zmiażdżony czosnek, sól i pieprz.",
-   "Bagietkę przekrój wzdłuż, wydrąż trochę miękkiego środka (będzie więcej miejsca na farsz). Posmaruj ketchupem (2 łyżki).",
+   "Bagietkę przekrój wzdłuż, ułóż obie połówki na blasze wyłożonej papierem i wydrąż trochę miękkiego środka (głębokość ok. 2 cm, będzie więcej miejsca na farsz). Posmaruj ketchupem (2 łyżki).",
    "Ułóż farsz: pieczarki z cebulą, na to kurczaka. Posyp startym serem (70 g).",
-   "Piecz 8–10 min, aż ser się roztopi i zarumieni, a brzegi bagietki zrobią się chrupiące. Przekrój na pół — to dwie długie porcje.",
+   "Piecz 8–10 min, aż ser się roztopi i zarumieni, a brzegi bagietki zrobią się chrupiące. Każda z dwóch długich połówek to jedna porcja; jeśli nie mieści się na talerzu, przekrój ją w poprzek na pół.",
    "Sos czosnkowy: wymieszaj jogurt (60 g) ze szczypiorkiem, odrobiną czosnku i solą. Polej zapiekankę tuż przed jedzeniem."
   ],
   "odgrzewanie": null,
@@ -17025,8 +17025,8 @@
     "produkt": "wieprzowina mielona",
     "ilosc": 350,
     "jednostka": "g",
-    "kcal": 525,
-    "bialko": 70,
+    "kcal": 805,
+    "bialko": 60,
     "grupa": null,
     "uwaga": null,
     "kategoria": "zamrażarka",
@@ -17097,12 +17097,12 @@
    "czosnek 2 ząbki, oregano, bazylia, słodka papryka, sól, pieprz"
   ],
   "razem": {
-   "kcal": 1520,
-   "bialko": 109
+   "kcal": 1800,
+   "bialko": 99
   },
   "na_porcje": {
-   "kcal": 760,
-   "bialko": 54
+   "kcal": 900,
+   "bialko": 50
   },
   "tylko_wybor": false,
   "weekend": false,
@@ -17110,9 +17110,9 @@
   "kroki": [
    "Piekarnik 220°C. Na patelni rozgrzej oliwę (1 łyżka), smaż mięso (350 g) 6–7 min, rozbijając na grudki. Dodaj czosnek, oregano, bazylię, paprykę słodką, sól i pieprz.",
    "Wlej passatę (120 g) i gotuj 3 min, aż sos zgęstnieje. Zdejmij z ognia.",
-   "Bagietkę przekrój wzdłuż i lekko wydrąż środek. Wypełnij sosem z mięsem mielonym.",
+   "Bagietkę przekrój wzdłuż, ułóż połówki na blasze wyłożonej papierem i wydrąż środek na ok. 2 cm. Wypełnij sosem z mięsem mielonym.",
    "Posyp paprykę w paski i kukurydzę (40 g), na wierzch ser żółty starty (70 g).",
-   "Piecz 8–10 min, aż ser się zarumieni. Przekrój na pół — dwie długie porcje, smak jak z pizzerii."
+   "Piecz 8–10 min, aż ser się zarumieni. Każda z dwóch długich połówek bagietki to jedna porcja (jeśli nie mieści się na talerzu, przekrój ją w poprzek na pół), smak jak z pizzerii."
   ],
   "odgrzewanie": null,
   "uwaga": "Najlepsza prosto z piekarnika, póki bagietka chrupie. Do tego świeży ogórek albo sałata jako dodatek.",
@@ -17214,8 +17214,8 @@
     "produkt": "wieprzowina mielona",
     "ilosc": 700,
     "jednostka": "g",
-    "kcal": 1050,
-    "bialko": 140,
+    "kcal": 1610,
+    "bialko": 119,
     "grupa": null,
     "uwaga": null,
     "kategoria": "zamrażarka",
@@ -17310,12 +17310,12 @@
    "liść laurowy 2, ziele angielskie 3 kulki, majeranek, sól, pieprz"
   ],
   "razem": {
-   "kcal": 2418,
-   "bialko": 180
+   "kcal": 2978,
+   "bialko": 159
   },
   "na_porcje": {
-   "kcal": 604,
-   "bialko": 45
+   "kcal": 744,
+   "bialko": 40
   },
   "tylko_wybor": false,
   "weekend": false,
@@ -17330,13 +17330,13 @@
   "wystapienia": [],
   "kroki": [
    "Z główki kapusty wytnij głąb. Wrzuć całą główkę do dużego garnka z wrzącą osoloną wodą na 8–10 min, aż liście zmiękną. Zdejmuj liście kolejno i odkładaj (potrzebujesz ok. 16 większych). Grube nerwy przy głąbie spłaszcz nożem.",
-   "RYŻ: 160 g ugotuj do połowy miękkości (ok. 8 min) i ostudź.",
+   "RYŻ: 160 g ugotuj w osolonej wodzie do połowy miękkości (ok. 8 min), odcedź i ostudź.",
    "Rozgrzej 1 łyżkę oliwy i zeszklij na niej posiekaną cebulę (2 szt.) 4 min. Ostudź.",
    "Mięso (700 g) wymieszaj z ryżem, cebulą, jajkiem, 1 łyżeczką soli, pieprzem i majerankiem.",
    "Na każdy liść połóż 2 łyżki farszu, zawiń boki i zwiń jak kopertę. Wyjdzie ok. 16 gołąbków.",
    "Dno garnka wyłóż resztą liści kapusty. Ułóż gołąbki ciasno, szwem do dołu.",
    "Passatę (500 g) wymieszaj z 200 ml wody, 2 liśćmi laurowymi, 3 kulkami ziela angielskiego, solą i pieprzem. Zalej gołąbki.",
-   "Przykryj i duś na małym ogniu 60 min (albo piecz w piekarniku 180°C, pod przykryciem, 60 min).",
+   "Przykryj i duś na małym ogniu 60 min (albo piecz w piekarniku 180°C, pod przykryciem, 60 min). Po 30 min zajrzyj, czy sos nie wykipiał i nie przywarł do dna.",
    "Śmietanę (100 g) wymieszaj w kubku z 3 łyżkami gorącego sosu i wlej do garnka, delikatnie nim potrząsając. Podgrzej 2 min, nie gotuj mocno.",
    "Połowę gołąbków z sosem przełóż do pojemnika na jutro."
   ],
@@ -17539,7 +17539,7 @@
   "weekend": false,
   "warianty": [],
   "kroki": [
-   "Skyr (350 g) wymieszaj trzepaczką z odżywką (30 g), kakao (15 g) i miodem (20 g) na gładki, gęsty mus. Mieszaj ok. 2 min, aż nie będzie grudek.",
+   "Skyr (350 g) wymieszaj trzepaczką z odżywką (30 g), kakao (15 g), miodem (20 g) i szczyptą soli na gładki, gęsty mus. Mieszaj ok. 2 min, aż nie będzie grudek.",
    "Owoce mrożone (200 g) rozmroź na talerzu ok. 10 min albo podgrzej w mikrofalówce 1 min, żeby puściły sok.",
    "Do dwóch szklanek nakładaj warstwami: mus, owoce z sokiem, znowu mus. Na wierzch granola (50 g), którą dosyp tuż przed jedzeniem."
   ],
@@ -17726,7 +17726,7 @@
   "kroki": [
    "Piekarnik nagrzej do 190°C (airfryer 180°C). Jabłka umyj, odetnij czapeczki i wydrąż gniazda nasienne, zostawiając dno.",
    "Twaróg (150 g) rozgnieć widelcem z posiekanymi orzechami (25 g), miodem (15 g) i cynamonem. Nadziej tym jabłka.",
-   "Piecz 20 min (w airfryerze 15 min), aż jabłka zmiękną, ale nie rozpadną się.",
+   "Jabłka ustaw w naczyniu lub na blasze, przykryj czapeczkami i piecz 20 min (w airfryerze 15 min), aż zmiękną, ale nie rozpadną się.",
    "Podaj ciepłe, z kleksem skyru (150 g) na wierzchu."
   ],
   "odgrzewanie": null,
@@ -17893,7 +17893,7 @@
   "warianty": [],
   "kroki": [
    "Owoce mrożone (300 g) wsyp do blendera prosto z zamrażarki, dodaj skyr (300 g), odżywkę (30 g) i miód (20 g).",
-   "Blenduj na przemian z dociskaniem, 1–2 min, aż powstanie gładka masa jak lody. Jeśli blender stoi, dodaj łyk mleka.",
+   "Blenduj na przemian z dociskaniem, 1–2 min, aż powstanie gładka masa jak lody. Jeśli blender stoi, dodaj łyk wody.",
    "Nałóż do dwóch miseczek i posyp granolą (30 g). Jedz od razu, zanim się roztopi."
   ],
   "odgrzewanie": null,
@@ -18252,7 +18252,7 @@
   "warianty": [],
   "kroki": [
    "Banany rozgnieć widelcem na papkę (albo zblenduj) i wymieszaj z jajkami, płatkami owsianymi (50 g) i odżywką (20 g). Odstaw na 5 min, żeby płatki napęczniały.",
-   "Patelnię nieprzywierającą rozgrzej na średnim ogniu i lekko wysmaruj olejem. Smaż małe placuszki po 2–3 min z każdej strony, aż się zarumienią.",
+   "Patelnię nieprzywierającą rozgrzej na średnim ogniu i lekko wysmaruj olejem. Nakładaj ciasto łyżką, formując małe placuszki o średnicy ok. 7 cm, i smaż po 2–3 min z każdej strony; przewróć dopiero, gdy brzegi się zetną i wierzch zacznie bąbelkować, bo bez mąki są kruche.",
    "Podaj ze skyrem (150 g) i dżemem (20 g)."
   ],
   "odgrzewanie": null,
@@ -18631,8 +18631,8 @@
   "weekend": false,
   "warianty": [],
   "kroki": [
-   "Twaróg (200 g) rozgnieć widelcem i zmiksuj ze skyrem (100 g), jajkami, odżywką (20 g) i miodem (15 g) na gładką masę bez grudek.",
-   "Masę przelej do dwóch kokilek lub kubków żaroodpornych. Piecz w 160°C (airfryer lub piekarnik) 20–25 min, aż brzegi się zetną, a środek lekko drży.",
+   "Twaróg (200 g) dokładnie rozgnieć widelcem (albo przetrzyj przez sitko) i wymieszaj ze skyrem (100 g), jajkami, odżywką (20 g) i miodem (15 g) na gładką masę bez grudek.",
+   "Piekarnik nagrzej wcześniej do 160°C (airfryer też rozgrzej). Masę przelej do dwóch kokilek lub kubków żaroodpornych, ustaw na blasze i piecz w 160°C 20–25 min, aż brzegi się zetną, a środek lekko drży.",
    "Ostudź 10 min. Owoce mrożone (100 g) podgrzej w mikrofalówce 1 min i polej nimi sernik."
   ],
   "odgrzewanie": null,
@@ -18820,7 +18820,7 @@
   "warianty": [],
   "kroki": [
    "Awokado przekrój, wyjmij pestkę i wyskrob miąższ do blendera. Dodaj banana w kawałkach.",
-   "Dodaj skyr (300 g), kakao (20 g), miód (20 g) i odżywkę (30 g). Blenduj 1–2 min, aż mus będzie jedwabiście gładki.",
+   "Dodaj skyr (300 g), kakao (20 g), miód (20 g), odżywkę (30 g) i szczyptę soli. Blenduj 1–2 min, aż mus będzie jedwabiście gładki.",
    "Rozlej do dwóch szklanek lub miseczek. Schłodź 10 min w zamrażarce albo jedz od razu. Dla ozdoby plasterek banana."
   ],
   "odgrzewanie": null,
@@ -21029,7 +21029,7 @@
   "warianty": [],
   "kroki": [
    "Do kielicha wkładaj w tej kolejności: mleko, skyr, odżywka, kakao, miód, na końcu granola (na wierzch zostaw odrobinę). Tak blender nie stanie.",
-   "Blenduj 30–45 s na wysokich obrotach, aż będzie gładko.",
+   "Blenduj 30–45 s na wysokich obrotach, aż będzie gładko. Zostawioną granolę posyp na wierzch.",
    "Za gęsty? Dolej 30–50 ml wody (0 kcal)."
   ],
   "odgrzewanie": null,
@@ -21203,7 +21203,7 @@
   "weekend": false,
   "warianty": [],
   "kroki": [
-   "Do kielicha wkładaj w tej kolejności: mleko, skyr, odżywka, daktyle, masło orzechowe. Tak blender nie stanie.",
+   "Do kielicha wkładaj w tej kolejności: mleko, skyr, odżywka, daktyle (bez pestek, najlepiej namoczone), masło orzechowe. Tak blender nie stanie.",
    "Blenduj 30–45 s na wysokich obrotach, aż będzie gładko.",
    "Za gęsty? Dolej 30–50 ml wody (0 kcal)."
   ],
@@ -22336,7 +22336,7 @@
   "weekend": false,
   "warianty": [],
   "kroki": [
-   "Do kielicha wkładaj w tej kolejności: mleko, skyr, jogurt, odżywka, sok z połowy cytryny, miód, na końcu granola. Tak blender nie stanie.",
+   "Do kielicha wkładaj w tej kolejności: mleko, skyr, jogurt, odżywka, sok z połowy cytryny (wyciśnij ją wcześniej, pestki wyjmij), miód, na końcu granola. Tak blender nie stanie.",
    "Blenduj 30–45 s na wysokich obrotach, aż będzie gładko.",
    "Za gęsty? Dolej 30–50 ml wody (0 kcal)."
   ],
@@ -22528,7 +22528,7 @@
   "weekend": false,
   "warianty": [],
   "kroki": [
-   "Do kielicha wkładaj w tej kolejności: mleko, skyr, odżywka, chia, miód, na końcu mrożone owoce. Tak blender nie stanie.",
+   "Do kielicha wkładaj w tej kolejności: mleko, skyr, odżywka, chia, miód, na końcu mrożone owoce. Tak blender nie stanie. Wypij od razu, chia po kilku minutach zagęszcza koktajl.",
    "Blenduj 30–45 s na wysokich obrotach, aż będzie gładko.",
    "Za gęsty? Dolej 30–50 ml wody (0 kcal)."
   ],
@@ -23051,7 +23051,7 @@
   "weekend": false,
   "warianty": [],
   "kroki": [
-   "Do kielicha wkładaj w tej kolejności: mleko, skyr, odżywka, kakao, czekolada, na końcu pistacje. Tak blender nie stanie.",
+   "Do kielicha wkładaj w tej kolejności: mleko, skyr, odżywka, kakao, czekolada (połamana na kostki), na końcu pistacje. Tak blender nie stanie.",
    "Blenduj 30–45 s na wysokich obrotach, aż będzie gładko.",
    "Za gęsty? Dolej 30–50 ml wody (0 kcal)."
   ],
@@ -23380,7 +23380,7 @@
   "weekend": false,
   "warianty": [],
   "kroki": [
-   "Do kielicha wkładaj w tej kolejności: mleko, skyr, odżywka, kawa rozpuszczalna, miód, na końcu pistacje. Tak blender nie stanie.",
+   "Do kielicha wkładaj w tej kolejności: mleko, skyr, odżywka, kawa rozpuszczalna (rozpuszczona wcześniej w łyżce ciepłej wody), miód, na końcu pistacje. Tak blender nie stanie.",
    "Blenduj 30–45 s na wysokich obrotach, aż będzie gładko.",
    "Za gęsty? Dolej 30–50 ml wody (0 kcal)."
   ],
@@ -24854,7 +24854,7 @@
   "weekend": false,
   "warianty": [],
   "kroki": [
-   "Do kielicha wkładaj w tej kolejności: mleko, skyr, odżywka, daktyle, masło orzechowe. Tak blender nie stanie.",
+   "Do kielicha wkładaj w tej kolejności: mleko, skyr, odżywka, daktyle (bez pestek, najlepiej namoczone), masło orzechowe. Tak blender nie stanie.",
    "Blenduj 30–45 s na wysokich obrotach, aż będzie gładko.",
    "Za gęsty? Dolej 30–50 ml wody (0 kcal)."
   ],
@@ -25027,7 +25027,7 @@
   "weekend": false,
   "warianty": [],
   "kroki": [
-   "Do kielicha wkładaj w tej kolejności: mleko, skyr, odżywka, kawa rozpuszczalna, kakao, masło orzechowe, na końcu banan. Tak blender nie stanie.",
+   "Do kielicha wkładaj w tej kolejności: mleko, skyr, odżywka, kawa rozpuszczalna (rozpuszczona wcześniej w łyżce ciepłej wody), kakao, masło orzechowe, na końcu banan. Tak blender nie stanie.",
    "Blenduj 30–45 s na wysokich obrotach, aż będzie gładko.",
    "Za gęsty? Dolej 30–50 ml wody (0 kcal)."
   ],
@@ -25861,7 +25861,7 @@
   "weekend": false,
   "warianty": [],
   "kroki": [
-   "Do kielicha wkładaj w tej kolejności: mleko, skyr, jogurt, odżywka, sok z ćwiartki cytryny, miód, na końcu granola. Tak blender nie stanie.",
+   "Do kielicha wkładaj w tej kolejności: mleko, skyr, jogurt, odżywka, sok z ćwiartki cytryny (wyciśnij ją wcześniej, pestki wyjmij), miód, na końcu granola. Tak blender nie stanie.",
    "Blenduj 30–45 s na wysokich obrotach, aż będzie gładko.",
    "Za gęsty? Dolej 30–50 ml wody (0 kcal)."
   ],
@@ -26032,7 +26032,7 @@
   "weekend": false,
   "warianty": [],
   "kroki": [
-   "Do kielicha wkładaj w tej kolejności: mleko, skyr, odżywka, chia, miód, na końcu mrożone owoce. Tak blender nie stanie.",
+   "Do kielicha wkładaj w tej kolejności: mleko, skyr, odżywka, chia, miód, na końcu mrożone owoce. Tak blender nie stanie. Wypij od razu, chia po kilku minutach zagęszcza koktajl.",
    "Blenduj 30–45 s na wysokich obrotach, aż będzie gładko.",
    "Za gęsty? Dolej 30–50 ml wody (0 kcal)."
   ],

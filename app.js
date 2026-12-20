@@ -3865,7 +3865,7 @@ const dzienTxt = iso => `${DNI_KR[(new Date(iso + 'T12:00:00').getDay() + 6) % 7
 // więc da się go sprawdzić i wykonać także po zakupach zrobionych wcześniej.
 // Woreczki potrzebne do jednego dania: sałatki pakuję po jednej porcji (osobny woreczek na każdą sałatkę), reszta to jeden woreczek na danie.
 function woreczkiDla(g, i, dt) {
-  const nb = g.nF || 1, baza = { dt, dish: g.dish.nazwa, slot: g.slot };
+  const nb = skala(g, i) || g.nF || 1, baza = { dt, dish: g.dish.nazwa, slot: g.slot };   // z gośćmi: tyle, ile lista zakupów i przypomnienie
   if (i.worek) return Array.from({ length: Math.round(nb) }, () => ({ g: Math.round(i.ilosc), sal: true, ...baza }));
   return [{ g: Math.round(i.ilosc * nb), ...baza }];
 }
@@ -3980,7 +3980,7 @@ function oknoMamWDomu(prod) {
       <button class="btn glowny szeroki" id="mamZapisz">Zapisz ilość</button>
       <button class="btn szeroki" data-mam-dopisz="${esc(prod)}" style="margin-top:8px">Mam wystarczająco (uzupełnij brakujące)</button>`
     : `<div class="okno-gora"><h2>${esc(prod)}</h2><button class="strz" data-zamknij aria-label="Zamknij">${IK.x}</button></div>
-      <p class="mute"><b>Tego nie ma w lodówce.</b>${p.stanInna ? ` Masz ${esc(p.stanInna)}, ale w innej jednostce niż w przepisach.` : ''} Na wybrane dni potrzeba <b>${fmtStan(potrzeba, u)}</b>. Ile chcesz dodać do lodówki?</p>${pole}
+      <p class="mute"><b>Tego nie ma w lodówce.</b>${p.stanInna ? ` Masz ${esc(p.stanInna)}, ale w innej jednostce niż w przepisach.` : ''} Na wybrane dni potrzeba <b>${fmtStan(potrzeba, u)}</b>${/\.$/.test(fmtStan(potrzeba, u)) ? '' : '.'} Ile chcesz dodać do lodówki?</p>${pole}
       <button class="btn glowny szeroki" id="mamZapisz">Dodaj do lodówki</button>`;
   $('#modal').hidden = false;
   setTimeout(() => { const i = $('#mam-q'); if (i) { i.focus(); i.select(); } }, 60);
@@ -4201,7 +4201,8 @@ function widokUstawienia(pierwszy) {
   formStart = JSON.parse(JSON.stringify(p0));
   $('#zapisz').onclick = async () => {
     const o = zbierz();
-    if (!zapotrzebowanie(o.ona) || !zapotrzebowanie(o.on)) { pokazToast('Uzupełnij wiek, wagę i wzrost dla obojga.'); return; }
+    { const zle = OS.find(pp => o[pp].wiek < 10 || o[pp].wiek > 110 || o[pp].waga < 25 || o[pp].waga > 300 || o[pp].wzrost < 100 || o[pp].wzrost > 230); if (zle) { pokazToast('Sprawdź wartości: wiek 10–110 lat, waga 25–300 kg, wzrost 100–230 cm.'); return; } }
+    if (!zapotrzebowanie(o.ona) || !zapotrzebowanie(o.on)) { const pusty = [...document.querySelectorAll('[data-p]')].find(el => el.tagName !== 'SELECT' && ['wiek', 'waga', 'wzrost'].includes(el.dataset.k) && !el.value.trim()); if (pusty) { pusty.scrollIntoView({ block: 'center', behavior: 'smooth' }); pusty.focus({ preventScroll: true }); } pokazToast('Uzupełnij wiek, wagę i wzrost dla obojga.'); return; }
     const nisko = OS.filter(pp => { const z = zapotrzebowanie(o[pp]); return z && z.kcal < z.bmr; });
     if (nisko.length && !(await pytaj('Cel poniżej podstawowej przemiany', `${nisko.map(pp => ETY[pp]).join(' i ')}: ustawione kalorie są niższe niż to, co ciało zużywa w spoczynku. Na dłużej może to powodować osłabienie. Zapisać mimo to?`, 'Zapisz mimo to'))) return;
     // zapisuję tylko osobę, której dane ktoś tu zmienił — nie nadpiszę zmian zrobionych w tym czasie na drugim telefonie
@@ -4355,7 +4356,7 @@ function widokDzis() {
     o += pominLista(day, d);
     // postęp dnia
     const zjed = p => sum(sloty.filter(({ g }) => zjedz_(g)), ({ g }) => sum(g.porcje.filter(q => q.d === d && q.p === p), q => q.kcal + (g.dosypka && p === 'on' ? g.dosypka.kcal : 0)));
-    const zjedB = p => sum(sloty.filter(({ g }) => zjedz_(g)), ({ g }) => sum(g.porcje.filter(q => q.d === d && q.p === p), q => q.b + (g.dosypka && p === 'on' ? g.dosypka.b : 0)));
+    const zjedB = p => sum(sloty.filter(({ g }) => zjedz_(g)), ({ g }) => sum(g.porcje.filter(q => q.d === d && q.p === p), q => q.b + (g.dosypka && p === 'on' ? g.dosypka.b : 0))) + sum((day && day.poza && day.poza[p]) || [], x => x.b || 0);
     o += `<div class="postep">${OS.filter(p => !nieob(day, p)).map(p => { const baza = bazaDnia(plan, c, d, p), cel = baza ? baza.kcal : x[p].kcal, bCel = baza ? baza.b : x[p].b, z = zjed(p) + pozaKcal(day, p), pr = cel ? Math.round(z / cel * 100) : 0; return `<div class="${p}"><div class="kolo ${pr > 100 ? 'ponad' : ''}" style="--d:${(Math.min(100, pr) * 1.1938).toFixed(1)}"><svg viewBox="0 0 44 44" aria-hidden="true"><circle class="t" r="19" cx="22" cy="22"/><circle class="w" r="19" cx="22" cy="22"/></svg><span>${pr > 100 ? `<span>+${r0(z - cel)}</span><small>ponad</small>` : `<span data-licz="${Math.max(0, r0(cel - z))}">${Math.max(0, r0(cel - z))}</span><small>zostało</small>`}</span></div><div class="kolo-tx"><b>${ETY[p]}</b><span>${r0(z)} <em>/ ${r0(cel)} kcal</em></span><small>białko <span class="bbk">${r0(zjedB(p))}</span> <span class="nb">/ ${r0(bCel)} g</span></small></div></div>`; }).join('')}</div>`;
     o += `<h2>Narzędzia</h2><div class="narzedzia">${paskAkcji(['czas', 'poza', 'skan', 'spont', 'waga', 'zakupy'])}</div>`;
     o += kartaJutroLink();
@@ -5689,8 +5690,13 @@ async function aktualizujApke() {
 (async function start() {
   try { await wczytajBaze(); }
   catch (e) { $('#view').innerHTML = '<p class="pusty">Nie udało się wczytać bazy dań. Sprawdź połączenie i odśwież.</p>'; return; }
-  await Obr.wczytaj();   // własne zdjęcia dań
-  rysuj();
+  try { await Obr.wczytaj(); } catch (e) { /* zdjęcia są dodatkiem */ }   // własne zdjęcia dań
+  try { rysuj(); }
+  catch (e) {
+    $('#view').innerHTML = '<p class="pusty">Zapisane dane są uszkodzone i aplikacja nie może ich wyświetlić.</p><p class="pusty"><button class="btn" id="napraw-dane" type="button">Wyczyść dane i uruchom od nowa</button></p>';
+    const nb = $('#napraw-dane'); if (nb) nb.onclick = () => { if (!nb.dataset.pewny) { nb.dataset.pewny = '1'; nb.textContent = 'Na pewno? Dotknij jeszcze raz — dane z tego telefonu znikną'; return; } try { localStorage.clear(); } catch (x) { /* nic */ } location.reload(); };
+    return;
+  }
   try {
     const ks = window.caches ? (await caches.keys()).filter(k => /^plan-v\d+$/.test(k)).sort((a, b) => parseInt(a.slice(6)) - parseInt(b.slice(6))) : [], w = ks.pop() || '', st = LS.get('wersja', '');
     window._wersja = w; if (w) { if (st && st !== w) pokazToast('Zaktualizowano aplikację do wersji ' + w.replace('plan-', '') + '.'); LS.set('wersja', w); }

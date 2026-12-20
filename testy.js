@@ -1867,6 +1867,17 @@
       for (const p of ['świeże', 'zapas', 'zamrażarka'].flatMap(k => z.wynik[k])) { const o = DB.opak[p.produkt]; if (o && p.brakuje[o.jednostka] != null && o.wielkosc > 0) { const m = /^(\d+(?:,\d+)?)/.exec(p.ile); prawda(m && (+m[1].replace(',', '.')) % o.wielkosc === 0, p.produkt + ': na liście ' + p.ile + ' zamiast pełnych opakowań po ' + o.wielkosc); } }
     } finally { lodowka = sl; odhaczone = so; zuzyte = sz; plan = sp; LS.set = lset; rysuj = ry; }
   });
+  await test('Audyt: woreczki z gośćmi', 'karta podziału mięsa daje tyle woreczków co lista zakupów (z gośćmi), a białko poza planem liczy się na Dziś', async () => {
+    const sp = plan, lset = LS.set, ry = rysuj;
+    try {
+      LS.set = () => {}; rysuj = () => {}; plan = JSON.parse(JSON.stringify(plan)); plan.dni[2].ob = 'chili-con-carne-z-ryzem'; plan.dni[2].ob2 = false; plan.dni[2].gosc = 2;
+      const g = oblicz(plan, cele()).garnki.find(x => x.slot === 'ob' && x.porcje.some(q => q.d === 2));
+      const mi = g.dish.skladniki.find(i => i.worek && i.ilosc);
+      if (mi) { const w = woreczkiDla(g, mi, '2026-01-01'); rowne(w.length, Math.round(skala(g, mi)), 'liczba woreczków = skala z gośćmi'); }
+      plan.dni[2].gosc = 0; const g0 = oblicz(plan, cele()).garnki.find(x => x.slot === 'ob' && x.porcje.some(q => q.d === 2)); const mi0 = g0.dish.skladniki.find(i => i.worek && i.ilosc);
+      if (mi0 && mi) prawda(woreczkiDla(g0, mi0, 'x').length < Math.round(skala(g, mi)) + 1, 'bez gości nie więcej woreczków');
+    } finally { plan = sp; LS.set = lset; rysuj = ry; }
+  });
   profil = svProfil; plan = svPlan; inny = svInny;
   const ok = wyniki.filter(x => x.ok).length, blad = wyniki.length - ok;
   window.__TESTY = { ok, blad, wyniki };

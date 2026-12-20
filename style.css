@@ -5,10 +5,10 @@
 :root {
   --bg: #F4F2EF; --bg2: #F4F2EF; --card: #FFFFFF; --pole: #EFEBE4; --pole2: #E6E0D6;
   --ink: #14203A; --mute: #55607A; --line: #DEDAD2; --nav: #FFFFFF;
-  --akc: #C2562F; --akc-ink: #FFFFFF; --akc-tlo: #F9E7DE;
+  --akc: #A94826; --akc-ink: #FFFFFF; --akc-tlo: #F9E7DE;
   --prim: #14203A; --prim-ink: #FFFFFF;
   --zielony: var(--akc); --zielony2: var(--akc); --zielony-tlo: var(--akc-tlo); --moc: var(--prim); --moc-ink: var(--prim-ink);
-  --ok: #2F7D62; --ok-tlo: #DDEEE7;
+  --ok: #276B53; --ok-tlo: #DDEEE7;
   --ostrz: #8A5A12; --ostrz-tlo: #F3E6C8; --bad: #B03A56; --bad-tlo: #F8E1E6;
   --ona: #B03A56; --on: #2D5FA0; --ona-tlo: #F6E3EA; --on-tlo: #E1EAF5;
   --cien: 0 0 0 1px #E6E2DA;
@@ -964,6 +964,8 @@ details.tyg-sum > .btn { margin-bottom: var(--sp4); }
 .wyb-chipy::-webkit-scrollbar { display: none; }
 .wyb-chipy .chip { flex: none; white-space: nowrap; }
 .wyb-chipy .chip b { margin-left: 2px; font-weight: 600; opacity: .65; }
+.wyb-chipy .chip.akt b { opacity: 1; }
+.jutro-nazwa small { flex: none; white-space: nowrap; margin-left: 6px; align-self: center; }
 .wyb-nag { display: flex; align-items: center; gap: var(--sp2); margin: var(--sp4) 2px var(--sp1); font-size: var(--t-xs); font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--mute); }
 .wyb-ile { margin: 6px 0 var(--sp2); font-size: var(--t-s); }
 .wyb-opis { margin: 6px 0 0; font-size: var(--t-s); }

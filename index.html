@@ -8,6 +8,7 @@
 <meta name="theme-color" content="#F4F2EF" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0F1626" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Plan">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <link rel="icon" href="icons/icon-192.png">
@@ -24,6 +25,19 @@
 <div id="gotuj" hidden></div>
 <div id="toast" role="status" aria-live="polite" hidden></div>
 <div id="modal" hidden><div id="modal-box"></div></div>
+<script>
+/* Ratunek: gdy start aplikacji padnie na uszkodzonych danych, ekran nie zostaje na „Wczytuję…”, tylko pokazuje przycisk naprawy. */
+(function () {
+  function ratunek() {
+    var v = document.getElementById('view');
+    if (!v || v.textContent.indexOf('Wczytuję') < 0) return;
+    v.innerHTML = '<p class="pusty">Aplikacja nie mogła się uruchomić — zapisane dane mogą być uszkodzone.</p><p class="pusty"><button class="btn" id="napraw-dane" type="button">Wyczyść dane i uruchom od nowa</button></p>';
+    document.getElementById('napraw-dane').onclick = function () { if (!this.dataset.pewny) { this.dataset.pewny = '1'; this.textContent = 'Na pewno? Dotknij jeszcze raz — dane z tego telefonu znikną'; return; } try { localStorage.clear(); } catch (x) {  } location.reload(); };
+  }
+  window.addEventListener('error', function () { setTimeout(ratunek, 3000); });
+  window.addEventListener('unhandledrejection', function () { setTimeout(ratunek, 3000); });
+})();
+</script>
 <script src="obrazki.js"></script>
 <script src="app.js"></script>
 <script type="module" src="sync.js"></script>

@@ -431,8 +431,8 @@
       lodowka.musztarda.g = 34.66; zmienLodowke('musztarda', 'g', -4); rowne(lodowka.musztarda.g, 30.66, 'powyżej 20 g zostaje');
       zmienLodowke('musztarda', 'g', -18); rowne(lodowka.musztarda.g, 0, '12,66 g to zjedzone');
       lodowka = { 'chia': { g: 2.6e-15 }, 'sałata': { g: 3 }, 'chrzan': { g: 21.69 }, 'jaja': { 'szt.': 0.5 }, 'mleko 2%': { ml: 9 } }; migrujUjemneStany();
-      rowne([lodowka.chia.g, lodowka['sałata'].g, lodowka.chrzan.g, lodowka.jaja['szt.'], lodowka['mleko 2%'].ml], [0, 0, 21.69, 0.5, 0], 'migracja zeruje kilka gramów i zaokrąglenia, zostawia resztę');
-      zmienLodowke('sałata', 'g', 5); rowne(lodowka['sałata'].g, 5, 'dodanie małej ilości działa');
+      rowne([lodowka.chia.g, lodowka['sałata'].g, lodowka.chrzan.g, lodowka.jaja['szt.'], lodowka['mleko 2%'].ml], [0, 3, 21.69, 0.5, 9], 'migracja czyści tylko zaokrąglenia; ręcznie wpisane kilka gramów zostaje');
+      zmienLodowke('sałata', 'g', 5); rowne(lodowka['sałata'].g, 8, 'dodanie małej ilości działa (3 g zostało, +5)');
     } finally { lodowka = sl; LS.set = lset; lodData = sd; }
   });
   await test('Zakupy', 'odhaczenia z dzisiaj nie znikają, gdy drugi telefon ma inaczej wybrane dni; z wczoraj zamykają starą wyprawę', async () => {
@@ -646,7 +646,7 @@
       wydatki = []; wydMies = null; widokWydatki(); prawda(/Brak paragonów/.test($('#view').innerHTML), 'pusty stan');
       wydatki = [{ data: '2026-11-02', sklep: 'Lidl', suma: 44.92, rabaty: 0 }]; prawda(/data-tab="wydatki"/.test(kartaWydatkiLink()) && /listopad: 44,92 zł/.test(kartaWydatkiLink()), 'skrót do wydatków w Zakupach');
       { const z0 = zakladka, ps = plan; try { zakladka = 'zakupy'; LS.set('zakPokaz', isoDzis()); widokZakupy(); prawda(/data-tab="wydatki"/.test($('#view').innerHTML), 'Zakupy mają skrót do wydatków'); zakladka = 'wiecej'; widokWiecej(); prawda(!/data-tab="wydatki"/.test($('#view').innerHTML), 'w Więcej nie ma osobnej opcji wydatków'); } finally { zakladka = z0; plan = ps; } }
-      wydatki = []; prawda(kartaWydatkiLink() === '', 'bez paragonów brak skrótu');
+      wydatki = []; prawda(/data-tab="wydatki"/.test(kartaWydatkiLink()) && /Dodaj pierwszy paragon/.test(kartaWydatkiLink()), 'bez paragonów kafel też jest, z zachętą');
     } finally { wydatki = sw; wydMies = sm; ceny = sc; $('#view').innerHTML = view; }
   });
   await test('Opisz tydzień', 'dni bez planu nie wpadają na dziś, zakresy dni, „bez ryb”, „zimno”', async () => {
@@ -1877,6 +1877,77 @@
       plan.dni[2].gosc = 0; const g0 = oblicz(plan, cele()).garnki.find(x => x.slot === 'ob' && x.porcje.some(q => q.d === 2)); const mi0 = g0.dish.skladniki.find(i => i.worek && i.ilosc);
       if (mi0 && mi) prawda(woreczkiDla(g0, mi0, 'x').length < Math.round(skala(g, mi)) + 1, 'bez gości nie więcej woreczków');
     } finally { plan = sp; LS.set = lset; rysuj = ry; }
+  });
+  // ---------- regresje: rozjeżdżająca się lodówka ----------
+  const piaskownica = async fn => {   // kopia stanu, bez zapisu na dysk i bez rysowania
+    const sp = plan, si = inny, sl = lodowka, so = odhaczone, sz = zuzyte, sd = lodData, zm = zamiennik, lset = LS.set, ry = rysuj, sy = window.Sync, sc = chmuraStart, ldel = LS.del;
+    try { LS.set = () => {}; LS.del = () => {}; rysuj = () => {}; window.Sync = undefined; plan = JSON.parse(JSON.stringify(plan)); inny = null; lodowka = {}; odhaczone = {}; zuzyte = {}; lodData = {}; await fn(); }
+    finally { plan = sp; inny = si; lodowka = sl; odhaczone = so; zuzyte = sz; lodData = sd; zamiennik = zm; LS.set = lset; LS.del = ldel; rysuj = ry; window.Sync = sy; chmuraStart = sc; $('#toast').hidden = true; }
+  };
+  const zPolem = (html, fn) => { const b = $('#modal-box'), s = b.innerHTML; b.innerHTML = html; try { fn(); } finally { b.innerHTML = s; $('#modal').hidden = true; } };
+  await test('Lodówka: wpis ręczny', 'mała ilość i „1 200” nie zerują produktu; pole ma czytelną szerokość', () => piaskownica(() => {
+    ustawLodowke('kurczak', 'g', liczbaIle('15', 'g')); rowne(lodowka.kurczak.g, 15);
+    rowne([liczbaIle('1 200', 'g'), liczbaIle('1.200', 'g'), liczbaIle('1,5', 'szt.'), isNaN(liczbaIle('abc', 'g'))], [1200, 1200, 1.5, true]);
+    const v = $('#view'), h = v.hidden, s = v.innerHTML; v.hidden = false;
+    try { widokLodowka(); const i = v.querySelector('input[data-sp]'); prawda(i.offsetWidth >= 40 && i.offsetWidth <= 80, 'szerokość pola ilości: ' + i.offsetWidth); prawda(v.querySelector('.stan-nm').offsetWidth > 80, 'nazwa ma miejsce'); }
+    finally { v.innerHTML = s; v.hidden = h; }
+  }));
+  await test('Lodówka: nazwy', '„Wiele naraz” nie dopasowuje po kawałku słowa (sól, sok, papryka mielona, „2 jajka”)', () => piaskownica(() => {
+    zPolem('', () => szybkieDodanie('sól\nsok jabłkowy 1 l\npapryka mielona\n2 jajka'));
+    rowne(Object.keys(lodowka).sort(), ['jaja', 'papryka mielona', 'sok jabłkowy', 'sól'].sort()); rowne(lodowka.jaja['szt.'], 2);
+    lodowka = {}; zPolem('', () => szybkieDodanie('jajka 550 g\npomidorki koktajlowe 250 g'));
+    rowne([lodowka.jaja['szt.'], lodowka['pomidorki koktajlowe']['szt.']], [10, 16.7], 'gramy przeliczone na sztuki jak w przepisach');
+  }));
+  await test('Shake', 'odznaczenie oddaje tylko to, co naprawdę zdjęto', () => piaskownica(() => {
+    const day = plan.dni[0]; przelaczShake(day, 'ona', true); przelaczShake(day, 'ona', false); rowne(lodowka, {}, 'pusta lodówka zostaje pusta');
+    lodowka = { 'mleko 2%': { ml: 100 } }; przelaczShake(day, 'ona', true); przelaczShake(day, 'ona', false); rowne(lodowka, { 'mleko 2%': { ml: 100 } });
+  }));
+  await test('Zjedzone', '„ułóż od nowa” i powrót do wspólnego dania nie gubią składników', () => piaskownica(() => {
+    let w = oblicz(plan, cele()), g = w.garnki.find(x => x.slot === 'sn');
+    const zapas = gg => { for (const [p, , , u] of skladGarnka(gg)) (lodowka[p] = lodowka[p] || {})[u] = 50000; };
+    zapas(g); zjedz(g, g.d, true); const z = JSON.stringify(zuzyte), l = JSON.stringify(lodowka), id = g.dish.id;
+    ulozTydzien(plan.start); rowne(JSON.stringify(zuzyte), z, 'zjedzone zostaje'); rowne(JSON.stringify(lodowka), l, 'lodówka bez zmian');
+    rowne(oblicz(plan, cele()).garnki.find(x => x.slot === 'sn' && x.d === g.d).dish.id, id, 'zjedzone danie zostaje');
+    zuzyte = {}; lodowka = {}; const d = 5; delete plan.dni[d].dla; plan.dni[d].dla = { ona: { sn: DB.pula.sn.find(x => x.id !== plan.dni[d].sn).id } };
+    g = oblicz(plan, cele()).garnki.find(x => x.d === d && x.slot === 'snona'); zapas(g); const przed = JSON.stringify(lodowka);
+    zjedz(g, d, true); prawda(JSON.stringify(lodowka) !== przed, 'zdjęte'); czyscDla(d, 'sn', ['ona']); rowne(JSON.stringify(lodowka), przed, 'oddane'); rowne(zuzyte, {});
+  }));
+  await test('Cofanie', '„Cofnij” odwraca tylko swoją zmianę, dopisane przez drugi telefon zostaje', () => piaskownica(() => {
+    lodowka = { 'mleko 2%': { ml: 500 } }; const sn = snapStanu(); zmienLodowke('mleko 2%', 'ml', 1000); zmienLodowke('ryż', 'g', 400); odhaczone['zak|ryż'] = { g: 400 }; const po = snapStanu();
+    zmienLodowke('mleko 2%', 'ml', 2000); zmienLodowke('jaja', 'szt.', 10); odhaczone['zak|jaja'] = { 'szt.': 10 };
+    const z = zakladka; zakladka = 'dzis'; try { przywrocSnap(sn, po); } finally { zakladka = z; }
+    rowne(lodowka, { 'mleko 2%': { ml: 2500 }, jaja: { 'szt.': 10 } }); rowne(Object.keys(odhaczone), ['zak|jaja']);
+  }));
+  await test('Synchronizacja', 'przed pobraniem chmury porządki nic nie wysyłają, a ręczna ilość idzie jako wartość', async () => piaskownica(async () => {
+    const wys = [], czekaj = async () => { await Promise.resolve(); await Promise.resolve(); };
+    await czekaj(); window.Sync = { kod: 'x', swieze: false, zapisz: p => wys.push(...p) }; chmuraStart = plan.start;
+    lodowka = { 'pierś z kurczaka': { g: 300 } }; porzadki(migrujNazwy); await czekaj(); rowne(wys, []); rowne(lodowka, { kurczak: { g: 300 } });
+    window.Sync.swieze = true; ustawLodowke('ryż', 'g', 500); await czekaj(); rowne(wys.find(x => x[0].join('.') === 'lodowka.ryż.g')[1], 500);
+  }));
+  await test('Gotowanie', '„W tym kroku” bierze składniki z właściwego kroku także po przeliczeniu; goście zwiększają wodę i nie dostają się domownikom', () => piaskownica(() => {
+    const d = 0; plan.dni[d].ob = 'zupa-cebulowa-z-grzanka-serowa'; plan.dni[d].ob2 = false; delete plan.dni[d].dla; delete plan.dni[d].nb; delete plan.dni[d].pom; plan.dni[d].gosc = 0;
+    const gar = () => oblicz(plan, cele()).garnki.find(x => x.d === d && x.slot === 'ob');
+    const woda = g => parseFloat(g.dish.kroki.map(k => krokPrzeliczony(g, k)).join(' ').match(/([\d,]+) l wody/)[1].replace(',', '.'));
+    const w0 = woda(gar()); plan.dni[d].gosc = 2; const g = gar(); prawda(woda(g) > w0 * 1.2, 'wody więcej dla gości'); prawda(/Goście/.test(podzialPorcji(g)), 'wiersz dla gości');
+    otworzGotowanie(g, false); prawda(got.oryg.every(k => g.dish.kroki.includes(k)) && got.oryg.length === got.kroki.length, 'oryginały kroków'); zamknijGotowanie(true);
+    prawda(wykryjTimery('duś 1,5–2 h').length === 1, 'timer dla godzin');
+  }));
+  await test('Koktajl bez owoców: kalorie', 'kcal porcji bez owoców zgadzają się ze składnikami, pozostałe porcje bez zmian, z lodówki schodzi cały garnek', () => piaskownica(() => {
+    const d = 0, k = [...DB.dania.values()].find(x => maOwoce(x) && x.typ === 'koktajl'), day = plan.dni[d]; day.k18 = k.id; delete day.dla; delete day.nb; delete day.pom; delete day.bezOw;
+    const gar = () => oblicz(plan, cele()).garnki.find(x => x.d === d && x.slot === 'k18'), por = (g, p) => g.porcje.find(q => q.p === p).kcal;
+    const a = gar(); przelaczOwoce(d, 'k18', 'ona'); const b = gar(); prawda(por(b, 'ona') < por(a, 'ona'), 'mniej kcal'); rowne(Math.round(por(b, 'on')), Math.round(por(a, 'on')), 'druga porcja bez zmian'); rowne(Math.round(udzialDnia(b, d) * 1000), 1000, 'udział dnia');
+    przelaczOwoce(d, 'k18', 'on'); const z = gar(); prawda(!z.dish.kroki.map(x => krokPrzeliczony(z, x)).some(x => /na końcu (owoce mrożone|mrożone owoce)/.test(x)), 'krok bez owoców');
+  }));
+  await test('Poza planem i 2 dni', 'wpis spoza planu pomniejsza też osobne 13:00; „2 dni” nie chowa osobnego obiadu', () => piaskownica(() => {
+    const d = 0, day = plan.dni[d]; day.m13 = { ona: DB.pula.m13ona[0].id, on: DB.pula.m13on[0].id }; delete day.dla; delete day.nb; delete day.pom; day.poza = { ona: [], on: [] };
+    const k13 = () => sum(oblicz(plan, cele()).garnki.find(x => x.d === d && x.slot === 'm13ona').porcje, q => q.kcal), a = k13();
+    day.poza.ona = [{ n: 'test', k: 500, sl: ['sn', 'm13ona', 'ob', 'k18'] }]; prawda(k13() < a - 20, '13:00 mniejsze');
+    day.ob2 = false; plan.dni[d + 1].ob2 = false; prawda(mozeDwaDni(d), 'można na 2 dni'); day.dla = { ona: { ob: DB.pula.ob1[0].id } }; prawda(!mozeDwaDni(d), 'przy osobnym obiedzie nie');
+  }));
+  await test('Przyciski „Przywróć” i „Wyczyść wybór”', 'każdy ma własny znacznik; data pomiaru z przyszłości jest odrzucana', () => {
+    prawda(/data-przywroc-tydz=/.test(oknoHistoriaTygodni.toString()) && /data-smaki-czysc/.test(widokSmaki.toString()), 'osobne znaczniki');
+    const w = JSON.stringify(waga), lset = LS.set; const el = document.createElement('div'); el.innerHTML = `<input id="wk-ona" value="62"><input id="wd-ona" value="${dodajDni(isoDzis(), 30)}">`; document.body.appendChild(el);
+    try { LS.set = () => {}; zapiszWage('ona'); rowne(JSON.stringify(waga), w, 'waga bez zmian'); } finally { el.remove(); LS.set = lset; $('#toast').hidden = true; }
   });
   profil = svProfil; plan = svPlan; inny = svInny;
   const ok = wyniki.filter(x => x.ok).length, blad = wyniki.length - ok;

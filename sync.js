@@ -11,7 +11,7 @@ const LSx = {
 };
 
 let cfg = null, F = null, db = null, ref = null, unsub = null, kolejka = [];
-const S = { stan: 'start', kod: LSx.get('dom'), blad: null, dostepny: false, ostatni: 0, oczekuje: 0 };
+const S = { stan: 'start', kod: LSx.get('dom'), blad: null, dostepny: false, ostatni: 0, oczekuje: 0, swieze: false };
 
 const powiadom = () => { if (window.App) window.App.syncZmiana(); };
 function nowyKod() {
@@ -52,6 +52,7 @@ async function polacz(kod, noweDane) {
     const r = F.doc(db, 'domy', kod);
     if (noweDane) await F.setDoc(r, noweDane);
     if (unsub) unsub();
+    if (!ref || ref.id !== kod) S.swieze = false;     // nie mam jeszcze danych z serwera dla tego planu
     ref = r; S.kod = kod; LSx.set('dom', kod);
     unsub = F.onSnapshot(r, { includeMetadataChanges: true }, snap => {
       if (!snap.exists()) {
@@ -60,7 +61,7 @@ async function polacz(kod, noweDane) {
       }
       if (snap.metadata.hasPendingWrites) return;          // własna zmiana, jeszcze niepotwierdzona
       S.stan = snap.metadata.fromCache ? 'offline' : 'polaczony';
-      if (!snap.metadata.fromCache) S.ostatni = Date.now();
+      if (!snap.metadata.fromCache) { S.ostatni = Date.now(); S.swieze = true; }
       window.App.zdalny(snap.data());
       powiadom();
     }, e => { S.stan = 'blad'; S.blad = opisBledu(e); powiadom(); });
@@ -82,6 +83,18 @@ function wyslij(zm) {
     .catch(e => { S.oczekuje = Math.max(0, S.oczekuje - 1); S.stan = 'blad'; S.blad = opisBledu(e); powiadom(); });
 }
 
+// Odczyt i zapis w jednej operacji na danych z serwera (tylko online): fn(dane) zwraca listę zapisów. Do migracji, które nie mogą zgubić cudzego przyrostu.
+function transakcja(fn) {
+  if (!ref) return;
+  const r = ref;
+  F.runTransaction(db, async tx => {
+    const snap = await tx.get(r); if (!snap.exists()) return;
+    const args = [];
+    for (const [sciezka, v] of fn(snap.data())) args.push(new F.FieldPath(...sciezka.map(String)), v === undefined ? F.deleteField() : v);
+    if (args.length) tx.update(r, ...args);
+  }).catch(e => { S.blad = opisBledu(e); powiadom(); });
+}
+
 function odlacz() {
   if (unsub) unsub();
   unsub = null; ref = null; kolejka = [];
@@ -99,6 +112,8 @@ window.Sync = {
   get oczekuje() { return S.oczekuje; },
   ponow() { return S.kod ? polacz(S.kod) : Promise.resolve(false); },
   zapisz: wyslij,
+  transakcja,
+  get swieze() { return S.swieze; },
   odlacz,
   link() { return S.kod ? location.origin + location.pathname + '?dom=' + S.kod : null; },
   async utworz() { return polacz(nowyKod(), window.App.stanDoChmury()); },

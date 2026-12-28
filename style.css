@@ -129,6 +129,7 @@ input[type=checkbox], input[type=radio] { width: 24px; height: 24px; accent-colo
 .strz { width: 48px; height: 48px; flex: none; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; background: var(--pole); color: var(--ink); }
 #toast { position: fixed; left: 16px; right: 16px; bottom: calc(80px + var(--safe-b)); z-index: 80; max-width: 560px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: var(--sp3); min-height: 48px; padding: 8px 8px 8px 16px; border-radius: var(--r-m); background: #14203A; color: #EEF1F8; box-shadow: 0 8px 24px -8px rgba(43, 33, 24, .4); animation: wejdz 240ms var(--ease) both; }
 #toast[hidden] { display: none; }
+body:has(#modal:not([hidden])) #toast { top: calc(12px + var(--safe-t)); bottom: auto; }   /* przy otwartym oknie komunikat nie zasłania pól */
 #toast button { min-width: 48px; min-height: 48px; border: 0; background: none; color: #F2976F; font-weight: 600; font-size: 15px; }
 .pytanie { position: fixed; inset: 0; z-index: 200; display: flex; align-items: flex-end; }
 .pytanie-tlo { position: absolute; inset: 0; background: rgba(10, 16, 32, .55); }
@@ -683,7 +684,7 @@ h2.h-posilki { display: flex; align-items: baseline; justify-content: space-betw
 .poza-et { display: flex; align-items: center; gap: var(--sp2); min-width: 96px; min-height: 48px; font-size: var(--t-xs); font-weight: 700; letter-spacing: .06em; }
 .poza-os.ona .poza-et { color: var(--ona); } .poza-os.on .poza-et { color: var(--on); }
 .poza-os > input[type=text] { flex: 1; min-width: 0; }
-.poza-os > input[data-poza-x] { flex: none; width: 64px; text-align: center; }
+.poza-os > input[type=text][data-poza-x] { padding: 0 4px; flex: none; width: 64px; text-align: center; }
 .poza-wyn { flex: 1; min-width: 0; font-size: var(--t-s); }
 .poza-zap { display: flex; align-items: center; gap: var(--sp3); min-height: 48px; margin-top: var(--sp2); font-size: var(--t-s); }
 .poza-zap input, .poza-et input, .adapt-auto input { flex: none; }
@@ -1109,16 +1110,21 @@ button.wyj-przed { display: flex; flex-direction: column; gap: 3px; width: 100%;
 .stan-kol { display: flex; flex-direction: column; gap: 6px; align-items: flex-end; }
 .stan-ster { display: inline-flex; align-items: center; gap: 0; background: var(--pole); border-radius: var(--pill); padding: 0; }
 .stan-ster .stp { width: 48px; height: 48px; min-height: 48px; }
-.stan-ster input { width: 52px; min-width: 0; min-height: 48px; padding: 0; border: 0; border-radius: 0; background: transparent; text-align: center; font: 700 var(--t-m)/1 var(--serif); }
-.stan-ster input:focus { background: transparent; box-shadow: none; }
-.stan-ster .jedn { margin: 0 4px 0 -6px; min-width: 0; color: var(--mute); font-size: var(--t-s); }
+#view .stan-ster input { width: 58px; min-width: 0; min-height: 48px; padding: 0; border: 0; border-radius: 0; background: transparent; text-align: center; font: 700 var(--t-m)/1 var(--serif); }
+#view .stan-ster input:focus { background: transparent; box-shadow: none; }
+.stan-ster .jedn { margin: 0 4px 0 0; min-width: 0; color: var(--mute); font-size: var(--t-s); }
 .stan-ster .btn.maly { min-height: 48px; padding: 0 12px; }
-.jedn-k { font-size: var(--t-s); font-weight: 600; }
+.jedn-k { font-size: var(--t-s); font-weight: 600; padding-left: 12px; }
 .ostrz-txt { color: var(--ostrz); }
 .swiez { display: block; color: var(--mute); font-weight: 400; }
 .swiez.pilne { color: var(--ostrz); font-weight: 600; }
 .pak-info { margin-top: 2px; color: var(--mute); font-size: var(--t-s); font-weight: 500; }
-@media (max-width: 359px) { .stan-ster input { width: 44px; } }
+@media (max-width: 374px) {
+  .stan2 { grid-template-columns: minmax(0, 1fr); gap: var(--sp2); }   /* wąski ekran: nazwa na całą szerokość, pod nią przyciski */
+  .stan-kol { justify-self: end; }
+}
+@media (max-width: 359px) { #view .stan-ster input { width: 48px; } }
+#dod-ilosci .chip { min-width: 48px; }
 
 /* ── dodawanie z lodówki (details + okno) ── */
 details.dodaj-lod { padding: 0 var(--sp4); }
@@ -1712,3 +1718,19 @@ h1 { letter-spacing: -.025em; }
 .got-skl { background: var(--pole); color: var(--ink); font-weight: 700; }
 .prep-dz b { font-family: var(--font); }
 .prep-naj { display: none; }
+
+/* wiersz „Goście” w podziale porcji */
+.podzial .goscie { grid-column: 1 / -1; }
+.podzial .goscie b { color: var(--mute); }
+@media (max-width: 400px) { .dwa.wd-dwa { grid-template-columns: 1fr; } }
+/* 320 px: nazwy na liście zakupów, w rankingu i w listach wyboru nie łamią się w środku słowa */
+@media (max-width: 340px) {
+  .zk-poz { gap: var(--sp2); }
+  .zk-ile { min-width: 0; }
+  .wd-tx b { white-space: normal; }
+  select { padding-right: 30px; background-position: right 8px center; background-size: 16px; }
+  input:not([type=checkbox]):not([type=radio]):not([type=range]), select { padding-left: 10px; }
+  .rk-gora { gap: var(--sp2); }
+  .rk-poz:empty { display: none; }
+  .rk-gora .obr { width: 44px; height: 44px; }
+}

@@ -84,7 +84,7 @@ function wyslij(zm) {
 }
 
 // Odczyt i zapis w jednej operacji na danych z serwera (tylko online): fn(dane) zwraca listę zapisów. Do migracji, które nie mogą zgubić cudzego przyrostu.
-function transakcja(fn) {
+function transakcja(fn, cicho) {   // cicho: porządki w tle, błąd (np. chwilowy brak sieci) nie jest komunikatem dla użytkownika
   if (!ref) return;
   const r = ref;
   F.runTransaction(db, async tx => {
@@ -92,7 +92,7 @@ function transakcja(fn) {
     const args = [];
     for (const [sciezka, v] of fn(snap.data())) args.push(new F.FieldPath(...sciezka.map(String)), v === undefined ? F.deleteField() : v);
     if (args.length) tx.update(r, ...args);
-  }).catch(e => { S.blad = opisBledu(e); powiadom(); });
+  }).catch(e => { if (cicho) return; S.blad = opisBledu(e); powiadom(); });
 }
 
 function odlacz() {
@@ -112,6 +112,8 @@ window.Sync = {
   get oczekuje() { return S.oczekuje; },
   ponow() { return S.kod ? polacz(S.kod) : Promise.resolve(false); },
   zapisz: wyslij,
+  // dane w pamięci uznaję za stare i słucham od nowa: `swieze` wraca dopiero z migawką potwierdzoną przez serwer
+  odswiez() { if (!ref || !S.kod) return Promise.resolve(false); S.swieze = false; return polacz(S.kod); },
   transakcja,
   get swieze() { return S.swieze; },
   odlacz,

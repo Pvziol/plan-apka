@@ -71,6 +71,11 @@ let waga = LS.get('waga', { ona: {}, on: {} });        // waga[osoba][RRRR-MM-DD
 let obw = LS.get('obw', { ona: {}, on: {} });          // obw[osoba][RRRR-MM-DD] = { klatka, talia, biodra, ramie, udo } w cm; wspólne
 let lodowka = LS.get('lodowka', {});                   // lodowka[produkt][jednostka] = ilość; wspólne
 let zuzyte = LS.get('zuzyte', {});                     // "start|dzień|slot" -> co zdjęto z lodówki przy tym daniu; wspólne
+// Księga ruchów: „zjedzone”, „kupione” i shake zapisują pod kluczem sprawy, ile ma ona łącznie zmienić w lodówce. Ten sam zapis z dwóch telefonów to ta sama wartość,
+// więc nic nie liczy się podwójnie (także offline). Opis: patrz „księga ruchów” przy lodówce.
+const poprKs = k => ({ ops: (k && k.ops) || {}, zast: (k && k.zast) || {}, bylo: (k && k.bylo) || {} });
+let ksiega = poprKs(LS.get('ksiega', {}));
+let autoOd = LS.get('autoOd', null), nieZj = LS.get('nieZj', {}), brak = LS.get('brak', {});   // od kiedy minione posiłki schodzą same; ręcznie odznaczone; braki przed dopisaniem zakupów
 let inny = LS.get('inny', null);                         // drugi zapisany tydzień (bieżący albo następny): { start, dni, odhaczone, zuzyte }
 let wyjazd = LS.get('wyjazd', null);                        // tryb wyjazdowy { od, do } (daty RRRR-MM-DD włącznie), wspólny dla obu telefonów
 let zakDni = LS.get('zakDni', null);                      // daty (RRRR-MM-DD), na które robicie zakupy; null = propozycja wg rytmu (pon po obiedzie: wt–pt, piątek: sob–pon)
@@ -142,6 +147,7 @@ function zPaczki(buf) {
     const pk = sc.map(String).join(SEP);
     let kol = null; for (const k of idx.keys()) if (k === pk || k.startsWith(pk + SEP) || pk.startsWith(k + SEP)) { kol = k; break; }
     if (kol === pk && v && v.__inc !== undefined) { const stary = pa[idx.get(pk)]; if (stary[1] && stary[1].__inc !== undefined) { stary[1] = { __inc: stary[1].__inc + v.__inc }; continue; } }
+    if (kol === pk && (sc[0] === 'ops' || sc[0] === 'brak')) { pa[idx.get(pk)] = [sc, v]; continue; }   // księga: liczy się ostatnia wartość, bez dzielenia paczki
     if (kol !== null) nowa();
     idx.set(pk, pa.length); pa.push([sc, v]);
   }
@@ -1254,6 +1260,7 @@ function poprawUklad(k, c, blok, limitMs) {
   return najO;
 }
 function ulozTydzien(start, zachowaj) {
+  autoZjedz();        // minione posiłki schodzą z lodówki, zanim zastąpię ich tydzień
   archiwizuj(true);   // stary układ zostaje w archiwum, zanim go zastąpię nowym
   const c = cele();
   let naj = null, najK = Infinity;
@@ -1273,6 +1280,8 @@ function ulozTydzien(start, zachowaj) {
     }
   });
   if (plan && plan.start === naj.start) naj.dni.forEach((d, i) => { if (plan.dni[i] && plan.dni[i].nb) d.nb = plan.dni[i].nb; if (plan.dni[i] && plan.dni[i].pom) d.pom = plan.dni[i].pom; });   // przy losowaniu tego samego tygodnia zostają dni „bez niego/niej”
+  // tydzień ułożony w połowie: wcześniejszych dni nikt nie jadł wg tego planu, więc nie zdejmą się same
+  naj.dni.forEach((d, i) => { const u = tenSam ? plan.dni[i] && plan.dni[i].uloz : (isoDzis() > naj.start ? isoDzis() : null); if (u) d.uloz = u; });
   const zjedzBlok = zachowajZjedzone(naj, zjedzoneSloty);
   if (tenSam) naj.dni.forEach((d, i) => { for (const p of ['shz', 'shzIle', 'poza']) if (plan.dni[i] && plan.dni[i][p]) d[p] = plan.dni[i][p]; });   // wypite shake'i i rzeczy spoza planu już się wydarzyły
   { // poprawiam układ (zero waste), nie ruszając zablokowanych ani zjedzonych dań
@@ -1467,6 +1476,8 @@ function zakupyDni(wyb) {
     }
     t.dni.forEach((day, d) => { if (wyb.has(dodajDni(t.start, d))) OS.forEach(pp => { if (shakeAkt(day, pp) && !shakeZ(day, pp)) { for (const pr of ['odżywka białkowa', 'mleko 2%']) (uzycia[pr] = uzycia[pr] || new Set()).add(`shake po treningu (${dzienTxt(dodajDni(t.start, d))})`); dodaj('odżywka białkowa', 'zapas', DB.shake[pp].odzywka_g, 'g'); dodaj('mleko 2%', 'świeże', DB.shake[pp].mleko_ml, 'ml'); } }); });
   }
+  // zjedzone, zanim odhaczony zakup trafił do lodówki: ta ilość nadal jest do dopisania (inaczej kupione zniknęłoby z listy)
+  for (const [, pj, q] of brakiAktywne()) { const [pr, u] = rozbij(pj); if (odhaczonyNaLiscie(pr)) dodaj(pr, (DB.produkty.get(pr) || {}).kat, q, u); }
   const wynik = { 'świeże': [], 'zapas': [], 'zamrażarka': [], 'masz': [] };
   for (const [prod, a] of nz) {
     const stl = lodowka[prod] || {};   // kupione pozycje są już w lodówce, więc znikają z listy
@@ -1743,39 +1754,92 @@ const pozostalo = (g, start = plan.start, zuz = zuzyte) => dniGarnka(g).some(d =
 // Shake „wypity”: zdejmuje tyle, ile jest, i zapamiętuje to, żeby odznaczenie nie tworzyło zapasu z niczego.
 function przelaczShake(day, pp, on) {
   const s = DB.shake[pp], poz = [['o', 'odżywka białkowa', 'g', s.odzywka_g], ['m', 'mleko 2%', 'ml', s.mleko_ml]];
+  const d = plan.dni.indexOf(day), K = d >= 0 ? `sh|${plan.start}|${d}|${pp}` : null, juz = K ? wartosc(K) : {};
   day.shz = day.shz || {};
   if (on) {
     const ile = {};
-    for (const [k, p, u, q] of poz) { const przed = (lodowka[p] || {})[u] || 0; if (przed > 0) zmienLodowke(p, u, -q); ile[k] = Math.round((przed - ((lodowka[p] || {})[u] || 0)) * 1000) / 1000; }
+    for (const [k, p, u, q] of poz) {
+      if (juz[p + '|' + u] < 0) { ile[k] = -juz[p + '|' + u]; continue; }   // drugi telefon już to zdjął
+      const przed = (lodowka[p] || {})[u] || 0; if (przed > 0) zmienLodowke(p, u, -q, false, K); ile[k] = r3(przed - ((lodowka[p] || {})[u] || 0));
+    }
     day.shz[pp] = true; day.shzIle = day.shzIle || {}; day.shzIle[pp] = ile;
   } else {
     const ile = day.shzIle && day.shzIle[pp];   // brak zapisu = zaznaczone przed tą wersją: oddaję pełną porcję
-    for (const [k, p, u, q] of poz) zmienLodowke(p, u, ile ? ile[k] || 0 : q);
+    const wpis = {}; for (const [k, p, u, q] of poz) wpis[p] = { [u]: ile ? ile[k] || 0 : q };
+    if (K) oddaj(K, wpis); else for (const [p, us] of Object.entries(wpis)) for (const [u, q] of Object.entries(us)) zmienLodowke(p, u, q);
     delete day.shz[pp]; if (day.shzIle) delete day.shzIle[pp];
   }
 }
+// Oba zapisane tygodnie w jednym kształcie, żeby „zjedzone” działało na każdym z nich bez przełączania widoku.
+const tydzBiez = () => ({ start: plan.start, dni: plan.dni, zuz: zuzyte, pref: [], zapisz: () => LS.set('zuzyte', zuzyte), zapiszPlan: () => LS.set('plan', plan) });
+const tydzInny = () => ({ start: inny.start, dni: inny.dni, zuz: (inny.zuzyte = inny.zuzyte || {}), pref: ['inny'], zapisz: () => LS.set('inny', inny), zapiszPlan: () => LS.set('inny', inny) });
 // zaznacza / cofa „zjedzone” dla posiłku (garnek g, dzień d) i odpowiednio zdejmuje / zwraca składniki w lodówce
-function zjedz(g, d, on) {
-  const k = kluczZ(d, g.slot);
+function zjedz(g, d, on, T = tydzBiez()) {
+  const kk = dd => kluczZ(dd, g.slot, T.start), k = kk(d), K = 'zj|' + kk(g.d);   // w księdze jeden klucz na cały garnek, choćby każdy telefon zaznaczył inny dzień
+  const inne = dniGarnka(g).filter(dd => dd !== d && T.zuz[kk(dd)]);
   if (on) {
-    if (zuzyte[k]) return;
-    { const zmA = []; for (const i of g.dish.skladniki) if (i.zam && i.zam.auto && plan.dni[g.d]) { const dz = plan.dni[g.d]; dz.zam = dz.zam || {}; dz.zam[g.slot] = dz.zam[g.slot] || {}; if (dz.zam[g.slot][i.zam.z] === undefined) { dz.zam[g.slot][i.zam.z] = i.produkt; zmA.push([['dni', g.d, 'zam', g.slot, i.zam.z], i.produkt]); } } if (zmA.length) { LS.set('plan', plan); Z(zmA); } }
-    const juz = dniGarnka(g).some(dd => dd !== d && zuzyte[kluczZ(dd, g.slot)]), f = juz ? 0 : sum(dniGarnka(g), dd => udzialDnia(g, dd)), odj = {};   // cały garnek za pierwszym razem; odgrzewany drugi dzień nic już nie zdejmuje
-    if (f > 0) for (const [pp, , q, uu] of skladGarnka(g)) if (lodowka[pp] && lodowka[pp][uu] != null) {
-      const x = zuzycieProd(pp, q, uu, f), przed = Math.max(0, lodowka[pp][uu]);
-      zmienLodowke(pp, uu, -x);
-      const zdjete = przed - ((lodowka[pp] || {})[uu] || 0);   // tyle naprawdę zeszło (razem z resztką uznaną za zjedzoną): cofnięcie „zjedzone” odda dokładnie tyle
-      (odj[pp] = odj[pp] || {})[uu] = Math.round(((odj[pp][uu] || 0) + zdjete) * 1000) / 1000;
+    if (T.zuz[k]) return;
+    { const zmA = []; for (const i of g.dish.skladniki) if (i.zam && i.zam.auto && T.dni[g.d]) { const dz = T.dni[g.d]; dz.zam = dz.zam || {}; dz.zam[g.slot] = dz.zam[g.slot] || {}; if (dz.zam[g.slot][i.zam.z] === undefined) { dz.zam[g.slot][i.zam.z] = i.produkt; zmA.push([[...T.pref, 'dni', g.d, 'zam', g.slot, i.zam.z], i.produkt]); } } if (zmA.length) { T.zapiszPlan(); Z(zmA); } }
+    const odj = {}, dodajOdj = (pp, uu, q) => { (odj[pp] = odj[pp] || {})[uu] = r3(((odj[pp] || {})[uu] || 0) + q); };
+    if (!inne.length) {   // cały garnek za pierwszym razem; odgrzewany drugi dzień nic już nie zdejmuje
+      const juz = Object.entries(wartosc(K)).filter(([, v]) => v < 0);
+      if (juz.length) for (const [pj, v] of juz) dodajOdj(...rozbij(pj), -v);   // ten garnek zdjął już drugi telefon
+      else {
+        const f = sum(dniGarnka(g), dd => udzialDnia(g, dd)), braki = {};
+        for (const [pp, , q, uu] of skladGarnka(g)) {
+          const x = zuzycieProd(pp, q, uu, f);
+          let zdjete = 0;
+          if (lodowka[pp] && lodowka[pp][uu] != null) {
+            const przed = Math.max(0, lodowka[pp][uu]);
+            zmienLodowke(pp, uu, -x, false, K);
+            zdjete = przed - ((lodowka[pp] || {})[uu] || 0);   // tyle naprawdę zeszło (razem z resztką uznaną za zjedzoną): cofnięcie „zjedzone” odda dokładnie tyle
+            dodajOdj(pp, uu, zdjete);
+          }
+          if (x - zdjete > 0.01 && odhaczonyNaLiscie(pp)) braki[pp + '|' + uu] = r3((braki[pp + '|' + uu] || 0) + x - zdjete);   // kupione, ale jeszcze niedopisane: odejmę przy dopisaniu
+        }
+        if (Object.keys(braki).length) ustawBrak(K, { d: dodajDni(T.start, g.d), q: braki });
+      }
     }
-    zuzyte[k] = odj;
+    T.zuz[k] = odj;
   } else {
-    if (!zuzyte[k]) return;
+    if (!T.zuz[k]) return;
     // Garnek na 2 dni jest ugotowany, dopóki zjedzony jest którykolwiek jego dzień: gdy odznaczasz dzień ze zdjętymi składnikami, a drugi dzień nadal jest zaznaczony, zdjęte składniki zostają zdjęte (przechodzą na ten dzień), zamiast wracać do lodówki.
-    const nastepny = Object.keys(zuzyte[k]).length ? dniGarnka(g).find(dd => dd !== d && zuzyte[kluczZ(dd, g.slot)] && !Object.keys(zuzyte[kluczZ(dd, g.slot)]).length) : undefined;
-    if (nastepny !== undefined) { const kk = kluczZ(nastepny, g.slot); zuzyte[kk] = zuzyte[k]; Z([[['zuzyte', kk], zuzyte[kk]]]); delete zuzyte[k]; }
-    else { for (const [pp, us] of Object.entries(zuzyte[k])) for (const [uu, q] of Object.entries(us)) zmienLodowke(pp, uu, q); delete zuzyte[k]; }
+    if (inne.length) {
+      if (Object.keys(T.zuz[k]).length && inne.every(dd => !Object.keys(T.zuz[kk(dd)]).length)) { const n = kk(inne[0]); T.zuz[n] = T.zuz[k]; Z([[[...T.pref, 'zuzyte', n], T.zuz[n]]]); }
+    } else { oddaj(K, T.zuz[k]); if (brak[K]) ustawBrak(K); }
+    delete T.zuz[k];
   }
-  LS.set('zuzyte', zuzyte); Z([[['zuzyte', k], on ? zuzyte[k] : undefined]]);
+  T.zapisz(); Z([[[...T.pref, 'zuzyte', k], on ? T.zuz[k] : undefined]]);
+}
+function ustawNieZj(k, on) {
+  if (on) nieZj[k] = true; else delete nieZj[k];
+  LS.set('nieZj', nieZj); Z([[['nieZj', k], on ? true : undefined]]);
+}
+// Minione posiłki, których nikt nie pominął ani ręcznie nie odznaczył, były zjedzone: zaznaczam je i zdejmuję z lodówki. Tylko dni od włączenia tej funkcji (autoOd),
+// a przy wspólnym planie dopiero po pobraniu danych z serwera. Wywołuję też zanim miniony tydzień zniknie. Zwraca liczbę zaznaczonych posiłków.
+function autoZjedz() {
+  if (!plan || !plan.dni || !DB.dania.size || !profil || !zapotrzebowanie(profil.ona) || !zapotrzebowanie(profil.on)) return 0;
+  const S = window.Sync, dom = S ? S.kod : localStorage.getItem('dom');
+  if (dom && !(S && S.swieze)) return 0;
+  const dzis = isoDzis();
+  if (!autoOd) { autoOd = dzis; LS.set('autoOd', autoOd); Z([[['autoOd'], autoOd]]); }
+  if (!dom) przytnijKsiege();
+  let n = 0;
+  for (const T of [tydzBiez(), inny && inny.dni ? tydzInny() : null].filter(Boolean).sort((a, b) => a.start.localeCompare(b.start))) {
+    if (T.start >= dzis || !tydzienPoprawny(T.dni)) continue;
+    for (const g of oblicz({ start: T.start, dni: T.dni }, cele()).garnki) {
+      const dni = dniGarnka(g).sort(), kk = d => kluczZ(d, g.slot, T.start), uloz = (T.dni[g.d] || {}).uloz || '';
+      for (const d of dni) {
+        const data = dodajDni(T.start, d), k = kk(d);
+        if (nieZj[k]) { if (T.zuz[k]) zjedz(g, d, false, T); continue; }   // odznaczone ręcznie na drugim telefonie
+        if (data >= dzis || data < autoOd || T.zuz[k] || naWyjezdzie(data)) continue;
+        if (dodajDni(T.start, g.d) < (uloz > autoOd ? uloz : autoOd) && !dni.some(x => T.zuz[kk(x)])) continue;   // ugotowane przed włączeniem funkcji albo przed ułożeniem tygodnia
+        zjedz(g, d, true, T); n++;
+      }
+    }
+  }
+  if (n) pokazToast(`Minione posiłki oznaczone jako zjedzone: ${n}. Składniki zeszły z lodówki.`);
+  return n;
 }
 const mrozDoWyjecia = g => g.dish.skladniki.filter(i => i.kategoria === 'zamrażarka' && i.ilosc && !/mrożon|paluszki|bułka/.test(i.produkt)).map(i => `Wyjmij z zamrażarki do lodówki: ${i.produkt} ${fqS(i, i.ilosc * skala(g, i))} (${g.dish.nazwa})`);
 // Dzień o n dni po dniu d (przez granicę tygodnia: z następnego zapisanego tygodnia).
@@ -3788,7 +3852,7 @@ function ustawDanie(d, slot, id, ratio) {
 // Ustawia dania „tylko dla jednej osoby” albo wraca do wspólnego (czyści osobne dania danego posiłku).
 function czyscDla(d, b, osoby) {
   const day = plan.dni[d], zm = [];
-  (osoby || OS).forEach(p => { if (day.dla && day.dla[p] && day.dla[p][b]) { delete day.dla[p][b]; zm.push([['dni', d, 'dla', p, b], undefined]); const sp = nazwaSl(b, p); if (day.ratio && day.ratio[sp] !== undefined) { delete day.ratio[sp]; zm.push([['dni', d, 'ratio', sp], undefined]); } const kz = kluczZ(d, sp); if (zuzyte[kz]) { for (const [pr, us] of Object.entries(zuzyte[kz])) for (const [u, q] of Object.entries(us)) zmienLodowke(pr, u, q); delete zuzyte[kz]; LS.set('zuzyte', zuzyte); zm.push([['zuzyte', kz], undefined]); } } });
+  (osoby || OS).forEach(p => { if (day.dla && day.dla[p] && day.dla[p][b]) { delete day.dla[p][b]; zm.push([['dni', d, 'dla', p, b], undefined]); const sp = nazwaSl(b, p); if (day.ratio && day.ratio[sp] !== undefined) { delete day.ratio[sp]; zm.push([['dni', d, 'ratio', sp], undefined]); } const kz = kluczZ(d, sp); if (zuzyte[kz]) { oddaj('zj|' + kz, zuzyte[kz]); if (brak['zj|' + kz]) ustawBrak('zj|' + kz); delete zuzyte[kz]; LS.set('zuzyte', zuzyte); zm.push([['zuzyte', kz], undefined]); } } });
   if (zm.length) { LS.set('plan', plan); Z(zm); }
 }
 // Woreczek mięsa: 350 g. Obiad na dwoje to 1 woreczek, garnek na 2 dni 2, drugie śniadanie jego pół (175 g). Gdy w dniu rozmrażasz woreczek, a zjadasz tylko jego część, reszta zostaje rozmrożona:
@@ -4250,15 +4314,17 @@ function odhaczKup(k, on, swiezo) {
     if (swiezo && window._z && window._z.wyb) window._z = zakupyDni(window._z.wyb);   // lista mogła się zmienić od ostatniego rysowania: dopisuję do lodówki to, co jest potrzebne teraz
     const poz = Object.values(window._z.wynik).flat().find(x => x.produkt === prod && x.kupno), kup = poz ? poz.kupno : {};
     if (prev && !poz) return;   // nic już nie trzeba kupować
-    for (const [u, q] of Object.entries(kup)) zmienLodowke(prod, u, q);
+    const KP = kluczKp(prod);
+    for (const [u, q] of Object.entries(kup)) zmienLodowke(prod, u, q, false, KP);
+    rozliczBraki(prod, Object.assign({}, kup));
     odhaczone[k] = Object.assign({}, prev && typeof prev === 'object' ? prev : {}, Object.fromEntries(Object.entries(kup).map(([u, q]) => [u, ((prev && prev[u]) || 0) + q])));
     if (odhaczone.zakDzien !== isoDzis()) { odhaczone.zakDzien = isoDzis(); Z([[['odhaczone', 'zakDzien'], odhaczone.zakDzien]]); }   // dzień wyprawy: tego dnia znaczniki nie znikają
     if (window._z && window._z.wyb && odhaczone.zakTrip !== zakSig(window._z.wyb)) { odhaczone.zakTrip = zakSig(window._z.wyb); Z([[['odhaczone', 'zakTrip'], odhaczone.zakTrip]]); }   // do jakich dni jest ta wyprawa
   } else {
     if (!prev) return;
     if (typeof prev === 'object') {
-      for (const [u, q] of Object.entries(prev)) zmienLodowke(prod, u, -q, true);
-      for (const u of Object.keys(prev)) if (lodowka[prod] && Math.abs(lodowka[prod][u]) < 0.01) { delete lodowka[prod][u]; Z([[['lodowka', prod, u], undefined]]); }   // wyzerowane pozycje znikają z lodówki
+      for (const [u, q] of Object.entries(prev)) cofnijZakup(prod, u, q);
+      for (const u of Object.keys(prev)) if (lodowka[prod] && Math.abs(lodowka[prod][u]) < 0.01) delete lodowka[prod][u];   // wyzerowane pozycje znikają z lodówki (w chmurze przy składaniu księgi)
       if (lodowka[prod] && !Object.keys(lodowka[prod]).length) delete lodowka[prod];
       LS.set('lodowka', lodowka);
     }
@@ -4359,7 +4425,7 @@ function widokUstawienia(pierwszy) {
     $('#wyczysc').onclick = async () => {
       if (!(await pytaj('Usunąć dane z tego telefonu?', 'Zniknie wszystko zapisane na tym telefonie: profil, plan, zakupy, lodówka, waga, oceny, wydatki i własne dania.' + (window.Sync && window.Sync.kod ? ' Telefon zostanie odłączony od wspólnego planu, u drugiej osoby plan zostaje.' : ''), 'Usuń dane'))) return;
       if (window.Sync && window.Sync.kod) window.Sync.odlacz();
-      ['profil', 'plan', 'chmuraStart', 'odhaczone', 'oceny', 'smakiOdz', 'rat', 'smaki', 'ulubOs', 'pozaBib', 'wyjazd', 'waga', 'obw', 'lodowka', 'zuzyte', 'inny', 'tury', 'zakWlasne', 'wydatki', 'zakDni', 'archiwumTyg',
+      ['profil', 'plan', 'chmuraStart', 'odhaczone', 'oceny', 'smakiOdz', 'rat', 'smaki', 'ulubOs', 'pozaBib', 'wyjazd', 'waga', 'obw', 'lodowka', 'zuzyte', 'ksiega', 'autoOd', 'nieZj', 'brak', 'inny', 'tury', 'zakWlasne', 'wydatki', 'zakDni', 'archiwumTyg',
         'korekta', 'wyklucz', 'sesje', 'wlasneDania', 'historia', 'wlasneProd', 'kody', 'mapaPar', 'pakiety', 'trasa', 'trasaTryb', 'lodData', 'lodMroz', 'lodPusto', 'zamiennik', 'miesoKup', 'sesjaKup', 'sklepZak', 'swipeP', 'wieczOk', 'zakPokaz', 'konfetti'].forEach(LS.del);
       location.reload();   // zeruje też wszystko, co aplikacja trzyma w pamięci
     };
@@ -4436,7 +4502,7 @@ function zamknijOkno() {
 const wskazowka = (id, tekst) => wskazowki[id] ? '' : `<div class="wskazowka"><span class="wsk-et">Wskazówka</span><p>${tekst}</p><button class="btn maly" data-wsk="${id}">Rozumiem</button></div>`;
 const KROKI_INTRO = [
   ['Witaj w Planie', 'Układam jedzenie dla Was dwojga: pod Wasze kalorie i białko, z listą zakupów i lodówką. Nie musisz niczego liczyć.', 'M4 12.5l5 5L20 7'],
-  ['Dziś', 'Zakładka „Dziś” pokazuje, co jeść teraz i co przygotować wieczorem. Zaznacz „zjedzone”, a składniki same znikną z lodówki.', 'M12 4v2M12 18v2M4 12h2M18 12h2M6.3 6.3l1.4 1.4M16.3 16.3l1.4 1.4M6.3 17.7l1.4-1.4M16.3 7.7l1.4-1.4'],
+  ['Dziś', 'Zakładka „Dziś” pokazuje, co jeść teraz i co przygotować wieczorem. Zaznacz „zjedzone”, a składniki same znikną z lodówki. Minione posiłki, których nie pominiesz, zaznaczą się same.', 'M12 4v2M12 18v2M4 12h2M18 12h2M6.3 6.3l1.4 1.4M16.3 16.3l1.4 1.4M6.3 17.7l1.4-1.4M16.3 7.7l1.4-1.4'],
   ['Plan na dwa tygodnie', 'Nie pasuje Ci danie? Kliknij „zmień”. Gdy kogoś nie ma w danym dniu, wybierz „Bez niego” albo „Bez niej” — porcje i zakupy się przeliczą.', 'M5 6h14M5 12h14M5 18h9'],
   ['Zakupy bez liczenia', 'Zaznacz dni, na które kupujecie, i gotowe. W sklepie odhaczaj pozycje, a po zakupach dotknij „Dopisz odhaczone do lodówki”. Mięso dostaje instrukcję podziału na woreczki.', 'M5 8.5h14l-1.2 11.5H6.2zM9 8.5a3 3 0 0 1 6 0'],
   ['Lodówka i „co z tego ugotować”', 'Wpisz, co macie w domu, a apka podpowie dania, które można zrobić od ręki. Resztki z zakupów podpowiem, jak zużyć.', 'M7 3h10v18H7zM7 10.5h10']
@@ -4455,7 +4521,7 @@ function widokDzis() {
   const dataTxt0 = teraz.toLocaleDateString('pl-PL', { weekday: 'long', day: 'numeric', month: 'long' }), dataTxt = dataTxt0.charAt(0).toUpperCase() + dataTxt0.slice(1);
   const t = tygodnieZapisane().find(x => dzis >= x.start && dzis <= dodajDni(x.start, 6));
   window._wBy = {};
-  const wskDzis = wskazowka('dzis', 'Tu jest Twój dzień: co jeść teraz i co przygotować. Zaznacz „zjedzone” przy posiłku, a apka sama odejmie składniki z lodówki. Cały plan jest w zakładce „Plan”.');
+  const wskDzis = wskazowka('dzis', 'Tu jest Twój dzień: co jeść teraz i co przygotować. Zaznacz „zjedzone” przy posiłku, a apka sama odejmie składniki z lodówki. Posiłki z poprzednich dni zaznaczą się same, chyba że je pominiesz albo odznaczysz. Cały plan jest w zakładce „Plan”.');
   let h = `<div class="hero-gora"><small>${esc(dataTxt)}</small><h1>${pow}</h1></div>`;
   if (naWyjezdzie(dzis)) { $('#view').innerHTML = h + kartaWyjazdDzis() + paskAkcji(['skan', 'waga']); return; }
   if (wyjazd && wyjazd.od > dzis && wyjazd.od <= dodajDni(dzis, 3)) h += `<button class="karta zad wyj-przed" data-szybka="wyjazd"><b>Wyjazd od ${krotkaData(wyjazd.od)}</b><span class="mute">Zobacz, co ze świeżych rzeczy zjeść albo zamrozić przed wyjazdem</span></button>`;
@@ -4610,6 +4676,7 @@ function widokWiecej() {
     <button class="kafel" data-intro="0"><span class="kafel-ik"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 9a2.5 2.5 0 1 1 3.6 2.2c-.7.4-1.1 1-1.1 1.8M12 17h.01"/><circle cx="12" cy="12" r="9"/></svg></span><span class="kafel-tx"><b>Jak to działa</b><small>Krótkie wprowadzenie</small></span><span class="kafel-str">${IK.prawo}</span></button>
     <h2>Najczęstsze pytania</h2>
     ${q('Jak zrobić zakupy?', 'Wejdź w „Zakupy”, zaznacz dni, na które kupujecie, i odhaczaj w sklepie. Danie na dwa dni kupujesz w całości. Odhaczone pozycje trafiają do lodówki po „Dopisz odhaczone do lodówki”.')}
+    ${q('Nie zaznaczyliśmy posiłku. Co z lodówką?', 'Następnego dnia zaznaczy się sam jako zjedzony i składniki zejdą z lodówki. Jeśli nie jedliście, pomińcie posiłek albo odznaczcie go w „Planie”. Shake po treningu trzeba zaznaczyć samemu.')}
     ${q('Jak zmienić jedzenie na inne?', 'W „Planie” rozwiń dzień i kliknij „zmień” przy posiłku. Możesz szukać po nazwie lub składniku. Gramatury nowego dania dopasują się do tych samych kalorii.')}
     ${q('Kogoś nie ma w danym dniu', 'W „Planie” rozwiń dzień i wybierz „Bez niego” albo „Bez niej”. Posiłki tej osoby znikną, a obiad i zakupy policzą się na jedną osobę.')}
     ${q('Jak ułożyć następny tydzień?', 'W „Planie” na dole jest karta „Ułóż następny tydzień”. Oba tygodnie są potem w jednym widoku, jeden pod drugim.')}
@@ -4635,6 +4702,7 @@ window.addEventListener('resize', () => ustawPlame(true));
 const dokadWstecz = z => ({ wydatki: 'zakupy', caly: 'tydzien' })[z] || 'wiecej';
 function rysuj() {
   $('#view').oninput = null;
+  try { autoZjedz(); } catch (e) { /* nie może blokować aplikacji */ }
   try { porzadki(zapiszHistorie); } catch (e) { /* podsumowanie nie może blokować aplikacji */ }
   ekranStartowy = ekranCzekania = false;
   const S = window.Sync;
@@ -5152,7 +5220,7 @@ function zapiszWage(p) {
 
 // ---------- lodówka ----------
 // `dokladnie`: cofanie i ręczne akcje, przy których kilka gramów ma zostać (bez progu „resztka = zjedzone”).
-function zmienLodowke(p, u, delta, dokladnie) {
+function zmienLodowke(p, u, delta, dokladnie, klucz) {
   if (!(lodowka[p] && u in lodowka[p])) p = kanonProd(p);   // istniejący wiersz lodówki zmieniam w nim samym
   { const cu = jednostkaProd(p); if (cu && cu !== u && (u === 'g' || u === 'ml') && (cu === 'g' || cu === 'ml')) { delta = przeliczGml(p, u, cu, delta); u = cu; } }   // ml ↔ g wg gęstości: lodówka liczy w jednostce z przepisów
   delta = Math.round(delta * 1000) / 1000;
@@ -5163,7 +5231,8 @@ function zmienLodowke(p, u, delta, dokladnie) {
   if (!dokladnie && delta < 0 && nowy > 0 && nowy < RESZTKA(u)) nowy = 0;   // po zużyciu zostało kilka gramów: to już zjedzone (nie da się mieć 3 g produktu)   // lodówka nie schodzi poniżej zera, a niedobór nie jest „długiem”: kolejny zakup nie spłaca go z kupionych rzeczy (kupione 200 g śmietany mają dać 200 g, a nie 99 g)
   lodowka[p][u] = nowy;
   LS.set('lodowka', lodowka);
-  Z([[['lodowka', p, u], { __inc: Math.round((nowy - stary) * 100) / 100 }]]);   // przyrost (faktyczna zmiana), nie wartość: dwa telefony dodają się do siebie
+  if (klucz) { if (nowy !== stary) ustawKsiege(klucz, p + '|' + u, (wartosc(klucz)[p + '|' + u] || 0) + nowy - stary); }
+  else Z([[['lodowka', p, u], { __inc: Math.round((nowy - stary) * 100) / 100 }]]);   // przyrost (faktyczna zmiana), nie wartość: dwa telefony dodają się do siebie
   poZmianieLod(p, delta, bylo);
 }
 // Użytkownik podaje, ile ma („mam 500”, pole ilości, „nie mam”): zapisuję wartość, nie przyrost, więc dwa telefony nie zsumują tej samej poprawki.
@@ -5173,6 +5242,7 @@ function ustawLodowke(p, u, v) {
   const bylo = sum(Object.values(lodowka[p]), x => x), stary = lodowka[p][u] || 0;
   lodowka[p][u] = v;
   LS.set('lodowka', lodowka);
+  wchlonKsiege(p, u); brakUsunProdukt(p);   // „tyle mam” obejmuje wszystko, co dotąd zjedzone i kupione
   Z([[['lodowka', p, u], v]]);
   if (v !== stary) poZmianieLod(p, v - stary, bylo);
 }
@@ -5183,6 +5253,118 @@ function naMiarePrzepisu(p, u, q) {
   if (g && cu === 'szt.' && u === 'g') return { u: 'szt.', q: Math.round(q / g * 10) / 10 };
   if (g && cu === 'g' && u === 'szt.') return { u: 'g', q: Math.round(q * g) };
   return { u, q };
+}
+// ---------- księga ruchów ----------
+// W chmurze lodowka[produkt][jednostka] to „baza” (tak czyta i pisze ją też starsza wersja aplikacji). Sprawy („zj|…” garnek, „kp|…” zakup, „sh|…” shake) zapisują
+// ops.<klucz>.<produkt|jednostka> = ile łącznie zmienić (wartość, nie przyrost). Telefon z siecią „składa” je w transakcji: baza += żądane − już wliczone,
+// zapamiętuje w zast.<klucz> = [żądane, wliczone] i usuwa ops. bylo.<klucz> = co było w bazie, zanim powstała księga. Widoczny stan = baza + niezłożone.
+const r3 = x => Math.round(x * 1000) / 1000;
+const rozbij = pj => { const i = pj.lastIndexOf('|'); return [pj.slice(0, i), pj.slice(i + 1)]; };
+function wliczone(o, K, pj) { const z = (o.zast[K] || {})[pj]; if (z) return z; const b = (o.bylo[K] || {})[pj]; return b !== undefined ? [b, b] : [0, 0]; }
+const kluczeKsiegi = o => [...new Set([...Object.keys(o.ops), ...Object.keys(o.zast), ...Object.keys(o.bylo)])];
+function wartosc(K) {
+  const out = {}, o = ksiega;
+  for (const pj of new Set([...Object.keys(o.ops[K] || {}), ...Object.keys(o.zast[K] || {}), ...Object.keys(o.bylo[K] || {})])) { const v = (o.ops[K] || {})[pj]; const x = v !== undefined ? v : wliczone(o, K, pj)[0]; if (x) out[pj] = x; }
+  return out;
+}
+function ustawKsiege(K, pj, v) {
+  v = r3(v);
+  if (window.Sync && window.Sync.kod) { (ksiega.ops[K] = ksiega.ops[K] || {})[pj] = v; Z([[['ops', K, pj], v]]); }
+  else { (ksiega.zast[K] = ksiega.zast[K] || {})[pj] = [v, v]; if (ksiega.ops[K]) delete ksiega.ops[K][pj]; }
+  LS.set('ksiega', ksiega);
+}
+function zasiej(K, pj, v) { (ksiega.bylo[K] = ksiega.bylo[K] || {})[pj] = v; LS.set('ksiega', ksiega); Z([[['bylo', K, pj], v]]); }
+// Cofnięcie „zjedzone” / shake: oddaję to, co sprawa ma w księdze; dla zaznaczonych przed księgą (albo starszą wersją) to, co zapisano przy zaznaczeniu (`wpis`).
+function oddaj(K, wpis) {
+  const zdjete = Object.entries(wartosc(K)).filter(([, v]) => v < 0);
+  if (zdjete.length) { for (const [pj, v] of zdjete) { const [p, u] = rozbij(pj); zmienLodowke(p, u, -v, true, K); } return; }
+  const stare = !ksiega.ops[K] && !ksiega.zast[K] && !ksiega.bylo[K];
+  for (const [p, us] of Object.entries(wpis || {})) for (const [u, q] of Object.entries(us)) if (q > 0) { if (stare) { zasiej(K, p + '|' + u, -q); zmienLodowke(p, u, q, true, K); } else zmienLodowke(p, u, q, true); }
+}
+// Klucz zakupu: wyprawa od poniedziałku albo od piątku, więc oba telefony wyznaczą ten sam.
+function kluczKp(prod) { const dz = isoDzis(), i = (new Date(dz + 'T12:00:00').getDay() + 6) % 7; return `kp|${dodajDni(dz, -(i >= 4 ? i - 4 : i))}|${prod}`; }
+function cofnijZakup(prod, u, q) {
+  const pj = prod + '|' + u, klucze = kluczeKsiegi(ksiega).filter(K => K.startsWith('kp|') && K.slice(K.indexOf('|', 3) + 1) === prod && (ksiega.ops[K] || ksiega.zast[K] || ksiega.bylo[K] || {})[pj] !== undefined).sort().reverse();
+  let zostalo = q;
+  for (const K of klucze) { const v = wartosc(K)[pj] || 0, t = Math.min(v, zostalo); if (t > 0) { zmienLodowke(prod, u, -t, true, K); zostalo = r3(zostalo - t); } }
+  if (zostalo <= 0) return;
+  if (!klucze.length) { const K = kluczKp(prod); zasiej(K, pj, zostalo); zmienLodowke(prod, u, -zostalo, true, K); }   // zakup sprzed księgi
+  else zmienLodowke(prod, u, -zostalo, true);
+}
+// Jawne „tyle mam” (nowa baza) obejmuje niezłożone jeszcze ruchy tego produktu: oznaczam je jako wliczone.
+function wchlonKsiege(p, u) {
+  const pj = p + '|' + u; let zm = false;
+  for (const [K, us] of Object.entries(ksiega.ops)) if (us[pj] !== undefined && us[pj] !== wliczone(ksiega, K, pj)[0]) { (ksiega.zast[K] = ksiega.zast[K] || {})[pj] = [us[pj], us[pj]]; Z([[['zast', K, pj], [us[pj], us[pj]]]]); zm = true; }
+  if (zm) LS.set('ksiega', ksiega);
+}
+// Lodówka z danych z chmury: baza plus niezłożone ruchy.
+function lodowkaZKsiega(baza, o) {
+  const d = {};
+  for (const [K, us] of Object.entries(o.ops)) for (const [pj, v] of Object.entries(us)) { const [w, a] = wliczone(o, K, pj); if (v !== w) d[pj] = (d[pj] || 0) + v - a; }
+  if (!Object.keys(d).length) return baza;
+  const L = kopiaJ(baza);
+  for (const [pj, x] of Object.entries(d)) { const [p, u] = rozbij(pj), jest = (L[p] || {})[u], n = Math.max(0, r3((jest || 0) + x)); if (jest === undefined && !n) continue; (L[p] = L[p] || {})[u] = n; }
+  return L;
+}
+const dataKlucza = K => { const c = K.split('|'); return c[0] === 'kp' ? c[1] : dodajDni(c[1], +c[2] || 0); };
+const starySpis = K => { try { return dataKlucza(K) < dodajDni(isoDzis(), -35); } catch (e) { return true; } };
+// Zapis „zjedzone” / shake cofnięty przez starszą wersję aplikacji (baza już oddana): wpis w księdze trzeba zapomnieć.
+function cofnietePozaKsiega(data, o, K) {
+  const c = K.split('|'); if (c[0] === 'kp' || !Object.values(o.zast[K] || {}).some(x => x[0])) return false;
+  const T = c[1] === data.start ? data : data.inny && data.inny.start === c[1] ? data.inny : null; if (!T) return false;
+  if (c[0] === 'sh') { const day = (T.dni || {})[c[2]]; return !(day && day.shz && day.shz[c[3]]); }
+  const M = T.zuzyte || {}; return !M[`${c[1]}|${c[2]}|${c[3]}`] && !M[`${c[1]}|${+c[2] + 1}|${c[3]}`];
+}
+// Zapisy transakcji „składającej” księgę, liczone z dokumentu z serwera (idempotentne: po niej nie ma już czego składać).
+function zlozKsiege(data) {
+  const o = poprKs(data), L = kopiaJ(data.lodowka || {}), zm = [], ruszone = new Map();
+  // najpierw dopisania, potem odejmowania: brak rozliczany przy zakupie nie może zostać ucięty do zera przed samym zakupem
+  const ruchy = Object.entries(o.ops).flatMap(([K, us]) => Object.entries(us).map(([pj, v]) => { const [w, a] = wliczone(o, K, pj); return { K, pj, v, w, a }; })).filter(r => r.v !== r.w).sort((x, y) => (y.v - y.a) - (x.v - x.a));
+  for (const { K, pj, v, a } of ruchy) {
+    const [p, u] = rozbij(pj), jest = (L[p] || {})[u], baza = jest || 0, d = v - a;
+    let n = r3(baza + d); if (d < 0) n = Math.max(Math.min(0, baza), n);
+    if (jest !== undefined || n) { (L[p] = L[p] || {})[u] = n; ruszone.set(pj, [p, u, K.startsWith('kp|') && !n]); }
+    zm.push([['zast', K, pj], [v, r3(a + n - baza)]]);
+  }
+  for (const K of Object.keys(o.ops)) zm.push([['ops', K], undefined]);
+  for (const [p, u, usun] of ruszone.values()) zm.push([['lodowka', p, u], usun && !L[p][u] ? undefined : L[p][u]]);
+  for (const K of kluczeKsiegi(o)) if (!o.ops[K] && (starySpis(K) || cofnietePozaKsiega(data, o, K))) { if (o.zast[K]) zm.push([['zast', K], undefined]); if (o.bylo[K]) zm.push([['bylo', K], undefined]); }
+  const dzis = isoDzis();
+  for (const k of Object.keys(data.nieZj || {})) if (k.split('|')[0] < dodajDni(dzis, -35)) zm.push([['nieZj', k], undefined]);
+  for (const [K, b] of Object.entries(data.brak || {})) if (!brakWazny(b)) zm.push([['brak', K], undefined]);
+  return zm;
+}
+function przytnijKsiege() {   // bez wspólnego planu: te same porządki na telefonie
+  let zm = false;
+  for (const K of kluczeKsiegi(ksiega)) if (starySpis(K)) { delete ksiega.ops[K]; delete ksiega.zast[K]; delete ksiega.bylo[K]; zm = true; }
+  if (zm) LS.set('ksiega', ksiega);
+}
+// ---------- braki: zjedzone, zanim odhaczony zakup trafił do lodówki ----------
+// brak[klucz garnka] = { d: dzień gotowania, q: { produkt|jednostka: ilość } }. Ważne do niedzieli tego tygodnia; znika po cofnięciu „zjedzone” i po ręcznym wpisaniu ilości.
+const brakWazny = b => !!(b && b.d && b.q && isoDzis() <= dodajDni(b.d, 6 - (new Date(b.d + 'T12:00:00').getDay() + 6) % 7));
+const brakiAktywne = () => Object.entries(brak).filter(([, b]) => brakWazny(b)).flatMap(([K, b]) => Object.entries(b.q).filter(([, q]) => q > 0).map(([pj, q]) => [K, pj, q]));
+const odhaczonyNaLiscie = p => { const v = odhK('zakp|' + p); return !!v && String(v) >= dodajDni(isoDzis(), -1); };
+function ustawBrak(K, b) {
+  if (b && Object.keys(b.q).length) brak[K] = b; else { delete brak[K]; b = undefined; }
+  LS.set('brak', brak); Z([[['brak', K], b]]);
+}
+function brakUsunProdukt(p) {
+  for (const [K, b] of Object.entries(brak)) { const q = Object.fromEntries(Object.entries(b.q || {}).filter(([pj]) => rozbij(pj)[0] !== p)); if (Object.keys(q).length !== Object.keys(b.q || {}).length) ustawBrak(K, { d: b.d, q }); }
+}
+// Przy dopisaniu zakupu: odejmuję to, czego zabrakło przy posiłkach (nie więcej, niż właśnie dopisano), i przypisuję do tego posiłku.
+function rozliczBraki(prod, kup) {
+  for (const [K, pj, q] of brakiAktywne()) {
+    const [p, u] = rozbij(pj), t = Math.min(q, kup[u] || 0); if (p !== prod || !(t > 0)) continue;
+    const c = K.split('|'), T = plan && plan.start === c[1] ? tydzBiez() : inny && inny.start === c[1] ? tydzInny() : null;
+    const dni = [`${c[1]}|${c[2]}|${c[3]}`, `${c[1]}|${+c[2] + 1}|${c[3]}`], k = T && (dni.find(x => T.zuz[x] && Object.keys(T.zuz[x]).length) || dni.find(x => T.zuz[x]));
+    if (!k) continue;
+    const przed = (lodowka[p] || {})[u] || 0; zmienLodowke(p, u, -t, false, K);
+    const zdjete = przed - ((lodowka[p] || {})[u] || 0); kup[u] -= t;
+    const wpis = T.zuz[k] = kopiaJ(T.zuz[k]); (wpis[p] = wpis[p] || {})[u] = r3(((wpis[p] || {})[u] || 0) + zdjete);
+    T.zapisz(); Z([[[...T.pref, 'zuzyte', k], wpis]]);
+    const reszta = Object.assign({}, brak[K].q); reszta[pj] = r3(q - t); if (reszta[pj] <= 0.01) delete reszta[pj];
+    ustawBrak(K, { d: brak[K].d, q: reszta });
+  }
 }
 function poZmianieLod(p, delta, bylo) {
   if (delta > 0 && (bylo < 0.5 || !lodData[p])) { const pu = lodPusto[p]; lodData[p] = (!lodData[p] && pu && pu.t === isoDzis() && pu.d) ? pu.d : isoDzis(); if (pu) { delete lodPusto[p]; LS.set('lodPusto', lodPusto); } LS.set('lodData', lodData); Z([[['lodData', p], lodData[p]]]); }   // cofnięcie „zjedzone” tego samego dnia nie zeruje daty zakupu   // data zakupu: od niej liczę świeżość
@@ -5231,7 +5413,8 @@ function pokazToast(tekst, et, fn, ms) {
   clearTimeout(toastT); toastT = setTimeout(() => { el.hidden = true; toastFn = null; }, ms || 5000);
 }
 // Cofanie akcji zbiorczych: migawka planu, odhaczeń, zjedzonych i lodówki przed zmianą; „Cofnij” w komunikacie przywraca ją (i wysyła do wspólnego planu).
-function snapStanu() { return JSON.stringify({ plan, inny, odhaczone, zuzyte, lodowka, zamiennik }); }
+const ksWartosci = () => Object.fromEntries(kluczeKsiegi(ksiega).map(K => [K, wartosc(K)]).filter(([, v]) => Object.keys(v).length));
+function snapStanu() { return JSON.stringify({ plan, inny, odhaczone, zuzyte, lodowka, zamiennik, ks: ksWartosci(), brak, nieZj }); }
 // „Cofnij” odwraca tylko to, co zmieniła akcja (różnicę `przed` → `po`), więc zmiany z drugiego telefonu z tych kilku sekund zostają.
 const toSamo = (a, b) => stabilny(a === undefined ? null : a) === stabilny(b === undefined ? null : b);
 const czyMapa = v => !!v && typeof v === 'object' && !Array.isArray(v);
@@ -5255,15 +5438,28 @@ function cofnijPola(cel, przed, po, sciezka, glebia, zm) {
     zm.push([[...sciezka, k], v === undefined ? undefined : kopiaJ(v)]);
   }
 }
-function cofnijLodowke(przed, po, zm) {
-  const r = x => Math.round(x * 1000) / 1000;
-  for (const p of new Set([...Object.keys(przed), ...Object.keys(po)])) for (const u of new Set([...Object.keys(przed[p] || {}), ...Object.keys(po[p] || {})])) {
-    const a = (przed[p] || {})[u], b = (po[p] || {})[u], jest = (lodowka[p] || {})[u];
-    if (a === b) continue;
-    if (a === undefined && jest === b) { delete lodowka[p][u]; if (!Object.keys(lodowka[p]).length) delete lodowka[p]; zm.push([['lodowka', p, u], undefined]); continue; }
-    const nowy = Math.max(0, r((jest || 0) + (a || 0) - (b || 0)));
+// Ruchy z księgi cofam w księdze (wartość sprzed akcji); zwracam, o ile akcja zmieniła nimi lodówkę.
+function cofnijKsiege(przed, po) {
+  const L = {};
+  for (const K of new Set([...Object.keys(przed), ...Object.keys(po)])) for (const pj of new Set([...Object.keys(przed[K] || {}), ...Object.keys(po[K] || {})])) {
+    const x = r3(((po[K] || {})[pj] || 0) - ((przed[K] || {})[pj] || 0)); if (!x) continue;
+    L[pj] = (L[pj] || 0) + x; ustawKsiege(K, pj, (wartosc(K)[pj] || 0) - x);
+  }
+  return L;
+}
+function cofnijLodowke(przed, po, zm, L = {}) {
+  const pary = new Set(Object.keys(L));
+  for (const M of [przed, po]) for (const [p, us] of Object.entries(M)) for (const u of Object.keys(us || {})) pary.add(p + '|' + u);
+  for (const pj of pary) {
+    const [p, u] = rozbij(pj), a = (przed[p] || {})[u], b = (po[p] || {})[u], l = L[pj] || 0;
+    let jest = (lodowka[p] || {})[u];
+    if (a === b && !l) continue;
+    const reszta = r3((a || 0) - (b || 0) + l);   // część zmiany spoza księgi (zwykły przyrost)
+    if (l) { const n = Math.max(0, r3((jest || 0) - l)); if (a === undefined && !n) { if (lodowka[p]) delete lodowka[p][u]; } else (lodowka[p] = lodowka[p] || {})[u] = n; if (lodowka[p] && !Object.keys(lodowka[p]).length) delete lodowka[p]; if (Math.abs(reszta) < 0.002) continue; jest = (lodowka[p] || {})[u]; }
+    else if (a === undefined && jest === b) { delete lodowka[p][u]; if (!Object.keys(lodowka[p]).length) delete lodowka[p]; zm.push([['lodowka', p, u], undefined]); continue; }
+    const nowy = Math.max(0, r3((jest || 0) + reszta));
     (lodowka[p] = lodowka[p] || {})[u] = nowy;
-    zm.push([['lodowka', p, u], { __inc: r(nowy - (jest || 0)) }]);
+    zm.push([['lodowka', p, u], { __inc: r3(nowy - (jest || 0)) }]);
   }
 }
 function przywrocSnap(sn, sPo = snapStanu()) {
@@ -5286,7 +5482,9 @@ function przywrocSnap(sn, sPo = snapStanu()) {
     }
   }
   cofnijPola(zamiennik, o.zamiennik, n.zamiennik, ['zamiennik'], 1, zm);
-  cofnijLodowke(o.lodowka || {}, n.lodowka || {}, zm);
+  cofnijLodowke(o.lodowka || {}, n.lodowka || {}, zm, cofnijKsiege(o.ks || {}, n.ks || {}));
+  cofnijPola(brak, o.brak, n.brak, ['brak'], 1, zm); cofnijPola(nieZj, o.nieZj, n.nieZj, ['nieZj'], 1, zm);
+  LS.set('brak', brak); LS.set('nieZj', nieZj);
   LS.set('zamiennik', zamiennik); LS.set('plan', plan); LS.set('inny', inny); LS.set('odhaczone', odhaczone); LS.set('zuzyte', zuzyte); LS.set('lodowka', lodowka);
   Z(zm);
   if (zakladka !== 'tydzien') otwartyDzien = null;   // w Planie zostaję na oglądanym dniu
@@ -5303,7 +5501,7 @@ function widokLodowka() {
   const katNazwa = { 'świeże': 'Świeże', 'zamrażarka': 'Mrożone', 'zapas': 'Zapasy' }, grupy = { 'świeże': new Map(), 'zamrażarka': new Map(), 'zapas': new Map() };
   for (const [pp, us] of Object.entries(lodowka)) { const jed = Object.entries(us); if (!jed.length) continue; const k = lodMroz[pp] ? 'zamrażarka' : (DB.produkty.get(pp) || {}).kat; grupy[k in grupy ? k : 'zapas'].set(pp, jed); }
   const razem = Object.values(grupy).reduce((a, m) => a + m.size, 0);
-  let h = `<h1>Lodówka</h1>` + przelaczZapasy('lodowka') + wskazowka('lodowka', 'Lodówka liczy się sama: zakupy ją dopisują, a „zjedzone” odejmuje. Przyciskami − i + poprawisz ilość, a „Dodaj” wpisze nowe produkty.');
+  let h = `<h1>Lodówka</h1>` + przelaczZapasy('lodowka') + wskazowka('lodowka', 'Lodówka liczy się sama: zakupy ją dopisują, a „zjedzone” odejmuje (minione posiłki same, jeśli ich nie pominiecie). Przyciskami − i + poprawisz ilość, a „Dodaj” wpisze nowe produkty.');
   h += `<div class="lod-kafle" style="grid-template-columns:1fr"><div><b>${razem}</b><small>${mn(razem, 'produkt w domu', 'produkty w domu', 'produktów w domu')}</small></div></div>
     <div class="rzad" style="margin:10px 0"><button class="btn glowny" data-szybka="skan">Skanuj kod</button></div>
     <button class="spont-cta" id="spont"><span class="spont-ik"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9l-4.7 1.8L12 15.5l-1.8-4.7L5.5 9l4.7-1.3zM18 15l.9 2.1L21 18l-2.1.9L18 21l-.9-2.1L15 18l2.1-.9z"/></svg></span><span class="spont-tx"><b>Co ugotować z tego, co mamy?</b><small>Spontaniczne gotowanie z Waszej lodówki</small></span><span class="spont-str">${IK.prawo}</span></button>`;
@@ -5575,7 +5773,7 @@ document.addEventListener('click', async e => {
   if (t.dataset.gotTp) { const tm = timery.find(x => x.id === +t.dataset.gotTp); if (tm) { if (tm.pauza) { tm.koniec += Date.now() - tm.pauza; tm.pauza = null; } else tm.pauza = Date.now(); rysujGot(); } return; }
   if (t.dataset.gotT1) { const tm = timery.find(x => x.id === +t.dataset.gotT1); if (tm) { tm.koniec += 60000; rysujGot(); } return; }
   if (t.dataset.gotTx) { timery = timery.filter(x => x.id !== +t.dataset.gotTx); rysujGot(); return; }
-  if (t.dataset.gotZjedz !== undefined) { if (!got || got.start !== plan.start) return; const g0 = got.g; zjedz(g0, +t.dataset.gotZjedz, true); got.zjedzone = true; rysujGot(); pokazToast('Oznaczono jako zjedzone'); return; }
+  if (t.dataset.gotZjedz !== undefined) { if (!got || got.start !== plan.start) return; const g0 = got.g; zjedz(g0, +t.dataset.gotZjedz, true); ustawNieZj(kluczZ(+t.dataset.gotZjedz, g0.slot), false); got.zjedzone = true; rysujGot(); pokazToast('Oznaczono jako zjedzone'); return; }
   if ('gotSpont' in t.dataset) { if (!got) return; const g0 = got.g, sn = snapStanu(); for (const [pp, , q, uu] of skladGarnka(g0)) if (lodowka[pp] && lodowka[pp][uu] != null) zmienLodowke(pp, uu, -zuzycieProd(pp, q, uu)); spontWroc = false; spontG = null; zamknijGotowanie(true); $('#modal').hidden = true; rysuj(); toastCofnij('Składniki zdjęte z lodówki', sn); return; }
   if (t.dataset.ocena10) { const [id, pp, v] = t.dataset.ocena10.split(':'); ustawOcene(id, pp, ocenaOs(id, pp) === +v ? 0 : +v); odswiezSmak(); return; }
   if (t.dataset.pomin) { const [d, sl] = t.dataset.pomin.split(':'); oknoPomin(+d, sl); return; }
@@ -5708,7 +5906,7 @@ document.addEventListener('click', async e => {
   else if (t.id === 'odznaczWszystko') {
     if (!(await pytaj('Odznaczyć wszystkie zakupy?', 'Kupione ilości zostaną odjęte z lodówki.', 'Odznacz wszystko'))) return;
     const sn = snapStanu();
-    for (const k of Object.keys(odhaczone).filter(x => x.startsWith('zakp|'))) zaznacz(k.slice(5), false);
+    for (const k of Object.keys(odhaczone).filter(x => x.startsWith('zakp|'))) { zaznacz(k.slice(5), false); brakUsunProdukt(k.slice(5)); }
     for (const k of Object.keys(Object.assign({}, inny && inny.odhaczone, odhaczone)).filter(x => x.startsWith('zak|'))) odhaczKup(k, false);
     LS.set('odhaczone', odhaczone); rysuj(); toastCofnij('Zakupy odznaczone', sn);
   }
@@ -5752,7 +5950,7 @@ document.addEventListener('click', async e => {
   else if (t.dataset.dodp) { $('#dod-p').value = t.dataset.dodp; const k = DB.produkty.get(t.dataset.dodp); if (k && ['g', 'ml', 'szt.', 'krom.', 'pusz.'].includes(k.u)) dodU = k.u; odswiezDodawanie(); $('#dod-q').focus(); }
   else if (t.dataset.stpak) { const [pp, uu, r] = t.dataset.stpak.split('|'); const m = naMiarePrzepisu(pp, uu, +r); zmienLodowke(pp, m.u, m.q); rysuj(); pokazToast(`Dodano opakowanie: ${pp} ${r} ${uu}` + (m.u !== uu ? ` (≈ ${fmtStan(m.q, m.u)})` : '')); }
   else if (t.dataset.stpm) { const [pp, uu, dl] = t.dataset.stpm.split('|'), cur = (lodowka[pp] || {})[uu] || 0, st = KROK_LOD(uu); zmienLodowke(pp, uu, +dl > 0 ? st : -Math.min(st, cur)); rysuj(); }
-  else if (t.dataset.stanusun) { const [pp, uu] = t.dataset.stanusun.split('|'), byl = (lodowka[pp] || {})[uu] || 0; if (lodowka[pp]) { delete lodowka[pp][uu]; if (!Object.keys(lodowka[pp]).length) delete lodowka[pp]; } LS.set('lodowka', lodowka); Z([[['lodowka', pp, uu], undefined]]); rysuj(); pokazToast(`Usunięto: ${pp}`, 'Cofnij', () => { ustawLodowke(pp, uu, byl); rysuj(); }); }
+  else if (t.dataset.stanusun) { const [pp, uu] = t.dataset.stanusun.split('|'), byl = (lodowka[pp] || {})[uu] || 0; if (lodowka[pp]) { delete lodowka[pp][uu]; if (!Object.keys(lodowka[pp]).length) delete lodowka[pp]; } LS.set('lodowka', lodowka); Z([[['lodowka', pp, uu], undefined]]); wchlonKsiege(pp, uu); brakUsunProdukt(pp); rysuj(); pokazToast(`Usunięto: ${pp}`, 'Cofnij', () => { ustawLodowke(pp, uu, byl); rysuj(); }); }
   else if (t.id === 'dodajStan') dodajStanReczny();
   else if (t.id === 'zakPokaz') { LS.set('zakPokaz', isoDzis()); rysuj(); }
   else if (t.id === 'mamZapisz') zapiszMam();
@@ -5808,7 +6006,10 @@ document.addEventListener('change', e => {
   else if (t.dataset.zuz) {
     const [d, sl] = t.dataset.zuz.split(':'), g = window._w.garnki.find(x => x.slot === sl && x.porcje.some(q => q.d === +d));
     if (!g) return;
-    zjedz(g, +d, t.checked); otwartyDzien = +d; haptyka(); rysuj();
+    zjedz(g, +d, t.checked);
+    // ręczne odznaczenie minionego posiłku zapamiętuję, żeby nie zaznaczył się sam ponownie
+    ustawNieZj(kluczZ(+d, sl), !t.checked && dodajDni(plan.start, +d) < isoDzis());
+    otwartyDzien = +d; haptyka(); rysuj();
     if (t.checked && zakladka === 'dzis' && document.querySelector('.hero.ok') && LS.get('konfetti', '') !== isoDzis()) { LS.set('konfetti', isoDzis()); konfetti(); }
     if (t.checked) zapytajSmak(g, +d);
   }
@@ -5819,6 +6020,7 @@ document.addEventListener('change', e => {
   }
   else if (t.dataset.spontTyp) { spontFiltr.typ = t.value; listaSpont(); }
   else if (t.dataset.kup) {
+    if (!t.checked) brakUsunProdukt(t.dataset.kup.slice(4));   // jednak nie kupione: nie ma czego później odejmować
     haptyka(10); zaznacz(t.dataset.kup.slice(4), t.checked); trasaZapis(t.dataset.kup, t.checked);
     const poz = t.closest('.zk-poz'), kart = poz.parentNode;
     poz.classList.toggle('kupione', t.checked);
@@ -5828,9 +6030,19 @@ document.addEventListener('change', e => {
   }
 });
 
+// Aplikacja wznowiona innego dnia, niż ją odłożono, ma w pamięci wczorajsze dane: zanim minione posiłki zejdą same, pobieram wspólny plan od nowa
+// (druga osoba mogła w tym czasie zmienić danie, pominąć posiłek albo ustawić wyjazd).
+let ukrytoDnia = '';
+function poUkryciuIPowrocie(ukryta) {
+  if (ukryta) { ukrytoDnia = isoDzis(); return; }
+  const S = window.Sync, inny_dzien = ukrytoDnia && ukrytoDnia !== isoDzis();
+  ukrytoDnia = '';
+  if (inny_dzien && S && S.kod && S.odswiez) S.odswiez();
+}
+
 // ---------- interfejs dla sync.js ----------
 window.App = {
-  stanDoChmury: () => ({ ...(wyjazd ? { wyjazd } : {}), profil, start: plan.start, dni: dniMapa(), odhaczone, oceny, rat, pozaBib, zakWlasne, wydatki, smakiOdz, waga, obw, lodowka, zuzyte, inny: paczkaDoChmury(inny), wyklucz, korekta, mapaPar, pakiety, sesje, wlasneProd, kody, historia, trasa, wlasneDania, lodData, lodMroz, zamiennik }),
+  stanDoChmury: () => ({ ...(wyjazd ? { wyjazd } : {}), profil, start: plan.start, dni: dniMapa(), odhaczone, oceny, rat, pozaBib, zakWlasne, wydatki, smakiOdz, waga, obw, lodowka, zuzyte, ...(autoOd ? { autoOd } : {}), nieZj, brak, zast: Object.fromEntries(Object.entries(ksWartosci()).map(([K, us]) => [K, Object.fromEntries(Object.entries(us).map(([pj, v]) => [pj, [v, v]]))])), inny: paczkaDoChmury(inny), wyklucz, korekta, mapaPar, pakiety, sesje, wlasneProd, kody, historia, trasa, wlasneDania, lodData, lodMroz, zamiennik }),
   zdalny(data) {
     const widziany = plan && plan.start;   // tydzień oglądany na tym telefonie
     const pierwszeZSerwera = !!(window.Sync && window.Sync.swieze && !window._poChmurze);
@@ -5843,10 +6055,11 @@ window.App = {
       if (dni.every(Boolean)) { nowyPlan = { start: data.start, dni: dni.map(d => Object.assign({ ratio: {}, tr: { ona: false, on: false } }, d)) }; chmuraStart = data.start; LS.set('chmuraStart', chmuraStart); }
     }
     const noweOdh = data.odhaczone || {};
-    const przed = stabilny({ profil, plan, odhaczone, oceny, rat, waga, obw, lodowka, zuzyte, inny, wyjazd, smakiOdz, wyklucz });
+    const przed = stabilny({ profil, plan, odhaczone, oceny, rat, waga, obw, lodowka, zuzyte, inny, wyjazd, smakiOdz, wyklucz, brak, nieZj });
     wyjazd = data.wyjazd && data.wyjazd.od && data.wyjazd.do ? data.wyjazd : null; LS.set('wyjazd', wyjazd);
     profil = nowyProfil; plan = nowyPlan; odhaczone = noweOdh;
-    oceny = data.oceny || {}; rat = data.rat || {}; pozaBib = data.pozaBib || {}; zakWlasne = Array.isArray(data.zakWlasne) ? data.zakWlasne : []; wydatki = poprawneWyd(data.wydatki); zuzyte = data.zuzyte || {}; lodowka = data.lodowka || {}; inny = paczkaZChmury(data.inny);
+    oceny = data.oceny || {}; rat = data.rat || {}; pozaBib = data.pozaBib || {}; zakWlasne = Array.isArray(data.zakWlasne) ? data.zakWlasne : []; wydatki = poprawneWyd(data.wydatki); zuzyte = data.zuzyte || {}; ksiega = poprKs(data); lodowka = lodowkaZKsiega(data.lodowka || {}, ksiega); inny = paczkaZChmury(data.inny);
+    autoOd = data.autoOd || null; nieZj = data.nieZj || {}; brak = data.brak || {}; LS.set('ksiega', ksiega); LS.set('autoOd', autoOd); LS.set('nieZj', nieZj); LS.set('brak', brak);
     wyklucz = { ona: (data.wyklucz && data.wyklucz.ona) || [], on: (data.wyklucz && data.wyklucz.on) || [] }; smakiOdz = Array.isArray(data.smakiOdz) ? data.smakiOdz : []; LS.set('smakiOdz', smakiOdz); nazwyOdzywki();
     
     mapaPar = data.mapaPar || {}; pakiety = data.pakiety || {}; sesje = data.sesje || []; historia = data.historia || []; trasa = data.trasa || {}; wlasneDania = data.wlasneDania || []; lodData = data.lodData || {}; lodMroz = data.lodMroz || {}; zamiennik = data.zamiennik || {}; LS.set('zamiennik', zamiennik); zastosujWlasneDania(); wlasneProd = data.wlasneProd || {}; kody = data.kody || {}; zastosujWlasne(); zastosujPakiety(); porzadki(migrujPuszki);
@@ -5854,9 +6067,13 @@ window.App = {
     waga = { ona: (data.waga && data.waga.ona) || {}, on: (data.waga && data.waga.on) || {} };
     obw = { ona: (data.obw && data.obw.ona) || {}, on: (data.obw && data.obw.on) || {} };
     porzadki(() => { uporzadkujTygodnie(); migrujNazwy(); migrujUjemneStany(); przeniesOceny(data.smaki, data.ulubOs); });
+    if (window.Sync && window.Sync.swieze) {
+      try { autoZjedz(); } catch (e) { /* nie może blokować synchronizacji */ }   // zanim miniony tydzień zniknie z tego telefonu
+      if (window.Sync.stan === 'polaczony' && window.Sync.transakcja && zlozKsiege(data).length) window.Sync.transakcja(zlozKsiege, true);
+    }
     // zmiana z drugiego telefonu nie przerzuca widoku na inny tydzień
     if (widziany && plan && plan.start !== widziany && inny && inny.start === widziany && tydzienZywy(widziany)) { const od = otwartyDzien; przelaczTydzien(); otwartyDzien = od; }
-    if (stabilny({ profil, plan, odhaczone, oceny, rat, waga, obw, lodowka, zuzyte, inny, wyjazd, smakiOdz, wyklucz }) === przed && !ekranCzekania && !pierwszeZSerwera) return;   // nic nowego (np. potwierdzenie własnej zmiany)
+    if (stabilny({ profil, plan, odhaczone, oceny, rat, waga, obw, lodowka, zuzyte, inny, wyjazd, smakiOdz, wyklucz, brak, nieZj }) === przed && !ekranCzekania && !pierwszeZSerwera) return;   // nic nowego (np. potwierdzenie własnej zmiany)
     LS.set('profil', profil); LS.set('plan', plan); LS.set('odhaczone', odhaczone);
     LS.set('wyklucz', wyklucz); LS.set('korekta', korekta); LS.set('mapaPar', mapaPar); LS.set('pakiety', pakiety); LS.set('sesje', sesje); LS.set('historia', historia); LS.set('trasa', trasa); LS.set('wlasneDania', wlasneDania); LS.set('lodData', lodData); LS.set('lodMroz', lodMroz); LS.set('wlasneProd', wlasneProd); LS.set('kody', kody);
     LS.set('oceny', oceny); LS.set('rat', rat); LS.set('pozaBib', pozaBib); LS.set('zakWlasne', zakWlasne); LS.set('wydatki', wydatki); LS.set('waga', waga); LS.set('obw', obw); LS.set('lodowka', lodowka); LS.set('zuzyte', zuzyte); LS.set('inny', inny);
@@ -5951,6 +6168,14 @@ async function aktualizujApke() {
     const ks = window.caches ? (await caches.keys()).filter(k => /^plan-v\d+$/.test(k)).sort((a, b) => parseInt(a.slice(6)) - parseInt(b.slice(6))) : [], w = ks.pop() || '', st = LS.get('wersja', '');
     window._wersja = w; if (w) { if (st && st !== w) pokazToast('Zaktualizowano aplikację do wersji ' + w.replace('plan-', '') + '.'); LS.set('wersja', w); }
   } catch (e) { /* nic */ }
+  // powrót do aplikacji (np. następnego dnia): minione posiłki schodzą z lodówki
+  let dzienOst = isoDzis();
+  document.addEventListener('visibilitychange', () => {
+    poUkryciuIPowrocie(document.hidden);
+    const ae = document.activeElement; if (document.hidden || !$('#modal').hidden || (ae && ae.matches('input, textarea, select'))) return;
+    let n = 0; try { n = autoZjedz(); } catch (e) { /* nie może blokować aplikacji */ }
+    if (n || isoDzis() !== dzienOst) { dzienOst = isoDzis(); rysuj(); }
+  });
   if ('serviceWorker' in navigator && location.protocol !== 'file:') {
     // Aplikacja z ekranu głównego jest tylko wznawiana, nie ładowana od nowa — dlatego sama sprawdzam aktualizacje przy powrocie do niej.
     const mialKontroler = !!navigator.serviceWorker.controller;

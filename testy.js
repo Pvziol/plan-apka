@@ -3,8 +3,11 @@
 (async function () {
   const wyniki = [], out = document.getElementById('wyn');
   const test = async (grupa, nazwa, fn) => {
+    const ks = ksiega, br = brak, nz = nieZj, ao = autoOd;     // każdy test zaczyna z pustą księgą ruchów i nie zostawia w niej śladów
+    ksiega = poprKs({}); brak = {}; nieZj = {};
     try { const r = await fn(); if (r === false) throw new Error('zwrócono false'); wyniki.push({ grupa, nazwa, ok: true }); }
     catch (e) { wyniki.push({ grupa, nazwa, ok: false, blad: String(e && e.message || e) }); }
+    finally { ksiega = ks; brak = br; nieZj = nz; autoOd = ao; LS.set('ksiega', ksiega); LS.set('brak', brak); LS.set('nieZj', nieZj); LS.set('autoOd', autoOd); }
   };
   const rowne = (a, b, op = '') => { if (JSON.stringify(a) !== JSON.stringify(b)) throw new Error(`${op} oczekiwano ${JSON.stringify(b)}, jest ${JSON.stringify(a)}`); };
   const prawda = (v, op = '') => { if (!v) throw new Error(op || 'warunek nie jest spełniony'); };
@@ -1880,9 +1883,9 @@
   });
   // ---------- regresje: rozjeżdżająca się lodówka ----------
   const piaskownica = async fn => {   // kopia stanu, bez zapisu na dysk i bez rysowania
-    const sp = plan, si = inny, sl = lodowka, so = odhaczone, sz = zuzyte, sd = lodData, zm = zamiennik, lset = LS.set, ry = rysuj, sy = window.Sync, sc = chmuraStart, ldel = LS.del;
-    try { LS.set = () => {}; LS.del = () => {}; rysuj = () => {}; window.Sync = undefined; plan = JSON.parse(JSON.stringify(plan)); inny = null; lodowka = {}; odhaczone = {}; zuzyte = {}; lodData = {}; await fn(); }
-    finally { plan = sp; inny = si; lodowka = sl; odhaczone = so; zuzyte = sz; lodData = sd; zamiennik = zm; LS.set = lset; LS.del = ldel; rysuj = ry; window.Sync = sy; chmuraStart = sc; $('#toast').hidden = true; }
+    const sp = plan, si = inny, sl = lodowka, so = odhaczone, sz = zuzyte, sd = lodData, zm = zamiennik, lset = LS.set, ry = rysuj, sy = window.Sync, sc = chmuraStart, ldel = LS.del, ks = ksiega, br = brak, nz = nieZj, ao = autoOd;
+    try { LS.set = () => {}; LS.del = () => {}; rysuj = () => {}; window.Sync = undefined; plan = JSON.parse(JSON.stringify(plan)); inny = null; lodowka = {}; odhaczone = {}; zuzyte = {}; lodData = {}; ksiega = poprKs({}); brak = {}; nieZj = {}; autoOd = null; await fn(); }
+    finally { plan = sp; inny = si; lodowka = sl; odhaczone = so; zuzyte = sz; lodData = sd; zamiennik = zm; LS.set = lset; LS.del = ldel; rysuj = ry; window.Sync = sy; chmuraStart = sc; ksiega = ks; brak = br; nieZj = nz; autoOd = ao; $('#toast').hidden = true; }
   };
   const zPolem = (html, fn) => { const b = $('#modal-box'), s = b.innerHTML; b.innerHTML = html; try { fn(); } finally { b.innerHTML = s; $('#modal').hidden = true; } };
   await test('Lodówka: wpis ręczny', 'mała ilość i „1 200” nie zerują produktu; pole ma czytelną szerokość', () => piaskownica(() => {
@@ -1949,6 +1952,70 @@
     const w = JSON.stringify(waga), lset = LS.set; const el = document.createElement('div'); el.innerHTML = `<input id="wk-ona" value="62"><input id="wd-ona" value="${dodajDni(isoDzis(), 30)}">`; document.body.appendChild(el);
     try { LS.set = () => {}; zapiszWage('ona'); rowne(JSON.stringify(waga), w, 'waga bez zmian'); } finally { el.remove(); LS.set = lset; $('#toast').hidden = true; }
   });
+  // ---------- księga ruchów, auto-„zjedzone”, braki ----------
+  const gotujSn = () => oblicz(plan, cele()).garnki.find(x => x.slot === 'sn' && x.d === 0);
+  const zapas = g => { lodowka = {}; skladGarnka(g).forEach(([p, , , u]) => { (lodowka[p] = lodowka[p] || {})[u] = 5000; }); return JSON.stringify(lodowka); };
+  const telefon = () => { const t = { wys: [] }; window.Sync = { kod: 'x', swieze: true, stan: 'polaczony', zapisz: p => t.wys.push(...p) }; chmuraStart = plan.start; return t; };
+  const chmuraZastosuj = (doc, zm) => { for (const [sc, v] of zm) { let o = doc; sc.slice(0, -1).forEach(k => { o = o[k] = o[k] || {}; }); const k = sc[sc.length - 1]; if (v === undefined) delete o[k]; else if (v && v.__inc !== undefined) o[k] = (o[k] || 0) + v.__inc; else o[k] = JSON.parse(JSON.stringify(v)); } return doc; };
+  const tik = async () => { await Promise.resolve(); await Promise.resolve(); await Promise.resolve(); };
+  await test('Księga', 'to samo „zjedzone” i cofnięcie z dwóch telefonów offline liczy się raz', () => piaskownica(async () => {
+    const g = gotujSn(), [p, , , u] = skladGarnka(g)[0]; await tik(); const start = zapas(g), doc = { lodowka: JSON.parse(start), start: plan.start };
+    const akcja = async fn => { lodowka = JSON.parse(start); zuzyte = {}; ksiega = poprKs({}); const t = telefon(); fn(); await tik(); return t.wys; };
+    const a = await akcja(() => zjedz(g, 0, true)), po = lodowka[p][u], b = await akcja(() => zjedz(g, 0, true)); prawda(po < 5000, 'zdjęte');
+    prawda(!a.some(x => x[0][0] === 'lodowka'), '„zjedzone” nie rusza bazy przyrostem');
+    chmuraZastosuj(doc, a); chmuraZastosuj(doc, b); rowne(lodowkaZKsiega(doc.lodowka, poprKs(doc))[p][u], po, 'widok przed złożeniem');
+    chmuraZastosuj(doc, zlozKsiege(doc)); rowne(doc.lodowka[p][u], po, 'po złożeniu raz'); rowne(zlozKsiege(doc).filter(x => x[0][0] === 'lodowka'), [], 'drugie złożenie nic nie zmienia');
+    chmuraZastosuj(doc, b); chmuraZastosuj(doc, zlozKsiege(doc)); rowne(doc.lodowka[p][u], po, 'spóźniony zapis drugiego telefonu nic nie zmienia');
+    const cof = async () => { lodowka = JSON.parse(JSON.stringify(doc.lodowka)); ksiega = poprKs(JSON.parse(JSON.stringify(doc))); zuzyte = JSON.parse(JSON.stringify(doc.zuzyte)); const t = telefon(); zjedz(g, 0, false); await tik(); return t.wys; };
+    const c1 = await cof(), c2 = await cof(); chmuraZastosuj(doc, c1); chmuraZastosuj(doc, zlozKsiege(doc)); chmuraZastosuj(doc, c2); chmuraZastosuj(doc, zlozKsiege(doc));
+    rowne(doc.lodowka[p][u], 5000, 'oddane raz');
+  }));
+  await test('Księga', '„Kupione” z dwóch telefonów liczy się raz, a „Cofnij” zdejmuje je raz', () => piaskownica(async () => {
+    const doc = { lodowka: { 'ryż': { g: 100 } } };
+    const akcja = async () => { lodowka = { 'ryż': { g: 100 } }; ksiega = poprKs({}); odhaczone = {}; window._z = { wynik: { zapas: [{ produkt: 'ryż', kupno: { g: 500 } }] } }; const t = telefon(); odhaczKup('zak|ryż', true); await tik(); return t.wys.filter(x => x[0][0] !== 'odhaczone'); };
+    const a = await akcja(), b = await akcja(); chmuraZastosuj(doc, a); chmuraZastosuj(doc, zlozKsiege(doc)); chmuraZastosuj(doc, b); chmuraZastosuj(doc, zlozKsiege(doc)); rowne(doc.lodowka['ryż'].g, 600);
+    const cof = async () => { lodowka = { 'ryż': { g: 600 } }; ksiega = poprKs(JSON.parse(JSON.stringify(doc))); odhaczone = { 'zak|ryż': { g: 500 } }; const t = telefon(); odhaczKup('zak|ryż', false); await tik(); return t.wys.filter(x => x[0][0] !== 'odhaczone'); };
+    const c = await cof(), d = await cof(); chmuraZastosuj(doc, c); chmuraZastosuj(doc, d); chmuraZastosuj(doc, zlozKsiege(doc)); rowne(doc.lodowka['ryż'].g, 100);
+  }));
+  await test('Auto „zjedzone”', 'minione dni od włączenia schodzą same, raz; pominięte, odznaczone i sprzed włączenia zostają', () => piaskownica(() => {
+    const pon = dodajDni(biezPon(), -7); plan.start = pon; plan.dni.forEach(x => { delete x.uloz; delete x.nb; delete x.pom; delete x.dla; delete x.wyj; x.ob2 = false; });
+    autoOd = dodajDni(pon, 2); plan.dni[3].nb = { ona: true, on: true }; nieZj[kluczZ(4, 'sn')] = true; zuzyte = {};
+    autoZjedz();
+    prawda(!zuzyte[kluczZ(0, 'sn')] && !zuzyte[kluczZ(1, 'sn')], 'sprzed włączenia nie'); prawda(zuzyte[kluczZ(2, 'sn')], 'od włączenia tak');
+    prawda(!zuzyte[kluczZ(3, 'sn')], 'nieobecność'); prawda(!zuzyte[kluczZ(4, 'sn')], 'ręcznie odznaczone');
+    rowne(autoZjedz(), 0, 'drugie uruchomienie nic nie robi');
+  }));
+  await test('Auto „zjedzone”', 'przed pobraniem chmury nic się nie zaznacza; shake nie jest automatyczny', () => piaskownica(() => {
+    plan.start = dodajDni(biezPon(), -7); autoOd = plan.start; zuzyte = {}; plan.dni.forEach(x => { delete x.uloz; x.tr = { ona: true, on: true }; delete x.shz; });
+    window.Sync = { kod: 'x', swieze: false, zapisz: () => {} }; rowne(autoZjedz(), 0); rowne(zuzyte, {});
+    window.Sync = undefined; const dom = localStorage.getItem('dom'); if (dom) return; prawda(autoZjedz() > 0, 'bez wspólnego planu działa'); prawda(plan.dni.every(x => !x.shz), 'shake bez zmian');
+  }));
+  await test('Księga', 'składanie: najpierw dopisuje zakup, potem odejmuje brak (odjęcie nie ucina się do zera)', () => {
+    const doc = { lodowka: {}, ops: { 'zj|2026-01-05|0|sn': { 'ryż|g': -80 }, 'kp|2026-01-05|ryż': { 'ryż|g': 500 } } };
+    chmuraZastosuj(doc, zlozKsiege(doc)); rowne(doc.lodowka['ryż'].g, 420);
+  });
+  await test('Braki', 'zjedzone przed dopisaniem odhaczonego zakupu odejmuje się przy dopisaniu; cofnięcie i ręczna ilość kasują brak', () => piaskownica(() => {
+    const g = gotujSn(), [p, , , u] = skladGarnka(g)[0]; lodowka = {}; odhaczone = { ['zakp|' + p]: isoDzis() };
+    zjedz(g, 0, true); const K = 'zj|' + kluczZ(0, 'sn'), q = (brak[K] || { q: {} }).q[p + '|' + u]; if (dodajDni(plan.start, 6) < isoDzis()) return; prawda(q > 0, 'brak zapamiętany');
+    prawda(brakiAktywne().length > 0, 'aktywny');
+    window._z = { wynik: { zapas: [{ produkt: p, kupno: { [u]: q + 100 } }] } }; odhaczKup('zak|' + p, true); rowne(Math.round(lodowka[p][u]), 100, 'zostaje tylko nadwyżka'); prawda(!brak[K], 'rozliczone');
+    zjedz(g, 0, false); rowne(Math.round(lodowka[p][u]), Math.round(q + 100), 'cofnięcie oddaje całość');
+    lodowka = {}; ksiega = poprKs({}); zjedz(g, 0, true); ustawLodowke(p, u, 300); prawda(!(brak[K] && brak[K].q[p + '|' + u]), 'ręczna ilość kasuje brak'); zjedz(g, 0, false);
+    lodowka = {}; ksiega = poprKs({}); zjedz(g, 0, true); zjedz(g, 0, false); prawda(!brak[K], 'cofnięcie kasuje brak');
+    prawda(!brakWazny({ d: dodajDni(biezPon(), -7), q: {} }), 'wygasa z końcem tygodnia');
+  }));
+  await test('Auto „zjedzone”', 'wznowienie innego dnia najpierw pobiera wspólny plan, dopiero potem coś zaznacza', () => piaskownica(() => {
+    plan.start = dodajDni(biezPon(), -7); autoOd = plan.start; zuzyte = {}; plan.dni.forEach(x => { delete x.uloz; });
+    let n = 0; window.Sync = { kod: 'x', swieze: true, zapisz: () => {}, odswiez: () => { n++; window.Sync.swieze = false; } };
+    poUkryciuIPowrocie(true); poUkryciuIPowrocie(false); rowne(n, 0, 'ten sam dzień: bez pobierania');
+    ukrytoDnia = dodajDni(isoDzis(), -1); poUkryciuIPowrocie(false); rowne(n, 1, 'inny dzień: pobieranie'); rowne(autoZjedz(), 0, 'na starych danych nic');
+  }));
+  await test('Braki', '„Odznacz wszystko” kasuje braki tak jak pojedyncze odznaczenie', () => piaskownica(async () => {
+    odhaczone = { 'zakp|ryż': isoDzis() }; brak = { 'zj|x': { d: isoDzis(), q: { 'ryż|g': 80 } } };
+    const b = document.createElement('button'); b.id = 'odznaczWszystko'; document.body.appendChild(b);
+    try { b.click(); await new Promise(r => setTimeout(r, 30)); $('#pytanie [data-pyt="1"].btn').click(); await new Promise(r => setTimeout(r, 30)); } finally { b.remove(); }
+    rowne(odhaczone, {}); rowne(brak, {});
+  }));
   profil = svProfil; plan = svPlan; inny = svInny;
   const ok = wyniki.filter(x => x.ok).length, blad = wyniki.length - ok;
   window.__TESTY = { ok, blad, wyniki };

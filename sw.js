@@ -1,12 +1,14 @@
 // Sieć najpierw, pamięć jako zapas: odświeżenie zawsze bierze nową bazę, a bez sieci działa ostatnia pobrana.
 // Obsługuję tylko pliki aplikacji i biblioteki Firebase — samego ruchu bazy (firestore.googleapis.com) nie dotykam.
-const CACHE = 'plan-v242';
+const CACHE = 'plan-v243';
 const PLIKI = ['./', 'index.html', 'style.css', 'app.js', 'obrazki.js', 'sync.js', 'manifest.json',
   'data/dania.json', 'data/dania-dodane.json', 'data/shake.json', 'data/opakowania.json', 'data/jedzenie.json', 'data/ceny.json', 'data/firebase.json',
-  'icons/icon-180.png', 'icons/icon-192.png'];
+  'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png'];
+const SKANER = 'lib/zxing/index.min.js';   // ma działać bez sieci już za pierwszym razem
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(PLIKI)).then(() => self.skipWaiting()));
+  const skaner = caches.open('biblioteki').then(async c => { if (!await c.match(SKANER)) await c.add(SKANER); }).catch(() => {});   // brak skanera nie blokuje instalacji
+  e.waitUntil(Promise.all([caches.open(CACHE).then(c => c.addAll(PLIKI)), skaner]).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', e => e.waitUntil(
   caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE && k !== 'biblioteki').map(k => caches.delete(k)))).then(() => self.clients.claim())
@@ -23,8 +25,8 @@ self.addEventListener('fetch', e => {
   e.respondWith(
     Promise.race([fetch(e.request, { cache: 'no-store' }), new Promise((_, no) => setTimeout(() => no(new Error('timeout')), 6000))])
       .then(r => {
-        if (r.ok) { const kopia = r.clone(); caches.open(CACHE).then(c => c.put(e.request, kopia)); }
-        return r;
+        if (r.ok) { const kopia = r.clone(); caches.open(CACHE).then(c => c.put(e.request, kopia)); return r; }
+        return caches.match(e.request, { ignoreSearch: true }).then(z => z || r);   // błąd serwera (404/500): lepsza kopia z pamięci
       })
       .catch(() => caches.match(e.request, { ignoreSearch: true }))
   );

@@ -2016,6 +2016,65 @@
     try { b.click(); await new Promise(r => setTimeout(r, 30)); $('#pytanie [data-pyt="1"].btn').click(); await new Promise(r => setTimeout(r, 30)); } finally { b.remove(); }
     rowne(odhaczone, {}); rowne(brak, {});
   }));
+  // ---------- wyjazd a zakupy, puste dni, wyjazd wstecz ----------
+  const zWyjazdem = fn => piaskownica(async () => { const sw = wyjazd, zd = zakDni, nb = plan.dni.map(d => d.nb); try { plan.dni.forEach(d => { delete d.nb; delete d.wyj; delete d.wyjNb; delete d.uloz; d.ob2 = false; if (!d.ob) d.ob = DB.pula.ob1[0].id; }); zakDni = null; wyjazd = null; await fn(); } finally { wyjazd = sw; zakDni = zd; } });
+  const dniOd = (od, n) => Array.from({ length: n }, (_, i) => ({ iso: dodajDni(od, i) }));
+  await test('Wyjazd a zakupy', 'przed wyjazdem lista tylko do wyjazdu; zakupy z wyjazdu przechodzą na dzień powrotu (29.12–1.01, powrót w sobotę)', () => zWyjazdem(() => {
+    wyjazd = { od: '2026-12-29', do: '2027-01-01' }; const dost = dniOd('2026-12-28', 14);
+    rowne(domyslneDni(dost, '2026-12-28'), ['2026-12-28'], 'w poniedziałek przed wyjazdem');
+    rowne(['2026-12-31', '2027-01-01', '2027-01-02', '2027-01-03', '2027-01-04', '2027-01-05'].map(d => dzienZakupow(d)), [false, false, true, true, true, false], 'dni zakupów');
+    rowne(nastZakupy('2026-12-29'), '2027-01-02', 'bramka'); rowne(nastZakupy('2026-12-31'), '2027-01-02');
+    rowne(domyslneDni(dost, '2027-01-02'), ['2027-01-02', '2027-01-03', '2027-01-04'], 'po powrocie');
+    rowne(domyslneDni(dost, '2026-12-31'), ['2027-01-02', '2027-01-03', '2027-01-04'], 'podgląd w trakcie wyjazdu');
+    wyjazd = null; rowne([dzienZakupow('2027-01-02'), nastZakupy('2027-01-02')], [false, '2027-01-04'], 'bez wyjazdu jak dawniej');
+  }));
+  await test('Wyjazd a zakupy', 'ręcznie wybrane dni, które wypadły na wyjazd, nie dają pustej listy', () => zWyjazdem(() => {
+    const dz = isoDzis(); plan.start = dz; zakDni = [dodajDni(dz, 3), dodajDni(dz, 4)]; ustawWyjazd({ od: dodajDni(dz, 3), do: dodajDni(dz, 4) });
+    prawda(wybraneDni().size > 0, 'pusty wybór'); zakDni = []; rowne(wybraneDni().size, 0, 'świadomie pusty zostaje');
+  }));
+  await test('Puste dni', '„nie ma nas”: stan „nikt”, karta na Dziś zamiast „0 z 0”', () => zWyjazdem(() => {
+    const sz = zakladka, dz = isoDzis(); plan.start = dz; plan.dni[0].nb = { ona: true, on: true };
+    try { rowne(stanKto(plan.dni[0]), 'nikt'); widokDzis(); const tx = $('#view').textContent; prawda(/Nie ma Was w domu/.test(tx) && !/0 z 0|zrobione/.test(tx), 'Dziś: ' + tx.slice(0, 200)); } finally { zakladka = sz; }
+  }));
+  await test('Wyjazd wstecz', 'posiłki, które zjadły się same w dniach wyjazdu, wracają do lodówki', () => zWyjazdem(() => {
+    plan.start = dodajDni(isoDzis(), -2); zuzyte = {}; ksiega = poprKs({});
+    const g = gotujSn(), przed = zapas(g); zjedz(g, 0, true); prawda(JSON.stringify(lodowka) !== przed, 'nic nie zeszło');
+    ustawWyjazd({ od: plan.start, do: isoDzis() }); rowne(JSON.stringify(lodowka), przed, 'lodówka'); prawda(!zuzyte[kluczZ(0, 'sn')], 'odznaczone');
+  }));
+  await test('Wyjazd', 'meal prep nie proponuje gotowania w dniu wyjazdu; trwałe rzeczy nie są „do zjedzenia przed wyjazdem”', () => zWyjazdem(() => {
+    const dz = isoDzis(); plan.start = dz; wyjazd = { od: dodajDni(dz, 1), do: dodajDni(dz, 2) };
+    const pl = planPrepu(dodajDni(dz, 1), 5); rowne([pl.komp.length, pl.pojedyncze.length], [0, 0]); prawda(okazjePrepu()[1].wyj, 'dzień oznaczony');
+    lodowka = { 'mleko 2%': { ml: 500 }, 'masło': { g: 200 }, 'kukurydza konserwowa': { g: 200 }, 'ogórek kiszony': { g: 300 } };
+    rowne(doZuzyciaPrzedWyjazdem().map(x => x[0]), ['mleko 2%']);
+  }));
+  // ---------- listy zapisywane po elementach ----------
+  const zListami = fn => piaskownica(async () => {
+    const sv = [wydatki, wlasneDania, wyklucz, zakWlasne, sesje, smakiOdz];
+    try { await fn(); } finally { [wydatki, wlasneDania, wyklucz, zakWlasne, sesje, smakiOdz] = sv; zapamietajListy(); }
+  });
+  const pusteListy = () => { wydatki = []; wlasneDania = []; wyklucz = { ona: [], on: [] }; zakWlasne = []; sesje = []; smakiOdz = []; zapamietajListy(); };
+  const zTelefonu = async fn => { pusteListy(); const t = telefon(); fn(); await tik(); return t.wys; };
+  const par = (d, s) => ({ data: d, sklep: s, suma: 10, rabaty: 0 });
+  const dodajWszystko = x => { wydatki.push(par('2026-01-05', x)); zapiszWydatki(); wlasneDania.push({ id: 'wlasne-' + x, nazwa: x }); zapiszListe('wlasneDania'); wyklucz.ona.push(x); zapiszWykl(); zakWlasne.push({ id: 'z' + x, n: x, ok: false }); zapiszZakWlasne(); sesje.push({ id: 's' + x, od: '2026-01-05', komp: [] }); zapiszListe('sesje'); smakiOdz.push(x); zapiszListe('smakiOdz'); };
+  const ile = doc => LISTY.map(n => naElementy(n, scalListe(n, doc)).length);
+  await test('Listy', 'to, co dodały dwa telefony, zostaje w komplecie; usunięcie nie wraca po spóźnionym zapisie', () => zListami(async () => {
+    const doc = {}, a = await zTelefonu(() => dodajWszystko('a')), b = await zTelefonu(() => dodajWszystko('b'));
+    prawda(!a.concat(b).some(([sc]) => LISTY.includes(sc[0])), 'telefon nie nadpisuje całej listy');
+    chmuraZastosuj(doc, a); chmuraZastosuj(doc, b); rowne(ile(doc), [2, 2, 2, 2, 2, 2]);
+    chmuraZastosuj(doc, zlozListy(doc)); rowne(doc.wydatki.length, 2, 'stara aplikacja widzi oba'); rowne(doc.wyklucz.ona, ['a', 'b']); rowne(zlozListy(doc), [], 'drugie porządkowanie nic nie zmienia');
+    const usun = async () => { pusteListy(); wydatki = scalListe('wydatki', doc); zapamietajListy(); const t = telefon(); wydatki = wydatki.filter(x => x.sklep !== 'a'); zapiszWydatki(); await tik(); return t.wys; };
+    chmuraZastosuj(doc, await usun()); chmuraZastosuj(doc, a.filter(([sc]) => sc[1] !== 'wydatki')); rowne(scalListe('wydatki', doc).map(x => x.sklep), ['b']);
+    chmuraZastosuj(doc, zlozListy(doc)); rowne(doc.wydatki.map(x => x.sklep), ['b']);
+  }));
+  await test('Listy', 'stary format w chmurze i zapisy starej wersji aplikacji: nic nie ginie', () => zListami(async () => {
+    const doc = { wydatki: [par('2026-01-05', 'A'), par('2026-01-05', 'A')], wyklucz: { ona: ['ryby'], on: [] }, smakiOdz: ['wanilia'], zakWlasne: [{ id: '1', n: 'kawa', ok: false }] };
+    rowne(ile(doc), [2, 0, 1, 1, 0, 1], 'odczyt starego formatu'); chmuraZastosuj(doc, zlozListy(doc)); rowne(zlozListy(doc), []);
+    // nowy telefon dodaje, a stary (nieaktualny) nadpisuje całą listę swoją
+    const n = await zTelefonu(() => { zakWlasne.push({ id: '2', n: 'sól', ok: false }); zapiszZakWlasne(); }); chmuraZastosuj(doc, n); chmuraZastosuj(doc, zlozListy(doc));
+    doc.zakWlasne = [{ id: '1', n: 'kawa', ok: true }, { id: '3', n: 'ryż', ok: false }];
+    rowne(scalListe('zakWlasne', doc).map(x => x.n + (x.ok ? '+' : '')), ['kawa+', 'ryż', 'sól'], 'odhaczenie ze starej wersji i nowe pozycje obu');
+    delete doc.wydatki; rowne(scalListe('wydatki', doc).length, 2, 'skasowane pole nie gubi paragonów');
+  }));
   profil = svProfil; plan = svPlan; inny = svInny;
   const ok = wyniki.filter(x => x.ok).length, blad = wyniki.length - ok;
   window.__TESTY = { ok, blad, wyniki };

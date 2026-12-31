@@ -59,7 +59,13 @@ const UDZIAL = { ona: { sn: 0.32, m13: 0.19, ob: 0.34, k18: 0.15 }, on: { sn: 0.
 const AKT = [['1.2', 'siedząca (biurko, brak ruchu)'], ['1.375', 'lekka (1–3 treningi / tydz.)'], ['1.55', 'umiarkowana (3–5 treningów)'], ['1.725', 'duża (6–7 treningów)'], ['1.9', 'bardzo duża (praca fizyczna + treningi)']];
 const CEL = { redukcja: ['redukcja (−15%)', 0.85, 2.0], utrzymanie: ['utrzymanie', 1.0, 1.8], masa: ['masa (+10%)', 1.1, 1.8] };
 
-const DB = { dania: new Map(), pula: {}, shake: null, opak: {}, dosypka: null };
+const DB = { dania: new Map(), pula: {}, shakeBaza: null, opak: {}, dosypka: null,
+  // shake po treningu: kto nie je nabiału (mleka), ma go na wodzie, z kaloriami i białkiem samej odżywki
+  get shake() {
+    const b = this.shakeBaza; if (!b) return b;
+    return Object.fromEntries(Object.entries(b).map(([p, s]) => [p, wykluczProdukt(p, 'mleko 2%') ? Object.assign({}, s, { mleko_ml: 0, kcal: Math.round(s.kcal - s.mleko_ml * 0.5), bialko: Math.round(s.bialko - s.mleko_ml * 0.034) }) : s]));
+  },
+  set shake(v) { this.shakeBaza = v; } };
 let profil = LS.get('profil', null);
 let plan = LS.get('plan', null);
 let odhaczone = LS.get('odhaczone', {});
@@ -1038,7 +1044,7 @@ const pomija = (day, p, slot) => !!(day && day.pom && day.pom[p] && day.pom[p][s
 const shakeZ = (day, p) => !!(day.shz && day.shz[p]);
 const shakeAkt = (day, p) => !!(day.tr[p] && !nieob(day, p) && !pomija(day, p, 'shake'));
 function oblicz(pl, c) {
-  const auto = autoDla(pl);
+  const auto = autoDla(pl), bezDosypki = wykluczProdukt('on', 'skyr naturalny') || wykluczProdukt('on', 'odżywka białkowa');
   const dni = pl.dni.map(() => ({ ona: { kcal: 0, b: 0 }, on: { kcal: 0, b: 0 }, sloty: [], przenos: { ona: {}, on: {} } }));
   const garnki = [];
   const udz = slot => slot.startsWith('m13') ? 'm13' : bazaSlotu(slot);
@@ -1107,7 +1113,7 @@ function oblicz(pl, c) {
       const pz = k.podzial['~18:00'], bn = bud('on', d, slot), gs = bn / pz.on_kcal, reszta = (k.razem.kcal - pz.ona_kcal) * gs, por = [];
       if (onaJe) por.push({ p: 'ona', d, kcal: bud('ona', d, slot) });
       // day.dosyp[posiłek] = korekta białka dosypki (0 = bez, 0,5 = pół, 1,5 = więcej); odżywka w pełnych 5 g, a brakujące / nadmiarowe kalorie dostaje jego porcja z kielicha
-      const md = pl.dni[d].dosyp && pl.dni[d].dosyp[slot], ds = md == null || md === 1 ? gs : Math.round(DB.dosypka.odzywka * gs * md / 5) * 5 / DB.dosypka.odzywka, dk = (bn - reszta) * ds / gs;
+      const md = pl.dni[d].dosyp && pl.dni[d].dosyp[slot], ds = bezDosypki ? 0 : md == null || md === 1 ? gs : Math.round(DB.dosypka.odzywka * gs * md / 5) * 5 / DB.dosypka.odzywka, dk = (bn - reszta) * ds / gs;
       if (onJe) por.push({ p: 'on', d, kcal: bn - dk });
       const g = garnek(id, slot, d, por, r[slot]);
       if (g && onJe && ds > 0) { g.dosypka = { skala: ds, kcal: dk, b: DB.dosypka.b * ds }; dni[d].on.kcal += dk; dni[d].on.b += g.dosypka.b; }
@@ -1141,24 +1147,26 @@ const dodajDni = (iso, n) => { const t = new Date(iso + 'T12:00:00'); t.setDate(
 const krotkaData = iso => new Date(iso + 'T12:00:00').toLocaleDateString('pl-PL', { day: 'numeric', month: 'numeric' });
 // ---------- czego nie jecie ----------
 const GRUPY_WYKL = {
-  ryby: ['Ryby i owoce morza', /(^|[^a-z0-9])(losos|dorsz|tunczyk|ryb|krewet|sledz|makrel|paluszki rybne)/],
-  wieprzowina: ['Wieprzowina', /(^|[^a-z0-9])(wieprzow|boczek|kielbas|schab|zeberk|karkowk)/],
-  wolowina: ['Wołowina', /(^|[^a-z0-9])wolowin/],
-  drob: ['Drób', /(^|[^a-z0-9])(kurczak|indyk|drob|cwiartki)/],
+  ryby: ['Ryby i owoce morza', /(^|[^a-z0-9])(losos|dorsz|tunczyk|ryb|krewet|sledz|makrel|paluszki rybne|anchois|mintaj|pstrag|halibut|surimi|kalmar|osmiorn|malz|owoce morza)/],
+  wieprzowina: ['Wieprzowina', /(^|[^a-z0-9])(wieprz|boczek|boczk|bekon|kielbas|schab|zeberk|karkowk|szynk|salami|parowk|kabanos|wedlin|smalec)/],
+  wolowina: ['Wołowina', /(^|[^a-z0-9])(wolow|cielec|rostbef|antrykot)/],
+  drob: ['Drób', /(^|[^a-z0-9])(kurczak|indyk|drob|cwiartki|kaczk)/],
   jaja: ['Jaja', /(^|[^a-z0-9])(jaj|jajk|jajecz)/],
-  nabial: ['Nabiał (bez odżywki)', /(^|[^a-z0-9])(mleko|skyr|jogurt|ser |ser$|serek|twarog|smietan|maslo(?! orzech)|kefir|feta|parmezan|mozzarella)/],
-  orzechy: ['Orzechy i orzeszki', /(^|[^a-z0-9])(orzech|orzesz|migdal|nerkowc|pistacj)/],
-  gluten: ['Gluten (pszenica, żyto)', /(^|[^a-z0-9])(pszen|zytn|maka|makaron(?! ryzow)|manna|chleb|bulk|tortilla|pieczywo|kuskus|bulgur|lasagne|gnocchi|zacierk|zakwas)/],
+  nabial: ['Nabiał (bez odżywki)', /(^|[^a-z0-9])(mleko(?! kokos)|skyr|jogurt|ser |ser$|serek|twarog|smietan|maslo(?! orzech)|kefir|feta|parmezan|mozzarella|pesto)/],
+  orzechy: ['Orzechy i orzeszki', /(^|[^a-z0-9])(orzech|orzesz|migdal|nerkowc|pistacj|pesto)/],
+  gluten: ['Gluten (pszenica, żyto)', /(^|[^a-z0-9])(pszen|zytn|maka|makaron(?! ryzow)|manna|chleb|bulk|tortilla|pieczywo|kuskus|bulgur|lasagne|gnocchi|zacierk|zakwas|bagietk|paluszki)/],
   ostre: ['Ostre (chili)', /(^|[^a-z0-9])(chili|gochujang)/],
   grzyby: ['Grzyby i pieczarki', /(^|[^a-z0-9])(pieczark|grzyb)/],
   cebula: ['Cebula', /(^|[^a-z0-9])cebul/],
-  czosnek: ['Czosnek', /(^|[^a-z0-9])czosnek/]
+  czosnek: ['Czosnek', /(^|[^a-z0-9])(czosnek|czosnk)/]
 };
 const tekstDania = d => d._tw || (d._tw = znorm([d.nazwa, ...d.skladniki.map(i => (i.produkt || '') + ' ' + (i.nazwa || '')), ...(d.przyprawy || [])].join(' | ')));
 const KOMP_WYKL = {};
+const SLOWA_GRUP = { mieso: ['drob', 'wieprzowina', 'wolowina'], ryby: ['ryby'], ryba: ['ryby'], wedliny: ['wieprzowina'] };
 function wzorWykl(w) {
   if (KOMP_WYKL[w]) return KOMP_WYKL[w];
-  const m = w.startsWith('g:') ? (GRUPY_WYKL[w.slice(2)] || [w, /$^/])[1] : new RegExp('(^|[^a-z0-9])' + znorm(w).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+  const al = !w.startsWith('g:') && SLOWA_GRUP[znorm(w)];   // wpisane słowo „mięso”, „ryby”, „wędliny” znaczy całą grupę
+  const m = al ? new RegExp(al.map(k => GRUPY_WYKL[k][1].source).join('|')) : w.startsWith('g:') ? (GRUPY_WYKL[w.slice(2)] || [w, /$^/])[1] : new RegExp('(^|[^a-z0-9])' + znorm(w).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
   return (KOMP_WYKL[w] = m);
 }
 const etykietaWykl = w => w.startsWith('g:') ? (GRUPY_WYKL[w.slice(2)] || [w])[0] : w;
@@ -1195,9 +1203,72 @@ function naruszenia(d, p) {
 // Kody z bazy (K4, D32…) służą tylko do szukania, na ekranie jest sama nazwa.
 // W widokach z kaloriami porcji „(mały)” nic nie wnosi; koktajl z wyłączonymi owocami nie udaje w nazwie, że je ma.
 const nazwaDania = (d, g) => { let n = g ? d.nazwa.replace(/ \(mały\)$/, '') : d.nazwa; if (g && g.owF === 0) n = n.replace(/ z owocami i /, ' z ').replace(/ z owocami/, '').replace(/owo-owocowy/, 'owy').replace(/^Owocowo-(.)/, (m, c) => c.toUpperCase()).replace(/^Owocowy z /, 'Koktajl z '); return esc(n); };
-const dopuszcza = (d, osoby) => osoby.every(p => !naruszenia(d, p).length);
+// Sprawdzam danie tak, jak będzie gotowane (z zamiennikami „zawsze w tym daniu”).
+const dopuszcza = (d, osoby) => { const x = zamienione(d, null, null); return osoby.every(p => !naruszenia(x, p).length); };
+const bezSkladnikow = (d, osoby) => { const x = zamienione(d, null, null); return osoby.every(p => !naruszenia(x, p).some(w => w !== SMAK_NAR)); };   // sam skład, bez smaku odżywki
 const KTO_PULI = { sn: OS, m13ona: ['ona'], m13on: ['on'], m13: OS, k18: OS, ob1: OS, ob2: OS, m13kokt: OS, m13dania: OS };
 const osobySlotu = slot => osobaSlotu(slot) ? [osobaSlotu(slot)] : slot === 'm13ona' ? ['ona'] : slot === 'm13on' ? ['on'] : OS;
+// ---------- skąd brać danie przy wykluczeniach ----------
+// Szczeble od zwykłych zasad do poluzowanych: [dania, co poluzowałem, czy to danie zastępcze na obiad]. Dania z wykluczonym składnikiem nie wracają na żadnym szczeblu.
+const DZIEN_OB = { 2: 'obiad_sroda', 5: 'obiad_sobota', 6: 'obiad_niedziela' };
+const polacz = (...l) => [...new Set([].concat(...l))];
+function szczeble(baza, d, dwa) {
+  const P = DB.pula, auto = l => l.filter(x => !x.tylko_wybor), sn = auto(P.sn), dania = auto(P.m13dania), lekkie = polacz(dania, sn);
+  if (baza === 'sn') return [[P.sn], [dania, 'na śniadanie: dania z drugiego śniadania'], [P.m13kokt, 'na śniadanie: koktajle']];
+  if (baza === 'm13') return [[P.m13], [polacz(P.m13kokt, dania)], [sn, 'w weekend o 13:00: dania śniadaniowe']];
+  if (baza === 'm13ona') return [[P.m13ona], [P.m13kokt, 'o 13:00 dla niej: duże koktajle'], [dania, 'o 13:00 dla niej: drugie danie zamiast koktajlu'], [sn, 'o 13:00 dla niej: danie śniadaniowe']];
+  if (baza === 'm13on') return [[auto(P.m13on)], [sn, 'o 13:00 dla niego: dania śniadaniowe'], [P.m13kokt, 'o 13:00 dla niego: koktajle']];
+  if (baza === 'k18') return [[P.k18], [P.deser, 'o 18:00: deser zamiast koktajlu'], [P.m13kokt], [lekkie, 'o 18:00: lekkie danie zamiast koktajlu']];
+  const obiady = dwa
+    ? [[P.ob2.filter(x => x.typ === (d === 0 ? 'obiad_zupa' : 'obiad_2dni'))], [P.ob2], [P.ob1]]
+    : [[P.ob1.filter(x => x.typ === 'obiad' || x.typ === DZIEN_OB[d])], [polacz(P.ob1, P.ob2)]];
+  return obiady.concat([
+    [lekkie.filter(x => !/^s_/.test(skladnikGlowny(x.nazwa) || '')), 'na obiad: dania z drugiego śniadania i śniadań', true],
+    [lekkie, 'na obiad: także dania na słodko', true]
+  ]);
+}
+// Dania na posiłek: { lista, regula (co poluzowane), zast (obiad zastępczy), smak (smak odżywki pominięty) }. Pusta lista = nie mam nic bez wykluczonych składników.
+function pulaPosilku(baza, d, dwa) {
+  const sz = szczeble(baza, d, dwa), osoby = KTO_PULI[baza] || OS, czyste = l => l.filter(x => bezSkladnikow(x, osoby));
+  for (let i = 0; i < sz.length; i++) {
+    const [dania, regula, zast] = sz[i], a = czyste(dania), v = a.filter(x => !ukryte(x.id)), s = v.filter(x => dopuszcza(x, osoby));
+    if (s.length) return { lista: s, regula, zast };
+    if (v.length) return { lista: v, regula, zast, smak: true };
+    if (!i && a.length && a.length === dania.length) return { lista: a };   // nic nie wykluczone, same usunięte z listy: jak dawniej
+  }
+  for (const [dania, regula, zast] of sz) { const a = czyste(dania); if (a.length) return { lista: a, regula, zast }; }
+  return { lista: [] };
+}
+// Obiad na jeden dzień w miejsce odgrzewanego (odłożony wcześniej, jeśli nadal można go jeść).
+function innyObiad(d, bez, zapisany) {
+  const z = zapisany && DB.dania.get(zapisany); if (z && bezSkladnikow(z, OS)) return zapisany;
+  const l = pulaPosilku('ob', d).lista, inne = l.filter(x => x.id !== bez), x = los(inne.length ? inne : l);
+  return x ? x.id : null;
+}
+// Jakie zasady planu trzeba poluzować przy obecnych wykluczeniach (do pokazania użytkownikowi).
+function poluzowane() {
+  if (!wyklucz.ona.length && !wyklucz.on.length) return { brak: [], zasady: [] };
+  const brak = new Set(), zasady = new Set(), ET = { sn: 'śniadanie', m13ona: '13:00 dla niej', m13on: '13:00 dla niego', m13: '13:00 w weekend', k18: 'posiłek o 18:00', ob: 'obiad' };
+  const spr = (baza, r, ile) => {
+    if (!r.lista.length) return brak.add(ET[baza]);
+    if (r.regula) zasady.add(r.regula);
+    if (r.smak) zasady.add('koktajle w innym smaku niż Wasza odżywka');
+    if (ile && r.lista.length < ile) zasady.add(`${ET[baza]}: powtórki (${r.lista.length} ${mn(r.lista.length, 'danie', 'dania', 'dań')})`);
+  };
+  for (const [b, ile] of [['sn', 4], ['m13ona', 3], ['m13on', 3], ['m13', 2], ['k18', 4]]) spr(b, pulaPosilku(b), ile);
+  const obiady = new Set();
+  for (let d = 0; d < 7; d++) {
+    const dwa = d === 0 || d === 3, r = pulaPosilku('ob', d, dwa);
+    spr('ob', r); r.lista.forEach(x => obiady.add(x.id));
+    if (dwa && r.zast) zasady.add('obiady bez gotowania na 2 dni');
+  }
+  if (obiady.size && obiady.size < 4) zasady.add(`obiad: powtórki (${obiady.size} ${mn(obiady.size, 'danie', 'dania', 'dań')})`);
+  return { brak: [...brak], zasady: [...zasady] };
+}
+function luzyHtml() {
+  const { brak, zasady } = poluzowane(); if (!brak.length && !zasady.length) return '';
+  return `<div class="przyp luzy">${brak.length ? `<b>Brak dań bez wykluczonych składników: ${esc(brak.join(', '))}. Te miejsca w nowym planie zostają puste.</b>` : ''}${zasady.length ? `<details><summary>Przy tych wykluczeniach poluzowane zasady: ${zasady.length}</summary><ul>${zasady.map(z => `<li>${esc(z)}</li>`).join('')}</ul></details>` : ''}</div>`;
+}
 // Naruszenia w całym planie: gdzie posiłek zawiera coś, czego ktoś z jedzących go nie je.
 function naruszeniaPlanu(pl, odDnia = '') {
   const out = [];
@@ -1205,7 +1276,7 @@ function naruszeniaPlanu(pl, odDnia = '') {
     if (odDnia && dodajDni(pl.start, d) < odDnia) return;
     const sloty = slotyDania(day);
     for (const [slot, id] of sloty) {
-      const dish = DB.dania.get(id); if (!dish || zuzyte[kluczZ(d, slot, pl.start)]) continue;
+      const dish = zamienione(DB.dania.get(id), day, slot); if (!dish || zuzyte[kluczZ(d, slot, pl.start)]) continue;
       const kto = osobySlotu(slot).filter(p => !nieob(day, p) && !pomija(day, p, slot));
       const nar = kto.map(p => [p, naruszenia(dish, p)]).filter(x => x[1].length);
       if (nar.length) out.push({ d, slot, id, nar });
@@ -1214,28 +1285,34 @@ function naruszeniaPlanu(pl, odDnia = '') {
   return out;
 }
 function kandydat() {
-  // ukryte dania pomijam (chyba że w danej puli zostałoby mniej niż 2 dania)
-  const P = Object.fromEntries(Object.entries(DB.pula).map(([k, v]) => { const ok = v.filter(d => !ukryte(d.id) && dopuszcza(d, KTO_PULI[k] || OS)); const ok2 = v.filter(d => !ukryte(d.id)); return [k, ok.length >= 1 ? ok : ok2.length >= 2 ? ok2 : v]; }));   // dozwolone dania nawet jeśli został 1 (będzie się powtarzał); dopiero przy 0 dozwolonych wracam do pełnej puli
-  const sn = tasuj(P.sn); while (sn.length < 7) sn.push(los(P.sn));
-  const bezPowt = (pula, n) => { const out = []; while (out.length < n) { const x = los(pula); if (pula.length < 2 || x !== out[out.length - 1]) out.push(x); } return out; };
-  const dd = bezPowt(P.m13on.filter(d => !d.tylko_wybor), 5),   // w tygodniu bez dań „na świeżo” (np. wrapy) — te tylko do ręcznego wyboru
+  // dania z wykluczonym składnikiem nie wchodzą nigdy; gdy zwykłej puli brakuje, pulaPosilku schodzi szczebel niżej
+  const P = Object.fromEntries(['sn', 'm13ona', 'm13on', 'm13', 'k18'].map(k => [k, pulaPosilku(k).lista]));
+  const sn = tasuj(P.sn); while (P.sn.length && sn.length < 7) sn.push(los(P.sn));
+  const bezPowt = (pula, n) => { const out = []; while (pula.length && out.length < n) { const x = los(pula); if (pula.length < 2 || x !== out[out.length - 1]) out.push(x); } return out; };
+  const dd = bezPowt(P.m13on, 5),   // w tygodniu bez dań „na świeżo” (np. wrapy) — te tylko do ręcznego wyboru
      kk = bezPowt(P.k18, 7), mm = tasuj(P.m13ona), wk = tasuj(P.m13);
-  const zupy = P.ob2.filter(d => d.typ === 'obiad_zupa'), dwa = P.ob2.filter(d => d.typ === 'obiad_2dni');
-  const ob1 = dzien => { const t = P.ob1.filter(d => d.typ === 'obiad_' + dzien || d.typ === 'obiad'); return los(t.length ? t : P.ob1); };
-  const obiady = [los(zupy.length ? zupy : P.ob2), null, ob1('sroda'), los(dwa.length ? dwa : P.ob2), null, ob1('sobota'), ob1('niedziela')];
-  { // bez powtórzeń w tygodniu: to samo albo bardzo podobne danie (np. dwa spaghetti) losuję ponownie z puli tego dnia
-    const rodz = new Set(), pulaDnia = i => i === 0 ? (zupy.length ? zupy : P.ob2) : i === 3 ? (dwa.length ? dwa : P.ob2) : P.ob1.filter(x => x.typ === 'obiad' || x.typ === ({ 2: 'obiad_sroda', 5: 'obiad_sobota', 6: 'obiad_niedziela' })[i]);
-    obiady.forEach((o, i) => { if (!o) return; if (rodz.has(rodzinaDania(o))) { const alt = pulaDnia(i).filter(x => !rodz.has(rodzinaDania(x))); if (alt.length) obiady[i] = los(alt); } rodz.add(rodzinaDania(obiady[i])); });
+  const obiady = [null, null, null, null, null, null, null], dwa = [], pule = [];
+  for (const i of [0, 1, 2, 3, 4, 5, 6]) {
+    if (i && dwa[i - 1]) continue;                                   // odgrzewany z wczoraj
+    let r = null;
+    if (i === 0 || i === 3) { r = pulaPosilku('ob', i, true); dwa[i] = r.lista.length > 0 && !r.zast; if (!dwa[i]) r = null; }
+    r = r || pulaPosilku('ob', i);
+    pule[i] = r.lista; obiady[i] = los(r.lista) || null;
   }
+  { // bez powtórzeń w tygodniu: to samo albo bardzo podobne danie (np. dwa spaghetti) losuję ponownie z puli tego dnia
+    const rodz = new Set();
+    obiady.forEach((o, i) => { if (!o) return; if (rodz.has(rodzinaDania(o))) { const alt = pule[i].filter(x => !rodz.has(rodzinaDania(x))); if (alt.length) obiady[i] = los(alt); } rodz.add(rodzinaDania(obiady[i])); });
+  }
+  const idz = x => x ? x.id : null;
   const dni = [];
   for (let d = 0; d < 7; d++) {
     const weekend = d >= 5;
     dni.push({
-      sn: sn[d].id,
-      m13: weekend ? { wsp: wk[(d - 5) % wk.length].id } : { ona: mm[d % mm.length].id, on: dd[d].id },
-      ob: obiady[d] ? obiady[d].id : null,
-      ob2: d === 0 || d === 3,
-      k18: kk[d].id,
+      sn: idz(sn[d]),
+      m13: weekend && wk.length ? { wsp: wk[(d - 5) % wk.length].id } : { ona: idz(mm[d % mm.length]), on: idz(dd[d % dd.length]) },
+      ob: idz(obiady[d]),
+      ob2: !!dwa[d],
+      k18: idz(kk[d]),
       tr: { ona: false, on: false },
       ratio: {}
     });
@@ -1294,7 +1371,7 @@ function ocena(pl, c) {
   const w = oblicz(pl, c);
   let kara = 0;
   w.dni.forEach((x, i) => OS.forEach(p => { if (nieob(pl.dni[i], p)) return; kara += 2 * Math.max(0, c[p].bMin - x[p].b) + Math.max(0, x[p].b - c[p].bMax) + 0.05 * Math.max(0, x[p].b - c[p].bHi); }));   // nadwyżkę zdejmuje głównie korekta odżywki i skyru; tu tylko lekka preferencja, żeby nie psuć zakupów i nie mnożyć powtórek
-  const nz = id => DB.dania.get(id).nazwa.toLowerCase();
+  const nz = id => ((DB.dania.get(id) || {}).nazwa || '').toLowerCase();
   let tunczyk = 0;
   pl.dni.forEach((day, d) => {
     if (d && nz(day.sn).startsWith('owsianka') && nz(pl.dni[d - 1].sn).startsWith('owsianka')) kara += 25;
@@ -1389,7 +1466,11 @@ function poprawUklad(k, c, blok, limitMs) {
   const t0 = performance.now(), P = DB.pula;
   const pola = [];
   k.dni.forEach((day, d) => {
-    const dod = (slot, id, pula, ustaw) => { if (id && !(blok && blok[d] && blok[d][slot])) pola.push({ d, slot, id, pula, ustaw }); };
+    const dod = (slot, id, pula, ustaw) => {
+      if (!id || (blok && blok[d] && blok[d][slot])) return;
+      const baza = bazaSlotu(slot), zast = !pula.some(x => x.id === id);   // danie zastępcze (wykluczenia): szukam wśród zastępczych, bez warunku typu
+      pola.push({ d, slot, id, zast, ustaw, pula: zast ? pulaPosilku(baza, d, !!day.ob2).lista : pula.filter(x => bezSkladnikow(x, KTO_PULI[baza] || OS)) });
+    };
     dod('sn', day.sn, P.sn, v => { day.sn = v; });
     if (day.m13.wsp) dod('m13', day.m13.wsp, P.m13, v => { day.m13.wsp = v; }); else { dod('m13ona', day.m13.ona, jestKokt(day.m13.ona) ? P.m13ona : P.m13on, v => { day.m13.ona = v; }); dod('m13on', day.m13.on, pulaM13Os(day.m13.on).filter(x => !x.tylko_wybor), v => { day.m13.on = v; }); }
     dod('ob', day.ob, day.ob2 ? P.ob2.concat(P.ob1) : P.ob1, v => { day.ob = v; });
@@ -1405,7 +1486,7 @@ function poprawUklad(k, c, blok, limitMs) {
       const obecny = DB.dania.get(p.id); if (!obecny) continue;
       for (const alt of p.pula) {
         if (performance.now() - t0 > limitMs) return najO;
-        if (alt.id === p.id || ukryte(alt.id) || !(p.slot === 'ob' && !k.dni[p.d].ob2 ? (alt.typ === 'obiad' || alt.typ === ({ 2: 'obiad_sroda', 5: 'obiad_sobota', 6: 'obiad_niedziela' })[p.d]) : alt.typ === obecny.typ)) continue;
+        if (alt.id === p.id || ukryte(alt.id) || !(p.zast ? true : p.slot === 'ob' && !k.dni[p.d].ob2 ? (alt.typ === 'obiad' || alt.typ === ({ 2: 'obiad_sroda', 5: 'obiad_sobota', 6: 'obiad_niedziela' })[p.d]) : alt.typ === obecny.typ)) continue;
         const stary = p.id; p.ustaw(alt.id);
         const o = cel();
         if (o < najO - 0.5) { najO = o; p.id = alt.id; zmiana = true; } else p.ustaw(stary);
@@ -1464,7 +1545,7 @@ function zachowajZjedzone(naj, sloty) {
       const ost = st.ob2 && i < 6 ? i + 1 : i;
       for (let j = i; j <= ost; j++) { naj.dni[j].ob = plan.dni[j].ob; naj.dni[j].ob2 = plan.dni[j].ob2; blok[j].ob = true; }
       if (i > 0 && naj.dni[i - 1].ob2 && !plan.dni[i - 1].ob2) naj.dni[i - 1].ob2 = false;
-      const po = ost + 1; if (po < 7 && !naj.dni[po].ob && !naj.dni[ost].ob2) naj.dni[po].ob = plan.dni[po].ob || los(DB.pula.ob1).id;
+      const po = ost + 1; if (po < 7 && !naj.dni[po].ob && !naj.dni[ost].ob2) naj.dni[po].ob = innyObiad(po, null, plan.dni[po].ob);
     } else d[baza] = st[baza];
     for (const p of OS) if (st.dla && st.dla[p] && st.dla[p][baza]) { d.dla = d.dla || {}; d.dla[p] = d.dla[p] || {}; d.dla[p][baza] = st.dla[p][baza]; }
     for (const pole of ['ratio', 'zam', 'fix', 'bial', 'dosyp']) if (st[pole] && st[pole][sl] !== undefined) { d[pole] = d[pole] || {}; d[pole][sl] = kopiaJ(st[pole][sl]); }
@@ -1502,8 +1583,10 @@ function naprawBrakujace() {
   plan.dni.forEach((day, d) => {
     const podmien = (id, pula, slot, sciezka, ustaw) => {
       if (!id || DB.dania.has(id)) return;
-      const kand = pula.filter(x => !ukryte(x.id) && dopuszcza(x, KTO_PULI[slot === 'm13' ? 'm13' : slot === 'ob' ? 'ob1' : slot] || OS)), n = los(kand.length ? kand : pula);
-      ustaw(n.id); zm.push([['dni', d, ...sciezka], n.id]);
+      const baza = bazaSlotu(slot), kto = KTO_PULI[baza] || OS;
+      let kand = pula.filter(x => !ukryte(x.id) && dopuszcza(x, kto)); if (!kand.length) kand = pulaPosilku(baza, d, baza === 'ob' && !!day.ob2).lista;
+      const n = los(kand), nowy = n ? n.id : null;
+      ustaw(nowy); zm.push([['dni', d, ...sciezka], nowy]);
       if (day.ratio && day.ratio[slot] !== undefined) { delete day.ratio[slot]; zm.push([['dni', d, 'ratio', slot], undefined]); }
     };
     podmien(day.sn, DB.pula.sn, 'sn', ['sn'], v => { day.sn = v; });
@@ -1658,7 +1741,7 @@ function zakupyDni(wyb) {
       if (g.dosypka) { for (const pr of ['odżywka białkowa', 'skyr naturalny']) (uzycia[pr] = uzycia[pr] || new Set()).add(`${g.dish.nazwa} (${dzienTxt(dt)})`); dodaj('odżywka białkowa', 'zapas', DB.dosypka.odzywka * g.dosypka.skala * f, 'g'); dodaj('skyr naturalny', 'świeże', DB.dosypka.skyr * g.dosypka.skala * f, 'g'); }
       if (g.dodatek) { (uzycia['skyr naturalny'] = uzycia['skyr naturalny'] || new Set()).add(`${g.dish.nazwa} (${dzienTxt(dt)})`); dodaj('skyr naturalny', 'świeże', g.dodatek.g * f, 'g'); }
     }
-    t.dni.forEach((day, d) => { if (wyb.has(dodajDni(t.start, d))) OS.forEach(pp => { if (shakeAkt(day, pp) && !shakeZ(day, pp)) { for (const pr of ['odżywka białkowa', 'mleko 2%']) (uzycia[pr] = uzycia[pr] || new Set()).add(`shake po treningu (${dzienTxt(dodajDni(t.start, d))})`); dodaj('odżywka białkowa', 'zapas', DB.shake[pp].odzywka_g, 'g'); dodaj('mleko 2%', 'świeże', DB.shake[pp].mleko_ml, 'ml'); } }); });
+    t.dni.forEach((day, d) => { if (wyb.has(dodajDni(t.start, d))) OS.forEach(pp => { if (shakeAkt(day, pp) && !shakeZ(day, pp)) { for (const pr of DB.shake[pp].mleko_ml ? ['odżywka białkowa', 'mleko 2%'] : ['odżywka białkowa']) (uzycia[pr] = uzycia[pr] || new Set()).add(`shake po treningu (${dzienTxt(dodajDni(t.start, d))})`); dodaj('odżywka białkowa', 'zapas', DB.shake[pp].odzywka_g, 'g'); if (DB.shake[pp].mleko_ml) dodaj('mleko 2%', 'świeże', DB.shake[pp].mleko_ml, 'ml'); } }); });
   }
   // zjedzone, zanim odhaczony zakup trafił do lodówki: ta ilość nadal jest do dopisania (inaczej kupione zniknęłoby z listy)
   for (const [, pj, q] of brakiAktywne()) { const [pr, u] = rozbij(pj); if (odhaczonyNaLiscie(pr)) dodaj(pr, (DB.produkty.get(pr) || {}).kat, q, u); }
@@ -1761,7 +1844,7 @@ function kartaDnia(t, c, dzisIso) {
       <button class="btn maly dop-toggle" data-dop-toggle="1" aria-expanded="${dopDzien}">Dopasuj dzień i goście ${dopDzien ? IK.gora : IK.dol}${day.gosc ? ` · ${day.gosc} ${mn(day.gosc, 'gość', 'gości', 'gości')}` : ''}</button><div class="dop-panel" ${dopDzien ? '' : 'hidden'}><div class="dop-dnia"><span class="mute">Dopasuj dzień:</span><div class="chips">${[['szybko', 'Szybko'], ['bezMiesa', 'Bez mięsa'], ['zimno', 'Bez gotowania'], ['lekko', 'Lekko']].map(([k, et]) => `<button class="chip" data-dop="${d}:${k}">${et}</button>`).join('')}</div></div>
       <div class="gosc-dnia"><span class="mute">Goście na obiad:</span><div class="gosc-ster"><button class="stp" data-gosc="${d}:-1" aria-label="Mniej gości" ${day.gosc ? '' : 'disabled'}>−</button><b>${day.gosc || 0}</b><button class="stp" data-gosc="${d}:1" aria-label="Więcej gości">+</button></div></div></div></div></details>`;
   const sh = OS.filter(p => shakeAkt(day, p));
-  if (sh.length) h += `<div class="karta pl-shake"><small class="pl-pora">po treningu · shake</small><div class="pl-por">${sh.map(p => `<span class="${p}"><i aria-hidden="true"></i>${ETY[p]}: odżywka ${DB.shake[p].odzywka_g} g + mleko ${DB.shake[p].mleko_ml} ml · ${DB.shake[p].kcal} kcal · ${DB.shake[p].bialko} g</span>`).join('')}</div></div>`;
+  if (sh.length) h += `<div class="karta pl-shake"><small class="pl-pora">po treningu · shake</small><div class="pl-por">${sh.map(p => `<span class="${p}"><i aria-hidden="true"></i>${ETY[p]}: odżywka ${DB.shake[p].odzywka_g} g ${DB.shake[p].mleko_ml ? `+ mleko ${DB.shake[p].mleko_ml} ml` : '+ woda'} · ${DB.shake[p].kcal} kcal · ${DB.shake[p].bialko} g</span>`).join('')}</div></div>`;
   const wi = naWyj && naWyjezdzie(dodajDni(iso, 1)) ? [] : wieczorem(w, d);   // jutro też Was nie będzie: nic nie przygotowujecie
   window._wiecz = wi;
   if (wi.length) h += `<details class="wieczor" data-zw="plw" ${zwOtw.plw ? 'open' : ''}><summary><b>Wieczorem przygotuj na jutro</b> <span class="licznik">${wi.length}</span></summary><ul>${wi.map((it, i) => it.t === 'kroki' ? `<li><b>${esc(it.dish)}</b> <button class="link" data-wiecz-got="${i}">Zacznij gotować</button></li>` : `<li>${esc(it.tekst)}</li>`).join('')}</ul></details>`;
@@ -1790,8 +1873,7 @@ function przelaczDwaDni(d, on) {
   if (on) { if (!mozeDwaDni(d)) return; if (nd.ob) nd.obZap = nd.ob; nd.ob = null; day.ob2 = true; }
   else {
     day.ob2 = false;
-    const inne = DB.pula.ob1.filter(x => !ukryte(x.id) && x.id !== day.ob && dopuszcza(x, OS));
-    nd.ob = nd.obZap && DB.dania.has(nd.obZap) ? nd.obZap : (inne[Math.floor(Math.random() * inne.length)] || DB.pula.ob1[0]).id; delete nd.obZap;
+    nd.ob = innyObiad(d + 1, day.ob, nd.obZap); delete nd.obZap;
   }
   LS.set('plan', plan); Z([[['dni', d, 'ob2'], day.ob2], [['dni', d + 1, 'ob'], nd.ob], [['dni', d + 1, 'obZap'], nd.obZap]]);
   otwartyDzien = d; rysuj();
@@ -1807,6 +1889,7 @@ function widokTydzien() {
   const wyb = wszystkie[idx]; otwartyTyg = wyb.start; otwartyDzien = wyb.d; otwartyIso = wyb.iso;
   let h = `<div class="plan-gora"><h1>Plan</h1><button class="btn maly" data-caly="1">Cały tydzień</button><button class="btn maly pl-narz" data-szybka="narzedzia" aria-label="Narzędzia planu">${IK.kropki}</button></div>`;
   { const nar = naruszeniaDwochTygodni(); if (nar.length) h += `<div class="przyp"><b>${nar.length} ${mn(nar.length, 'posiłek zawiera', 'posiłki zawierają', 'posiłków zawiera')} składniki, których nie jecie.</b> <button class="btn maly" data-zamien-wykl>Zamień automatycznie</button> <button class="btn maly" data-tab="wykluczone">Lista</button></div>`; }
+  h += luzyHtml();
   // znacznik stanu dnia w pasku: kropka = coś zjedzone, pełna kreska = wszystko
   const wTyg = new Map(tyg.map(t => [t.start, zTygodniem(t, () => oblicz(plan, c))]));
   const stanDnia = x => { const q = tyg.find(t => t.start === x.start), sl = wTyg.get(x.start).dni[x.d].sloty, ile = sl.filter(({ g }) => q.zuz[kluczZ(x.d, g.slot, x.start)]).length; return !ile ? '' : ile === sl.length ? 'caly' : 'czesc'; };
@@ -1840,7 +1923,7 @@ function zastosujWyjazd() {
     // obiad „na 2 dni” ugotowany w ostatnim dniu wyjazdu czekałby po powrocie jako odgrzewany, choć nikt go nie zrobił: rozdzielam go i przywracam po odwołaniu
     tyg.dni.forEach((day, i) => {
       const nd = tyg.dni[i + 1]; if (!nd) return;
-      if (day.wyj && day.ob2 && !nd.wyj) { day.ob2 = false; day.wyjOb2 = true; const inne = DB.pula.ob1.filter(x => !ukryte(x.id) && x.id !== day.ob && dopuszcza(x, OS)); nd.ob = nd.obZap && DB.dania.has(nd.obZap) ? nd.obZap : (inne[Math.floor(Math.random() * inne.length)] || DB.pula.ob1[0]).id; delete nd.obZap; }
+      if (day.wyj && day.ob2 && !nd.wyj) { day.ob2 = false; day.wyjOb2 = true; nd.ob = innyObiad(i + 1, day.ob, nd.obZap); delete nd.obZap; }
       else if (!day.wyj && day.wyjOb2) { delete day.wyjOb2; if (day.ob) { if (nd.ob) nd.obZap = nd.ob; nd.ob = null; day.ob2 = true; } }
       else return;
       zm.push([[...sciezka, String(i), 'ob2'], day.ob2], [[...sciezka, String(i), 'wyjOb2'], day.wyjOb2], [[...sciezka, String(i + 1), 'ob'], nd.ob], [[...sciezka, String(i + 1), 'obZap'], nd.obZap]);
@@ -1960,7 +2043,7 @@ const dniGarnka = g => [...new Set(g.porcje.map(q => q.d))];
 const pozostalo = (g, start = plan.start, zuz = zuzyte) => dniGarnka(g).some(d => zuz[kluczZ(d, g.slot, start)]) ? 0 : sum(dniGarnka(g), d => udzialDnia(g, d));
 // Shake „wypity”: zdejmuje tyle, ile jest, i zapamiętuje to, żeby odznaczenie nie tworzyło zapasu z niczego.
 function przelaczShake(day, pp, on) {
-  const s = DB.shake[pp], poz = [['o', 'odżywka białkowa', 'g', s.odzywka_g], ['m', 'mleko 2%', 'ml', s.mleko_ml]];
+  const s = DB.shake[pp], poz = [['o', 'odżywka białkowa', 'g', s.odzywka_g], ['m', 'mleko 2%', 'ml', s.mleko_ml]].filter(x => x[3]);
   const d = plan.dni.indexOf(day), K = d >= 0 ? `sh|${plan.start}|${d}|${pp}` : null, juz = K ? wartosc(K) : {};
   day.shz = day.shz || {};
   if (on) {
@@ -2125,7 +2208,7 @@ const recznieUstawione = (dishId, day, slot, prod) => { const gl = zamiennik[dis
 function alternatywy(i) {   // zamienniki składnika z przepisu z przeliczoną ilością: [{ p, u, ratio, tryb }]
   const wpis = ROWNOW.get(i.produkt); if (!wpis || i.jednostka !== 'g' || !(i.kcal > 0) || !(i.ilosc > 0)) return null;
   const T = tabelaOdzywcza(), out = [];
-  for (const [p, tryb] of wpis) { const t = T[p + '|g']; if (!t || !t[0]) continue; const il = tryb === 'masa' ? i.ilosc : Math.max(5, Math.round(i.kcal / t[0] / 5) * 5); out.push({ p, u: 'g', ratio: il / i.ilosc, tryb }); }
+  for (const [p, tryb] of wpis) { if (OS.some(o => wykluczProdukt(o, p))) continue; const t = T[p + '|g']; if (!t || !t[0]) continue; const il = tryb === 'masa' ? i.ilosc : Math.max(5, Math.round(i.kcal / t[0] / 5) * 5); out.push({ p, u: 'g', ratio: il / i.ilosc, tryb }); }
   return out.length ? out : null;
 }
 // Zdarzenia zużycia produktów w kolejnych dniach (od dziś do końca zapisanych tygodni). Składniki, które mają równoważniki, dostają listę „alt”.
@@ -2146,7 +2229,7 @@ function zdarzeniaTygodnia(t, w, zd) {
     if (g.dosypka) { zd.push({ t: ti, prod: 'odżywka białkowa', u: 'g', q: DB.dosypka.odzywka * g.dosypka.skala * f }, { t: ti, prod: 'skyr naturalny', u: 'g', q: DB.dosypka.skyr * g.dosypka.skala * f }); }
     if (g.dodatek) zd.push({ t: ti, prod: 'skyr naturalny', u: 'g', q: g.dodatek.g * f });
   }
-  t.dni.forEach((day, d) => { const ti = dzienIdx(dodajDni(t.start, d)); if (ti >= 0) OS.forEach(p => { if (shakeAkt(day, p)) { zd.push({ t: ti, prod: 'odżywka białkowa', u: 'g', q: DB.shake[p].odzywka_g }, { t: ti, prod: 'mleko 2%', u: 'ml', q: DB.shake[p].mleko_ml }); } }); });
+  t.dni.forEach((day, d) => { const ti = dzienIdx(dodajDni(t.start, d)); if (ti >= 0) OS.forEach(p => { if (shakeAkt(day, p)) { zd.push({ t: ti, prod: 'odżywka białkowa', u: 'g', q: DB.shake[p].odzywka_g }); if (DB.shake[p].mleko_ml) zd.push({ t: ti, prod: 'mleko 2%', u: 'ml', q: DB.shake[p].mleko_ml }); } }); });
   return zd;
 }
 function zdarzeniaZapasow(tyg, bezAuto) {
@@ -2203,7 +2286,7 @@ function liczAuto(tyg) {
   }
   return mapa;
 }
-const podpisZapasow = tyg => JSON.stringify([isoDzis(), tyg.map(t => [t.start, t.dni, t.zuz]), lodowka, zamiennik, odhaczone, inny && inny.odhaczone]);
+const podpisZapasow = tyg => JSON.stringify([isoDzis(), tyg.map(t => [t.start, t.dni, t.zuz]), lodowka, zamiennik, wyklucz, odhaczone, inny && inny.odhaczone]);
 function autoDla(pl) {
   if (_bezAuto || !pl) return null;
   const tyg = _autoTyg || tygodnieZapisane();
@@ -2247,6 +2330,7 @@ function zamienione(dish, day, slot, auto) {
   const fx = (day && day.fix && day.fix[slot]) || null;       // fx[ref składnika] = stała ilość w tym posiłku (dopasowanie do opakowania)
   if (!Object.keys(m).length && !fx) return dish;
   const T = tabelaOdzywcza(), k = Object.assign({}, dish);
+  delete k._tw; delete k._szuk;   // tekst do wykluczeń i szukania liczę od nowa: skład się zmienia
   k.skladniki = dish.skladniki.map(i => {
     const nowy = m[i.produkt]; if (nowy === BRAK_SKL) return null;
     if (!nowy && fx && i.ref && fx[i.ref] != null && i.ilosc) return Object.assign({}, i, { fixQ: fx[i.ref] });
@@ -2261,8 +2345,8 @@ function zamienione(dish, day, slot, auto) {
   return k;
 }
 const wykluczProdukt = (p, prod) => (wyklucz[p] || []).some(w => znorm(w.replace(/^g:/, '')).length >= 2 && wzorWykl(w).test(znorm(prod)));
-function kandydatyZamiany(g, i) {
-  const baza = i.zam ? i.zam.z : i.produkt, kl = klasaZam(baza), T = tabelaOdzywcza(), kto = [...new Set(g.porcje.map(q => q.p))];
+function kandydatyZamiany(g, i, ktoJeszcze = []) {
+  const baza = i.zam ? i.zam.z : i.produkt, kl = klasaZam(baza), T = tabelaOdzywcza(), kto = [...new Set(g.porcje.map(q => q.p).concat(ktoJeszcze))];
   const ilosc0 = i.zam ? i.zam.ilosc : i.ilosc, b0 = i.zam ? i.zam.bialko : (i.bialko || 0), out = [];
   if (!kl) return out;
   for (const [prod] of DB.produkty) {
@@ -4381,7 +4465,7 @@ function opcjeBialka(p, w) {
       }
     }
     for (const c of puleDla(g)) {
-      if (c.id === g.dish.id || ukryte(c.id)) continue;
+      if (c.id === g.dish.id || ukryte(c.id) || !dopuszcza(c, [...new Set(g.porcje.map(q => q.p))])) continue;
       const mr = rz(c, g.K, 1, g.slot, g.porcje.length).P / g.K;
       if (mr <= cur + 0.002) continue;
       const r = cur + 0.7 * (mr - cur), n = rz(c, g.K, r, g.slot, g.porcje.length), zysk = pkt(n);
@@ -4787,7 +4871,7 @@ function posilkiZProduktem(prod) {
 function oknoBrak(prod) {
   const hity = posilkiZProduktem(prod);
   if (!hity.length) { pokazToast('Tego składnika nie ma w posiłkach z wybranych dni'); return; }
-  const kand = kandydatyZamiany(hity[0].g, hity[0].i); window._brak = { prod, hity, kand };
+  const kand = kandydatyZamiany(hity[0].g, hity[0].i, hity.flatMap(h => h.g.porcje.map(q => q.p))); window._brak = { prod, hity, kand };
   $('#modal-box').innerHTML = `<div class="okno-gora"><h2>Brak w sklepie</h2><button class="strz" data-zamknij aria-label="Zamknij">${IK.x}</button></div>
     <p class="mute"><b>${esc(prod)}</b> jest w ${hity.length} ${mn(hity.length, 'posiłku', 'posiłkach', 'posiłkach')} z wybranych dni:</p>
     <div class="zk-brak-lista">${hity.map(({ t, g }) => `<div><b>${esc(dzienKrotki(dodajDni(t.start, Math.min(...dniGarnka(g)))))}</b> · ${esc(nazwaSlotu(g.slot))}<br><span class="mute">${esc(g.dish.nazwa)}</span></div>`).join('')}</div>
@@ -5061,7 +5145,7 @@ function widokDzis() {
     o += `<div class="narzedzia kafle dz-akc3">${paskAkcji([maGotowac ? 'czas' : 'skan', 'poza', 'opcje'])}</div>`;
     o += kartaNaJutro(wiecz, dzis);
     const sh = OS.filter(p => shakeAkt(day, p));
-    if (sh.length) o += `<div class="karta"><b>Po treningu · shake</b><p class="mute">${sh.map(p => `${ETY[p]}: odżywka ${DB.shake[p].odzywka_g} g + mleko ${DB.shake[p].mleko_ml} ml`).join(' · ')}</p>${sh.map(p => `<label class="zuzyj"><input type="checkbox" data-shz="${d}:${p}" ${shakeZ(day, p) ? 'checked' : ''}> ${ETY[p]}: shake wypity</label>`).join('')}</div>`;
+    if (sh.length) o += `<div class="karta"><b>Po treningu · shake</b><p class="mute">${sh.map(p => `${ETY[p]}: odżywka ${DB.shake[p].odzywka_g} g ${DB.shake[p].mleko_ml ? `+ mleko ${DB.shake[p].mleko_ml} ml` : '+ woda'}`).join(' · ')}</p>${sh.map(p => `<label class="zuzyj"><input type="checkbox" data-shz="${d}:${p}" ${shakeZ(day, p) ? 'checked' : ''}> ${ETY[p]}: shake wypity</label>`).join('')}</div>`;
     // co dalej
     const wi = wieczorem(w, d), kar = [];
     { const raz = Object.values(lodowka).reduce((a, us) => a + Object.keys(us).length, 0);
@@ -5101,7 +5185,17 @@ function zamienNiepasujace() {
       const day = plan.dni[n.d], stary = DB.dania.get(n.id), kto = osobySlotu(n.slot), pula = puleDlaSlotu(day, n.slot, stary);
       let kand = pula.filter(x => x.id !== n.id && !ukryte(x.id) && dopuszcza(x, kto) && (n.slot !== 'm13on' || !x.tylko_wybor));
       const tenSam = kand.filter(x => x.typ === stary.typ); if (tenSam.length) kand = tenSam;
+      let zast = false;
+      if (!kand.length) {   // w zwykłej puli nic: szczebel niżej (inne dania), nigdy z wykluczonym składnikiem
+        const r = pulaPosilku(bazaSlotu(n.slot), n.d, n.slot === 'ob' && !!day.ob2);
+        kand = r.lista.filter(x => x.id !== n.id && bezSkladnikow(x, kto)); zast = !!r.zast;
+      }
       if (!kand.length) { brak++; continue; }
+      if (zast && n.slot === 'ob' && day.ob2) {   // dania zastępczego nie gotuje się na dwa dni: następny dzień dostaje własne
+        const nd = plan.dni[n.d + 1];
+        if (nd && !zuzyte[kluczZ(n.d + 1, 'ob')]) { day.ob2 = false; nd.ob = innyObiad(n.d + 1, n.id, nd.obZap); delete nd.obZap; Z([[['dni', n.d, 'ob2'], false], [['dni', n.d + 1, 'ob'], nd.ob], [['dni', n.d + 1, 'obZap'], undefined]]); }
+      }
+      for (const [prod, na] of Object.entries((day.zam && day.zam[n.slot]) || {})) if (na && na !== BRAK_SKL && kto.some(pp => wykluczProdukt(pp, na))) { delete day.zam[n.slot][prod]; Z([[['dni', n.d, 'zam', n.slot, prod], undefined]]); }
       const dens = x => x.razem.bialko / x.razem.kcal, d0 = dens(stary);
       kand.sort((a, b) => Math.abs(dens(a) - d0) - Math.abs(dens(b) - d0));
       const nowy = los(kand.slice(0, 3)), g = oblicz(plan, cele()).garnki.find(x => x.d === n.d && x.slot === n.slot);
@@ -5111,7 +5205,7 @@ function zamienNiepasujace() {
   if (plan.start !== orig && inny && inny.start === orig) przelaczTydzien();
   if (zakladka === 'tydzien') { otwartyTyg = wT; otwartyDzien = wD; } else otwartyDzien = null;   // w Planie zostaję na oglądanym dniu
   rysuj();
-  if (zmieniono) toastCofnij(`Zamieniono ${zmieniono} ${zmieniono === 1 ? 'danie' : zmieniono < 5 ? 'dania' : 'dań'}${brak ? `, ${brak} bez zamiennika` : ''}`, sn); else pokazToast( (brak ? `Brak zamienników dla ${brak} posiłków — poluzuj wykluczenia` : 'Plan jest zgodny z listą'));
+  if (zmieniono) toastCofnij(`Zamieniono ${zmieniono} ${zmieniono === 1 ? 'danie' : zmieniono < 5 ? 'dania' : 'dań'}${brak ? `, ${brak} bez zamiennika (zostają z ostrzeżeniem)` : ''}`, sn); else pokazToast( (brak ? `Brak zamienników dla ${brak} ${brak === 1 ? 'posiłku' : 'posiłków'}: zostają z ostrzeżeniem` : 'Plan jest zgodny z listą'));
 }
 // ---------- smak odżywki białkowej ----------
 function widokSmaki() {
@@ -5139,8 +5233,8 @@ function widokWykluczone() {
     <h3>Własne słowa</h3><div class="lod-rzad"><input id="wykl-nowe" type="text" placeholder="np. kolendra, tuńczyk, rodzynki" autocomplete="off" autocapitalize="off"><button class="btn glowny maly" data-wdodaj="${p}">Dodaj</button></div>
     ${wlasne.length ? `<div class="chips" style="margin-top:10px">${wlasne.map(w => `<button class="chip akt" data-wusun="${p}|${esc(w)}">${esc(w)} ${IK.x}</button>`).join('')}</div>` : '<p class="mute" style="margin-top:8px">Wpisz składnik albo słowo z nazwy dania. Wystarczy początek słowa (np. „kurcz”).</p>'}
     ${(() => { const nie = Object.entries(rat).filter(([id, x]) => DB.dania.has(id) && OS.some(pp => x[pp] && x[pp].v <= 3)); return nie.length ? `<h2>Nisko ocenione</h2><div class="karta"><p class="mute" style="margin:0 0 6px">Dania z oceną 1–3 wracają rzadko. Możesz je ukryć całkiem albo wyczyścić ocenę.</p>${nie.map(([id, x]) => `<div class="wpis"><span>${esc(DB.dania.get(id).nazwa)}<br><span class="mute">${OS.filter(pp => x[pp] && x[pp].v <= 3).map(pp => ETY[pp] + ' ' + x[pp].v).join(', ')}</span></span><span class="rzad" style="flex:none;flex-wrap:nowrap"><button class="btn maly" data-smak-ukryj="${esc(id)}">Ukryj</button><button class="btn maly" data-smak-czysc="${esc(id)}">Wyczyść</button></span></div>`).join('')}</div>` : ''; })()}
-    <h2>Ile dań zostaje</h2><div class="karta wykl-stat">${dost.map(x => `<div class="wykl-w ${x.ok < 2 ? 'zle' : x.ok < 4 ? 'malo' : ''}"><span>${x.et}</span><b>${x.ok} z ${x.wsz}</b>${x.ok < 2 ? '<small>za mało — użyję też dań z wykluczonymi składnikami</small>' : x.ok < 4 ? '<small>mało — plan będzie się powtarzał</small>' : ''}</div>`).join('')}</div>
-    ${nar ? `<div class="przyp"><b>${nar} ${nar === 1 ? 'posiłek w planie zawiera' : 'posiłków w planie zawiera'} wykluczone składniki.</b> <button class="btn maly" data-zamien-wykl>Zamień automatycznie</button></div>` : ''}`;
+    <h2>Ile dań zostaje</h2><div class="karta wykl-stat">${dost.map(x => `<div class="wykl-w ${x.ok < 2 ? 'zle' : x.ok < 4 ? 'malo' : ''}"><span>${x.et}</span><b>${x.ok} z ${x.wsz}</b>${x.ok < 2 ? '<small>za mało — powtórki albo inne dania, bez wykluczonych składników</small>' : x.ok < 4 ? '<small>mało — plan będzie się powtarzał</small>' : ''}</div>`).join('')}</div>
+    ${nar ? `<div class="przyp"><b>${nar} ${nar === 1 ? 'posiłek w planie zawiera' : 'posiłków w planie zawiera'} wykluczone składniki.</b> <button class="btn maly" data-zamien-wykl>Zamień automatycznie</button></div>` : ''}${luzyHtml()}`;
   $('#view').innerHTML = h;
 }
 function zmienWykl(fn) {

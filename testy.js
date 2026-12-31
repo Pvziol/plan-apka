@@ -79,6 +79,56 @@
     const sv = wyklucz.ona; wyklucz.ona = ['kurczak']; try { const z = [...DB.dania.values()].find(d => /kurczak/i.test(tkDania(d))); prawda(z && !dopuszcza(z, ['ona']), 'kurczak przeszedł'); } finally { wyklucz.ona = sv; }
   });
 
+  // ---------- wykluczenia: nic wykluczonego nie trafia do planu ----------
+  const MIESO_RYBY = ['g:drob', 'g:wieprzowina', 'g:wolowina', 'g:ryby'];
+  const zWykl = async (ona, on, fn) => { const sv = wyklucz; wyklucz = { ona, on }; try { return await fn(); } finally { wyklucz = sv; } };
+  await test('Wykluczenia', 'całe mięso i ryby: 40 tygodni bez mięsa, ryb i szynki na żadnym posiłku', async () => zWykl(MIESO_RYBY, MIESO_RYBY, () => {
+    for (let n = 0; n < 40; n++) {
+      const k = kandydat(), zle = oblicz(k, c).garnki.flatMap(g => g.dish.skladniki.filter(i => /kurczak|indyk|ćwiartki|wołowin|wieprz|szynka|kiełbasa|łosoś|dorsz|tuńczyk|rybne/.test(i.produkt || '')).map(i => g.dish.nazwa + ': ' + i.produkt));
+      rowne(zle, []); rowne(naruszeniaPlanu(k).length, 0);
+      prawda(k.dni.every((d, i) => d.ob || (i > 0 && k.dni[i - 1].ob2)), 'dzień bez obiadu, choć są inne dania');
+    }
+    const p = poluzowane(); rowne(p.brak, []); prawda(p.zasady.some(z => z.startsWith('na obiad')), 'nie ma informacji o poluzowanej zasadzie obiadu');
+  }));
+  await test('Wykluczenia', 'ułożenie tygodnia z poprawkami (zero waste) też niczego nie wstawia; „Zamień automatycznie” czyści zapisany plan', async () => {
+    const sp = plan, si = inny, sz = zuzyte, so = odhaczone, lset = LS.set, ry = rysuj, pt = pokazToast;
+    try {
+      LS.set = () => {}; rysuj = () => {}; pokazToast = () => {};
+      plan = kandydat(); plan.start = biezPon(); inny = null; zuzyte = {}; odhaczone = {};
+      await zWykl(MIESO_RYBY, MIESO_RYBY, () => { zamienNiepasujace(); rowne(naruszeniaDwochTygodni().length, 0, 'po zamianie'); plan = null; ulozTydzien(biezPon()); rowne(naruszeniaPlanu(plan).length, 0, 'po ułożeniu'); });
+    } finally { plan = sp; inny = si; zuzyte = sz; odhaczone = so; LS.set = lset; rysuj = ry; pokazToast = pt; }
+  });
+  await test('Wykluczenia', 'każda grupa, dla niej, dla niego i dla obojga: plan bez naruszeń', async () => {
+    for (const g of Object.keys(GRUPY_WYKL)) for (const [a, b] of [[['g:' + g], []], [[], ['g:' + g]], [['g:' + g], ['g:' + g]]]) await zWykl(a, b, () => {
+      for (let n = 0; n < 3; n++) { const k = kandydat(); rowne(naruszeniaPlanu(k).map(x => x.slot + ' ' + x.id), [], g + ' ' + a.length + b.length); oblicz(k, c); }
+    });
+  });
+  await test('Wykluczenia', 'gdy nie ma żadnego dania, miejsce zostaje puste i jest o tym komunikat', async () => {
+    const w = MIESO_RYBY.concat('g:jaja', 'g:nabial');
+    await zWykl(w, w, () => {
+      const k = kandydat(); rowne(naruszeniaPlanu(k).length, 0); oblicz(k, c); ocena(k, c);
+      const p = poluzowane(); prawda(p.brak.includes('obiad'), 'brak komunikatu o obiedzie'); prawda(/Brak dań bez wykluczonych składników/.test(luzyHtml()), 'brak tekstu');
+    });
+    await zWykl([], [], () => rowne(luzyHtml(), '', 'bez wykluczeń nie ma komunikatu'));
+  });
+  await test('Wykluczenia', 'dosypka, shake, zamienniki i „Popraw automatycznie” respektują listę', async () => {
+    await zWykl(['g:nabial'], ['g:nabial'], () => {
+      const k = kandydat(); k.dni[1].tr = { ona: true, on: true }; const w = oblicz(k, c);
+      prawda(!w.garnki.some(g => g.dosypka), 'dosypka ze skyrem'); rowne([DB.shake.ona.mleko_ml, DB.shake.on.mleko_ml], [0, 0], 'shake na mleku');
+    });
+    prawda(DB.shake.on.mleko_ml > 0, 'bez wykluczeń shake na mleku');
+    await zWykl(['orzeszki', 'pestki'], [], () => prawda(!alternatywy({ produkt: 'orzechy włoskie', jednostka: 'g', ilosc: 20, kcal: 130 }), 'automat proponuje wykluczone'));
+    const sp = plan; try {
+      plan = JSON.parse(JSON.stringify(plan));
+      await zWykl(MIESO_RYBY, MIESO_RYBY, () => { for (const p of OS) for (const z of opcjeBialka(p, oblicz(plan, c)).zamiany) prawda(dopuszcza(z.c, [...new Set(z.g.porcje.map(q => q.p))]), 'zamiana z wykluczonym: ' + z.c.nazwa); });
+    } finally { plan = sp; }
+  });
+  await test('Wykluczenia', 'szynka to wieprzowina, wpisane „mięso” to cała grupa, mleko kokosowe to nie nabiał', async () => {
+    prawda(wzorWykl('g:wieprzowina').test('szynka w plastrach'), 'szynka');
+    for (const s of ['kurczak', 'szynka w plastrach', 'wolowina mielona']) prawda(wzorWykl('mięso').test(s), 'mięso: ' + s);
+    prawda(!wzorWykl('g:nabial').test('mleko kokosowe (puszka)'), 'mleko kokosowe');
+  });
+
   // ---------- dopasowanie nazw produktów ----------
   await test('Produkty', 'dopasowanie nazw do produktów (skaner, dodawanie ręczne)', async () => {
     const t = { 'Mleko UHT 3,2%': 'mleko 2%', 'Filet z piersi kurczaka': 'kurczak', 'Banany luz': 'banan', 'Pomidory malinowe': 'pomidorki koktajlowe', 'Pomidorki cherry 250g': 'pomidorki koktajlowe', 'Pomidory krojone w puszce 400g': 'pomidory krojone (puszka)', 'Cebula czerwona': 'cebula', 'Jaja ściółkowe 30szt': 'jaja', 'Ogórki kiszone': 'ogórek kiszony', 'Passata pomidorowa': 'passata' };
@@ -1195,23 +1245,25 @@
       const dni = dniDostepne().map(x => x.iso); zakDni = dni;
       const w0 = oblicz(plan, cele()), g0 = w0.garnki.find(g => dodajDni(plan.start, g.d) >= isoDzis() && g.dish.skladniki.some(i => i.produkt && i.ilosc && i.jednostka === 'g' && i.kcal > 0 && !/odżywka|skyr|mleko/.test(i.produkt)));   // dania z minionych dni nie wchodzą już do wyboru dni zakupów
       const i0 = g0.dish.skladniki.find(i => i.produkt && i.ilosc && i.jednostka === 'g' && i.kcal > 0 && !/odżywka|skyr|mleko/.test(i.produkt)), prod = i0.produkt;
+      const zPrzepisu = i0.zam ? i0.zam.z : prod;   // automat zero waste mógł już podmienić składnik (np. puszkę na passatę): jako pominięty apka notuje ten z przepisu
       const hity = posilkiZProduktem(prod); prawda(hity.length >= 1, 'składnik znaleziony w posiłkach');
       const kcal0 = oblicz(plan, cele()).dni[g0.d].on.kcal;
       oknoBrak(prod); prawda(window._brak && window._brak.hity.length === hity.length, 'okno zna posiłki z tym składnikiem');
       zastosujBrak(null);
       const w1 = oblicz(plan, cele()); const g1 = w1.garnki.find(g => g.d === g0.d && g.slot === g0.slot);
-      prawda(!g1.dish.skladniki.some(i => i.produkt === prod) && g1.dish.pominiete.includes(prod), 'składnik pominięty w przepisie');
+      prawda(!g1.dish.skladniki.some(i => i.produkt === prod || i.produkt === zPrzepisu) && g1.dish.pominiete.includes(zPrzepisu), 'składnik pominięty w przepisie');
       prawda(!skladGarnka(g1).some(s => s[0] === prod), 'brak składnika w lodówce/zużyciu');
       prawda(Math.abs(w1.dni[g0.d].on.kcal - kcal0) < 3, 'kalorie dnia bez zmian');
-      prawda(notaPominietych(g1).includes(prod), 'notatka o pominiętym składniku w przepisie');
+      prawda(notaPominietych(g1).includes(zPrzepisu), 'notatka o pominiętym składniku w przepisie');
       const lista = zakupyDni(new Set(dni)); const wszystkie = ['świeże', 'zamrażarka', 'zapas'].flatMap(k => lista.wynik[k]).concat(lista.wynik.masz);
       const jeszcze = oblicz(plan, cele()).garnki.some(g => g.dish.skladniki.some(i => i.produkt === prod));
       prawda(jeszcze || !wszystkie.some(x => x.produkt === prod), 'jeśli nigdzie indziej niepotrzebny, znika z listy');
       // przywrócenie
       const day = plan.dni[g0.d]; day.zam[g0.slot][i0.zam ? i0.zam.z : prod] = '';
-      const g2 = oblicz(plan, cele()).garnki.find(g => g.d === g0.d && g.slot === g0.slot); prawda(g2.dish.skladniki.some(i => i.produkt === prod), 'przywrócony składnik wraca');
+      const g2 = oblicz(plan, cele()).garnki.find(g => g.d === g0.d && g.slot === g0.slot); prawda(g2.dish.skladniki.some(i => i.produkt === prod || (i.zam && i.zam.z === zPrzepisu) || i.produkt === zPrzepisu), 'przywrócony składnik wraca');
       // zamiana
-      oknoBrak(prod); const kand = window._brak.kand; if (kand.length) { zastosujBrak(kand[0].prod); const g3 = oblicz(plan, cele()).garnki.find(g => g.d === g0.d && g.slot === g0.slot); prawda(g3.dish.skladniki.some(i => i.produkt === kand[0].prod) && !g3.dish.skladniki.some(i => i.produkt === prod), 'zamiennik zamiast składnika'); }
+      const teraz = g2.dish.skladniki.find(i => i.produkt === prod || i.produkt === zPrzepisu).produkt;   // po przywróceniu wraca składnik z przepisu, nie zamiennik automatu
+      oknoBrak(teraz); const kand = window._brak.kand; if (kand.length) { zastosujBrak(kand[0].prod); const g3 = oblicz(plan, cele()).garnki.find(g => g.d === g0.d && g.slot === g0.slot); prawda(g3.dish.skladniki.some(i => i.produkt === kand[0].prod) && !g3.dish.skladniki.some(i => i.produkt === teraz), 'zamiennik zamiast składnika'); }
     } finally { plan = sp; inny = si; zuzyte = sz; window._z = sw; zakDni = szd; LS.set = lset; rysuj = ry; zamknijOkno = zo; pokazToast = pt; }
   });
   await test('Meal prep: bez powtórnych podpowiedzi', 'to, co pokrywa zapisana sesja (wykonana albo zaplanowana), nie jest podpowiadane w innych dniach; sama sesja i plan bez sesji zostają', async () => {

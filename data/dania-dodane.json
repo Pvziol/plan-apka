@@ -136,6 +136,11 @@
     ],
     [
      "100 ml",
+     "s1",
+     1
+    ],
+    [
+     "100 ml",
      null,
      1
     ]
@@ -205,7 +210,7 @@
   "typ": "sniadanie",
   "porcje": 2,
   "kod": null,
-  "nazwa": "Pudding kuskusowy z granolą i truskawkami",
+  "nazwa": "Pudding kuskusowy z granolą i owocami",
   "dodane": true,
   "czas": "5 min wieczorem + 2 min rano",
   "sprzet": "2 słoiki ~500 ml",
@@ -420,7 +425,7 @@
   "typ": "sniadanie",
   "porcje": 2,
   "kod": null,
-  "nazwa": "Miska skyru z granolą, bananem i malinami",
+  "nazwa": "Miska skyru z granolą, bananem i owocami",
   "dodane": true,
   "czas": "5 min",
   "sprzet": "2 miski",
@@ -511,7 +516,7 @@
   "weekend": false,
   "warianty": [],
   "kroki": [
-   "WIECZOREM: odsyp 150 g mrożonych malin do miseczki i wstaw do lodówki.",
+   "WIECZOREM: odsyp 150 g mrożonych owoców do miseczki i wstaw do lodówki.",
    "Skyr (600 g) wymieszaj z odżywką (15 g) i rozłóż do 2 misek.",
    "Banana pokrój w plasterki. Na skyr połóż banana, owoce i po 10 g masła orzechowego.",
    "Granolę (po 50 g) dosyp tuż przed jedzeniem, żeby została chrupiąca."
@@ -519,7 +524,7 @@
   "odgrzewanie": null,
   "uwaga": null,
   "wieczorem": [
-   "WIECZOREM: odsyp 150 g mrożonych malin do miseczki i wstaw do lodówki."
+   "WIECZOREM: odsyp 150 g mrożonych owoców do miseczki i wstaw do lodówki."
   ],
   "podzial": {},
   "zrodlo": [
@@ -1430,7 +1435,7 @@
   "typ": "sniadanie",
   "porcje": 2,
   "kod": null,
-  "nazwa": "Placki owsiano-bananowe ze skyrem i jagodami",
+  "nazwa": "Placki owsiano-bananowe ze skyrem i owocami",
   "dodane": true,
   "czas": "20 min",
   "sprzet": "blender lub widelec, patelnia nieprzywierająca",
@@ -1535,15 +1540,15 @@
   "weekend": false,
   "warianty": [],
   "kroki": [
-   "WIECZOREM: odsyp 100 g mrożonych jagód do miseczki i wstaw do lodówki.",
+   "WIECZOREM: odsyp 100 g mrożonych owoców do miseczki i wstaw do lodówki.",
    "Płatki (120 g), 3 jaja, 2 banany, cynamon i szczyptę soli zblenduj na gęste ciasto (albo rozgnieć banany widelcem i wymieszaj). Odstaw na 5 min.",
    "Patelnię posmaruj cienko oliwą. Smaż małe placki (po 1 łyżce ciasta) 2 min z każdej strony na średnim ogniu.",
-   "KREM: 250 g skyru wymieszaj z 20 g odżywki. Placki podaj z kremem i jagodami."
+   "KREM: 250 g skyru wymieszaj z 20 g odżywki. Placki podaj z kremem i owocami."
   ],
   "odgrzewanie": null,
   "uwaga": null,
   "wieczorem": [
-   "WIECZOREM: odsyp 100 g mrożonych jagód do miseczki i wstaw do lodówki."
+   "WIECZOREM: odsyp 100 g mrożonych owoców do miseczki i wstaw do lodówki."
   ],
   "podzial": {},
   "zrodlo": [
@@ -2032,7 +2037,7 @@
   "typ": "drugie_on",
   "porcje": 1,
   "kod": "D10",
-  "nazwa": "Skyr z granolą, malinami i orzechami",
+  "nazwa": "Skyr z granolą, owocami i orzechami",
   "dodane": true,
   "czas": "3 min",
   "sprzet": "pojemnik z pokrywką, mały woreczek",
@@ -2112,7 +2117,7 @@
   "warianty": [],
   "kroki": [
    "Do pojemnika daj 300 g skyru i 10 g odżywki, wymieszaj 30 s.",
-   "Na wierzch wsyp 100 g mrożonych malin — rozmrożą się do południa.",
+   "Na wierzch wsyp 100 g mrożonych owoców — rozmrożą się do południa.",
    "Granolę (40 g) i orzechy (10 g) weź w osobnym woreczku i dosyp tuż przed jedzeniem."
   ],
   "odgrzewanie": null,
@@ -6044,7 +6049,7 @@
   "typ": "sniadanie",
   "porcje": 2,
   "kod": null,
-  "nazwa": "Kasza manna na mleku z musem malinowym i granolą",
+  "nazwa": "Kasza manna na mleku z musem owocowym i granolą",
   "dodane": true,
   "czas": "15 min",
   "sprzet": "garnek, miska",
@@ -6173,16 +6178,16 @@
   "weekend": false,
   "warianty": [],
   "kroki": [
-   "WIECZOREM: odsyp 200 g mrożonych malin do miseczki i wstaw do lodówki, żeby się rozmroziły.",
+   "WIECZOREM: odsyp 200 g mrożonych owoców do miseczki i wstaw do lodówki, żeby się rozmroziły.",
    "Mleko (500 ml) zagotuj ze szczyptą soli. Zmniejsz ogień, wsypuj cienkim strumieniem kaszę mannę (80 g), cały czas mieszając. Gotuj 3 min, aż zgęstnieje. Zdejmij z ognia i dodaj masło (1 łyżeczka).",
    "Skyr (150 g) wymieszaj z odżywką (30 g) i miodem na krem. Odżywki nie dodawaj do gorącego garnka — się zważy.",
    "MUS: rozmrożone owoce (200 g) rozgnieć widelcem.",
-   "Kaszę rozlej do 2 misek, na wierzch krem, mus malinowy, banana w plasterkach i granolę (30 g)."
+   "Kaszę rozlej do 2 misek, na wierzch krem, mus owocowy, banana w plasterkach i granolę (30 g)."
   ],
   "odgrzewanie": null,
   "uwaga": null,
   "wieczorem": [
-   "WIECZOREM: odsyp 200 g mrożonych malin do miseczki i wstaw do lodówki, żeby się rozmroziły."
+   "WIECZOREM: odsyp 200 g mrożonych owoców do miseczki i wstaw do lodówki, żeby się rozmroziły."
   ],
   "podzial": {},
   "zrodlo": [
@@ -6721,7 +6726,7 @@
   "typ": "sniadanie",
   "porcje": 2,
   "kod": null,
-  "nazwa": "Syrniki z musem malinowym i granolą",
+  "nazwa": "Syrniki z musem owocowym i granolą",
   "dodane": true,
   "czas": "25 min",
   "sprzet": "patelnia nieprzywierająca, miska",
@@ -6838,7 +6843,7 @@
   "weekend": false,
   "warianty": [],
   "kroki": [
-   "WIECZOREM: odsyp 150 g mrożonych malin do miseczki i wstaw do lodówki.",
+   "WIECZOREM: odsyp 150 g mrożonych owoców do miseczki i wstaw do lodówki.",
    "Twaróg (300 g) — jeśli jest mokry, odsącz go chwilę na sitku i odciśnij w ściereczce — rozgnieć widelcem z jajkami, mąką (50 g) i szczyptą soli. Ciasto ma być gęste, ale lepkie.",
    "Mokrymi dłońmi formuj małe placki (ok. 8 szt., średnica ok. 6 cm, grubość 1,5 cm).",
    "Na patelni rozgrzej 1 łyżkę oleju. Smaż syrniki w 2 partiach na średnim ogniu po 3 min z każdej strony, aż będą złote i ścięte w środku.",
@@ -6847,7 +6852,7 @@
   "odgrzewanie": null,
   "uwaga": null,
   "wieczorem": [
-   "WIECZOREM: odsyp 150 g mrożonych malin do miseczki i wstaw do lodówki."
+   "WIECZOREM: odsyp 150 g mrożonych owoców do miseczki i wstaw do lodówki."
   ],
   "podzial": {},
   "zrodlo": [
@@ -7149,7 +7154,7 @@
   "typ": "sniadanie",
   "porcje": 2,
   "kod": null,
-  "nazwa": "Pudding chia ze skyrem, mango i granolą",
+  "nazwa": "Pudding chia ze skyrem, owocami i granolą",
   "dodane": true,
   "czas": "5 min wieczorem + 3 min rano",
   "sprzet": "2 słoiki ~500 ml",
@@ -8550,7 +8555,7 @@
   "typ": "drugie_on",
   "porcje": 1,
   "kod": "D20",
-  "nazwa": "Serniczek w słoiku z granolą i malinami",
+  "nazwa": "Serniczek w słoiku z granolą i owocami",
   "dodane": true,
   "czas": "5 min wieczorem",
   "sprzet": "słoik, mały woreczek",
@@ -8630,14 +8635,14 @@
   "warianty": [],
   "kroki": [
    "WIECZOREM: twaróg (150 g) rozgnieć widelcem ze skyrem (150 g) i miodem (1 łyżeczka) na gładki krem.",
-   "WIECZOREM: do słoika wsyp 50 g mrożonych malin i wyłóż krem. Na wierzch daj resztę mieszanki (50 g). Do rana się rozmrożą.",
+   "WIECZOREM: do słoika wsyp 50 g mrożonych owoców i wyłóż krem. Na wierzch daj resztę mieszanki (50 g). Do rana się rozmrożą.",
    "WIECZOREM: granolę (40 g) weź w osobnym woreczku i dosyp tuż przed jedzeniem."
   ],
   "odgrzewanie": null,
   "uwaga": null,
   "wieczorem": [
    "WIECZOREM: twaróg (150 g) rozgnieć widelcem ze skyrem (150 g) i miodem (1 łyżeczka) na gładki krem.",
-   "WIECZOREM: do słoika wsyp 50 g mrożonych malin i wyłóż krem. Na wierzch daj resztę mieszanki (50 g). Do rana się rozmrożą."
+   "WIECZOREM: do słoika wsyp 50 g mrożonych owoców i wyłóż krem. Na wierzch daj resztę mieszanki (50 g). Do rana się rozmrożą."
   ],
   "podzial": {},
   "zrodlo": [
@@ -12324,7 +12329,7 @@
   "typ": "sniadanie",
   "porcje": 2,
   "kod": null,
-  "nazwa": "Naleśniki proteinowe z twarożkiem i musem malinowym",
+  "nazwa": "Naleśniki proteinowe z twarożkiem i musem owocowym",
   "dodane": true,
   "czas": "25 min",
   "sprzet": "patelnia nieprzywierająca, miska, blender lub widelec",
@@ -12441,16 +12446,16 @@
   "weekend": false,
   "warianty": [],
   "kroki": [
-   "WIECZOREM: odsyp 150 g mrożonych malin do miseczki i wstaw do lodówki.",
+   "WIECZOREM: odsyp 150 g mrożonych owoców do miseczki i wstaw do lodówki.",
    "Mąkę (80 g), jaja, mleko (200 ml), odżywkę (30 g) i szczyptę soli zmiksuj lub wymieszaj rózgą na gładkie ciasto bez grudek. Odstaw na 5 min.",
    "Patelnię (ok. 24 cm) posmaruj cienko oliwą (½ łyżki łącznie). Wlewaj małą chochlę ciasta i obracaj patelnię, by ciasto rozlało się cienko na całe dno. Smaż cienkie naleśniki po ok. 1 min z każdej strony (wyjdzie ok. 6 sztuk).",
    "NADZIENIE: twaróg (200 g) rozgnieć widelcem z połową miodu i szczyptą wanilii lub cynamonu. MUS: owoce rozgnieć z resztą miodu.",
-   "Na każdy naleśnik połóż twarożek, zawiń i polej musem malinowym."
+   "Na każdy naleśnik połóż twarożek, zawiń i polej musem owocowym."
   ],
   "odgrzewanie": null,
   "uwaga": null,
   "wieczorem": [
-   "WIECZOREM: odsyp 150 g mrożonych malin do miseczki i wstaw do lodówki."
+   "WIECZOREM: odsyp 150 g mrożonych owoców do miseczki i wstaw do lodówki."
   ],
   "podzial": {},
   "zrodlo": [
@@ -12735,7 +12740,7 @@
   "typ": "sniadanie",
   "porcje": 2,
   "kod": null,
-  "nazwa": "Gofry owsiano-twarogowe z jogurtem i malinami",
+  "nazwa": "Gofry owsiano-twarogowe z jogurtem i owocami",
   "dodane": true,
   "czas": "25 min",
   "sprzet": "gofrownica, miska, blender lub widelec",
@@ -12840,15 +12845,15 @@
   "weekend": false,
   "warianty": [],
   "kroki": [
-   "WIECZOREM: odsyp 150 g mrożonych malin do miseczki i wstaw do lodówki.",
+   "WIECZOREM: odsyp 150 g mrożonych owoców do miseczki i wstaw do lodówki.",
    "Płatki (100 g), twaróg (150 g), jaja, banana, odżywkę (20 g), cynamon, proszek do pieczenia i szczyptę soli zblenduj na gęste ciasto. Odstaw na 5 min.",
    "Gofrownicę nagrzej i lekko natłuść (pędzelkiem z kroplą oleju; w nieprzywierającej można pominąć). Piecz porcje ciasta po 3–4 min, aż będą złote i dadzą się odkleić (wyjdą ok. 4 gofry).",
-   "Podaj z jogurtem (150 g) i malinami."
+   "Podaj z jogurtem (150 g) i owocami."
   ],
   "odgrzewanie": null,
   "uwaga": null,
   "wieczorem": [
-   "WIECZOREM: odsyp 150 g mrożonych malin do miseczki i wstaw do lodówki."
+   "WIECZOREM: odsyp 150 g mrożonych owoców do miseczki i wstaw do lodówki."
   ],
   "podzial": {},
   "zrodlo": [
@@ -14163,7 +14168,7 @@
   "typ": "drugie_on",
   "porcje": 1,
   "kod": "D24",
-  "nazwa": "Jaglanka w słoiku z malinami",
+  "nazwa": "Jaglanka w słoiku z owocami",
   "dodane": true,
   "czas": "5 min wieczorem + 10 min gotowania",
   "sprzet": "garnek, słoik",
@@ -20103,7 +20108,7 @@
    "Za gęsty? Dolej 30–50 ml wody (0 kcal)."
   ],
   "odgrzewanie": null,
-  "uwaga": "Owoce: np. ananas albo mango (mrożone). Tu owoce pasują do kokosa.",
+  "uwaga": "Owoce: mrożona mieszanka, ta sama co do innych koktajli. Pasuje do kokosa.",
   "wieczorem": [],
   "podzial": {
    "13:00": {
@@ -20289,7 +20294,7 @@
    "Za gęsty? Dolej 30–50 ml wody (0 kcal)."
   ],
   "odgrzewanie": null,
-  "uwaga": "Owoce: np. mango (mrożone).",
+  "uwaga": "Owoce: mrożona mieszanka, ta sama co do innych koktajli.",
   "wieczorem": [],
   "podzial": {
    "13:00": {
@@ -23289,7 +23294,7 @@
   "typ": "koktajl_maly",
   "porcje": 1,
   "kod": "K23",
-  "nazwa": "Pistacjowe latte (z kawą) (mały)",
+  "nazwa": "Pistacjowe latte z kawą (mały)",
   "dodane": true,
   "czas": null,
   "sprzet": null,
@@ -23602,7 +23607,7 @@
   "typ": "koktajl_maly",
   "porcje": 1,
   "kod": "K25",
-  "nazwa": "Kokosowo-czekoladowy (jak batonik) (mały)",
+  "nazwa": "Kokosowo-czekoladowy jak batonik (mały)",
   "dodane": true,
   "czas": null,
   "sprzet": null,
@@ -23784,7 +23789,7 @@
   "typ": "koktajl_maly",
   "porcje": 1,
   "kod": "K26",
-  "nazwa": "Kokosowy z owocami (piña colada) (mały)",
+  "nazwa": "Kokosowy z owocami, piña colada (mały)",
   "dodane": true,
   "czas": null,
   "sprzet": null,
@@ -23880,7 +23885,7 @@
    "Za gęsty? Dolej 30–50 ml wody (0 kcal)."
   ],
   "odgrzewanie": null,
-  "uwaga": "Owoce: np. ananas albo mango (mrożone). Tu owoce pasują do kokosa.",
+  "uwaga": "Owoce: mrożona mieszanka, ta sama co do innych koktajli. Pasuje do kokosa.",
   "wieczorem": [],
   "podzial": {},
   "zrodlo": [
@@ -24045,7 +24050,7 @@
    "Za gęsty? Dolej 30–50 ml wody (0 kcal)."
   ],
   "odgrzewanie": null,
-  "uwaga": "Owoce: np. mango (mrożone).",
+  "uwaga": "Owoce: mrożona mieszanka, ta sama co do innych koktajli.",
   "wieczorem": [],
   "podzial": {},
   "zrodlo": [
@@ -24279,7 +24284,7 @@
   "typ": "koktajl_maly",
   "porcje": 1,
   "kod": "K29",
-  "nazwa": "Kokosowy waniliowy (bez owoców) (mały)",
+  "nazwa": "Kokosowy waniliowy bez owoców (mały)",
   "dodane": true,
   "czas": null,
   "sprzet": null,
@@ -25275,7 +25280,7 @@
   "typ": "koktajl_maly",
   "porcje": 1,
   "kod": "K35",
-  "nazwa": "Cynamonowy z płatkami (churros) (mały)",
+  "nazwa": "Cynamonowy z płatkami, churros (mały)",
   "dodane": true,
   "czas": null,
   "sprzet": null,

@@ -152,15 +152,12 @@ body:has(#modal:not([hidden])) #toast { top: calc(12px + var(--safe-t)); bottom:
 
 /* ── hero (karta „teraz”: Dziś, Jutro, Meal prep, Podsumowanie tygodnia) ── */
 .hero { background: var(--card); color: var(--ink); border-radius: var(--r); box-shadow: var(--cien); padding: 16px; margin: var(--sp3) 0; min-width: 0; }
-.hero.ok { background: var(--ok-tlo); }
 .hero-et { display: inline-block; font-size: var(--t-xs); font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--akc); }
-.hero.ok .hero-et { color: var(--ok); }
 .hero-dan { display: flex; gap: var(--sp4); align-items: center; margin: 14px 0 var(--sp3); }
 .hero-dan > div { min-width: 0; }
 .hero-dan b { display: block; font: 800 var(--t-xl)/1.2 var(--serif); letter-spacing: -.01em; color: var(--ink); overflow-wrap: anywhere; }
 .hero-dan small { display: block; margin-top: 4px; font-size: var(--t-s); color: var(--mute); }
 .hero .obr.duzy { width: 88px; height: 88px; flex: none; border-radius: var(--r-m); box-shadow: none; }
-.hero-kto { display: inline-block; margin-bottom: 4px; padding: 2px 10px; border-radius: var(--pill); background: var(--pole); color: var(--ink); font-style: normal; font-size: var(--t-xs); font-weight: 700; letter-spacing: .06em; }
 .hero-liczby { display: flex; flex-direction: column; gap: 2px; margin-bottom: var(--sp4); }
 .hero-liczby span { font-size: 0.9375rem; font-weight: 600; color: var(--mute); font-variant-numeric: tabular-nums; }
 .hero .rzad { display: grid; grid-template-columns: 3fr 2fr; gap: var(--sp3); }
@@ -169,12 +166,6 @@ body:has(#modal:not([hidden])) #toast { top: calc(12px + var(--safe-t)); bottom:
 .btn.hero-btn { background: var(--prim); color: var(--akc-ink); }
 .btn.hero-btn.jasny { background: var(--pole); color: var(--ink); }
 .hero .kod { background: var(--pole); color: var(--mute); }
-.hero.podwojny { padding-bottom: var(--sp4); }
-.hero.podwojny .hero-dan { margin: 8px 0 6px; gap: var(--sp3); }
-.hero.podwojny .hero-dan b { font-size: var(--t-l); }
-.hero.podwojny .obr { width: 54px; height: 54px; flex: none; border-radius: var(--r-s); }
-.hero.podwojny .hero-liczby { margin-bottom: var(--sp3); }
-.hero.podwojny .rzad { grid-template-columns: 1fr 1fr; }
 .jutro-sn .rzad { display: grid; }
 @media (max-width: 359px) { .hero .obr.duzy { width: 64px; height: 64px; } .hero-dan { gap: var(--sp3); } .hero-dan b { font-size: 1.25rem; } }
 
@@ -451,15 +442,12 @@ details.zk-hero > .dz-wiersz { width: auto; }
 .zk-tx { flex: 1; min-width: 0; line-height: 1.3; }
 .zk-tx b { display: block; font: 700 var(--t-m)/1.3 var(--serif); overflow-wrap: anywhere; }
 .zk-tx small { display: block; margin-top: 2px; font-size: var(--t-s); color: var(--mute); overflow-wrap: anywhere; }
-.zk-poz .zk-tx .zk-dod, .zk-dod { display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; margin-top: 2px; font-size: var(--t-s); color: var(--mute); }
-.zk-poz .zk-tx .zk-tan { display: none; }
 .zk-ile { flex: none; min-width: 64px; text-align: right; font: 700 var(--t-m)/1.3 var(--serif); font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--ink); }
 .zk-poz.kupione { opacity: .6; }
 .zk-poz.kupione .zk-tx b { text-decoration: line-through; color: var(--mute); font-weight: 500; }
 .zk-poz.kupione .zk-ile { color: var(--mute); }
 .zk-menu { flex: none; width: 48px; height: 48px; margin: -8px -8px -8px -4px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--mute); display: grid; place-items: center; }
 .sezon-lisc { font-style: normal; font-size: var(--t-xs); font-weight: 600; letter-spacing: .04em; color: var(--ok); margin-left: 6px; vertical-align: middle; }
-.zuzyj-btn { display: inline-flex; align-items: center; min-height: 48px; margin-top: 2px; padding: 0 var(--sp4) 0 0; border: 0; border-radius: var(--r-s); background: none; box-shadow: none; color: var(--akc); font-size: 0.9375rem; font-weight: 600; text-align: left; }
 .zk-ik + b, .zk-wlasne .zk-sek-gora { margin-bottom: 2px; }
 
 /* ── sezon, ceny porównawcze, okazje ── */
@@ -607,13 +595,9 @@ details.sklepy-karta > summary .licznik { background: var(--pole); color: var(--
 /* ═════════ 1_dzis · ekran Dziś i okna z nim związane ═════════ */
 
 /* ── nagłówek dnia ── */
-.hero-gora { margin: 4px 0 var(--sp3); }
-.hero-gora small { display: block; color: var(--mute); font-size: var(--t-s); font-weight: 600; }
-.hero-gora h1 { margin: 2px 0 0; font-size: var(--t-2xl); }
 
 /* ── karta następnego posiłku ── */
 .hero { position: relative; min-width: 0; background: var(--card); color: var(--ink); border-radius: var(--r); box-shadow: var(--cien); padding: var(--sp4); margin: var(--sp3) 0; }
-.hero.ok { background: var(--akc-tlo); }
 .hero-et { display: block; font-size: var(--t-xs); font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--akc); }
 .hero-dan { display: flex; gap: var(--sp4); align-items: center; margin: var(--sp3) 0; }
 .hero-dan > div { min-width: 0; flex: 1; }
@@ -622,20 +606,12 @@ details.sklepy-karta > summary .licznik { background: var(--pole); color: var(--
 .hero .obr.duzy { width: 88px; height: 88px; border-radius: var(--r-m); flex: none; }
 .hero-liczby { display: flex; flex-direction: column; gap: 2px; margin-bottom: var(--sp4); }
 .hero-liczby span { padding: 0; background: none; color: var(--mute); font-size: 0.9375rem; font-weight: 600; font-variant-numeric: tabular-nums; }
-.hero-kto { display: inline-block; margin-bottom: 4px; padding: 2px 10px; border-radius: var(--pill); background: var(--pole); color: var(--ink); font-style: normal; font-size: var(--t-xs); font-weight: 700; letter-spacing: .06em; }
 .hero .kod { background: var(--pole); color: var(--mute); }
 .hero .rzad { display: grid; grid-template-columns: 3fr 2fr; gap: var(--sp3); }
 .hero .rzad > .btn { width: 100%; min-width: 0; padding: 0 12px; white-space: nowrap; }
 .hero .rzad > .btn:only-child { grid-column: 1 / -1; }
 .hero .btn.hero-btn { background: var(--prim); color: var(--akc-ink); border-radius: var(--r-m); }
 .hero .btn.hero-btn.jasny { background: var(--pole); color: var(--ink); }
-.hero.podwojny { padding-bottom: var(--sp3); }
-.hero.podwojny .hero-dan { margin: var(--sp2) 0 6px; gap: var(--sp3); }
-.hero.podwojny .hero-dan b { font-size: var(--t-l); }
-.hero.podwojny .obr { width: 56px; height: 56px; border-radius: var(--r-s); flex: none; }
-.hero.podwojny .hero-liczby { margin-bottom: var(--sp3); }
-.hero.podwojny .rzad { grid-template-columns: 1fr 1fr; }
-.hero-poz + .hero-poz { margin-top: var(--sp3); padding-top: var(--sp3); border-top: 1px solid var(--line); }
 @media (max-width: 359px) { .hero .obr.duzy { width: 64px; height: 64px; } .hero-dan { gap: var(--sp3); } .hero-dan b { font-size: var(--t-l); } }
 
 /* ── lista dzisiejszych posiłków ── */
@@ -644,7 +620,6 @@ h2.h-posilki { display: flex; align-items: baseline; justify-content: space-betw
 .posilki-dnia { padding: 4px var(--sp4); min-width: 0; }
 .pos-wiersz { display: flex; align-items: center; gap: 14px; min-height: 56px; padding: var(--sp3) 0; border-bottom: 1px solid var(--line); transition: opacity var(--t) var(--ease), background-color var(--t) var(--ease); }
 .pos-wiersz:last-child { border-bottom: 0; }
-.posilki-dnia .pos-wiersz.nast { margin: 0 -8px; padding-inline: 8px; border-radius: var(--r-s); background: var(--akc-tlo); border-bottom-color: transparent; }
 .pos-wiersz.zjedzone { opacity: .65; }
 .pos-wiersz.zjedzone b { text-decoration: line-through; color: var(--mute); }
 .pos-ptak { flex: none; position: relative; display: grid; place-items: center; width: 48px; height: 48px; margin: -8px 0 -8px -10px; }
@@ -653,7 +628,6 @@ h2.h-posilki { display: flex; align-items: baseline; justify-content: space-betw
 .pos-ptak span::after { content: ""; position: absolute; left: 8px; top: 3px; width: 6px; height: 12px; border: solid transparent; border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); }
 .pos-ptak input:checked + span { background: var(--prim); border-color: var(--akc); animation: pyk 260ms var(--ease); }
 .pos-ptak input:checked + span::after { border-color: var(--akc-ink); }
-.pos-wiersz.nast .pos-ptak span { border-color: var(--akc); }
 @keyframes pyk { 0% { transform: scale(.85); } 60% { transform: scale(1.1); } 100% { transform: scale(1); } }
 .pos-wiersz .pos-tx, .pos-tx { flex: 1; min-width: 0; text-align: left; background: none; border: 0; padding: 0; box-shadow: none; color: inherit; overflow-wrap: anywhere; }
 .pos-wiersz small { display: block; color: var(--mute); font-size: var(--t-s); font-weight: 600; white-space: normal; }
@@ -809,30 +783,11 @@ button.wyj-przed { display: flex; flex-direction: column; gap: 4px; width: 100%;
 /* ═════════ 2 · PLAN ═════════ */
 
 /* ── nagłówek ekranu ── */
-.plan-gora { display: flex; align-items: center; justify-content: space-between; gap: var(--sp3); margin-bottom: var(--sp1); }
-.plan-gora h1 { margin: 0; }
-.plan-gora .btn { min-height: 48px; padding: 0 16px; background: var(--card); box-shadow: var(--cien-maly); }
 .dodaj-tyg b { font-family: var(--serif); font-size: var(--t-l); font-weight: 600; }
 
 /* ── pasek dni ── */
-.pasek-dni { display: flex; gap: 6px; overflow-x: auto; padding: var(--sp2) 16px var(--sp3); margin: var(--sp2) -16px var(--sp1); scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
-.pasek-dni::-webkit-scrollbar { display: none; }
-.pd { position: relative; flex: none; width: 52px; min-height: 56px; padding: 10px 0 14px; border: 0; border-radius: var(--r-m); background: transparent; color: var(--ink); display: flex; flex-direction: column; align-items: center; gap: 2px; scroll-snap-align: center; transition: background-color var(--t) var(--ease), color var(--t) var(--ease); }
-.pd small { font-size: var(--t-xs); font-weight: 600; color: var(--mute); letter-spacing: .02em; }
-.pd b { font: 700 var(--t-l)/1.2 var(--serif); }
-.pd.dzis:not(.akt) b { color: var(--akc); }
-.pd.dzis::after { content: ""; position: absolute; bottom: 5px; width: 5px; height: 5px; border-radius: 50%; background: var(--prim); }
-.pd.akt { background: var(--prim); color: var(--akc-ink); }
-.pd.akt small, .pd.akt b { color: var(--akc-ink); }
-.pd.akt.dzis::after { background: var(--akc-ink); }
-.pd-sep { flex: none; width: 1px; margin: 10px 4px; background: var(--line); }
 
 /* ── nagłówek dnia ── */
-.dnia-gora { display: flex; align-items: center; justify-content: space-between; gap: var(--sp3); margin: var(--sp2) 0 var(--sp2); }
-.dnia-gora h2 { margin: 0; }
-.dnia-tyt { flex: 1; text-align: center; }
-.dnia-tyt h2 { font-size: var(--t-2xl); letter-spacing: -.015em; }
-.dnia-tyt small { display: block; color: var(--mute); font-size: var(--t-s); font-weight: 500; }
 .dzis-znacz { display: inline-block; margin-left: 8px; padding: 2px 10px; border-radius: var(--pill); background: var(--prim); color: var(--akc-ink); font: 600 var(--t-xs)/1.4 var(--font); letter-spacing: .06em; text-transform: uppercase; vertical-align: middle; }
 
 /* ── liczby dnia (ONA / ON) ── */
@@ -850,16 +805,7 @@ button.wyj-przed { display: flex; flex-direction: column; gap: 4px; width: 100%;
 .znak.ok { color: var(--ok); } .znak.zle { color: var(--ostrz); }
 
 /* ── karty posiłków ── */
-.pk { min-width: 0; margin: var(--sp3) 0; padding: var(--sp4); background: var(--card); border-radius: var(--r); box-shadow: var(--cien); }
-.pk.zjedzone { opacity: .7; }
-.pk.zjedzone .nazwa { text-decoration: line-through; }
-.pk-pora { margin-bottom: var(--sp2); font-size: var(--t-xs); font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--mute); }
-.pk-gora { display: flex; gap: var(--sp4); align-items: center; }
-.pk-tx { flex: 1; min-width: 0; }
-.pk-tx .nazwa, .posilek .nazwa { display: block; min-height: 48px; padding: 6px 0; background: none; border: 0; box-shadow: none; text-align: left; font: 700 var(--t-l)/1.25 var(--serif); letter-spacing: -.01em; color: var(--ink); overflow-wrap: anywhere; }
-.pk-tx .liczby { margin-top: var(--sp1); }
-.pk-zn { display: flex; flex-wrap: wrap; gap: 6px; margin-top: var(--sp2); }
-.pk-zn .znaczek { min-height: 24px; height: auto; line-height: 1.35; border-radius: var(--r-s); padding: 4px 10px; }
+.posilek .nazwa { display: block; min-height: 48px; padding: 6px 0; background: none; border: 0; box-shadow: none; text-align: left; font: 700 var(--t-l)/1.25 var(--serif); letter-spacing: -.01em; color: var(--ink); overflow-wrap: anywhere; }
 .liczby { display: flex; flex-direction: column; gap: 2px; font-variant-numeric: tabular-nums lining-nums; }
 .liczby > span { align-self: flex-start; padding: 0; background: none; font: 700 var(--t-m)/1.4 var(--serif); }
 .liczby > span.ona { color: var(--ona); } .liczby > span.on { color: var(--on); }
@@ -870,22 +816,12 @@ button.wyj-przed { display: flex; flex-direction: column; gap: 4px; width: 100%;
 .obr img { object-fit: cover; }
 .obr.foto { background: var(--line); }
 .obr.duzy { width: 96px; height: 96px; border-radius: var(--r); }
-.pk-gora .obr { width: 80px; height: 80px; border-radius: var(--r-m); }
 .obr svg > rect:first-child { fill: var(--pole); }
 
 /* akcje karty */
-.pk-akcje { display: grid; grid-template-columns: 1fr 48px 1fr; gap: var(--sp2); margin-top: var(--sp3); padding-top: var(--sp3); border-top: 1px solid var(--line); }
-.pk-akcje:not(:has(.blok-ik)) { grid-template-columns: 1fr 1fr; }
-.pk-akcje .zuzyj { grid-column: 1 / -1; justify-content: flex-start; margin: 0; padding-right: 6px; }
-.pk-akcje [data-dwa-dni] { grid-column: 1 / -1; order: 5; }
-.pk-akcje .btn.maly { width: 100%; min-width: 0; min-height: 48px; justify-content: center; font-size: var(--t-s); background: var(--pole); }
-.pk-akcje .btn.maly.blok-ik { padding: 0; }
-.pk-akcje .btn.blok svg, .blok-ik svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
 .btn.blok.akt { background: var(--akc-tlo); color: var(--akc); }
-.pk-akcje .pomin { background: transparent; color: var(--mute); box-shadow: inset 0 0 0 1px var(--line); }
 .pomin-shake { display: block; width: 100%; min-height: 48px; margin: var(--sp2) 0; padding: 0 var(--sp3); border: 1px dashed var(--line); border-radius: var(--r-m); background: none; color: var(--mute); font-size: 0.9375rem; font-weight: 600; }
 .zuzyj { display: flex; align-items: center; gap: var(--sp2); min-height: 48px; font-size: var(--t-m); font-weight: 600; color: var(--ink); }
-.zuzyj-btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 14px; border: 0; border-radius: var(--pill); background: var(--ostrz-tlo); color: var(--ostrz); font-size: var(--t-s); font-weight: 600; }
 
 /* pola zaznaczenia: trening, zjedzone */
 .trening input, .zuzyj input { -webkit-appearance: none; appearance: none; flex: none; width: 24px; height: 24px; margin: 0; border-radius: 8px; border: 2px solid color-mix(in srgb, var(--mute) 55%, transparent); background: transparent; display: inline-grid; place-items: center; transition: background-color var(--t) var(--ease), border-color var(--t) var(--ease); }
@@ -997,36 +933,6 @@ details.wyb-grp .wiersz { padding: 0 var(--sp2); }
 .wyb-wiecej.akt { background: var(--akc-tlo); color: var(--akc); }
 
 /* ── Cały tydzień (Pn–Pt na jednym ekranie; rozmiary jak dotąd) ── */
-.ct-wejscie { margin: 4px 0 10px; }
-.ct-gora { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px; margin: 0 0 6px; }
-h1.ct-h1 { margin: 0; font-size: 1.25rem; }
-.ct-tyg { margin: 0; gap: 6px; }
-.ct-tyg .chip { min-height: 36px; padding-inline: 10px; font-size: 0.9375rem; }
-.ct-robocze, .ct-weekend { display: flex; flex-direction: column; gap: 4px; }
-.ct-weekend { margin-top: 10px; }
-.ct-pow { margin: 10px 0 0; font-size: 0.9375rem; line-height: 1.4; }
-.ct-ok { margin: 8px 0 0; font-size: 0.9375rem; }
-.karta.ct-dzien { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 4px; margin: 0; padding: 2px 8px; border-radius: var(--r-m); }
-.karta.ct-dzien.dzis { box-shadow: var(--cien), inset 0 0 0 1px var(--akc); }
-.ct-nag { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0; min-width: 0; min-height: 0; padding: 0; border: 0; background: none; color: var(--ink); line-height: 1.1; }
-.ct-nag b { font-size: 0.9375rem; font-weight: 600; }
-.ct-nag span { font: 700 0.9375rem/1.1 var(--serif); }
-.ct-nag small { font-size: 0.9375rem; font-weight: 600; text-align: center; color: var(--mute); }
-.ct-dzien.dzis .ct-nag { color: var(--akc); }
-.ct-lista { min-width: 0; }
-.ct-w { display: flex; align-items: center; gap: 5px; width: 100%; height: var(--ct-h, 30px); min-height: 0; padding: 0; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: none; color: var(--ink); text-align: left; font: inherit; overflow: hidden; }
-.ct-lista .ct-w:last-child { border-bottom: 0; }
-.ct-w.zj { opacity: .5; }
-.ct-w.odg { color: var(--mute); }
-.ct-pora { flex: none; width: 38px; font-size: 0.9375rem; font-weight: 700; text-transform: uppercase; letter-spacing: .01em; color: var(--mute); line-height: 1.05; }
-.ct-pora small { display: block; font-size: 0.9375rem; }
-.ct-pora small.ona { color: var(--ona); } .ct-pora small.on { color: var(--on); }
-.ct-nazwa { flex: 1; min-width: 0; font-size: 0.9375rem; font-weight: 600; line-height: 1.18; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.ct-dwie .ct-nazwa { white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
-.ct-ciasno .ct-nazwa { font-size: 0.9375rem; }
-.ct-ciasno .ct-pora { display: flex; align-items: center; gap: 2px; font-size: 0.9375rem; }
-.ct-ciasno .ct-pora small { width: 5px; height: 5px; border-radius: 50%; background: currentColor; font-size: 0; }
-.ct-rep { flex: none; padding: 0 5px; border-radius: var(--pill); background: var(--ostrz-tlo); color: var(--ostrz); font-style: normal; font-size: 0.9375rem; font-weight: 700; }
 
 /* ── wyjazd ── */
 .wyj-daty { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp2); margin: var(--sp2) 0 var(--sp3); }
@@ -1102,12 +1008,10 @@ button.wyj-przed { display: flex; flex-direction: column; gap: 3px; width: 100%;
 .stan2 { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp3); align-items: center; min-height: 64px; padding: var(--sp3) 0; border-bottom: 1px solid var(--line); }
 .stan2:last-child { border-bottom: 0; }
 .stan2.nisko { margin: 0 calc(-1 * var(--sp4)); padding-inline: var(--sp4); background: var(--ostrz-tlo); }
-.stan-ik { display: none; }   /* awatar z literą wyłączony w nowym wyglądzie */
 .k-swi, .k-zam, .k-zap { background: var(--pole); color: var(--mute); }
 .stan-nm { min-width: 0; overflow-wrap: anywhere; line-height: 1.3; }
 .stan-nm b { font: 700 var(--t-m)/1.3 var(--serif); }
 .stan-nm small { display: block; margin-top: 2px; font-size: var(--t-s); line-height: 1.35; color: var(--mute); }
-.stan-nm .link, .pak-info .link { min-height: 48px; padding: 0 8px; margin: -8px 0 -8px -8px; font-size: var(--t-s); text-decoration: underline; text-underline-offset: 2px; }
 .stan-kol { display: flex; flex-direction: column; gap: 6px; align-items: flex-end; }
 .stan-ster { display: inline-flex; align-items: center; gap: 0; background: var(--pole); border-radius: var(--pill); padding: 0; }
 .stan-ster .stp { width: 48px; height: 48px; min-height: 48px; }
@@ -1119,7 +1023,6 @@ button.wyj-przed { display: flex; flex-direction: column; gap: 3px; width: 100%;
 .ostrz-txt { color: var(--ostrz); }
 .swiez { display: block; color: var(--mute); font-weight: 400; }
 .swiez.pilne { color: var(--ostrz); font-weight: 600; }
-.pak-info { margin-top: 2px; color: var(--mute); font-size: var(--t-s); font-weight: 500; }
 @media (max-width: 374px) {
   .stan2 { grid-template-columns: minmax(0, 1fr); gap: var(--sp2); }   /* wąski ekran: nazwa na całą szerokość, pod nią przyciski */
   .stan-kol { justify-self: end; }
@@ -1220,9 +1123,6 @@ ol.kroki li.krok-prep small { display: block; margin-top: 2px; color: var(--akc)
 
 /* ── Więcej: kafle zgrupowane jak lista ustawień iOS ── */
 .kafel { display: flex; align-items: center; gap: var(--sp3); width: 100%; min-width: 0; min-height: 64px; margin: var(--sp3) 0; padding: var(--sp3) var(--sp4); border: 0; border-radius: var(--r); background: var(--card); color: var(--ink); box-shadow: var(--cien); text-align: left; transition: transform var(--t) var(--ease), background-color var(--t) var(--ease); }
-.kafel + .kafel { margin-top: 0; border-top-left-radius: 0; border-top-right-radius: 0; box-shadow: inset 1px 0 0 var(--line), inset -1px 0 0 var(--line), inset 0 1px 0 var(--line); }
-.kafel:has(+ .kafel) { margin-bottom: 0; border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
-.kafel + .kafel:not(:has(+ .kafel)) { box-shadow: inset 1px 0 0 var(--line), inset -1px 0 0 var(--line), inset 0 1px 0 var(--line), inset 0 -1px 0 var(--line); }
 .kafel:active { background: var(--pole); transform: none; }
 .kafel-ik { flex: none; width: 40px; height: 40px; display: grid; place-items: center; border-radius: var(--r-s); background: var(--pole); color: var(--ink); }
 .kafel-ik svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
@@ -1309,18 +1209,6 @@ h2.krok span { flex: none; display: grid; place-items: center; width: 28px; heig
 .wynik { padding: var(--sp3) 0 0; margin-top: var(--sp3); border-top: 1px solid var(--line); border-radius: 0; background: transparent; font-size: 0.9375rem; }
 .wynik.ona { color: var(--ona); } .wynik.on { color: var(--on); }
 
-/* ── waga: kafle osób, przełącznik, wykres, statystyki ── */
-.wtile-rzad { display: grid; grid-template-columns: 1fr; gap: var(--sp3); margin: var(--sp3) 0; }
-.wtile { position: relative; display: flex; flex-direction: column; gap: 2px; min-height: 48px; padding: var(--sp4); border: 0; border-radius: var(--r); background: var(--card); box-shadow: var(--cien); text-align: left; color: var(--ink); transition: background-color var(--t) var(--ease), box-shadow var(--t) var(--ease), transform var(--t) var(--ease); }
-.wtile.ona { --kol: var(--ona); } .wtile.on { --kol: var(--on); }
-.wtile.akt { background: var(--pole); box-shadow: 0 0 0 2px var(--kol, var(--akc)); }
-.wtile b { font-size: var(--t-xs); letter-spacing: .06em; font-weight: 700; color: var(--kol, var(--mute)); }
-.wtile .duze { font: 800 1.75rem/1.15 var(--serif); letter-spacing: -.02em; color: var(--ink); }
-.wtile small { font-size: var(--t-s); font-weight: 600; color: var(--mute); }
-small.dobry, .hist-zm.dobry, .ob-dl.dobry, .sito-et span.dobry { color: var(--ok); }
-small.zly, .hist-zm.zly, .ob-dl.zly { color: var(--ostrz); } .sito-et span.zly { color: var(--bad); }
-.wtile-iskra { position: absolute; top: var(--sp4); right: var(--sp4); width: 56px; height: 22px; color: var(--kol, var(--mute)); }
-.wtile.swiezy { animation: wejdz 240ms var(--ease) both; }
 .waga-seg { margin: var(--sp1) 0 var(--sp3); }
 .wykres-karta.ona, .cialo-karta.ona, .wpm.ona, .hist.ona { --kol: var(--ona); } .wykres-karta.on, .cialo-karta.on, .wpm.on, .hist.on { --kol: var(--on); }
 .wykres-karta .rzad-nag, .cialo-karta .rzad-nag { display: flex; align-items: center; justify-content: space-between; gap: var(--sp2); flex-wrap: wrap; }
@@ -1467,30 +1355,6 @@ small.zly, .hist-zm.zly, .ob-dl.zly { color: var(--ostrz); } .sito-et span.zly {
 html.okno-otwarte, html.okno-otwarte body { overflow: hidden; }
 @media (max-width: 340px) { .sito-et { padding: 5px 6px; width: 28%; } .sito-et b { font-size: var(--t-m); } .ob-siatka { gap: 0 var(--sp2); } .wpm .wpisz-pole input:not([type=checkbox]):not([type=radio]) { width: 96px; font-size: 2.625rem; } .wpm .strz { width: 48px; height: 48px; } .hist-l { width: 70px; } .hist-w { gap: var(--sp2); } .hist-zm { min-width: 46px; padding: 4px 6px; } .wtile-iskra { width: 44px; right: 10px; top: 12px; } }
 
-/* ── podsumowanie tygodnia ── */
-.ps-tyg { margin: var(--sp2) 0 var(--sp1); }
-.hero.ps-hero { padding: var(--sp4); background: var(--card); color: var(--ink); border: 0; border-radius: var(--r); box-shadow: var(--cien); }
-.ps-hero .hero-et { display: block; font-size: var(--t-xs); font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--akc); opacity: 1; }
-.ps-gl { display: flex; align-items: center; gap: var(--sp4); margin: var(--sp3) 0 var(--sp2); }
-.ps-kolo { position: relative; flex: none; width: 84px; height: 84px; color: var(--ink); }
-.ps-kolo svg { width: 100%; height: 100%; transform: rotate(-90deg); fill: none; stroke-width: 5; stroke-linecap: round; overflow: visible; }
-.ps-kolo .t { stroke: var(--pole2); }
-.ps-kolo .w { stroke: var(--akc); stroke-dasharray: var(--d) 200; animation: psKolo 900ms var(--ease) both; }
-@keyframes psKolo { from { stroke-dasharray: 0 200; } }
-.ps-kolo > span { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font: 800 var(--t-xl)/1 var(--serif); color: var(--ink); }
-.ps-kolo > span small { margin-left: 1px; font: 500 var(--t-s) var(--font); color: var(--mute); }
-.ps-duze { display: block; font: 800 1.875rem/1.1 var(--serif); letter-spacing: -.03em; }
-.ps-gl small { font-size: var(--t-s); color: var(--mute); }
-.ps-ocena { margin: var(--sp2) 0 0; font-size: var(--t-m); font-weight: 600; line-height: 1.4; }
-.ps-osoby { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp3); margin: var(--sp3) 0; }
-.ps-os { min-width: 0; padding: var(--sp4); background: var(--card); border-radius: var(--r); box-shadow: var(--cien); }
-.ps-os > b { font-size: var(--t-xs); letter-spacing: .06em; font-weight: 700; } .ps-os.ona > b { color: var(--ona); } .ps-os.on > b { color: var(--on); }
-.ps-os .pasek { height: 8px; margin: var(--sp2) 0 6px; border-radius: var(--pill); background: var(--pole); overflow: hidden; }
-.ps-os .pasek i { display: block; height: 100%; border-radius: inherit; background: var(--prim); transition: width 400ms var(--ease); }
-.ps-os small { color: var(--mute); font-size: var(--t-s); }
-.ps-wiersz { display: flex; flex-direction: column; margin-top: var(--sp3); font-size: var(--t-s); color: var(--mute); }
-.ps-wiersz b { color: var(--ink); font: 700 var(--t-m)/1.3 var(--serif); }
-@media (max-width: 359px) { .ps-osoby { grid-template-columns: 1fr; } }
 .ps-dni { padding-bottom: var(--sp3); }
 .ps-kolumny { display: grid; grid-template-columns: repeat(7, 1fr); gap: var(--sp1); margin-top: var(--sp3); }
 .ps-dz { display: grid; justify-items: center; align-content: end; gap: var(--sp1); padding: var(--sp2) 2px 6px; border-radius: var(--r-s); background: var(--pole); }
@@ -1544,7 +1408,6 @@ table.skl td:last-child { text-align: right; font-weight: 600; font-variant-nume
 table.skl tr:last-child td { border-bottom: 0; }
 table.skl tr.grupa td { padding: var(--sp5) 0 var(--sp1); border-bottom: 0; font-size: var(--t-xs); font-weight: 700; letter-spacing: .06em; color: var(--mute); text-align: left; }
 table.skl .mute { font-size: var(--t-s); font-weight: 400; }
-.zam-link { display: inline-flex; align-items: center; min-height: 48px; padding: 0; border: 0; background: none; color: var(--akc); font-size: var(--t-s); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; text-align: left; }
 
 /* ── podział porcji ── */
 .podzial { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp3); margin: var(--sp3) 0; }
@@ -1554,7 +1417,6 @@ table.skl .mute { font-size: var(--t-s); font-weight: 400; }
 .wstecz { display: inline-flex; align-items: center; min-height: 48px; padding: 0; margin: 0; border: 0; background: none; box-shadow: none; color: var(--ink); font-size: var(--t-m); font-weight: 600; }
 
 /* ── przycisk „Gotuj krok po kroku” przyklejony u dołu arkusza ── */
-#modal-box [data-gotuj] { position: sticky; bottom: calc(8px + var(--safe-b)); z-index: 2; width: 100%; box-shadow: 0 0 0 8px var(--card); }
 
 /* ── tryb gotowania: kontener ── */
 body.got-otwarte { overflow: hidden; }
@@ -1677,30 +1539,20 @@ body.got-otwarte { overflow: hidden; }
 .dzis-znacz { background: var(--akc); color: var(--akc-ink); }
 .pasek i, .got-postep i.akt, .got-postep i.zrob { background: var(--akc); }
 .hero-et, .wskazowka .wsk-et, .rk-n { color: var(--akc); }
-.pos-wiersz.nast { background: var(--akc-tlo); }
-.pos-wiersz.nast small { color: var(--akc); }
-.pd.akt { background: var(--prim); color: var(--prim-ink); }
-.pd.akt b, .pd.akt small { color: var(--prim-ink); }
-@media (prefers-color-scheme: dark) { .pd.akt, .pd.akt b, .pd.akt small { color: var(--prim-ink); } }
-.hero-dan b, .pk-tx .nazwa, .posilek .nazwa { letter-spacing: -.025em; }
-.kolo-tx > span, .sk-kw, .wyd-kwota, .smaki-licz b, .ps-duze { letter-spacing: -.04em; }
+.hero-dan b, .posilek .nazwa { letter-spacing: -.025em; }
+.kolo-tx > span, .sk-kw, .wyd-kwota, .smaki-licz b { letter-spacing: -.04em; }
 
 /* ── poprawki po przeglądzie zrzutów (kierunek C) ── */
 h1 { letter-spacing: -.025em; }
 .seg button, .seg.mini button { min-height: 48px; }
 #modal-box:focus, #modal-box:focus-visible { outline: none; }
-.wtile.akt, .wtile.akt.ona, .wtile.akt.on { background: var(--card); box-shadow: 0 0 0 2px var(--ink); }
-.zk-poz .zk-tx .zk-dod { -webkit-line-clamp: 2; line-height: 1.35; }
 .zk-tx b { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 8px; }
 .sezon-lisc { margin-left: 0; font-size: var(--t-xs); font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
 .wd-tx b { white-space: nowrap; }
 .zk-sh-akcje { gap: var(--sp3); }
-.pos-wiersz.nast, .posilki-dnia .pos-wiersz.nast { background: color-mix(in srgb, var(--akc) 12%, var(--card)); border-radius: var(--r-m); }
 .kolo-tx em, .kolo-tx small { letter-spacing: 0; font-weight: 600; }
 #view p + .chips, #view p + .seg { margin-top: var(--sp4); }
 .chips.smaki .chip { min-height: 56px; padding: 8px 12px; line-height: 1.2; text-align: center; border-radius: var(--r-m); }
-.ct-tyg .chip[data-calykokt]:not(.akt) { background: var(--card); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
-.ct-tyg .chip[data-calykokt].akt { background: var(--akc); color: var(--akc-ink); }
 @media (max-width: 400px) {
   .hero .rzad { grid-template-columns: 1fr 1fr; }
   .hero .rzad > .btn { font-size: 0.9375rem; padding-inline: 8px; }
@@ -1805,37 +1657,19 @@ details.wskazowka[open] { padding-bottom: var(--sp4); }
 .lod-skon > summary { padding: 0 4px; color: var(--mute); }
 
 /* Dziś: stan posiłku w karcie „następny” */
-.hero-stan { display: flex; align-items: center; justify-content: space-between; gap: var(--sp2); margin-top: var(--sp2); }
-.hero-stan .zuzyj { margin: 0; min-height: 48px; }
-.hero-stan .link { padding: 0 var(--sp3); color: var(--mute); }
 
 /* przepis: najpierw jedzenie */
-.przepis-foto { display: flex; justify-content: center; margin: 0 0 var(--sp3); }
-.przepis-foto .obr.duzy { width: 200px; height: 200px; }
-.przepis-foto .obr svg, .przepis-foto .obr img { width: 100%; height: 100%; }
-.przepis-liczby { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--sp2); margin: 0 0 var(--sp3); }
-.przepis-liczby span { padding: 6px 12px; border-radius: var(--pill); background: var(--pole); font-size: 0.9375rem; }
 .przepis-gora.przepis-gora { display: block; margin: var(--sp4) 0 0; }
 .przepis-gora .oceny { display: flex; flex-wrap: wrap; gap: var(--sp2); }
 
 /* start krokami */
-.start [data-st] { display: none; }
-.start[data-krok="0"] [data-st="0"], .start[data-krok="1"] [data-st="1"], .start[data-krok="2"] [data-st="2"] { display: block; }
-.start .witaj { text-align: center; }
-.start .witaj .ilu { max-width: 320px; margin-bottom: var(--sp4); }
-.start .witaj .lead { margin: 0 auto var(--sp5); max-width: 30ch; }
-.start .faq { margin-top: var(--sp4); }
 
 /* Zakupy: nazwa, ilość i tyle; „potrzebne do” i porównanie cen są w menu pozycji */
 .zk-termin { margin: var(--sp2) 4px; color: var(--mute); font-size: 0.9375rem; font-weight: 600; }
-.zk-poz .zk-tx small.zk-dod { display: none; }
-.zk-poz .zuzyj-btn { background: none; color: var(--mute); padding: 0; text-align: left; text-decoration: underline; text-underline-offset: 3px; }
 
 /* Lodówka: równe wiersze, linki w jednej linii */
-.stan-nm .swiez, .stan-nm .pak-info { display: inline-block; margin-right: var(--sp3); }
-.stan-nm > b { display: block; }
 
-@media (max-width: 359px) { .narzedzia.kafle .szybkie { gap: 4px; } .przepis-foto .obr.duzy { width: 168px; height: 168px; } }
+@media (max-width: 359px) { .narzedzia.kafle .szybkie { gap: 4px; } }
 
 /* dwie osoby obok siebie zamiast dwóch dużych kart */
 .postep { grid-template-columns: 1fr 1fr; gap: var(--sp2); }
@@ -1844,10 +1678,12 @@ details.wskazowka[open] { padding-bottom: var(--sp4); }
 .zwin-wiecz > .karta { margin-top: var(--sp2); }
 
 /* Cały tydzień: nagłówek w jednym rzędzie z „wstecz”, żeby pon–pt mieściły się na ekranie */
-.wstecz + .ct-gora, .wstecz ~ .ct-gora { margin: -48px 0 6px; padding-left: 68px; min-height: 48px; justify-content: flex-end; }
-.ct-gora h1.ct-h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-.ct-tyg { gap: 4px; flex-wrap: nowrap; }
-.ct-tyg .chip { padding-inline: 8px; white-space: nowrap; }
-.ct-ciasno .ct-pora { width: 50px; }
 .wykres-pusty .ilu { max-width: 180px; }
 .zk-bramka .ilu { max-width: 220px; }
+
+/* wiersz lodówki: nazwa zajmuje wolne miejsce, ilość po prawej */
+#view button.stan-w { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 56px; }
+.stan-w .stan-nm { flex: 1; min-width: 0; }
+.stan-w .stan-ile { flex: none; }
+.stan-w .ik { flex: none; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; }
+#modal-box .lod-ark .stan-ster input { width: 96px; }

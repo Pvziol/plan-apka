@@ -134,7 +134,7 @@
     for (const m of ['ciemny', 'jasny', 'auto']) { motyw = m; zastosujMotyw(); rowne(il(), n, m); } motyw = sv; zastosujMotyw();
   });
   await test('Zdjęcia', 'własne zdjęcie dania zastępuje ilustrację, przeżywa wczytanie i da się usunąć', async () => {
-    const d = [...DB.dania.values()][0], id = d.id, c = document.createElement('canvas'); c.width = 300; c.height = 200; const g = c.getContext('2d'); g.fillStyle = '#c33'; g.fillRect(0, 0, 300, 200);
+    await Obr.wczytaj(); const d = [...DB.dania.values()].find(x => !Obr.maZdjecie(x.id)) || [...DB.dania.values()][0], id = d.id, c = document.createElement('canvas'); c.width = 300; c.height = 200; const g = c.getContext('2d'); g.fillStyle = '#c33'; g.fillRect(0, 0, 300, 200);
     const plik = await new Promise(ok => c.toBlob(ok, 'image/png')); prawda(!Obr.maFoto(id), 'danie ma już zdjęcie');
     try {
       rowne(await Obr.dodaj(id, plik), 'ok', 'zapis do IndexedDB'); prawda(Obr.maFoto(id) && /<img src="data:image\/jpeg/.test(Obr.html(d)) && !/<svg/.test(Obr.html(d)), 'html bez zdjęcia'); prawda(/foto-akcje/.test(przyciskiOceny(id)) && /Zmień zdjęcie/.test(fotoAkcje(id)) && /data-foto-usun/.test(fotoAkcje(id)), 'przyciski zmiany i usunięcia');
@@ -473,14 +473,14 @@
     rowne(new Set(k).size, 3, 'koktajle różnią się kolorem: ' + k.join(' '));
     prawda(new Set([...DB.dania.values()].filter(d => d.typ === 'koktajl').map(d => Obr.svg(d).replace(/aria-label="[^"]*"/, ''))).size >= 20, 'koktajle nie wyglądają tak samo');
   });
-  await test('Cały tydzień', 'przycisk w Planie otwiera tydzień z 7 dniami i daniami, wiersz otwiera zmianę dania, powtórki są oznaczone', async () => {
+  await test('Cały tydzień', 'przycisk w Planie otwiera tydzień z 7 dniami, wiersz otwiera przepis, przycisk obok zmianę dania, powtórki są oznaczone', async () => {
     const zk = zakladka, ct = calyTyg, sp = plan;
     try {
       zakladka = 'tydzien'; rysuj(); const wej = document.querySelector('[data-caly]'); prawda(wej, 'brak przycisku w Planie');
       wej.click(); rowne(zakladka, 'caly'); rowne(document.querySelectorAll('.ct-dzien').length, 7, 'siedem dni');
-      prawda(document.querySelectorAll('.ct-w[data-zmien]').length >= 14, 'wiersze z daniami'); const bezK = document.querySelectorAll('.ct-w').length; document.querySelector('[data-calykokt]').click(); prawda(document.querySelectorAll('.ct-w').length < bezK, 'przełącznik chowa koktajle (domyślnie widoczne)'); document.querySelector('[data-calykokt]').click(); prawda(document.querySelector('.wstecz[data-tab="tydzien"]'), 'powrót do Planu');
-      document.querySelector('.ct-w[data-zmien]').click(); prawda(!$('#modal').hidden && /Zmień:/.test($('#modal-box').textContent), 'dotknięcie wiersza otwiera wybór dania'); $('#modal').hidden = true; zmienCtx = null;
-      rowne(document.querySelectorAll('.ct-robocze > .ct-dzien').length, 5, 'pon–pt razem'); rowne(document.querySelectorAll('.ct-weekend > .ct-dzien').length, 2, 'weekend niżej'); dopasujCaly(); prawda(parseInt($('#view').style.getPropertyValue('--ct-h')) >= 17, 'wysokość linii dopasowana do ekranu');
+      const ile = () => document.querySelectorAll('.ct-w[data-przepis]').length, obiady = ile(); prawda(obiady >= 7, 'domyślnie obiady'); document.querySelector('[data-calywid="all"]').click(); const wsz = ile(); prawda(wsz >= 14, 'wiersze z daniami'); document.querySelector('[data-calywid="bez"]').click(); prawda(ile() < wsz && ile() > obiady, 'przełącznik chowa koktajle'); document.querySelector('[data-calywid="all"]').click(); prawda(document.querySelector('.wstecz[data-tab="tydzien"]'), 'powrót do Planu');
+      document.querySelector('.ct-w').click(); prawda(!$('#modal').hidden && /Składniki/.test($('#modal-box').textContent), 'dotknięcie wiersza otwiera przepis'); $('#modal').hidden = true; document.querySelector('.ct-zmien[data-zmien]').click(); prawda(!$('#modal').hidden && /Zmień:/.test($('#modal-box').textContent), 'przycisk obok otwiera wybór dania'); $('#modal').hidden = true; zmienCtx = null;
+      rowne(document.querySelectorAll('.ct-robocze > .ct-dzien').length, 5, 'pon–pt razem'); rowne(document.querySelectorAll('.ct-weekend > .ct-dzien').length, 2, 'weekend niżej');
       plan = JSON.parse(JSON.stringify(plan)); const dw = DB.pula.sn[0].id; plan.dni[0].sn = dw; plan.dni[1].sn = dw; calyTyg = plan.start; widokCaly();
       prawda(/Powtórki:/.test($('#view').textContent) && document.querySelector('.ct-rep'), 'powtórka oznaczona');
       document.querySelector('[data-ctdzien]').click(); rowne(zakladka, 'tydzien', 'nagłówek dnia wraca do Planu na ten dzień');
@@ -1356,7 +1356,7 @@
       prawda(kw < k0 && k0 < kn, `wysoka ${kw} < brak ${k0} < niska ${kn}`); prawda(ocenaKaraV(10) < ocenaKaraV(8) && ocenaKaraV(8) < ocenaKaraV(6) && ocenaKaraV(6) < ocenaKaraV(3) && ocenaKaraV(3) < ocenaKaraV(1), 'kara rośnie wraz ze spadkiem oceny');
       rat = {}; zamknijOkno(); const g = oblicz(plan, cele()).garnki.find(x => x.dish.id === id); const d0 = g.d;
       zapytajSmak(g, d0); await new Promise(r => setTimeout(r, 400));
-      prawda(!$('#modal').hidden && document.querySelector('#modal-box .oc-pasek'), 'po „zjedzone” otwiera się okno oceny 1–10'); zamknijOkno();
+      prawda($('#modal').hidden && $('#smak-pasek'), 'po „zjedzone” pokazuje się mały pasek, nie okno'); $('#smak-pasek [data-smak-pasek="1"]').click(); prawda(!$('#smak-pasek') && !$('#modal').hidden && document.querySelector('#modal-box .oc-pasek'), '„Oceń” otwiera okno oceny 1–10'); zamknijOkno();
       os.forEach(p => ustawOcene(id, p, 8)); zapytajSmak(g, d0); await new Promise(r => setTimeout(r, 400)); prawda($('#modal').hidden, 'świeżo oceniane danie nie pyta ponownie');
     } finally { rat = sr; LS.set = lset; if (!$('#modal').hidden) zamknijOkno(); }
   });
@@ -1750,14 +1750,15 @@
     } finally { plan = sp; }
   });
   await test('Reszta po opakowaniu: podpowiedzi', 'reszta po opakowaniu jest wykrywana, da się ją dołożyć do dania (lista pokazuje pełne opakowania) albo zamienić inny składnik w kolejnych dniach', async () => {
-    const sp = plan, sl = lodowka, so = odhaczone, sz = zuzyte, lset = LS.set, ry = rysuj, pt = pokazToast;
+    const sp = plan, sl = lodowka, so = odhaczone, sz = zuzyte, lset = LS.set, ry = rysuj, pt = pokazToast, si = inny, sr = rat, sza = zamiennik;
     try {
+      inny = null; rat = {}; zamiennik = {};   // stały punkt wyjścia: bez drugiego tygodnia, ocen i zamienników, a dni bez losowego wspólnego drugiego śniadania i treningu
       LS.set = () => {}; rysuj = () => {}; pokazToast = () => {}; plan = JSON.parse(JSON.stringify(plan)); lodowka = {}; odhaczone = {}; zuzyte = {};
       const wyb = new Set([dodajDni(plan.start, 5)]), lista = () => { const z = zakupyDni(wyb); return ['świeże', 'zamrażarka', 'zapas'].flatMap(k => z.wynik[k]); };
       const pusty = (pula, p) => pula.find(d => !d.skladniki.some(i => i.produkt === p));
       let znalezione = null;
       for (const d of DB.pula.ob1) {
-        plan.dni.forEach((day, di) => { day.sn = pusty(DB.pula.sn, 'pieczarki').id; day.k18 = DB.pula.k18[0].id; day.ob = di === 5 ? d.id : null; day.ob2 = false; day.m13 = day.m13.wsp ? { wsp: DB.pula.m13[0].id } : { ona: DB.pula.m13ona[0].id, on: DB.pula.m13on[0].id }; day.dla = {}; day.zam = {}; day.fix = undefined; });
+        plan.dni = plan.dni.map((day, di) => ({ tr: { ona: false, on: false }, ratio: {}, sn: pusty(DB.pula.sn, 'pieczarki').id, k18: DB.pula.k18[0].id, ob: di === 5 ? d.id : null, ob2: false, m13: { ona: DB.pula.m13ona[0].id, on: DB.pula.m13on[0].id }, dla: {} }));
         const gp = garnkiPlanu(wyb);
         for (const p of lista()) { const r = resztaDoZuzycia(p, wyb, gp); if (!r) continue; const dol = opcjeDolozenia(p.produkt, r.q, r.u, gp); if (dol.length && dol[0].x.g.dish.id === d.id) { znalezione = { p, r, dol, d }; break; } }
         if (znalezione) break;
@@ -1773,7 +1774,7 @@
       prawda(zam.some(o => o.x.g.dish.id === dk.id && o.j.produkt === 'kalafior mrożony'), 'kalafior → brokuł w opcjach: ' + zam.map(o => o.j.produkt).join(','));
       window._reszta = { prod: 'brokuł mrożony', dol: [], zam }; const iz = zam.findIndex(o => o.x.g.dish.id === dk.id); zastosujZamianeReszty(iz);
       const g2 = oblicz(plan, cele()).garnki.find(x => x.d === dz && x.slot === 'ob'); prawda(g2.dish.skladniki.some(i => i.produkt === 'brokuł mrożony' && i.zam), 'zamiana zastosowana'); prawda(g2.dish.kroki.some(k => /brokuł/i.test(krokPrzeliczony(g2, k))) && !g2.dish.kroki.some(k => /kalafior/i.test(krokPrzeliczony(g2, k))), 'teksty kroków mówią o brokule');
-    } finally { plan = sp; lodowka = sl; odhaczone = so; zuzyte = sz; LS.set = lset; rysuj = ry; pokazToast = pt; }
+    } finally { plan = sp; lodowka = sl; odhaczone = so; zuzyte = sz; LS.set = lset; rysuj = ry; pokazToast = pt; inny = si; rat = sr; zamiennik = sza; }
   });
   await test('Zakupy: własne pozycje', 'można dopisać rzeczy spoza przepisów (chusteczki), odhaczyć, usunąć; nie dublują się, są na liście do udostępnienia i na ekranie zakupów', async () => {
     const sw = zakWlasne, lset = LS.set, ry = rysuj, pt = pokazToast, sl = lodowka;
@@ -1904,8 +1905,8 @@
     ustawLodowke('kurczak', 'g', liczbaIle('15', 'g')); rowne(lodowka.kurczak.g, 15);
     rowne([liczbaIle('1 200', 'g'), liczbaIle('1.200', 'g'), liczbaIle('1,5', 'szt.'), isNaN(liczbaIle('abc', 'g'))], [1200, 1200, 1.5, true]);
     const v = $('#view'), h = v.hidden, s = v.innerHTML; v.hidden = false;
-    try { widokLodowka(); const i = v.querySelector('input[data-sp]'); prawda(i.offsetWidth >= 40 && i.offsetWidth <= 80, 'szerokość pola ilości: ' + i.offsetWidth); prawda(v.querySelector('.stan-nm').offsetWidth > 80, 'nazwa ma miejsce'); }
-    finally { v.innerHTML = s; v.hidden = h; }
+    const m = $('#modal'), mh = m.hidden; m.hidden = false; try { widokLodowka(); prawda(v.querySelector('.stan-nm').offsetWidth > 80, 'nazwa ma miejsce'); oknoProduktu('kurczak'); const i = $('#modal-box input[data-sp]'); prawda(i && i.offsetWidth >= 40 && i.offsetWidth <= 120, 'szerokość pola ilości w arkuszu: ' + (i && i.offsetWidth)); }
+    finally { v.innerHTML = s; v.hidden = h; lodOkno = ''; $('#modal-box').innerHTML = ''; m.hidden = mh; }
   }));
   await test('Lodówka: nazwy', '„Wiele naraz” nie dopasowuje po kawałku słowa (sól, sok, papryka mielona, „2 jajka”)', () => piaskownica(() => {
     zPolem('', () => szybkieDodanie('sól\nsok jabłkowy 1 l\npapryka mielona\n2 jajka'));

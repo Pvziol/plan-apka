@@ -111,7 +111,9 @@ const ILU = (() => {
       marchew(78, 66, 0.5, -30) + brokul(94, 68, 0.72) + pomidor(116, 70, 0.72) + R(76, 102, 8, 30, 4, 'i-brzos', ' opacity=".7"') +
       pomidor(34, 148, 1) + brokul(204, 140, 1.05) + marchew(210, 76, 0.75, 24) + blysk(36, 56, 0.85)),
     smacznego: scena(tlo() + cien(120, 162, 90) +
-      talerz(120, 98, 60) + obiad(120, 98, 1.3) + widelec(36, 102, 1.1) + lyzka(204, 102, 1.1) + ptak(172, 52, 16) +
+      talerz(120, 98, 60) +
+      // neutralnie: pod pokrywą, bo ten ekran pokazuje się po każdym daniu (także po deserze czy koktajlu)
+      P('M78 114c0-27 19-45 42-45s42 18 42 45z', 'i-akc') + R(72, 111, 96, 9, 4.5, 'i-granat') + C(120, 66, 7, 'i-granat') + L('M90 104c2-13 10-22 21-24', 's-biel', 3.5) + widelec(36, 102, 1.1) + lyzka(204, 102, 1.1) + ptak(172, 52, 16) +
       blysk(58, 36, 1) + blysk(206, 34, 0.7, 'i-akc') + lisc(186, 154, -20, 0.9, 'i-ziel2') + lisc(58, 154, -160, 0.9)),
     postepyBezDanych: scena(tlo() + cien(118, 164, 92) +
       R(92, 26, 120, 86, 12, 'i-biel') + L('M106 46h92M106 66h92M106 86h92', 's-kontur', 1.5) + L('M108 90l24-14 22 6 22-24 20-8', 's-akc', 4, ' stroke-dasharray="3 9"') + C(108, 90, 5.5, 'i-akc') + C(196, 50, 5.5, 'i-biel') + L('M196 44.5a5.5 5.5 0 1 1-.1 0', 's-akc', 2.5) +

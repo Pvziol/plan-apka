@@ -1,0 +1,3 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024"><rect width="1024" height="1024" fill="#121C38"/><g transform="translate(512 512) scale(1) translate(-512 -510)"><path d="M184 512H492V860C318 846 184 696 184 512Z" fill="#FFA47E"/>
+<path d="M532 512H840C840 696 706 846 532 860Z" fill="#FFF8F4"/>
+<circle cx="338" cy="326" r="96" fill="#FFA47E"/><circle cx="686" cy="294" r="134" fill="#FFF8F4"/></g></svg>

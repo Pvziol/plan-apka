@@ -331,7 +331,7 @@
     k.dni[d].dla = { ona: { sn: alt1.id }, on: {} }; let wo = oblicz(k, c).dni[d].sloty.map(x => x.g.slot).filter(x => /^sn/.test(x));
     prawda(wo.indexOf('sn') >= 0 && wo.indexOf('snona') >= 0, 'oba śniadania powinny być w dniu');
     k.dni[d].dla = { ona: { sn: alt1.id }, on: { sn: alt2.id } }; wo = oblicz(k, c).dni[d].sloty.map(x => x.g.slot).filter(x => /^sn/.test(x)); rowne(wo, ['snona', 'snon'], 'ONA przed ON');
-    rowne(nazwaDania({ kod: 'K4', nazwa: 'A & B' }), '<span class="kod">K4</span> A &amp; B'); rowne(nazwaDania({ nazwa: 'Bez kodu' }), 'Bez kodu');
+    rowne(nazwaDania({ kod: 'K4', nazwa: 'A & B' }), 'A &amp; B', 'kod z bazy nie pojawia się na ekranie'); rowne(nazwaDania({ nazwa: 'Bez kodu' }), 'Bez kodu');
     const kod = await tekst('app.js'); prawda(/data-wlasne-czysc/.test(kod) && /Własny cel zastępuje/.test(kod), 'brak informacji o własnym celu');
   });
   await test('Wstecz', 'przycisk „wstecz” zamyka warstwę zamiast wychodzić z aplikacji (liczba wpisów historii = liczba otwartych warstw)', async () => {
@@ -460,6 +460,18 @@
       const i = g.dish.skladniki.find(x => x.worek); rowne(g.nF, osoby.length, d.id + ' liczba woreczków'); rowne(Math.round(i.ilosc * skala(g, i)), 175 * osoby.length, d.id + ' gramy');
       rowne(woreczkiDla(g, i, isoDzis()).map(w => [w.g, w.sal]), osoby.map(() => [175, true]), d.id + ' osobne woreczki');
     }
+  });
+  await test('Obrazki dań', 'mięso na talerzu tylko przy daniach mięsnych, słodkie śniadania i koktajle mają własne rysunki', async () => {
+    const rys = d => (Obr.svg(d).match(/data-rys="(\w+)"/) || [])[1];
+    for (const d of DB.dania.values()) {
+      const n = d.nazwa.toLowerCase();
+      if (rys(d) === 'mieso') prawda(/kurczak|indyk|gyros|wołow|wieprz|mielon|pulpet|kotle|polędwic|chili|gulasz|dak galbi|gołąbki|leczo|stir|curry|strogonow/.test(n), 'mięsny rysunek przy daniu bez mięsa: ' + d.nazwa);
+      if (/sernicz|naleśnik|gofr|jaglan|manna|owsian|syrnik/.test(n) && !/^koktajl/.test(d.typ)) rowne(rys(d), 'slodkie', d.nazwa);
+    }
+    const kolor = re => Obr.svg([...DB.dania.values()].find(d => d.typ === 'koktajl' && re.test(d.nazwa))).match(/<path d="M20\.2 23[^"]*" fill="(#[0-9a-f]{6})"/i);
+    const k = [/^Pistacjowo-kokosowy/, /karmel/, /^Kokosowy waniliowy/].map(re => (kolor(re) || [])[1]);
+    rowne(new Set(k).size, 3, 'koktajle różnią się kolorem: ' + k.join(' '));
+    prawda(new Set([...DB.dania.values()].filter(d => d.typ === 'koktajl').map(d => Obr.svg(d).replace(/aria-label="[^"]*"/, ''))).size >= 20, 'koktajle nie wyglądają tak samo');
   });
   await test('Cały tydzień', 'przycisk w Planie otwiera tydzień z 7 dniami i daniami, wiersz otwiera zmianę dania, powtórki są oznaczone', async () => {
     const zk = zakladka, ct = calyTyg, sp = plan;
@@ -1470,7 +1482,7 @@
       document.body.insertAdjacentHTML('beforeend', '<div id="lista-wyboru" style="display:none"></div>');
       listaWyboru(''); const ids = () => [...document.querySelectorAll('#lista-wyboru [data-wybierz]')].map(b => b.dataset.wybierz.split(':').pop());
       prawda(ids().includes(A.id), 'danie jest na liście');
-      prawda(/usuń z listy/.test(przyciskiOceny(A.id)), 'przycisk „usuń z listy”');
+      prawda(/Usuń z listy/.test(przyciskiOceny(A.id)), 'przycisk „Usuń z listy”');
       ocen(A.id, -1); document.querySelector('#lista-wyboru').innerHTML = ''; listaWyboru('');
       prawda(!ids().includes(A.id), 'usunięte nie jest na liście'); prawda(ids().includes(B.id), 'obecne danie zostaje');
       prawda(/data-pokaz-ukryte/.test(document.querySelector('#lista-wyboru').innerHTML), 'jest przycisk „Pokaż”');

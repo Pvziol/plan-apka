@@ -15,7 +15,7 @@
   --cien-maly: 0 0 0 1px #E6E2DA; --cien-ar: 0 -1px 0 var(--line);
   --r-s: 10px; --r-m: 14px; --r: 20px; --r-l: 28px; --pill: 999px;
   --sp1: 4px; --sp2: 8px; --sp3: 12px; --sp4: 16px; --sp5: 24px; --sp6: 32px;
-  --t-xs: 0.8125rem; --t-s: 0.875rem; --t-m: 1rem; --t-l: 1.125rem; --t-xl: 1.375rem; --t-2xl: 1.75rem; --t-3xl: 2.125rem;
+  --t-xs: 0.9375rem; --t-s: 0.9375rem; --t-m: 1rem; --t-l: 1.125rem; --t-xl: 1.375rem; --t-2xl: 1.75rem; --t-3xl: 2.125rem;
   --font: system-ui, -apple-system, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
   --serif: system-ui, -apple-system, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
   --ease: cubic-bezier(.2, 0, 0, 1); --t: 160ms;
@@ -112,7 +112,7 @@ input[type=checkbox], input[type=radio] { width: 24px; height: 24px; accent-colo
 @keyframes wejdz { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 #tabs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 5; display: flex; padding: 6px max(8px, env(safe-area-inset-right)) calc(6px + var(--safe-b)) max(8px, env(safe-area-inset-left)); background: var(--nav); border-top: 1px solid var(--line); }
 #tabs[hidden] { display: none; }
-#tabs button { position: relative; flex: 1; min-height: 56px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 0 2px; border: 0; background: none; color: var(--mute); font-size: 0.75rem; font-weight: 600; letter-spacing: .01em; }
+#tabs button { position: relative; flex: 1; min-height: 56px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 0 2px; border: 0; background: none; color: var(--mute); font-size: 0.9375rem; font-weight: 600; letter-spacing: .01em; }
 #tabs button svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
 #tabs button.akt { color: var(--akc); font-weight: 700; }
 #tabs button.akt::before { content: ""; position: absolute; top: -7px; left: 50%; width: 28px; height: 3px; margin-left: -14px; border-radius: 0 0 3px 3px; background: var(--prim); }
@@ -1001,32 +1001,32 @@ details.wyb-grp .wiersz { padding: 0 var(--sp2); }
 .ct-gora { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px; margin: 0 0 6px; }
 h1.ct-h1 { margin: 0; font-size: 1.25rem; }
 .ct-tyg { margin: 0; gap: 6px; }
-.ct-tyg .chip { min-height: 36px; padding-inline: 10px; font-size: 0.78125rem; }
+.ct-tyg .chip { min-height: 36px; padding-inline: 10px; font-size: 0.9375rem; }
 .ct-robocze, .ct-weekend { display: flex; flex-direction: column; gap: 4px; }
 .ct-weekend { margin-top: 10px; }
-.ct-pow { margin: 10px 0 0; font-size: 0.78125rem; line-height: 1.4; }
-.ct-ok { margin: 8px 0 0; font-size: 0.75rem; }
+.ct-pow { margin: 10px 0 0; font-size: 0.9375rem; line-height: 1.4; }
+.ct-ok { margin: 8px 0 0; font-size: 0.9375rem; }
 .karta.ct-dzien { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 4px; margin: 0; padding: 2px 8px; border-radius: var(--r-m); }
 .karta.ct-dzien.dzis { box-shadow: var(--cien), inset 0 0 0 1px var(--akc); }
 .ct-nag { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0; min-width: 0; min-height: 0; padding: 0; border: 0; background: none; color: var(--ink); line-height: 1.1; }
-.ct-nag b { font-size: 0.75rem; font-weight: 600; }
+.ct-nag b { font-size: 0.9375rem; font-weight: 600; }
 .ct-nag span { font: 700 0.9375rem/1.1 var(--serif); }
-.ct-nag small { font-size: 0.53125rem; font-weight: 600; text-align: center; color: var(--mute); }
+.ct-nag small { font-size: 0.9375rem; font-weight: 600; text-align: center; color: var(--mute); }
 .ct-dzien.dzis .ct-nag { color: var(--akc); }
 .ct-lista { min-width: 0; }
 .ct-w { display: flex; align-items: center; gap: 5px; width: 100%; height: var(--ct-h, 30px); min-height: 0; padding: 0; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: none; color: var(--ink); text-align: left; font: inherit; overflow: hidden; }
 .ct-lista .ct-w:last-child { border-bottom: 0; }
 .ct-w.zj { opacity: .5; }
 .ct-w.odg { color: var(--mute); }
-.ct-pora { flex: none; width: 38px; font-size: 0.59375rem; font-weight: 700; text-transform: uppercase; letter-spacing: .01em; color: var(--mute); line-height: 1.05; }
-.ct-pora small { display: block; font-size: 0.53125rem; }
+.ct-pora { flex: none; width: 38px; font-size: 0.9375rem; font-weight: 700; text-transform: uppercase; letter-spacing: .01em; color: var(--mute); line-height: 1.05; }
+.ct-pora small { display: block; font-size: 0.9375rem; }
 .ct-pora small.ona { color: var(--ona); } .ct-pora small.on { color: var(--on); }
-.ct-nazwa { flex: 1; min-width: 0; font-size: 0.78125rem; font-weight: 600; line-height: 1.18; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ct-nazwa { flex: 1; min-width: 0; font-size: 0.9375rem; font-weight: 600; line-height: 1.18; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .ct-dwie .ct-nazwa { white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
-.ct-ciasno .ct-nazwa { font-size: 0.71875rem; }
-.ct-ciasno .ct-pora { display: flex; align-items: center; gap: 2px; font-size: 0.53125rem; }
+.ct-ciasno .ct-nazwa { font-size: 0.9375rem; }
+.ct-ciasno .ct-pora { display: flex; align-items: center; gap: 2px; font-size: 0.9375rem; }
 .ct-ciasno .ct-pora small { width: 5px; height: 5px; border-radius: 50%; background: currentColor; font-size: 0; }
-.ct-rep { flex: none; padding: 0 5px; border-radius: var(--pill); background: var(--ostrz-tlo); color: var(--ostrz); font-style: normal; font-size: 0.625rem; font-weight: 700; }
+.ct-rep { flex: none; padding: 0 5px; border-radius: var(--pill); background: var(--ostrz-tlo); color: var(--ostrz); font-style: normal; font-size: 0.9375rem; font-weight: 700; }
 
 /* ── wyjazd ── */
 .wyj-daty { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp2); margin: var(--sp2) 0 var(--sp3); }
@@ -1327,8 +1327,8 @@ small.zly, .hist-zm.zly, .ob-dl.zly { color: var(--ostrz); } .sito-et span.zly {
 .wykres-karta h3, .cialo-karta h3 { color: var(--kol, var(--ink)); }
 .wykres { display: block; width: 100%; height: auto; margin-top: var(--sp2); color: var(--ink); }
 .wykres.ona { color: var(--ona); } .wykres.on { color: var(--on); }
-.wykres text { fill: var(--mute); font-size: 0.625rem; font-weight: 600; }
-.wykres text.bab { fill: var(--card); font-size: 0.6875rem; font-weight: 700; }
+.wykres text { fill: var(--mute); font-size: 0.9375rem; font-weight: 600; }
+.wykres text.bab { fill: var(--card); font-size: 0.9375rem; font-weight: 700; }
 .wykres-leg { display: flex; gap: var(--sp3); margin-top: var(--sp1); font-size: var(--t-xs); font-weight: 700; letter-spacing: .06em; }
 .wykres-pusty { margin-top: var(--sp3); padding: 30px var(--sp3); text-align: center; border-radius: var(--r-m); background: var(--pole); color: var(--ink); }
 .wykres-pusty b { display: block; font: 800 var(--t-xl)/1.2 var(--serif); }
@@ -1706,7 +1706,7 @@ h1 { letter-spacing: -.025em; }
   .hero .rzad > .btn { font-size: 0.9375rem; padding-inline: 8px; }
   .pos-wiersz { gap: 8px; }
 }
-.prep-naj { position: static; display: block; margin: 2px 0 0; padding: 0; background: none; color: var(--akc); font-size: 0.6875rem; letter-spacing: .04em; }
+.prep-naj { position: static; display: block; margin: 2px 0 0; padding: 0; background: none; color: var(--akc); font-size: 0.9375rem; letter-spacing: .04em; }
 .prep-dz.akt .prep-naj { color: var(--prim-ink); }
 .prep-dni { padding-top: 8px; }
 .oc-pasek { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--sp2); }
@@ -1740,3 +1740,114 @@ h1 { letter-spacing: -.025em; }
 #view [data-wlasne-nowe], #view #udostepnijPlan, #view .karta > .rzad:has(#odswiez), #view .karta > p + #aktualizuj { margin-top: var(--sp3); }
 #view > .szybkie { margin-inline: 0; padding-inline: 0; }
 .prep-dz:disabled { opacity: .45; }
+
+/* Ilustracje aplikacji „Plan”. Wkleić na KOŃCU style.css (przełącznik motywu w app.js przestawia tylko reguły z pliku style.css).
+   Zasada z style.css zachowana: blok @media zawiera wyłącznie reguły ciemne. */
+:root {
+  --ilu-tlo: #EAE4DA; --ilu-tlo2: #DFD7CA; --ilu-cien: #D5CCBD;
+  --ilu-biel: #FFFFFF; --ilu-biel2: #E9E5DD; --ilu-kontur: #CFC8BB;
+  --ilu-granat: #14203A; --ilu-granat2: #33446B;
+  --ilu-akc: #C2562F; --ilu-akc2: #9E4123; --ilu-brzos: #F2976F; --ilu-brzos2: #F8CDB8;
+  --ilu-ziel: #4F8A63; --ilu-ziel2: #8DBA7C; --ilu-zolty: #EDB64A; --ilu-zolty2: #F7D88B;
+  --ilu-czerw: #CF4B3C; --ilu-chleb: #DDA05A; --ilu-chleb2: #F3D9A6; --ilu-braz: #8E5B3C;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ilu-tlo: #1F2A46; --ilu-tlo2: #2B3858; --ilu-cien: #0B1120;
+    --ilu-biel: #E6EAF4; --ilu-biel2: #C3CADC; --ilu-kontur: #9AA5C2;
+    --ilu-granat: #56699E; --ilu-granat2: #7C8DBE;
+    --ilu-akc: #E07A50; --ilu-akc2: #B95A36; --ilu-brzos: #F5A886; --ilu-brzos2: #F8CDB8;
+    --ilu-ziel: #5E9E74; --ilu-ziel2: #96C485; --ilu-zolty: #E9B44C; --ilu-zolty2: #F3D27F;
+    --ilu-czerw: #DA6355; --ilu-chleb: #D29756; --ilu-chleb2: #ECD09B; --ilu-braz: #A9724F;
+  }
+}
+.ilu { display: block; width: 100%; max-width: 280px; height: auto; margin: 0 auto; flex: none; pointer-events: none; }
+.ilu-mala { display: inline-block; width: 40px; height: 40px; flex: none; vertical-align: middle; }
+.pusta-karta .ilu, .pusty .ilu { max-width: 220px; margin-bottom: var(--sp2, 8px); }
+.intro .ilu { margin-bottom: var(--sp3, 12px); }
+.ilu .i-tlo { fill: var(--ilu-tlo); } .ilu .i-tlo2, .ilu-mala .i-tlo2 { fill: var(--ilu-tlo2); } .ilu .i-cien { fill: var(--ilu-cien); }
+.ilu-mala .i-tlo { fill: var(--ilu-tlo); }
+:is(.ilu, .ilu-mala) .i-biel { fill: var(--ilu-biel); } :is(.ilu, .ilu-mala) .i-biel2 { fill: var(--ilu-biel2); } :is(.ilu, .ilu-mala) .i-kontur { fill: var(--ilu-kontur); }
+:is(.ilu, .ilu-mala) .i-granat { fill: var(--ilu-granat); } :is(.ilu, .ilu-mala) .i-granat2 { fill: var(--ilu-granat2); }
+:is(.ilu, .ilu-mala) .i-akc { fill: var(--ilu-akc); } :is(.ilu, .ilu-mala) .i-akc2 { fill: var(--ilu-akc2); }
+:is(.ilu, .ilu-mala) .i-brzos { fill: var(--ilu-brzos); } :is(.ilu, .ilu-mala) .i-brzos2 { fill: var(--ilu-brzos2); }
+:is(.ilu, .ilu-mala) .i-ziel { fill: var(--ilu-ziel); } :is(.ilu, .ilu-mala) .i-ziel2 { fill: var(--ilu-ziel2); }
+:is(.ilu, .ilu-mala) .i-zolty { fill: var(--ilu-zolty); } :is(.ilu, .ilu-mala) .i-zolty2 { fill: var(--ilu-zolty2); }
+:is(.ilu, .ilu-mala) .i-czerw { fill: var(--ilu-czerw); } :is(.ilu, .ilu-mala) .i-chleb { fill: var(--ilu-chleb); } :is(.ilu, .ilu-mala) .i-chleb2 { fill: var(--ilu-chleb2); }
+:is(.ilu, .ilu-mala) .i-braz { fill: var(--ilu-braz); }
+/* kreski: fill none + kolor obrysu */
+:is(.ilu, .ilu-mala) [class*="s-"] { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+:is(.ilu, .ilu-mala) .s-biel { stroke: var(--ilu-biel); } :is(.ilu, .ilu-mala) .s-kontur { stroke: var(--ilu-kontur); }
+:is(.ilu, .ilu-mala) .s-granat { stroke: var(--ilu-granat); } :is(.ilu, .ilu-mala) .s-granat2 { stroke: var(--ilu-granat2); }
+:is(.ilu, .ilu-mala) .s-akc { stroke: var(--ilu-akc); } :is(.ilu, .ilu-mala) .s-brzos { stroke: var(--ilu-brzos); }
+:is(.ilu, .ilu-mala) .s-ziel { stroke: var(--ilu-ziel); } :is(.ilu, .ilu-mala) .s-zolty { stroke: var(--ilu-zolty); } :is(.ilu, .ilu-mala) .s-chleb { stroke: var(--ilu-chleb); }
+@media (orientation: landscape) and (max-height: 560px) { .got-koniec .ilu { display: none; } }
+
+/* ── wygląd i sprzedawalność (v244) ── */
+/* pigułki szybkich akcji bez białego pasa pod spodem */
+.szybkie { background: none; box-shadow: none; border-radius: 0; }
+.narzedzia .szybkie { background: var(--card); box-shadow: var(--cien); border-radius: var(--r); }
+/* narzędzia na Dziś: rząd kafli z ikoną, bez listy na pół ekranu */
+.narzedzia.kafle .szybkie { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--sp2); background: none; box-shadow: none; border-radius: 0; overflow: visible; }
+.narzedzia.kafle .szybka { flex-direction: column; justify-content: center; gap: 6px; min-height: 80px; padding: var(--sp2) 4px; border: 0; border-radius: var(--r-m); background: var(--card); box-shadow: var(--cien-maly); font-size: 0.9375rem; line-height: 1.2; text-align: center; white-space: normal; }
+.narzedzia.kafle .szybka::after { display: none; }
+
+/* wskazówki i zwijane sekcje: jedna linia zamiast ściany tekstu */
+details.wskazowka { padding: 0 var(--sp4); }
+details.wskazowka > summary, .zk-miesc > summary, .zwin-wiecz > summary, .lod-skon > summary, .zaaw > summary { min-height: 48px; display: flex; align-items: center; gap: var(--sp2); cursor: pointer; font-weight: 600; list-style: none; }
+details.wskazowka > summary { color: var(--mute); }
+details.wskazowka > summary::-webkit-details-marker, .zk-miesc > summary::-webkit-details-marker, .zwin-wiecz > summary::-webkit-details-marker, .lod-skon > summary::-webkit-details-marker, .zaaw > summary::-webkit-details-marker { display: none; }
+details.wskazowka > summary::after, .zk-miesc > summary::after, .zwin-wiecz > summary::after, .lod-skon > summary::after, .zaaw > summary::after { content: ""; flex: none; margin-left: auto; width: 8px; height: 8px; border-right: 1.75px solid var(--mute); border-bottom: 1.75px solid var(--mute); transform: rotate(45deg); }
+details[open].wskazowka > summary::after, .zk-miesc[open] > summary::after, .zwin-wiecz[open] > summary::after, .lod-skon[open] > summary::after, .zaaw[open] > summary::after { transform: rotate(225deg); }
+details.wskazowka[open] { padding-bottom: var(--sp4); }
+.zk-miesc, .zwin-wiecz { margin: var(--sp3) 0; }
+.zk-miesc > summary, .zwin-wiecz > summary { padding: 0 var(--sp4); background: var(--card); border-radius: var(--r); box-shadow: var(--cien); }
+.lod-skon > summary { padding: 0 4px; color: var(--mute); }
+
+/* Dziś: stan posiłku w karcie „następny” */
+.hero-stan { display: flex; align-items: center; justify-content: space-between; gap: var(--sp2); margin-top: var(--sp2); }
+.hero-stan .zuzyj { margin: 0; min-height: 48px; }
+.hero-stan .link { padding: 0 var(--sp3); color: var(--mute); }
+
+/* przepis: najpierw jedzenie */
+.przepis-foto { display: flex; justify-content: center; margin: 0 0 var(--sp3); }
+.przepis-foto .obr.duzy { width: 200px; height: 200px; }
+.przepis-foto .obr svg, .przepis-foto .obr img { width: 100%; height: 100%; }
+.przepis-liczby { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--sp2); margin: 0 0 var(--sp3); }
+.przepis-liczby span { padding: 6px 12px; border-radius: var(--pill); background: var(--pole); font-size: 0.9375rem; }
+.przepis-gora.przepis-gora { display: block; margin: var(--sp4) 0 0; }
+.przepis-gora .oceny { display: flex; flex-wrap: wrap; gap: var(--sp2); }
+
+/* start krokami */
+.start [data-st] { display: none; }
+.start[data-krok="0"] [data-st="0"], .start[data-krok="1"] [data-st="1"], .start[data-krok="2"] [data-st="2"] { display: block; }
+.start .witaj { text-align: center; }
+.start .witaj .ilu { max-width: 320px; margin-bottom: var(--sp4); }
+.start .witaj .lead { margin: 0 auto var(--sp5); max-width: 30ch; }
+.start .faq { margin-top: var(--sp4); }
+
+/* Zakupy: nazwa, ilość i tyle; „potrzebne do” i porównanie cen są w menu pozycji */
+.zk-termin { margin: var(--sp2) 4px; color: var(--mute); font-size: 0.9375rem; font-weight: 600; }
+.zk-poz .zk-tx small.zk-dod { display: none; }
+.zk-poz .zuzyj-btn { background: none; color: var(--mute); padding: 0; text-align: left; text-decoration: underline; text-underline-offset: 3px; }
+
+/* Lodówka: równe wiersze, linki w jednej linii */
+.stan-nm .swiez, .stan-nm .pak-info { display: inline-block; margin-right: var(--sp3); }
+.stan-nm > b { display: block; }
+
+@media (max-width: 359px) { .narzedzia.kafle .szybkie { gap: 4px; } .przepis-foto .obr.duzy { width: 168px; height: 168px; } }
+
+/* dwie osoby obok siebie zamiast dwóch dużych kart */
+.postep { grid-template-columns: 1fr 1fr; gap: var(--sp2); }
+.postep > div { flex-direction: column; align-items: center; text-align: center; gap: var(--sp2); padding: var(--sp3) 4px; }
+.postep .kolo-tx > span { font-size: var(--t-m); }
+.zwin-wiecz > .karta { margin-top: var(--sp2); }
+
+/* Cały tydzień: nagłówek w jednym rzędzie z „wstecz”, żeby pon–pt mieściły się na ekranie */
+.wstecz + .ct-gora, .wstecz ~ .ct-gora { margin: -48px 0 6px; padding-left: 68px; min-height: 48px; justify-content: flex-end; }
+.ct-gora h1.ct-h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.ct-tyg { gap: 4px; flex-wrap: nowrap; }
+.ct-tyg .chip { padding-inline: 8px; white-space: nowrap; }
+.ct-ciasno .ct-pora { width: 50px; }
+.wykres-pusty .ilu { max-width: 180px; }
+.zk-bramka .ilu { max-width: 220px; }

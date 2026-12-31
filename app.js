@@ -461,7 +461,7 @@ function zapotrzebowanie(o, kor = 0) {
   const [, mnoznik, gkg] = CEL[o.cel] || CEL.utrzymanie;
   const kcal = o.wlasne ? +o.wlasne : Math.round(cpm * mnoznik / 10) * 10 + (kor || 0);   // kor = adaptacyjna korekta wg trendu wagi
   const b = Math.round(gkg * o.waga);
-  return { bmr: r0(bmr), cpm: r0(cpm), kcal, b, bMin: r0(b * 0.9), bMax: r0(b * 1.15) };
+  return { bmr: r0(bmr), cpm: r0(cpm), kcal, b, bMin: r0(b * 0.9), bMax: r0(b * 1.15), bHi: r0(r0(b * 0.9) * 1.1) };   // bHi: do tej wartości plan celuje (bMin … bMin + 10%)
 }
 // Aktualna waga = ostatni pomiar z zakładki Waga (jeśli jest), inaczej waga z profilu. Z niej liczą się cele, a więc gramatury całego planu.
 function wagaAktualna(p) {
@@ -971,7 +971,11 @@ async function wczytajBaze() {
 // Owoce mrożone się nie liczą — odważasz je z dużej paczki.
 const stala = i => !!(i.ilosc && i.produkt && i.kategoria === 'zamrażarka' && i.jednostka === 'g' && !/mrożon/.test(i.produkt));
 // Białka nie wyrównuję już osobnym skyrem „obok dania” ani zmianą mięsa w obiedzie, tylko gramaturami pozostałych składników w daniu.
-function rozwiaz(dish, Kc, ratio, skyrMax = 0, lever = true, sztuk = 0) {
+// Korekta białka (day.bial[posiłek] = mnożnik): zmieniam tylko odżywkę i skyr, w krokach łatwych do odmierzenia (5 g i 25 g), a resztę składników tak, żeby kalorie zostały.
+const BIAL_KROK = { 'odżywka białkowa': 5, 'skyr naturalny': 25 };
+const BIAL_SUFIT = { 'odżywka białkowa': 35, 'skyr naturalny': 300 };   // korekta w górę nie dokłada ponad tyle na porcję
+const krokBialka = i => i.ilosc && i.jednostka === 'g' && i.kcal > 0 && i.fixQ == null ? BIAL_KROK[i.zam ? i.zam.z : i.produkt] || 0 : 0;
+function rozwiaz(dish, Kc, ratio, skyrMax = 0, lever = true, sztuk = 0, bial = 1) {
   const all = dish.skladniki, K = dish.razem.kcal, Ptot = dish.razem.bialko;
   const pf = Ptot / (sum(all, i => i.bialko) || 1);
   const fix = all.filter(stala), fqs = all.filter(i => i.fixQ != null && !stala(i) && i.ilosc), ing = all.filter(i => !stala(i) && !(i.fixQ != null && i.ilosc));   // fqs: składniki o stałej ilości w tym daniu (dopasowanie do opakowania)
@@ -983,9 +987,18 @@ function rozwiaz(dish, Kc, ratio, skyrMax = 0, lever = true, sztuk = 0) {
   const KR = K - Kf0 - Kqo, PR = Ptot - sum(fix, i => i.bialko * pf) - Pqo, s0 = Kc / K;
   const sw = (fix.length || fqs.length) && KR > 0 ? clamp((Kc - Kf) / KR, 0.3, 2.5) : s0;      // skala składników spoza woreczków
   const Kreal = fix.length || fqs.length ? Kf + KR * sw : Kc;
-  let a = sw, b = sw, lev = new Set();
+  let a = sw, b = sw, lev = new Set(), sk = null;
   let P = Pf + PR * sw;
-  if (ratio && lever) {
+  if (bial && bial !== 1) {
+    const L = ing.filter(krokBialka), Kl = sum(L, i => i.kcal), Kr = KR - Kl;
+    if (L.length && Kr > 0) {
+      const m = new Map(L.map(i => { const k = krokBialka(i); const std = i.ilosc * sw, q = Math.max(k, Math.round(std * bial / k) * k), sufit = BIAL_SUFIT[i.zam ? i.zam.z : i.produkt] * (sztuk || 1);
+        return [i, (bial > 1 ? Math.min(q, Math.max(std, sufit)) : q) / i.ilosc]; }));
+      const reszta = (KR * sw - sum(L, i => i.kcal * m.get(i))) / Kr;
+      if (reszta >= 0.65 * sw && reszta <= 1.45 * sw) { sk = m; b = reszta; P = Pf + sum(L, i => i.bialko * pf * m.get(i)) + (PR - sum(L, i => i.bialko * pf)) * reszta; }   // poza tymi granicami danie przestałoby być sobą: zostaje bez zmian
+    }
+  }
+  if (ratio && lever && !sk) {
     // dźwignia: składniki bogatsze w białko niż średnia dania skaluję osobno od reszty (0,7×–1,35× porcji, czyli +35% / −30%)
     const MIN = 0.7 * sw, MAX = 1.35 * sw, Kcw = KR * sw, rf = Math.max(0, (ratio * Kreal - Pf) / Kcw);
     const srednia = PR / KR;
@@ -999,15 +1012,15 @@ function rozwiaz(dish, Kc, ratio, skyrMax = 0, lever = true, sztuk = 0) {
       if (aa >= MIN - 1e-9 && aa <= MAX + 1e-9) { a = aa; b = bb; lev = new Set(L); P = Pf + a * Pl + b * Pr; }
     }
   }
-  const roznica = ratio ? P - ratio * Kreal : 0;
-  return { a, b, lev, s: s0, sw, nF, P, dodatek: null, roznica, wyrownane: ratio ? Math.abs(roznica) < 1 : null, Kreal };
+  const roznica = ratio && !sk ? P - ratio * Kreal : 0;
+  return { a, b, lev, sk, s: s0, sw, nF, P, dodatek: null, roznica, wyrownane: ratio && !sk ? Math.abs(roznica) < 1 : null, Kreal };
 }
-const rz = (dish, K, ratio, slot, sztuk) => rozwiaz(dish, K, ratio, 0, bazaSlotu(slot) !== 'ob', sztuk);     // w obiadach nie ruszam proporcji (mięso zostaje, jak w woreczku)
+const rz = (dish, K, ratio, slot, sztuk, bial) => rozwiaz(dish, K, ratio, 0, bazaSlotu(slot) !== 'ob', sztuk, bazaSlotu(slot) === 'ob' ? 1 : bial);     // w obiadach nie ruszam proporcji (mięso zostaje, jak w woreczku)
 const SKYR = { kcal: 0.63, b: 0.11 };   // na 1 g, jak w PDF-ach
 const OWOCE_MR = 'owoce mrożone';
 const maOwoce = dish => /^koktajl/.test(dish.typ || '') && dish.skladniki.some(i => i.produkt === OWOCE_MR);
 const skala = (g, i) => i.produkt === OWOCE_MR && g.owF != null ? skalaPelna(g, i) * g.owF : skalaPelna(g, i);
-const skalaPelna = (g, i) => (i.fixQ != null && !stala(i) && i.ilosc ? i.fixQ / i.ilosc : stala(i) ? (g.nF || 1) : (g.lev.has(i) ? g.a : g.b)) + (g.gosc ? g.gosc / ((g.dish && g.dish.porcje) || 2) : 0);   // goście: każdy dojada 1 standardową porcję przepisu
+const skalaPelna = (g, i) => (g.sk && g.sk.has(i) ? g.sk.get(i) : i.fixQ != null && !stala(i) && i.ilosc ? i.fixQ / i.ilosc : stala(i) ? (g.nF || 1) : (g.lev.has(i) ? g.a : g.b)) + (g.gosc ? g.gosc / ((g.dish && g.dish.porcje) || 2) : 0);   // goście: każdy dojada 1 standardową porcję przepisu
 
 // ---------- silnik: cały tydzień ----------
 // Pominięty posiłek (day.pom[osoba][slot]): znika z dnia tej osoby. Jego kalorie nie przepadają:
@@ -1055,7 +1068,7 @@ function oblicz(pl, c) {
     const dish = zamienione(DB.dania.get(id), pl.dni[d], slot, auto && auto[kluczAuto(pl.start, d, slot)]);
     if (!dish || !porcje.length) return null;                 // nikt nie je tego posiłku (nieobecność albo pominięty)
     let K = sum(porcje, x => x.kcal);
-    const r = rz(dish, K, ratio, slot, porcje.length);
+    const r = rz(dish, K, ratio, slot, porcje.length, pl.dni[d].bial && pl.dni[d].bial[slot]);
     if (Math.abs(r.Kreal - K) > 0.5) { const f = r.Kreal / K; porcje.forEach(x => { x.kcal *= f; }); K = r.Kreal; }   // stałe woreczki mogą lekko zmienić kcal posiłku
     const g = Object.assign({ dish, slot, d, porcje, K, ratio }, r);
     const bz = pl.dni[d].bezOw && pl.dni[d].bezOw[slot];   // kto w tym posiłku nie chce owoców mrożonych
@@ -1093,9 +1106,11 @@ function oblicz(pl, c) {
       if (!(k.podzial && k.podzial['~18:00'])) { const por0 = []; if (onaJe) por0.push({ p: 'ona', d, kcal: bud('ona', d, slot) }); if (onJe) por0.push({ p: 'on', d, kcal: bud('on', d, slot) }); garnek(id, slot, d, por0, r[slot]); return; }   // deser: porcje wg kalorii każdej osoby, bez dosypki
       const pz = k.podzial['~18:00'], bn = bud('on', d, slot), gs = bn / pz.on_kcal, reszta = (k.razem.kcal - pz.ona_kcal) * gs, por = [];
       if (onaJe) por.push({ p: 'ona', d, kcal: bud('ona', d, slot) });
-      if (onJe) por.push({ p: 'on', d, kcal: reszta });
+      // day.dosyp[posiłek] = korekta białka dosypki (0 = bez, 0,5 = pół, 1,5 = więcej); odżywka w pełnych 5 g, a brakujące / nadmiarowe kalorie dostaje jego porcja z kielicha
+      const md = pl.dni[d].dosyp && pl.dni[d].dosyp[slot], ds = md == null || md === 1 ? gs : Math.round(DB.dosypka.odzywka * gs * md / 5) * 5 / DB.dosypka.odzywka, dk = (bn - reszta) * ds / gs;
+      if (onJe) por.push({ p: 'on', d, kcal: bn - dk });
       const g = garnek(id, slot, d, por, r[slot]);
-      if (g && onJe) { g.dosypka = { skala: gs, kcal: bn - reszta, b: DB.dosypka.b * gs }; dni[d].on.kcal += g.dosypka.kcal; dni[d].on.b += g.dosypka.b; }
+      if (g && onJe && ds > 0) { g.dosypka = { skala: ds, kcal: dk, b: DB.dosypka.b * ds }; dni[d].on.kcal += dk; dni[d].on.b += g.dosypka.b; }
     };
     const je18 = p => !nieob(day, p) && !pomija(day, p, 'k18') && !dlaOsoby(day, p, 'k18');
     k18dla(day.k18, 'k18', je18('on'), je18('ona'));
@@ -1227,12 +1242,58 @@ function kandydat() {
   }
   return { start: poniedzialek(), dni };
 }
+// ---------- białko: cel to dolna część widełek (bMin … bMin + 10%) ----------
+// Kara za dzień jednej osoby: za mało boli najbardziej, powyżej bHi mniej, powyżej bMax podwójnie.
+const karaBialka = (b, c) => b < c.bMin - 0.5 ? 3 * (c.bMin - b) : b > c.bHi ? (b - c.bHi) + Math.max(0, b - c.bMax) : 0;
+const BIAL_POZIOMY = [1, 0.9, 1.1, 0.8, 1.2, 0.7, 1.3, 0.6, 1.4], DOSYP_POZIOMY = [1, 0.5, 0, 1.5];
+// Drobna korekta po ułożeniu dań: dzień po dniu zmieniam ilość odżywki i skyru (day.bial) oraz dosypkę (day.dosyp), dopóki zbliża to białko do celu.
+// Kalorie, dania, pory i powtórki zostają. wolno(d, posiłek) = false: tego posiłku nie ruszam (zjedzony, zablokowany, kupiony). Zwraca liczbę zmienionych posiłków.
+function wyrownajBialko(pl, c, wolno) {
+  let zmienione = 0;
+  const nikt = { ona: true, on: true };
+  for (let d = 0; d < 7; d++) {
+    const day = pl.dni[d];
+    // liczę tylko ten dzień i sąsiednie (obiad na dwa dni łączy je w jeden garnek): szybciej na telefonie
+    const maly = () => ({ start: pl.start, dni: pl.dni.map((x, i) => Math.abs(i - d) <= 1 ? x : Object.assign({}, x, { nb: nikt })) });
+    const licz = () => oblicz(maly(), c);
+    const koszt = w => sum(OS, p => nieob(day, p) ? 0 : karaBialka(w.dni[d][p].b, c[p]))
+      + sum(Object.values(day.bial || {}), f => 4 * Math.abs(f - 1)) + sum(Object.values(day.dosyp || {}), m => 2 * Math.abs(m - 1));   // bez wyraźnego zysku przepis zostaje taki, jak był
+    const w0 = licz(), pola = [];
+    for (const g of w0.garnki) {
+      if (g.d !== d || bazaSlotu(g.slot) === 'ob' || (wolno && !wolno(d, g.slot))) continue;
+      if (g.dish.skladniki.some(krokBialka)) pola.push({ pole: 'bial', slot: g.slot, poziomy: BIAL_POZIOMY });
+      const k = g.dish.podzial && g.dish.podzial['~18:00'];
+      if (k && bazaSlotu(g.slot) === 'k18' && g.porcje.some(q => q.p === 'on')) pola.push({ pole: 'dosyp', slot: g.slot, poziomy: DOSYP_POZIOMY });
+    }
+    if (!pola.length) continue;
+    const przed = JSON.stringify([day.bial || {}, day.dosyp || {}]);
+    const ustaw = (f, v) => { const o = day[f.pole] = day[f.pole] || {}; if (v === 1) delete o[f.slot]; else o[f.slot] = v; if (!Object.keys(o).length) delete day[f.pole]; };
+    let naj = koszt(w0);
+    for (let obrot = 0; obrot < 8 && naj > 0.01; obrot++) {
+      let lepsza = null;
+      for (const f of pola) {
+        const byl = day[f.pole] && day[f.pole][f.slot] != null ? day[f.pole][f.slot] : 1;
+        for (const v of f.poziomy) {
+          if (v === byl) continue;
+          ustaw(f, v); const k = koszt(licz());
+          if (k < naj - 0.5) { naj = k; lepsza = { f, v }; }
+        }
+        ustaw(f, byl);
+      }
+      if (!lepsza) break;
+      ustaw(lepsza.f, lepsza.v);
+    }
+    const po = JSON.stringify([day.bial || {}, day.dosyp || {}]);
+    if (po !== przed) zmienione += pola.filter(f => JSON.stringify((JSON.parse(przed)[f.pole === 'bial' ? 0 : 1])[f.slot]) !== JSON.stringify(day[f.pole] && day[f.pole][f.slot])).length;
+  }
+  return zmienione;
+}
 let _zwKontekst = null;
 const ZW_WAGA = { straty: 20, paczki: 1 };
 function ocena(pl, c) {
   const w = oblicz(pl, c);
   let kara = 0;
-  w.dni.forEach((x, i) => OS.forEach(p => { if (nieob(pl.dni[i], p)) return; kara += 2 * Math.max(0, c[p].bMin - x[p].b) + Math.max(0, x[p].b - c[p].bMax); }));
+  w.dni.forEach((x, i) => OS.forEach(p => { if (nieob(pl.dni[i], p)) return; kara += 2 * Math.max(0, c[p].bMin - x[p].b) + Math.max(0, x[p].b - c[p].bMax) + 0.05 * Math.max(0, x[p].b - c[p].bHi); }));   // nadwyżkę zdejmuje głównie korekta odżywki i skyru; tu tylko lekka preferencja, żeby nie psuć zakupów i nie mnożyć powtórek
   const nz = id => DB.dania.get(id).nazwa.toLowerCase();
   let tunczyk = 0;
   pl.dni.forEach((day, d) => {
@@ -1372,6 +1433,7 @@ function ulozTydzien(start, zachowaj) {
     for (const sl of Object.keys(st.blok).filter(k => st.blok[k])) {
       if (osobaSlotu(sl)) { const po = osobaSlotu(sl), ba = bazaSlotu(sl); if (st.dla && st.dla[po] && st.dla[po][ba]) { d.dla = d.dla || {}; d.dla[po] = d.dla[po] || {}; d.dla[po][ba] = st.dla[po][ba]; } } else if (sl === 'm13') d.m13.wsp = st.m13.wsp; else if (sl === 'm13ona') d.m13.ona = st.m13.ona; else if (sl === 'm13on') d.m13.on = st.m13.on; else if (sl === 'ob') { d.ob = st.ob; d.ob2 = st.ob2; } else d[sl] = st[sl];
       if (st.ratio && st.ratio[sl] !== undefined) d.ratio[sl] = st.ratio[sl];
+      for (const pole of ['bial', 'dosyp']) if (st[pole] && st[pole][sl] !== undefined) { d[pole] = d[pole] || {}; d[pole][sl] = st[pole][sl]; }
     }
   });
   if (plan && plan.start === naj.start) naj.dni.forEach((d, i) => { if (plan.dni[i] && plan.dni[i].nb) d.nb = plan.dni[i].nb; if (plan.dni[i] && plan.dni[i].pom) d.pom = plan.dni[i].pom; });   // przy losowaniu tego samego tygodnia zostają dni „bez niego/niej”
@@ -1384,6 +1446,7 @@ function ulozTydzien(start, zachowaj) {
     const inneT = tygodnieZapisane().filter(t => t.start !== st1), T = Math.max(dzienIdx(dodajDni(st1, 7)), ...inneT.map(t => dzienIdx(dodajDni(t.start, 7))));
     _bezAuto++; try { _zwKontekst = { start: st1, T, stan: stanLodowki(), inne: inneT.flatMap(t => zdarzeniaTygodnia(t, oblicz({ start: t.start, dni: t.dni }, c), [])) }; } finally { _bezAuto--; }
     try { poprawUklad(naj, c, blok, 2500); } finally { _zwKontekst = null; }
+    wyrownajBialko(naj, c, (d, slot) => !blok[d][slot]);   // nowy układ: dosypka, odżywka i skyr pod Wasze białko (zjedzone i zablokowane bez zmian)
   }
   // układam drugi tydzień obok: obecny (bieżący lub przyszły) zostaje zapisany i da się do niego wrócić
   if (zachowaj && plan && plan.dni && tydzienZywy(plan.start) && plan.start !== naj.start) inny = paczka();
@@ -1404,7 +1467,7 @@ function zachowajZjedzone(naj, sloty) {
       const po = ost + 1; if (po < 7 && !naj.dni[po].ob && !naj.dni[ost].ob2) naj.dni[po].ob = plan.dni[po].ob || los(DB.pula.ob1).id;
     } else d[baza] = st[baza];
     for (const p of OS) if (st.dla && st.dla[p] && st.dla[p][baza]) { d.dla = d.dla || {}; d.dla[p] = d.dla[p] || {}; d.dla[p][baza] = st.dla[p][baza]; }
-    for (const pole of ['ratio', 'zam', 'fix']) if (st[pole] && st[pole][sl] !== undefined) { d[pole] = d[pole] || {}; d[pole][sl] = kopiaJ(st[pole][sl]); }
+    for (const pole of ['ratio', 'zam', 'fix', 'bial', 'dosyp']) if (st[pole] && st[pole][sl] !== undefined) { d[pole] = d[pole] || {}; d[pole][sl] = kopiaJ(st[pole][sl]); }
     if (st.gosc) d.gosc = st.gosc;
     blok[i][sl] = true;
   }
@@ -1705,7 +1768,7 @@ function kartaDnia(t, c, dzisIso) {
   h += `</div>
     <details class="karta tyg-sum"><summary>Cały tydzień ${krotkaData(t.start)}–${krotkaData(dodajDni(t.start, 6))}${znacz ? ` <span class="znaczek">${znacz}</span>` : ''}</summary>
     <div class="cele">${OS.map(p => { if (!obecneDni(plan, p).length) return `<div class="cel ${p}"><b>${ETY[p]}</b><span class="duze">—</span><small>${plan.dni.some(x => x.wyj) ? 'wyjazd' : 'nie ma w domu'} przez cały tydzień</small></div>`; const [tt, kl] = stan(sr(p), c[p]); return `<div class="cel ${p}"><b>${ETY[p]}</b><span class="duze">${r0(srK(p))} kcal</span>
-      <small>średnio / dzień · cel ${c[p].kcal}</small><small>białko ${r0(sr(p))} g · cel ${c[p].bMin}–${c[p].bMax} g <span class="znak ${kl}">${tt}</span></small>${tt === 'za mało' ? `<button class="btn maly sug" data-sugestie="${p}">Jak poprawić?</button>` : ''}</div>`; }).join('')}</div>
+      <small>średnio / dzień · cel ${c[p].kcal}</small><small>białko ${r0(sr(p))} g · cel ${c[p].bMin}–${c[p].bMax} g <span class="znak ${kl}">${tt}</span></small>${tt === 'za mało' || sr(p) > c[p].bHi + 0.5 ? `<button class="btn maly sug" data-sugestie="${p}">${tt === 'za mało' ? 'Jak poprawić?' : 'Białko ponad cel'}</button>` : ''}</div>`; }).join('')}</div>
     <button class="btn szeroki" data-nowy>Ułóż ten tydzień od nowa</button></details></section>`;
   return h;
 }
@@ -2172,7 +2235,7 @@ function ustawNaKlonie(t, d, slot, id, c) {
   const day = t.dni[d], stary = oblicz({ start: t.start, dni: t.dni }, c).garnki.find(g => g.d === d && g.slot === slot);
   if (osobaSlotu(slot)) { day.dla = day.dla || {}; day.dla[osobaSlotu(slot)] = day.dla[osobaSlotu(slot)] || {}; day.dla[osobaSlotu(slot)][bazaSlotu(slot)] = id; }
   else if (slot === 'm13') day.m13.wsp = id; else if (slot === 'm13ona') day.m13.ona = id; else if (slot === 'm13on') day.m13.on = id; else day[slot] = id;
-  if (stary && id !== stary.dish.id) { day.ratio = day.ratio || {}; day.ratio[slot] = stary.P / stary.K; }
+  if (stary && id !== stary.dish.id) { day.ratio = day.ratio || {}; day.ratio[slot] = stary.P / stary.K; if (day.bial) { day.bial = Object.assign({}, day.bial); delete day.bial[slot]; } }
 }
 // „Brak w sklepie → pomiń”: wartość „-” w zamiennikach posiłku usuwa składnik z przepisu, listy zakupów i lodówki (day.zam[slot][produkt] = '-'); '' = wróć do oryginału.
 const BRAK_SKL = '-';
@@ -3753,7 +3816,8 @@ document.addEventListener('input', e => {
 // Kto ile bierze: udział w daniu, kcal i białko każdej osoby (+ dosypka skyru i odżywki dla ON, nalewanie shake'a na wadze).
 function podzialPorcji(g) {
   const dish = g.dish;
-  const masa = dish.masa_g ? dish.masa_g * g.s - (g.owF === 0 ? sum(dish.skladniki.filter(i => i.produkt === OWOCE_MR && i.ilosc), i => i.ilosc * skalaPelna(g, i)) : 0) : null;   // bez owoców koktajlu jest mniej
+  const zKorekty = g.sk ? sum(dish.skladniki.filter(i => i.ilosc && (i.jednostka === 'g' || i.jednostka === 'ml')), i => i.ilosc * (skalaPelna(g, i) - skalaGarnka(g))) : 0;
+  const masa = dish.masa_g ? dish.masa_g * g.s + zKorekty - (g.owF === 0 ? sum(dish.skladniki.filter(i => i.produkt === OWOCE_MR && i.ilosc), i => i.ilosc * skalaPelna(g, i)) : 0) : null;   // bez owoców koktajlu jest mniej
   const dom = g.gosc ? g.s / skalaGarnka(g) : 1;   // część garnka dla domowników (reszta dla gości)
   const osobno = g.owF > 0 && g.bezOw && g.bezOw.length;
   return g.porcje.map(q => {
@@ -4174,6 +4238,7 @@ function ustawDanie(d, slot, id, ratio) {
     if (day.fix && day.fix[slot]) { delete day.fix[slot]; zm.push([['dni', d, 'fix', slot], undefined]); }      // dopasowanie do opakowań dotyczyło starego dania
   }
   if (ratio != null && isFinite(ratio)) { day.ratio[slot] = ratio; zm.push([['dni', d, 'ratio', slot], ratio]); }
+  if (day.bial && day.bial[slot] != null && ((ratio != null && isFinite(ratio)) || !stary || id !== stary.dish.id)) { delete day.bial[slot]; zm.push([['dni', d, 'bial', slot], undefined]); }   // dosypka (day.dosyp) zostaje: to ta sama odżywka i skyr obok nowego koktajlu
   LS.set('plan', plan); Z(zm);
   if (jedzone.length) { const g2 = oblicz(plan, cele()).garnki.find(g => g.d === d && g.slot === slot); if (g2) jedzone.forEach(dd => zjedz(g2, dd, true)); }
 }
@@ -4328,28 +4393,35 @@ function opcjeBialka(p, w) {
   prop.sort(kol); zamiany.sort(kol);
   return { prop, zamiany };
 }
+// Posiłki, które wolno poprawić w zapisanym planie: od dziś, niezjedzone, niezablokowane i z dni, na które nie ma jeszcze zakupów.
+const wolnoPoprawic = (d, slot) => { const iso = dodajDni(plan.start, d), day = plan.dni[d]; return iso >= isoDzis() && !dzienKupiony(iso) && !zuzyte[kluczZ(d, slot)] && !(day.blok && day.blok[slot]); };
 function autoPopraw(p) {
   let prop = 0, zam = 0;
+  const bylo = plan.dni.map(d => JSON.stringify([d.bial, d.dosyp]));
+  const gramy = wyrownajBialko(plan, cele(), wolnoPoprawic);
+  if (gramy) { LS.set('plan', plan); Z(plan.dni.flatMap((day, d) => JSON.stringify([day.bial, day.dosyp]) === bylo[d] ? [] : [[['dni', d, 'bial'], day.bial || {}], [['dni', d, 'dosyp'], day.dosyp || {}]])); }
   for (let i = 0; i < 60; i++) {
     const c = cele(), w = oblicz(plan, c);
-    if (sredniaOsoby(w, p, 'b') >= c[p].bMin + 1) break;
+    if (sredniaOsoby(w, p, 'b') >= c[p].bMin) break;
     const o = opcjeBialka(p, w), a = o.prop[0], b = o.zamiany[0];
     if (a && (!b || a.wspolny <= b.wspolny)) { ustawDanie(a.g.d, a.g.slot, a.g.dish.id, a.r); prop++; }   // najpierw drobne zmiany gramatur
     else if (b && zam < 3) { ustawDanie(b.g.d, b.g.slot, b.c.id, b.r); zam++; }                         // potem wymiana dania (najwyżej 3 dania)
     else break;
   }
-  return { prop, zam };
+  return { prop, zam, gramy };
 }
 function oknoSugestie(p, ile) {
   sugOsoba = p;
   const c = cele(), w = oblicz(plan, c), sr = sredniaOsoby(w, p, 'b'), brak = c[p].bMin - sr, o = opcjeBialka(p, w);
   let h = `<div class="okno-gora bialko-gora"><h2 class="${p}">Białko — ${ETY[p]}</h2><button class="strz" data-zamknij aria-label="Zamknij">${IK.x}</button></div>`;
-  if (ile !== undefined) h += `<div class="uwaga">${ile.prop || ile.zam ? `Dopasowałem proporcje w ${ile.prop} ${ile.prop === 1 ? 'daniu' : 'daniach'}${ile.zam ? ` i wymieniłem ${ile.zam} ${ile.zam === 1 ? 'danie' : 'dania'}` : ''}.` : 'Nie ma już czego poprawić.'}</div>`;
-  const stan = `<div class="bi-stan ${p}"><span class="bi-liczba"><b>${r0(sr)}</b> g <small>średnio dziennie</small></span><span class="pasek"><i style="width:${Math.min(100, Math.round(sr / c[p].bMin * 100))}%"></i></span><span class="bi-cel">${brak <= 0 ? `Jest w celu (min. ${c[p].bMin} g).` : `Cel min. ${c[p].bMin} g · brakuje ok. <b>${r0(brak)} g</b> dziennie.`}</span></div>`;
+  if (ile !== undefined) { const n = ile.prop + (ile.gramy || 0); h += `<div class="uwaga">${n || ile.zam ? `Dopasowałem ilości w ${n} ${n === 1 ? 'posiłku' : 'posiłkach'}${ile.zam ? ` i wymieniłem ${ile.zam} ${ile.zam === 1 ? 'danie' : 'dania'}` : ''}.` : 'Nie ma już czego poprawić: dni z zakupami i zjedzone posiłki zostają, a dalej nie da się zejść bez dziwnych porcji.'}</div>`; }
+  const nad = sr > c[p].bHi + 0.5;
+  const stan = `<div class="bi-stan ${p}"><span class="bi-liczba"><b>${r0(sr)}</b> g <small>średnio dziennie</small></span><span class="pasek"><i style="width:${Math.min(100, Math.round(sr / c[p].bMin * 100))}%"></i></span><span class="bi-cel">${nad ? `Cel ${c[p].bMin}–${c[p].bHi} g · jest ok. <b>${r0(sr - c[p].bHi)} g</b> ponad.` : brak <= 0 ? `Jest w celu (${c[p].bMin}–${c[p].bHi} g).` : `Cel min. ${c[p].bMin} g · brakuje ok. <b>${r0(brak)} g</b> dziennie.`}</span></div>`;
   h += stan;
   if (brak > 0) h += `<button class="btn glowny szeroki" data-auto-popraw="${p}">Popraw automatycznie</button><p class="mute bi-opis">Kalorie zostają bez zmian, a przeliczą się gramatury, lista zakupów i lodówka. Najpierw lekko zmienia gramatury składników w daniach, a jeśli to za mało — wymienia dania na bogatsze w białko.</p>`;
   const zysk = x => `+${(Math.round(x.real * 10) / 10).toString().replace('.', ',')} g / dzień`;
   const kogo = x => x.wspolny ? 'wspólne danie, zmieni też porcję drugiej osoby' : `tylko ${ETY[p]}`;
+  if (nad) h += `<button class="btn glowny szeroki" data-auto-popraw="${p}">Popraw automatycznie</button><p class="mute bi-opis">Zmniejsza odżywkę, skyr i dosypkę w dniach bez zakupów, kalorie zostają. Gdy to za mało, nadwyżka wynika z samych dań: przy Waszych kaloriach nie da się jej zdjąć bez dziwnych porcji. Nowy tydzień układam już pod ten cel.</p>`;
   h += `<h3>Zmień proporcje w daniu</h3>` + (o.prop.length ? o.prop.slice(0, 5).map(x => `<div class="karta bi-karta"><div class="bi-kiedy"><span>${esc(opisPosilku(x.g))}</span><span class="bi-plus">${zysk(x)}</span></div><b class="bi-nazwa">${esc(x.g.dish.nazwa)}</b><p class="mute">${x.zm.length ? esc(x.zm.join(' · ')) : 'więcej składników białkowych kosztem reszty'}</p><p class="mute">${kogo(x)}</p>
     <button class="btn szeroki" data-sug="${x.g.d}|${x.g.slot}|${esc(x.g.dish.id)}|${x.r}">Zastosuj</button></div>`).join('') : '<p class="mute">Nic więcej nie da się dopasować w obecnych daniach.</p>');
   h += `<h3>Wymień danie jednym kliknięciem</h3>` + (o.zamiany.length ? o.zamiany.slice(0, 6).map(x => `<div class="karta bi-karta"><div class="bi-kiedy"><span>${esc(opisPosilku(x.g))}</span><span class="bi-plus">${zysk(x)}</span></div><s class="bi-stare">${esc(x.g.dish.nazwa)}</s><b class="bi-nazwa">→ ${esc(x.c.nazwa)}</b><p class="mute">${kogo(x)}</p>

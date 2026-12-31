@@ -2088,6 +2088,55 @@
     rowne(scalListe('zakWlasne', doc).map(x => x.n + (x.ok ? '+' : '')), ['kawa+', 'ryż', 'sól'], 'odhaczenie ze starej wersji i nowe pozycje obu');
     delete doc.wydatki; rowne(scalListe('wydatki', doc).length, 2, 'skasowane pole nie gubi paragonów');
   }));
+  // ---------- białko: cel w dolnej części widełek, korekta w obie strony ----------
+  const PROF_B = { ona: { wiek: 30, waga: 62, wzrost: 168, plec: 'k', akt: '1.375', cel: 'redukcja' }, on: { wiek: 33, waga: 85, wzrost: 183, plec: 'm', akt: '1.375', cel: 'redukcja' } };
+  const zBialkiem = fn => piaskownica(async () => { const sp = profil, sw = wyklucz, ks = korekta, wg = waga; try { profil = PROF_B; wyklucz = { ona: [], on: [] }; korekta = { ona: { kcal: 0 }, on: { kcal: 0 } }; waga = { ona: {}, on: {} }; await fn(cele()); } finally { profil = sp; wyklucz = sw; korekta = ks; waga = wg; } });
+  const nowyB = () => { const k = kandydat(); k.start = biezPon(); return k; };
+  const daniaB = pl => JSON.stringify(pl.dni.map(d => [d.sn, d.m13, d.ob, d.ob2, d.k18]));
+  await test('Białko', 'cel: od minimum do minimum + 10%', () => zBialkiem(c => { rowne([c.on.bMin, c.on.bHi], [153, 168]); prawda(c.ona.bHi > c.ona.bMin && c.ona.bHi < c.ona.bMax); }));
+  await test('Białko', 'korekta odżywki i skyru: kalorie bez zmian, ilości co 5 g i 25 g', () => zBialkiem(() => {
+    const d = DB.dania.get('k4-jagodowy-klasyk'), K = d.razem.kcal * 1.13, std = rz(d, K, null, 'k18', 2), mniej = rz(d, K, null, 'k18', 2, 0.7);
+    rowne(std.sk, null, 'bez korekty bez zmian'); prawda(mniej.sk && mniej.P < std.P - 5, 'białko nie spadło');
+    const g = Object.assign({ dish: d }, mniej), stdG = Object.assign({ dish: d }, std), kcal = x => sum(d.skladniki, i => i.ilosc ? i.kcal * skala(x, i) : 0);
+    prawda(Math.abs(kcal(g) - kcal(stdG)) < 1, 'kcal: ' + kcal(g) + ' / ' + kcal(stdG));
+    for (const i of d.skladniki) { const k = krokBialka(i); if (k) prawda(Math.abs(i.ilosc * skala(g, i) / k - Math.round(i.ilosc * skala(g, i) / k)) < 1e-6, i.produkt + ' ' + i.ilosc * skala(g, i)); }
+    rowne(rz(d, K, null, 'ob', 2, 0.7).sk, null, 'obiadów nie ruszam');
+  }));
+  await test('Białko', '12 losowych tygodni: bliżej celu, te same dania i kalorie, lista zgodna z porcjami', () => zBialkiem(c => {
+    let przed = 0, po = 0, ileDni = 0, wCelu = 0;
+    for (let n = 0; n < 12; n++) {
+      const pl = nowyB(), w0 = oblicz(pl, c), dania = daniaB(pl); wyrownajBialko(pl, c); const w = oblicz(pl, c);
+      rowne(daniaB(pl), dania, 'dania się zmieniły');
+      w.dni.forEach((x, d) => OS.forEach(p => {
+        prawda(Math.abs(x[p].kcal - w0.dni[d][p].kcal) < w0.dni[d][p].kcal * 0.01 + 1, `kcal ${d} ${p}: ${x[p].kcal} / ${w0.dni[d][p].kcal}`);
+        przed += karaBialka(w0.dni[d][p].b, c[p]); po += karaBialka(x[p].b, c[p]); ileDni++; if (x[p].b >= c[p].bMin - 3 && x[p].b <= c[p].bHi + 3) wCelu++;
+      }));
+      for (const g of w.garnki) {
+        for (const i of g.dish.skladniki) if (i.ilosc) prawda(isFinite(skala(g, i)) && skala(g, i) > 0.3, 'ilość w ' + g.dish.nazwa);
+        const od = skladGarnka(g).filter(x => x[0] === 'odżywka białkowa').reduce((s, x) => s + x[2], 0), zTabeli = sum(g.dish.skladniki.filter(i => i.produkt === 'odżywka białkowa'), i => i.ilosc * skala(g, i)) + (g.dosypka ? DB.dosypka.odzywka * g.dosypka.skala : 0);
+        prawda(Math.abs(od - zTabeli) < 0.01, 'lodówka a przepis: ' + g.dish.nazwa);
+      }
+    }
+    prawda(po < przed * 0.35, `kara ${Math.round(przed)} → ${Math.round(po)}`); prawda(wCelu > ileDni * 0.65, `w celu ${wCelu}/${ileDni}`);
+  }));
+  await test('Białko', 'za mało: korekta dokłada; bez dosypki nie ma jej w przepisie ani w lodówce', () => zBialkiem(c => {
+    const pl = nowyB(), w0 = oblicz(pl, c), wiecej = { ona: Object.assign({}, c.ona, { bMin: c.ona.bMin + 40, bHi: c.ona.bHi + 40, bMax: c.ona.bMax + 40 }), on: Object.assign({}, c.on, { bMin: c.on.bMin + 60, bHi: c.on.bHi + 60, bMax: c.on.bMax + 60 }) };
+    wyrownajBialko(pl, wiecej); const w = oblicz(pl, c);
+    prawda(sum(w.dni, x => x.on.b) > sum(w0.dni, x => x.on.b) + 20, 'on nie urosło'); prawda(sum(w.dni, x => x.ona.b) > sum(w0.dni, x => x.ona.b) + 20, 'ona nie urosło');
+    const d = w0.garnki.find(g => g.dosypka).d; pl.dni[d].dosyp = { k18: 0 }; const g = oblicz(pl, c).garnki.find(g => g.d === d && g.slot === 'k18');
+    rowne(g.dosypka, undefined, 'dosypka'); prawda(!/dosypka/.test(podzialPorcji(g)), podzialPorcji(g));
+    pl.dni[d].dosyp = { k18: 0.5 }; const h = oblicz(pl, c).garnki.find(g => g.d === d && g.slot === 'k18'), od = DB.dosypka.odzywka * h.dosypka.skala;
+    prawda(Math.abs(od - Math.round(od / 5) * 5) < 1e-6, 'odżywka w dosypce: ' + od);
+  }));
+  await test('Białko', 'zapisany plan bez korekty liczy się jak dawniej; zjedzone i kupione dni zostają', () => zBialkiem(c => {
+    plan = nowyB(); plan.start = isoDzis(); rowne(oblicz(plan, c).garnki.filter(g => g.sk).length, 0, 'sam z siebie nic nie zmienia');
+    odhaczone = { zakTrip: [0, 1, 2].map(i => dodajDni(plan.start, i)).join(',') }; zuzyte = { [kluczZ(3, 'sn')]: {} };
+    autoPopraw('on'); for (const d of [0, 1, 2]) rowne([plan.dni[d].bial, plan.dni[d].dosyp], [undefined, undefined], 'kupiony dzień ' + d);
+    prawda(!(plan.dni[3].bial && plan.dni[3].bial.sn), 'zjedzone śniadanie'); prawda([3, 4, 5, 6].some(d => plan.dni[d].bial || plan.dni[d].dosyp), 'dalsze dni bez korekty');
+  }));
+  await test('Białko', 'zmiana dania kasuje korektę tego posiłku', () => zBialkiem(c => {
+    plan = nowyB(); plan.dni[4].bial = { sn: 0.7 }; const n = DB.pula.sn.find(x => x.id !== plan.dni[4].sn); ustawDanie(4, 'sn', n.id, 0.07); prawda(!(plan.dni[4].bial && plan.dni[4].bial.sn != null), 'korekta została');
+  }));
   profil = svProfil; plan = svPlan; inny = svInny;
   const ok = wyniki.filter(x => x.ok).length, blad = wyniki.length - ok;
   window.__TESTY = { ok, blad, wyniki };

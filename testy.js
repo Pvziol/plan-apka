@@ -296,7 +296,7 @@
     for (const d of DB.dania.values()) for (const i of d.skladniki) prawda(!stare.includes(i.produkt), d.nazwa + ': stary produkt ' + i.produkt);
     prawda(DB.produkty.has('owoce mrożone') && ![...DB.produkty.keys()].some(p => stare.includes(p)), 'lodówka/zakupy mają kilka pozycji z owocami mrożonymi');
     const kok = [...DB.dania.values()].filter(d => /^koktajl/.test(d.typ) && d.skladniki.some(i => i.produkt === 'owoce mrożone'));
-    prawda(kok.length >= 7, 'za mało koktajli z owocami mrożonymi'); prawda(kok.every(d => /owoc/i.test(d.nazwa)), 'koktajle z mrożonymi owocami mówią o owocach, nie o konkretnym smaku');
+    prawda(kok.length >= 4, 'za mało koktajli z owocami mrożonymi'); prawda(kok.every(d => /owoc/i.test(d.nazwa)), 'koktajle z mrożonymi owocami mówią o owocach, nie o konkretnym smaku');
     for (const d of DB.dania.values()) for (const t of [...(d.kroki || []), ...(d.wieczorem || [])]) prawda(!/mieszank\w* (owoców|tropik)|mrożon\w* (malin|jagód|truskawek|wiśni|brzoskwiń|mango)/i.test(t), d.nazwa + ': ' + t.slice(0, 60));
     const sl = JSON.stringify(lodowka), sm = JSON.stringify(mapaPar);
     try { lodowka = { 'owoce mrożone (mieszanka)': { g: 300 }, 'mieszanka tropikalna mrożona (mango, ananas…)': { g: 200 }, 'owoce mrożone': { g: 100 } }; mapaPar = { 'MROZONE MALINY': 'owoce mrożone (mieszanka)' }; migrujOwoceMroz(); rowne(lodowka, { 'owoce mrożone': { g: 600 } }); rowne(mapaPar['MROZONE MALINY'], 'owoce mrożone'); }
@@ -519,9 +519,9 @@
       if (/sernicz|naleśnik|gofr|jaglan|manna|owsian|syrnik/.test(n) && !/^koktajl/.test(d.typ)) rowne(rys(d), 'slodkie', d.nazwa);
     }
     const kolor = re => Obr.svg([...DB.dania.values()].find(d => d.typ === 'koktajl' && re.test(d.nazwa))).match(/<path d="M20\.2 23[^"]*" fill="(#[0-9a-f]{6})"/i);
-    const k = [/^Pistacjowo-kokosowy/, /karmel/, /^Kokosowy waniliowy/].map(re => (kolor(re) || [])[1]);
+    const k = [/^Koktajl bananowy/, /^Koktajl owocowy$/, /^Koktajl jabłkowy/].map(re => (kolor(re) || [])[1]);
     rowne(new Set(k).size, 3, 'koktajle różnią się kolorem: ' + k.join(' '));
-    prawda(new Set([...DB.dania.values()].filter(d => d.typ === 'koktajl').map(d => Obr.svg(d).replace(/aria-label="[^"]*"/, ''))).size >= 20, 'koktajle nie wyglądają tak samo');
+    prawda(new Set([...DB.dania.values()].filter(d => d.typ === 'koktajl').map(d => Obr.svg(d).replace(/aria-label="[^"]*"/, ''))).size >= 5, 'koktajle nie wyglądają tak samo');
   });
   await test('Cały tydzień', 'przycisk w Planie otwiera tydzień z 7 dniami, wiersz otwiera przepis, przycisk obok zmianę dania, powtórki są oznaczone', async () => {
     const zk = zakladka, ct = calyTyg, sp = plan;
@@ -560,12 +560,12 @@
     const kok = [...DB.dania.values()].filter(d => /^koktajl/.test(d.typ) && !d.wlasne);
     prawda(kok.every(d => !/malin|truskaw|mango|wiśni|brzoskw|jagod/i.test(d.nazwa + ' ' + d.kroki.join(' ') + ' ' + d.skladniki.filter(i => i.produkt !== 'odżywka białkowa').map(i => i.nazwa + ' ' + i.produkt).join(' '))), 'zostały nazwy konkretnych owoców');
     const zestaw = d => d.typ + ':' + d.skladniki.map(i => i.produkt).filter(p => !['skyr naturalny', 'mleko 2%', 'odżywka białkowa'].includes(p)).sort().join('+');
-    rowne(new Set(kok.map(zestaw)).size, kok.length, 'dwa koktajle o tych samych dodatkach'); prawda(kok.length >= 28, 'liczba koktajli: ' + kok.length); rowne(new Set(kok.map(d => d.nazwa)).size, kok.length, 'nazwy unikalne');
+    rowne(new Set(kok.map(zestaw)).size, kok.length, 'dwa koktajle o tych samych dodatkach'); rowne(kok.length, 11, 'liczba koktajli'); rowne(new Set(kok.map(d => d.nazwa)).size, kok.length, 'nazwy unikalne');
     prawda(Object.entries(STARE_DANIA).every(([a, b]) => !DB.dania.has(a) && DB.dania.has(b)), 'mapa starych dań');
     const sp = plan, sr = rat, lset = LS.set, si = inny;
     try {
       LS.set = () => {}; inny = null; plan = JSON.parse(JSON.stringify(plan)); plan.dni[0].k18 = 'k8-mango-z-granola'; plan.dni[1].m13 = { ona: 'k11-wisniowy-z-granola-maly', on: plan.dni[1].m13.on }; rat = { 'k17-bananowo-czekoladowy': { ona: { v: 9, n: 1 } } };
-      migrujDania(); rowne(plan.dni[0].k18, 'k5-truskawkowy-z-granola'); rowne(plan.dni[1].m13.ona, 'k15-mango-z-granola-maly'); rowne(rat['k2-kakaowo-orzechowy'].ona.v, 9, 'ocena przeniesiona'); prawda(!rat['k17-bananowo-czekoladowy'], 'stara ocena usunięta');
+      migrujDania(); rowne(plan.dni[0].k18, 'k4-jagodowy-klasyk'); rowne(plan.dni[1].m13.ona, 'k15-mango-z-granola-maly'); rowne(rat['k28-kokosowo-bananowy'].ona.v, 9, 'ocena przeniesiona'); prawda(!rat['k17-bananowo-czekoladowy'], 'stara ocena usunięta');
     } finally { plan = sp; rat = sr; LS.set = lset; inny = si; }
   });
   await test('Synchronizacja tygodni', 'zajrzenie do drugiego tygodnia nie przepisuje chmury, a zapisy po zamianie trafiają we właściwy tydzień', async () => {
@@ -1896,29 +1896,22 @@
       }
     } finally { plan = sp; }
   });
-  await test('Smak odżywki', 'każdy koktajl ma smaki, wybór smaku odrzuca niepasujące koktajle (pistacja + kokos: bez owocowych), nowy tydzień ich nie zawiera, nazwa odżywki w przepisie zależy od smaku, wolny tekst mapuje się na smak', async () => {
+  await test('Smak odżywki', 'każdy koktajl ma smaki, wybór smaku odrzuca niepasujące, nazwa odżywki w przepisie zależy od smaku, wolny tekst mapuje się na smak', async () => {
     const ss = smakiOdz, lset = LS.set, ry = rysuj;
     try {
       LS.set = () => {}; rysuj = () => {};
       const kokt = [...DB.dania.values()].filter(d => /^koktajl/.test(d.typ));
-      prawda(kokt.length >= 28, 'koktajli: ' + kokt.length);
       for (const d of kokt) prawda(Array.isArray(d.smaki) && d.smaki.length >= 3 && d.smaki.every(x => SMAKI_ODZ.some(([k]) => k === x)), d.id + ': smaki');
       smakiOdz = []; prawda(kokt.every(pasujeSmak), 'bez wyboru wszystkie pasują');
-      smakiOdz = ['pistacja', 'kokos']; nazwyOdzywki();
-      const ok = kokt.filter(d => d.typ === 'koktajl' && pasujeSmak(d));
-      prawda(ok.length >= 10, 'pasujących: ' + ok.length);
-      for (const id of ['k4-jagodowy-klasyk', 'k5-truskawkowy-z-granola', 'k6-jablkowo-cynamonowy', 'k7-malinowo-waniliowy']) prawda(!pasujeSmak(DB.dania.get(id)), id + ' odpada');
-      prawda(!dopuszcza(DB.dania.get('k4-jagodowy-klasyk'), OS) && dopuszcza(DB.dania.get('k22-pistacjowo-kokosowy'), OS), 'dopuszcza');
-      for (const id of ['k20-pistacjowy-z-miodem-i-wanilia', 'k25-kokosowo-czekoladowy']) for (const i of DB.dania.get(id).skladniki) if (/pistacj|wi\u00f3rki/.test(i.produkt)) prawda(i.ilosc > 0, id);
-      for (const id of ['k20-pistacjowy-z-miodem-i-wanilia', 'k25-kokosowo-czekoladowy', 'k22-pistacjowo-kokosowy']) { const d = DB.dania.get(id); prawda(!d.skladniki.some(i => i.produkt === 'owoce mrożone'), id + ': bez owoców'); }
-      prawda(DB.dania.get('k20-pistacjowy-z-miodem-i-wanilia').skladniki.find(i => i.produkt === 'odżywka białkowa').nazwa === 'odżywka pistacjowa', 'nazwa odżywki: pistacjowa');
-      prawda(DB.dania.get('k25-kokosowo-czekoladowy').skladniki.find(i => i.produkt === 'odżywka białkowa').nazwa === 'odżywka kokosowa', 'nazwa odżywki: kokosowa');
+      smakiOdz = ['pistacja']; nazwyOdzywki();
+      prawda(pasujeSmak(DB.dania.get('k29-kokosowy-waniliowy')) && !pasujeSmak(DB.dania.get('k6-jablkowo-cynamonowy')), 'filtr smaku');
+      prawda(DB.dania.get('k29-kokosowy-waniliowy').skladniki.find(i => i.produkt === 'odżywka białkowa').nazwa === 'odżywka pistacjowa', 'nazwa odżywki');
       let zle = 0; for (let n = 0; n < 15; n++) { const k = kandydat(); k.dni.forEach(d => [d.k18, d.m13 && d.m13.wsp, d.m13 && d.m13.ona, d.m13 && d.m13.on].filter(Boolean).forEach(id => { const x = DB.dania.get(id); if (x && /^(koktajl|deser)/.test(x.typ) && !pasujeSmak(x)) zle++; })); }
       prawda(zle === 0, 'nowe tygodnie z niepasującymi: ' + zle);
       prawda(smakZTekstu('Pistacja') === 'pistacja' && smakZTekstu('biała czekolada') === 'czekolada' && smakZTekstu('Kokos Bounty') === 'kokos' && smakZTekstu('xyz') === null, 'wolny tekst');
-      smakiOdz = ['natural']; prawda(kokt.filter(pasujeSmak).length >= 15, 'naturalna pasuje do większości');
+      smakiOdz = ['natural']; prawda(kokt.every(pasujeSmak), 'naturalna pasuje do wszystkich');
       smakiOdz = []; nazwyOdzywki();
-      prawda(DB.dania.get('k2-kakaowo-orzechowy').skladniki.find(i => i.produkt === 'odżywka białkowa').nazwa === 'odżywka jogurtowo-jagodowa', 'bez wyboru wraca nazwa z przepisu');
+      prawda(DB.dania.get('k29-kokosowy-waniliowy').skladniki.find(i => i.produkt === 'odżywka białkowa').nazwa === 'odżywka białkowa', 'bez wyboru wraca nazwa z przepisu');
     } finally { smakiOdz = ss; nazwyOdzywki(); LS.set = lset; rysuj = ry; }
   });
   await test('Zakupy: pełne opakowania', 'na liście jest waga całego opakowania (łosoś 100 g, nie 80 g), łosoś i ryż w saszetkach schodzą z lodówki w całości, szynka to jedna pozycja', async () => {
@@ -2189,6 +2182,45 @@
   await test('Białko', 'zmiana dania kasuje korektę tego posiłku', () => zBialkiem(c => {
     plan = nowyB(); plan.dni[4].bial = { sn: 0.7 }; const n = DB.pula.sn.find(x => x.id !== plan.dni[4].sn); ustawDanie(4, 'sn', n.id, 0.07); prawda(!(plan.dni[4].bial && plan.dni[4].bial.sn != null), 'korekta została');
   }));
+  await test('Jedzenie', 'zero sałaty w przepisach i produktach', async () => {
+    const zle = [...DB.dania.values()].filter(d => /sałat(a|y|ę|ą|ie)(?![a-ząćęłńóśźż])|rukol|roszpon/i.test(JSON.stringify([d.skladniki, d.kroki, d.wieczorem, d.uwaga, d.frytki]))).map(d => d.nazwa);
+    rowne(zle, []); prawda(!DB.produkty.has('sałata') && !DB.opak['sałata'], 'sałata w produktach');
+  });
+  await test('Jedzenie', 'koktajle tylko: skyr, mleko, odżywka, owoce; stare id mają odpowiednik', async () => {
+    const OK = ['skyr naturalny', 'mleko 2%', 'odżywka białkowa', 'banan', 'jabłko', 'daktyle', 'owoce mrożone'], kok = [...DB.dania.values()].filter(d => /^koktajl/.test(d.typ));
+    rowne(kok.flatMap(d => d.skladniki.filter(i => !OK.includes(i.produkt)).map(i => d.id + ': ' + i.produkt)), []);
+    rowne(new Set(kok.map(d => d.typ + d.skladniki.map(i => i.produkt + i.ilosc).join())).size, kok.length, 'duplikaty');
+    rowne(Object.entries(STARE_DANIA).filter(([a, b]) => DB.dania.has(a) || !DB.dania.has(b)).map(x => x[0]), []);
+  });
+  await test('Jedzenie', 'stary koktajl w zapisanym planie przechodzi na nowy', async () => {
+    const sv = [plan, inny]; try { plan = JSON.parse(JSON.stringify(plan)); inny = null; plan.dni[0].k18 = 'k20-pistacjowy-z-miodem-i-wanilia'; plan.dni[0].fix = { k18: { s3: 10 } }; _cicho++; try { migrujDania(); } finally { _cicho--; }
+      rowne(plan.dni[0].k18, 'k29-kokosowy-waniliowy'); rowne(plan.dni[0].fix.k18, undefined); } finally { [plan, inny] = sv; LS.set('plan', plan); if (inny) LS.set('inny', inny); }
+  });
+  await test('Jedzenie', 'frytki: przełącznik zmienia składniki i kroki, kcal bez zmian, po zmianie dania nie przechodzi', async () => {
+    const z = [...DB.dania.values()].filter(d => d.frytki); rowne(z.length, 2);
+    for (const d of z) {
+      const k = kandydat(); k.dni[0].ob = d.id; delete k.dni[0].dla; delete k.dni[0].nb; delete k.dni[0].pom; const w0 = oblicz(k, c); k.dni[0].fr = { ob: d.id }; const w1 = oblicz(k, c), g = w1.garnki.find(g => g.d === 0 && g.slot === 'ob');
+      prawda(/frytkami/.test(g.dish.nazwa) && g.dish.kroki.some(t => /FRYTKI/.test(t)), 'brak wariantu ' + d.id);
+      prawda(!g.dish.skladniki.some(i => ['mleko 2%', 'masło'].includes(i.produkt)) && g.dish.skladniki.some(i => i.ref === 's9' && i.produkt === 'oliwa / olej'), 'składniki');
+      rowne(Math.round(w1.dni[0].on.kcal), Math.round(w0.dni[0].on.kcal), 'kcal');
+      prawda(/Wróć do ziemniaków/.test(frytkiWybor(g)) && /Zamień na frytki/.test(frytkiWybor(w0.garnki.find(g => g.d === 0 && g.slot === 'ob'))), 'przycisk');
+      prawda(Obr.svg(g.dish) !== Obr.svg(d), 'ten sam rysunek');
+      k.dni[0].fr = { ob: 'inne-danie' }; prawda(!oblicz(k, c).garnki.find(g => g.d === 0 && g.slot === 'ob').dish.zFrytkami, 'stary wybór działa po zmianie dania');
+    }
+  });
+  await test('Jedzenie', 'liczby w krokach = ilości składników w różnych porcjach (koktajle, frytki, dania bez sałaty)', async () => {
+    const zle = [];
+    for (const d0 of DB.dania.values()) for (const d of d0.frytki ? [d0, wariantFrytki(d0)] : [d0]) {
+      const refs = new Set(d.skladniki.flatMap(i => i.refs || [i.ref]));
+      for (const e of (d.kroki_skl || []).flat()) if (!refs.has(e[0])) zle.push(d.nazwa + ': skl ' + e[0]);
+      if (!/^koktajl/.test(d.typ) && !d0.frytki) continue;
+      for (const m of [0.6, 1, 1.7]) {
+        const g = { dish: d, a: m, b: m, s: m, lev: new Set(), nF: 1, porcje: [{ p: 'ona', d: 0 }, { p: 'on', d: 0 }], d: 0, slot: 'ob' }, kroki = d.kroki.map(t => krokPrzeliczony(g, t));
+        (d.kroki_liczby || []).forEach((l, n) => l.forEach(([txt, ref]) => { if (!ref) return; const i = d.skladniki.find(x => x.ref === ref); if (!i || i.jednostka !== 'g' && i.jednostka !== 'ml') return; const q = fq(i.ilosc * skala(g, i), i.jednostka); if (!kroki[n].includes(q)) zle.push(`${d.nazwa} ×${m}: „${q}” nie ma w „${kroki[n]}”`); }));
+      }
+    }
+    rowne(zle.slice(0, 8), []);
+  });
   profil = svProfil; plan = svPlan; inny = svInny;
   const ok = wyniki.filter(x => x.ok).length, blad = wyniki.length - ok;
   window.__TESTY = { ok, blad, wyniki };

@@ -4785,190 +4785,6 @@
   ]
  },
  {
-  "typ": "koktajl_maly",
-  "porcje": 1,
-  "kod": "K2",
-  "skladniki": [
-   {
-    "nazwa": "skyr naturalny",
-    "produkt": "skyr naturalny",
-    "ilosc": 150.0,
-    "jednostka": "g",
-    "kcal": 94,
-    "bialko": 16,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "świeże",
-    "ref": "s0"
-   },
-   {
-    "nazwa": "mleko 2%",
-    "produkt": "mleko 2%",
-    "ilosc": 125.0,
-    "jednostka": "ml",
-    "kcal": 62,
-    "bialko": 4,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "świeże",
-    "ref": "s1"
-   },
-   {
-    "nazwa": "odżywka jogurtowo-jagodowa",
-    "produkt": "odżywka białkowa",
-    "ilosc": 12.5,
-    "jednostka": "g",
-    "kcal": 50,
-    "bialko": 9,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zapas",
-    "ref": "s2"
-   },
-   {
-    "nazwa": "kakao gorzkie",
-    "produkt": "kakao gorzkie",
-    "ilosc": 1.0,
-    "jednostka": "łyżecz.",
-    "kcal": 20,
-    "bialko": 1,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zapas",
-    "ref": "s3"
-   },
-   {
-    "nazwa": "banan",
-    "produkt": "banan",
-    "ilosc": 0.5,
-    "jednostka": "szt.",
-    "kcal": 45,
-    "bialko": 1,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "świeże",
-    "ref": "s4"
-   },
-   {
-    "nazwa": "masło orzechowe",
-    "produkt": "masło orzechowe",
-    "ilosc": 10.0,
-    "jednostka": "g",
-    "kcal": 60,
-    "bialko": 2,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zapas",
-    "ref": "s5"
-   }
-  ],
-  "przyprawy": [],
-  "razem": {
-   "kcal": 332,
-   "bialko": 34
-  },
-  "na_porcje": {
-   "kcal": 332,
-   "bialko": 34
-  },
-  "warianty": [],
-  "zrodlo": [
-   "plik 2, str. 4",
-   "plik 2, str. 11",
-   "plik 2, str. 20",
-   "plik 3, str. 8",
-   "plik 3, str. 18"
-  ],
-  "podzial": {
-   "ona": "wypija całość · 332 kcal, 34 g białka",
-   "on": "nie pije — ma swoje drugie śniadanie (niżej)",
-   "ona_kcal": 332,
-   "ona_bialko": 34,
-   "on_kcal": null,
-   "on_bialko": null
-  },
-  "nazwa": "Kakaowo-bananowy z masłem orzechowym (mały)",
-  "masa_g": null,
-  "pora": "13:00",
-  "wystapienia": [
-   "A:pon",
-   "A:sro",
-   "A:pia",
-   "B:wto",
-   "B:czw"
-  ],
-  "kroki": [
-   "Do kielicha wkładaj w tej kolejności: mleko, skyr, odżywka, kakao gorzkie, masło orzechowe, na końcu banan. Tak blender nie stanie.",
-   "Blenduj 30–45 s na wysokich obrotach, aż będzie gładko.",
-   "Za gęsty? Dolej 30–50 ml wody (0 kcal).",
-   "BANAN: jeśli w lodówce czeka połówka banana z poprzedniego dnia — użyj jej najpierw. Nową połówkę, która zostanie, zawiń w folię i schowaj do lodówki na następny koktajl."
-  ],
-  "odgrzewanie": null,
-  "uwaga": null,
-  "wieczorem": [],
-  "id": "k2-kakaowo-orzechowy-maly",
-  "kroki_liczby": [
-   [],
-   [],
-   [
-    [
-     "50 ml",
-     null,
-     1
-    ]
-   ],
-   []
-  ],
-  "kroki_skl": [
-   [
-    [
-     "s0",
-     1.0,
-     0
-    ],
-    [
-     "s1",
-     1.0,
-     0
-    ],
-    [
-     "s2",
-     1.0,
-     0
-    ],
-    [
-     "s3",
-     1.0,
-     0
-    ],
-    [
-     "s4",
-     1.0,
-     0
-    ],
-    [
-     "s5",
-     1.0,
-     0
-    ]
-   ],
-   [],
-   [],
-   []
-  ],
-  "smaki": [
-   "czekolada",
-   "orzech",
-   "wanilia",
-   "banan",
-   "karmel",
-   "ciastko",
-   "kawa",
-   "natural",
-   "kokos"
-  ]
- },
- {
   "typ": "drugie_on",
   "porcje": 1,
   "kod": "D6",
@@ -5163,36 +4979,36 @@
   "kod": "K4",
   "skladniki": [
    {
-    "nazwa": "skyr naturalny",
-    "produkt": "skyr naturalny",
-    "ilosc": 300.0,
-    "jednostka": "g",
-    "kcal": 189,
-    "bialko": 33,
+    "nazwa": "mleko 2%",
+    "produkt": "mleko 2%",
+    "ilosc": 350,
+    "jednostka": "ml",
+    "kcal": 175,
+    "bialko": 11,
     "grupa": null,
     "uwaga": null,
     "kategoria": "świeże",
     "ref": "s0"
    },
    {
-    "nazwa": "mleko 2%",
-    "produkt": "mleko 2%",
-    "ilosc": 250.0,
-    "jednostka": "ml",
-    "kcal": 125,
-    "bialko": 8,
+    "nazwa": "skyr naturalny",
+    "produkt": "skyr naturalny",
+    "ilosc": 200,
+    "jednostka": "g",
+    "kcal": 126,
+    "bialko": 22,
     "grupa": null,
     "uwaga": null,
     "kategoria": "świeże",
     "ref": "s1"
    },
    {
-    "nazwa": "odżywka jogurtowo-jagodowa",
+    "nazwa": "odżywka białkowa",
     "produkt": "odżywka białkowa",
-    "ilosc": 25.0,
+    "ilosc": 20,
     "jednostka": "g",
-    "kcal": 100,
-    "bialko": 19,
+    "kcal": 80,
+    "bialko": 15,
     "grupa": null,
     "uwaga": null,
     "kategoria": "zapas",
@@ -5201,44 +5017,20 @@
    {
     "nazwa": "owoce mrożone",
     "produkt": "owoce mrożone",
-    "ilosc": 200.0,
+    "ilosc": 300,
     "jednostka": "g",
-    "kcal": 80,
-    "bialko": 2,
+    "kcal": 120,
+    "bialko": 3,
     "grupa": null,
     "uwaga": null,
     "kategoria": "zamrażarka",
     "ref": "s3"
-   },
-   {
-    "nazwa": "miód",
-    "produkt": "miód",
-    "ilosc": 1.0,
-    "jednostka": "łyż.",
-    "kcal": 60,
-    "bialko": 0,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zapas",
-    "ref": "s4"
-   },
-   {
-    "nazwa": "orzechy włoskie",
-    "produkt": "orzechy włoskie",
-    "ilosc": 10.0,
-    "jednostka": "g",
-    "kcal": 65,
-    "bialko": 2,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zapas",
-    "ref": "s5"
    }
   ],
   "przyprawy": [],
   "razem": {
-   "kcal": 619,
-   "bialko": 63
+   "kcal": 501,
+   "bialko": 51
   },
   "na_porcje": {
    "kcal": null,
@@ -5252,19 +5044,29 @@
    "plik 3, str. 27"
   ],
   "podzial": {
-   "~18:00": {
-    "ona": "nalej do szklanki na wadze 351 g · 270 kcal, 28 g białka",
-    "on": "do reszty w kielichu dosyp 30 g odżywki + 100 g skyru, zblenduj 10 s, wypij · 532 kcal, 69 g białka",
-    "ona_g": 351,
+   "13:00": {
+    "ona": "nalej do szklanki na wadze 469 g · 270 kcal, 27 g białka",
+    "ona_g": 469,
     "ona_kcal": 270,
-    "ona_bialko": 28,
-    "on_kcal": 532,
-    "on_bialko": 69,
+    "ona_bialko": 27,
+    "on": "reszta kielicha, BEZ dosypki · 231 kcal, 24 g białka",
+    "on_kcal": 231,
+    "on_bialko": 24,
+    "dosypka": false
+   },
+   "~18:00": {
+    "ona": "nalej do szklanki na wadze 469 g · 270 kcal, 27 g białka",
+    "ona_g": 469,
+    "ona_kcal": 270,
+    "ona_bialko": 27,
+    "on": "do reszty w kielichu dosyp 30 g odżywki + 100 g skyru, zblenduj 10 s, wypij · 414 kcal, 58 g białka",
+    "on_kcal": 414,
+    "on_bialko": 58,
     "dosypka": true
    }
   },
-  "nazwa": "Owocowy z orzechami i miodem",
-  "masa_g": 805,
+  "nazwa": "Koktajl owocowy",
+  "masa_g": 870,
   "pora": "~18:00",
   "wystapienia": [
    "A:pon",
@@ -5273,7 +5075,7 @@
    "B:sob"
   ],
   "kroki": [
-   "Do kielicha wkładaj w tej kolejności: mleko, skyr, odżywka, miód, orzechy włoskie, na końcu owoce mrożone. Tak blender nie stanie.",
+   "Do kielicha wkładaj w tej kolejności: mleko, skyr, odżywka, na końcu owoce mrożone. Tak blender nie stanie.",
    "Blenduj 30–45 s na wysokich obrotach, aż będzie gładko.",
    "Za gęsty? Dolej 30–50 ml wody (0 kcal)."
   ],
@@ -5313,28 +5115,23 @@
      "s3",
      1.0,
      0
-    ],
-    [
-     "s4",
-     1.0,
-     0
-    ],
-    [
-     "s5",
-     1.0,
-     0
     ]
    ],
    [],
    []
   ],
   "smaki": [
-   "jagoda",
-   "truskawka",
-   "malina",
    "wanilia",
    "natural",
-   "cytryna"
+   "banan",
+   "ciastko",
+   "cytryna",
+   "czekolada",
+   "jagoda",
+   "kokos",
+   "malina",
+   "tropik",
+   "truskawka"
   ]
  },
  {
@@ -5535,189 +5332,6 @@
      0
     ]
    ]
-  ]
- },
- {
-  "typ": "koktajl_maly",
-  "porcje": 1,
-  "kod": "K3",
-  "skladniki": [
-   {
-    "nazwa": "skyr naturalny",
-    "produkt": "skyr naturalny",
-    "ilosc": 150.0,
-    "jednostka": "g",
-    "kcal": 94,
-    "bialko": 16,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "świeże",
-    "ref": "s0"
-   },
-   {
-    "nazwa": "mleko 2%",
-    "produkt": "mleko 2%",
-    "ilosc": 125.0,
-    "jednostka": "ml",
-    "kcal": 62,
-    "bialko": 4,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "świeże",
-    "ref": "s1"
-   },
-   {
-    "nazwa": "odżywka biała czekolada-malina",
-    "produkt": "odżywka białkowa",
-    "ilosc": 12.5,
-    "jednostka": "g",
-    "kcal": 50,
-    "bialko": 9,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zapas",
-    "ref": "s2"
-   },
-   {
-    "nazwa": "owoce mrożone",
-    "produkt": "owoce mrożone",
-    "ilosc": 75.0,
-    "jednostka": "g",
-    "kcal": 30,
-    "bialko": 1,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zamrażarka",
-    "ref": "s3"
-   },
-   {
-    "nazwa": "banan",
-    "produkt": "banan",
-    "ilosc": 0.5,
-    "jednostka": "szt.",
-    "kcal": 45,
-    "bialko": 1,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "świeże",
-    "ref": "s4"
-   },
-   {
-    "nazwa": "masło orzechowe",
-    "produkt": "masło orzechowe",
-    "ilosc": 10.0,
-    "jednostka": "g",
-    "kcal": 60,
-    "bialko": 2,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zapas",
-    "ref": "s5"
-   }
-  ],
-  "przyprawy": [],
-  "razem": {
-   "kcal": 342,
-   "bialko": 34
-  },
-  "na_porcje": {
-   "kcal": 342,
-   "bialko": 34
-  },
-  "warianty": [],
-  "zrodlo": [
-   "plik 2, str. 7",
-   "plik 2, str. 17",
-   "plik 3, str. 4",
-   "plik 3, str. 12",
-   "plik 3, str. 21"
-  ],
-  "podzial": {
-   "ona": "wypija całość · 342 kcal, 34 g białka",
-   "on": "nie pije — ma swoje drugie śniadanie (niżej)",
-   "ona_kcal": 342,
-   "ona_bialko": 34,
-   "on_kcal": null,
-   "on_bialko": null
-  },
-  "nazwa": "Owocowy z bananem i masłem orzechowym (mały)",
-  "masa_g": null,
-  "pora": "13:00",
-  "wystapienia": [
-   "A:wto",
-   "A:czw",
-   "B:pon",
-   "B:sro",
-   "B:pia"
-  ],
-  "kroki": [
-   "Do kielicha wkładaj w tej kolejności: mleko, skyr, odżywka, masło orzechowe, na końcu owoce mrożone i banan. Tak blender nie stanie.",
-   "Blenduj 30–45 s na wysokich obrotach, aż będzie gładko.",
-   "Za gęsty? Dolej 30–50 ml wody (0 kcal).",
-   "BANAN: jeśli w lodówce czeka połówka banana z poprzedniego dnia — użyj jej najpierw. Nową połówkę, która zostanie, zawiń w folię i schowaj do lodówki na następny koktajl."
-  ],
-  "odgrzewanie": null,
-  "uwaga": null,
-  "wieczorem": [],
-  "id": "k3-malinowo-bananowy-z-maslem-orzechowym-maly",
-  "kroki_liczby": [
-   [],
-   [],
-   [
-    [
-     "50 ml",
-     null,
-     1
-    ]
-   ],
-   []
-  ],
-  "kroki_skl": [
-   [
-    [
-     "s0",
-     1.0,
-     0
-    ],
-    [
-     "s1",
-     1.0,
-     0
-    ],
-    [
-     "s2",
-     1.0,
-     0
-    ],
-    [
-     "s3",
-     1.0,
-     0
-    ],
-    [
-     "s4",
-     1.0,
-     0
-    ],
-    [
-     "s5",
-     1.0,
-     0
-    ]
-   ],
-   [],
-   [],
-   []
-  ],
-  "smaki": [
-   "wanilia",
-   "natural",
-   "banan",
-   "orzech",
-   "truskawka",
-   "jagoda",
-   "malina",
-   "karmel"
   ]
  },
  {
@@ -5930,187 +5544,6 @@
   ]
  },
  {
-  "typ": "koktajl",
-  "porcje": 2,
-  "kod": "K5",
-  "skladniki": [
-   {
-    "nazwa": "skyr naturalny",
-    "produkt": "skyr naturalny",
-    "ilosc": 300.0,
-    "jednostka": "g",
-    "kcal": 189,
-    "bialko": 33,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "świeże",
-    "ref": "s0"
-   },
-   {
-    "nazwa": "mleko 2%",
-    "produkt": "mleko 2%",
-    "ilosc": 250.0,
-    "jednostka": "ml",
-    "kcal": 125,
-    "bialko": 8,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "świeże",
-    "ref": "s1"
-   },
-   {
-    "nazwa": "odżywka jogurtowo-jagodowa",
-    "produkt": "odżywka białkowa",
-    "ilosc": 25.0,
-    "jednostka": "g",
-    "kcal": 100,
-    "bialko": 19,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zapas",
-    "ref": "s2"
-   },
-   {
-    "nazwa": "owoce mrożone",
-    "produkt": "owoce mrożone",
-    "ilosc": 250.0,
-    "jednostka": "g",
-    "kcal": 100,
-    "bialko": 2,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zamrażarka",
-    "ref": "s3"
-   },
-   {
-    "nazwa": "miód",
-    "produkt": "miód",
-    "ilosc": 1.0,
-    "jednostka": "łyż.",
-    "kcal": 60,
-    "bialko": 0,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zapas",
-    "ref": "s4"
-   },
-   {
-    "nazwa": "granola",
-    "produkt": "granola",
-    "ilosc": 20.0,
-    "jednostka": "g",
-    "kcal": 84,
-    "bialko": 2,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zapas",
-    "ref": "s5"
-   }
-  ],
-  "przyprawy": [],
-  "razem": {
-   "kcal": 658,
-   "bialko": 64
-  },
-  "na_porcje": {
-   "kcal": null,
-   "bialko": null
-  },
-  "warianty": [],
-  "zrodlo": [
-   "plik 2, str. 8",
-   "plik 2, str. 26",
-   "plik 3, str. 16",
-   "plik 3, str. 33"
-  ],
-  "podzial": {
-   "~18:00": {
-    "ona": "nalej do szklanki na wadze 355 g · 270 kcal, 26 g białka",
-    "on": "do reszty w kielichu dosyp 30 g odżywki + 100 g skyru, zblenduj 10 s, wypij · 571 kcal, 71 g białka",
-    "ona_g": 355,
-    "ona_kcal": 270,
-    "ona_bialko": 26,
-    "on_kcal": 571,
-    "on_bialko": 71,
-    "dosypka": true
-   }
-  },
-  "nazwa": "Owocowy z granolą",
-  "masa_g": 865,
-  "pora": "~18:00",
-  "wystapienia": [
-   "A:wto",
-   "A:sob",
-   "B:sro",
-   "B:nie"
-  ],
-  "kroki": [
-   "Do kielicha wkładaj w tej kolejności: mleko, skyr, odżywka, miód, granola, na końcu owoce mrożone. Tak blender nie stanie.",
-   "Blenduj 30–45 s na wysokich obrotach, aż będzie gładko.",
-   "Za gęsty? Dolej 30–50 ml wody (0 kcal)."
-  ],
-  "odgrzewanie": null,
-  "uwaga": null,
-  "wieczorem": [],
-  "id": "k5-truskawkowy-z-granola",
-  "kroki_liczby": [
-   [],
-   [],
-   [
-    [
-     "50 ml",
-     null,
-     1
-    ]
-   ]
-  ],
-  "kroki_skl": [
-   [
-    [
-     "s0",
-     1.0,
-     0
-    ],
-    [
-     "s1",
-     1.0,
-     0
-    ],
-    [
-     "s2",
-     1.0,
-     0
-    ],
-    [
-     "s3",
-     1.0,
-     0
-    ],
-    [
-     "s4",
-     1.0,
-     0
-    ],
-    [
-     "s5",
-     1.0,
-     0
-    ]
-   ],
-   [],
-   []
-  ],
-  "smaki": [
-   "truskawka",
-   "jagoda",
-   "malina",
-   "wanilia",
-   "natural",
-   "cytryna",
-   "ciastko"
-  ]
- },
- {
   "typ": "sniadanie",
   "porcje": 2,
   "kod": null,
@@ -6200,18 +5633,6 @@
     "ref": "s6"
    },
    {
-    "nazwa": "sałata",
-    "produkt": "sałata",
-    "ilosc": 50.0,
-    "jednostka": "g",
-    "kcal": 8,
-    "bialko": 1,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "świeże",
-    "ref": "s7"
-   },
-   {
     "nazwa": "szczypiorek",
     "produkt": "szczypiorek",
     "ilosc": 10,
@@ -6228,12 +5649,12 @@
    "sól, pieprz"
   ],
   "razem": {
-   "kcal": 1104,
-   "bialko": 70
+   "kcal": 1096,
+   "bialko": 69
   },
   "na_porcje": {
-   "kcal": 552,
-   "bialko": 35
+   "kcal": 548,
+   "bialko": 34
   },
   "warianty": [],
   "zrodlo": [
@@ -6260,9 +5681,9 @@
    "WIECZOREM: odlej wrzątek, zalej jajka zimną wodą i zostaw na 5 min — łatwiej się obiorą. Obierz.",
    "WIECZOREM: jaja rozgnieć widelcem w misce. Dodaj 60 g skyru, 1 łyżeczkę musztardy, 2 łyżki posiekanego szczypiorku, sól i pieprz.",
    "WIECZOREM: wymieszaj — pasta ma być kremowa. Przełóż do 2 pojemników i wstaw do lodówki.",
-   "RANO (albo na miejscu w pracy): na kromki rozłóż po równo sałatę (razem 50 g), całą pastę i szynkę (60 g).",
+   "RANO (albo na miejscu w pracy): na kromki rozłóż po równo całą pastę i szynkę (60 g).",
    "Awokado przekrój dopiero rano (pokrojone wcześniej ściemnieje) i rozłóż plastry po równo. Na wierzch plaster pomidora.",
-   "Do pracy: pastę weź w pojemniku, a kromki, sałatę, szynkę, awokado i pomidora osobno. Kanapki składasz na miejscu — chleb nie rozmięknie."
+   "Do pracy: pastę weź w pojemniku, a kromki, szynkę, awokado i pomidora osobno. Kanapki składasz na miejscu — chleb nie rozmięknie."
   ],
   "odgrzewanie": null,
   "uwaga": null,
@@ -6282,11 +5703,6 @@
    ],
    [],
    [
-    [
-     "50 g",
-     "s7",
-     1
-    ],
     [
      "60 g",
      "s4",
@@ -6333,11 +5749,6 @@
      "s4",
      1.0,
      1
-    ],
-    [
-     "s7",
-     1.0,
-     0
     ]
    ],
    [
@@ -6434,18 +5845,6 @@
     "ref": "s5"
    },
    {
-    "nazwa": "sałata",
-    "produkt": "sałata",
-    "ilosc": 25.0,
-    "jednostka": "g",
-    "kcal": 4,
-    "bialko": 0,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "świeże",
-    "ref": "s6"
-   },
-   {
     "nazwa": "skyr",
     "produkt": "skyr naturalny",
     "ilosc": 40.0,
@@ -6486,11 +5885,11 @@
    "papryka słodka, sól, pieprz"
   ],
   "razem": {
-   "kcal": 492,
+   "kcal": 488,
    "bialko": 58
   },
   "na_porcje": {
-   "kcal": 492,
+   "kcal": 488,
    "bialko": 58
   },
   "warianty": [],
@@ -6517,7 +5916,7 @@
   "kroki": [
    "WIECZOREM: 40 g kaszy gryczanej ugotuj w osolonej wodzie wg opakowania (ok. 15 min), odcedź i ostudź.",
    "WIECZOREM: kurczaka (175 g) pokrój w paski, dopraw solą, pieprzem i papryką słodką. Usmaż na suchej patelni nieprzywierającej 6–7 min (albo airfryer 190°C 10 min). Ostudź i schowaj do lodówki razem z kaszą.",
-   "RANO: sałatę (25 g) porwij, pomidora i ogórka kiszonego pokrój w kostkę, ser (20 g) w kostkę. Kukurydzę (40 g) odsącz.",
+   "RANO: pomidora i ogórka kiszonego pokrój w kostkę, ser (20 g) w kostkę. Kukurydzę (40 g) odsącz.",
    "DRESSING: 40 g skyru wymieszaj z 1 łyżeczką musztardy, łyżką soku z cytryny, solą i pieprzem — do osobnego małego pojemnika.",
    "Do pojemnika: kasza, kurczak, warzywa, ser i kukurydza. Dressing polej tuż przed jedzeniem."
   ],
@@ -6544,11 +5943,6 @@
     ]
    ],
    [
-    [
-     "25 g",
-     "s6",
-     1
-    ],
     [
      "20 g",
      "s3",
@@ -6602,11 +5996,6 @@
     ],
     [
      "s5",
-     1.0,
-     0
-    ],
-    [
-     "s6",
      1.0,
      0
     ]
@@ -7528,36 +6917,36 @@
   "kod": "K6",
   "skladniki": [
    {
-    "nazwa": "skyr naturalny",
-    "produkt": "skyr naturalny",
-    "ilosc": 300.0,
-    "jednostka": "g",
-    "kcal": 189,
-    "bialko": 33,
+    "nazwa": "mleko 2%",
+    "produkt": "mleko 2%",
+    "ilosc": 350,
+    "jednostka": "ml",
+    "kcal": 175,
+    "bialko": 11,
     "grupa": null,
     "uwaga": null,
     "kategoria": "świeże",
     "ref": "s0"
    },
    {
-    "nazwa": "mleko 2%",
-    "produkt": "mleko 2%",
-    "ilosc": 250.0,
-    "jednostka": "ml",
-    "kcal": 125,
-    "bialko": 8,
+    "nazwa": "skyr naturalny",
+    "produkt": "skyr naturalny",
+    "ilosc": 200,
+    "jednostka": "g",
+    "kcal": 126,
+    "bialko": 22,
     "grupa": null,
     "uwaga": null,
     "kategoria": "świeże",
     "ref": "s1"
    },
    {
-    "nazwa": "odżywka jogurtowo-jagodowa",
+    "nazwa": "odżywka białkowa",
     "produkt": "odżywka białkowa",
-    "ilosc": 25.0,
+    "ilosc": 20,
     "jednostka": "g",
-    "kcal": 100,
-    "bialko": 19,
+    "kcal": 80,
+    "bialko": 15,
     "grupa": null,
     "uwaga": null,
     "kategoria": "zapas",
@@ -7566,46 +6955,20 @@
    {
     "nazwa": "jabłko",
     "produkt": "jabłko",
-    "ilosc": 1.0,
+    "ilosc": 2,
     "jednostka": "szt.",
-    "kcal": 70,
+    "kcal": 140,
     "bialko": 0,
     "grupa": null,
     "uwaga": null,
     "kategoria": "świeże",
     "ref": "s3"
-   },
-   {
-    "nazwa": "miód",
-    "produkt": "miód",
-    "ilosc": 1.0,
-    "jednostka": "łyż.",
-    "kcal": 60,
-    "bialko": 0,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zapas",
-    "ref": "s4"
-   },
-   {
-    "nazwa": "masło orzechowe",
-    "produkt": "masło orzechowe",
-    "ilosc": 10.0,
-    "jednostka": "g",
-    "kcal": 60,
-    "bialko": 2,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zapas",
-    "ref": "s5"
    }
   ],
-  "przyprawy": [
-   "cynamon"
-  ],
+  "przyprawy": [],
   "razem": {
-   "kcal": 604,
-   "bialko": 63
+   "kcal": 521,
+   "bialko": 48
   },
   "na_porcje": {
    "kcal": null,
@@ -7618,19 +6981,29 @@
    "plik 3, str. 19"
   ],
   "podzial": {
-   "~18:00": {
-    "ona": "nalej do szklanki na wadze 338 g · 270 kcal, 28 g białka",
-    "on": "do reszty w kielichu dosyp 30 g odżywki + 100 g skyru, zblenduj 10 s, wypij · 517 kcal, 68 g białka",
-    "ona_g": 338,
+   "13:00": {
+    "ona": "nalej do szklanki na wadze 451 g · 270 kcal, 25 g białka",
+    "ona_g": 451,
     "ona_kcal": 270,
-    "ona_bialko": 28,
-    "on_kcal": 517,
-    "on_bialko": 68,
+    "ona_bialko": 25,
+    "on": "reszta kielicha, BEZ dosypki · 251 kcal, 23 g białka",
+    "on_kcal": 251,
+    "on_bialko": 23,
+    "dosypka": false
+   },
+   "~18:00": {
+    "ona": "nalej do szklanki na wadze 451 g · 270 kcal, 25 g białka",
+    "ona_g": 451,
+    "ona_kcal": 270,
+    "ona_bialko": 25,
+    "on": "do reszty w kielichu dosyp 30 g odżywki + 100 g skyru, zblenduj 10 s, wypij · 434 kcal, 57 g białka",
+    "on_kcal": 434,
+    "on_bialko": 57,
     "dosypka": true
    }
   },
-  "nazwa": "Jabłkowo-cynamonowy",
-  "masa_g": 755,
+  "nazwa": "Koktajl jabłkowy",
+  "masa_g": 870,
   "pora": "~18:00",
   "wystapienia": [
    "A:sro",
@@ -7638,7 +7011,7 @@
    "B:czw"
   ],
   "kroki": [
-   "Jabłko umyj, wytnij gniazdo nasienne i pokrój w ćwiartki (skórkę zostaw). Do kielicha wkładaj w tej kolejności: mleko, skyr, odżywka, jabłko, miód, masło orzechowe, na końcu szczypta cynamonu. Tak blender nie stanie.",
+   "Do kielicha wkładaj w tej kolejności: mleko, skyr, odżywka, na końcu jabłko (umyte, pokrojone, bez gniazda). Tak blender nie stanie.",
    "Blenduj 30–45 s na wysokich obrotach, aż będzie gładko.",
    "Za gęsty? Dolej 30–50 ml wody (0 kcal)."
   ],
@@ -7678,27 +7051,17 @@
      "s3",
      1.0,
      0
-    ],
-    [
-     "s4",
-     1.0,
-     0
-    ],
-    [
-     "s5",
-     1.0,
-     0
     ]
    ],
    [],
    []
   ],
   "smaki": [
-   "cynamon",
-   "karmel",
    "wanilia",
    "natural",
    "ciastko",
+   "cynamon",
+   "karmel",
    "orzech"
   ]
  },
@@ -8068,188 +7431,6 @@
      0
     ]
    ]
-  ]
- },
- {
-  "typ": "koktajl",
-  "porcje": 2,
-  "kod": "K7",
-  "skladniki": [
-   {
-    "nazwa": "skyr naturalny",
-    "produkt": "skyr naturalny",
-    "ilosc": 300.0,
-    "jednostka": "g",
-    "kcal": 189,
-    "bialko": 33,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "świeże",
-    "ref": "s0"
-   },
-   {
-    "nazwa": "mleko 2%",
-    "produkt": "mleko 2%",
-    "ilosc": 250.0,
-    "jednostka": "ml",
-    "kcal": 125,
-    "bialko": 8,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "świeże",
-    "ref": "s1"
-   },
-   {
-    "nazwa": "odżywka biała czekolada-malina",
-    "produkt": "odżywka białkowa",
-    "ilosc": 25.0,
-    "jednostka": "g",
-    "kcal": 100,
-    "bialko": 19,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zapas",
-    "ref": "s2"
-   },
-   {
-    "nazwa": "owoce mrożone",
-    "produkt": "owoce mrożone",
-    "ilosc": 150.0,
-    "jednostka": "g",
-    "kcal": 60,
-    "bialko": 1,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zamrażarka",
-    "ref": "s3"
-   },
-   {
-    "nazwa": "banan",
-    "produkt": "banan",
-    "ilosc": 1.0,
-    "jednostka": "szt.",
-    "kcal": 90,
-    "bialko": 1,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "świeże",
-    "ref": "s4"
-   },
-   {
-    "nazwa": "granola",
-    "produkt": "granola",
-    "ilosc": 20.0,
-    "jednostka": "g",
-    "kcal": 84,
-    "bialko": 2,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zapas",
-    "ref": "s5"
-   }
-  ],
-  "przyprawy": [],
-  "razem": {
-   "kcal": 648,
-   "bialko": 64
-  },
-  "na_porcje": {
-   "kcal": null,
-   "bialko": null
-  },
-  "warianty": [],
-  "zrodlo": [
-   "plik 2, str. 18",
-   "plik 3, str. 5",
-   "plik 3, str. 22"
-  ],
-  "podzial": {
-   "~18:00": {
-    "ona": "nalej do szklanki na wadze 360 g · 270 kcal, 27 g białka",
-    "on": "do reszty w kielichu dosyp 30 g odżywki + 100 g skyru, zblenduj 10 s, wypij · 561 kcal, 71 g białka",
-    "ona_g": 360,
-    "ona_kcal": 270,
-    "ona_bialko": 27,
-    "on_kcal": 561,
-    "on_bialko": 71,
-    "dosypka": true
-   }
-  },
-  "nazwa": "Owocowy z bananem i granolą",
-  "masa_g": 865,
-  "pora": "~18:00",
-  "wystapienia": [
-   "A:czw",
-   "B:pon",
-   "B:pia"
-  ],
-  "kroki": [
-   "Do kielicha wkładaj w tej kolejności: mleko, skyr, odżywka, granola, na końcu owoce mrożone i banan. Tak blender nie stanie.",
-   "Blenduj 30–45 s na wysokich obrotach, aż będzie gładko.",
-   "Za gęsty? Dolej 30–50 ml wody (0 kcal).",
-   "BANAN: jeśli w lodówce czeka połówka banana z poprzedniego dnia — użyj jej najpierw. Nową połówkę, która zostanie, zawiń w folię i schowaj do lodówki na następny koktajl."
-  ],
-  "odgrzewanie": null,
-  "uwaga": null,
-  "wieczorem": [],
-  "id": "k7-malinowo-waniliowy",
-  "kroki_liczby": [
-   [],
-   [],
-   [
-    [
-     "50 ml",
-     null,
-     1
-    ]
-   ],
-   []
-  ],
-  "kroki_skl": [
-   [
-    [
-     "s0",
-     1.0,
-     0
-    ],
-    [
-     "s1",
-     1.0,
-     0
-    ],
-    [
-     "s2",
-     1.0,
-     0
-    ],
-    [
-     "s3",
-     1.0,
-     0
-    ],
-    [
-     "s4",
-     1.0,
-     0
-    ],
-    [
-     "s5",
-     1.0,
-     0
-    ]
-   ],
-   [],
-   [],
-   []
-  ],
-  "smaki": [
-   "wanilia",
-   "natural",
-   "banan",
-   "truskawka",
-   "jagoda",
-   "malina",
-   "ciastko"
   ]
  },
  {
@@ -8752,187 +7933,6 @@
   ]
  },
  {
-  "typ": "koktajl",
-  "porcje": 2,
-  "kod": "K3",
-  "skladniki": [
-   {
-    "nazwa": "skyr naturalny",
-    "produkt": "skyr naturalny",
-    "ilosc": 300.0,
-    "jednostka": "g",
-    "kcal": 189,
-    "bialko": 33,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "świeże",
-    "ref": "s0"
-   },
-   {
-    "nazwa": "mleko 2%",
-    "produkt": "mleko 2%",
-    "ilosc": 250.0,
-    "jednostka": "ml",
-    "kcal": 125,
-    "bialko": 8,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "świeże",
-    "ref": "s1"
-   },
-   {
-    "nazwa": "odżywka biała czekolada-malina",
-    "produkt": "odżywka białkowa",
-    "ilosc": 25.0,
-    "jednostka": "g",
-    "kcal": 100,
-    "bialko": 19,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zapas",
-    "ref": "s2"
-   },
-   {
-    "nazwa": "owoce mrożone",
-    "produkt": "owoce mrożone",
-    "ilosc": 150.0,
-    "jednostka": "g",
-    "kcal": 60,
-    "bialko": 1,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zamrażarka",
-    "ref": "s3"
-   },
-   {
-    "nazwa": "banan",
-    "produkt": "banan",
-    "ilosc": 1.0,
-    "jednostka": "szt.",
-    "kcal": 90,
-    "bialko": 1,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "świeże",
-    "ref": "s4"
-   },
-   {
-    "nazwa": "masło orzechowe",
-    "produkt": "masło orzechowe",
-    "ilosc": 20.0,
-    "jednostka": "g",
-    "kcal": 120,
-    "bialko": 5,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zapas",
-    "ref": "s5"
-   }
-  ],
-  "przyprawy": [],
-  "razem": {
-   "kcal": 684,
-   "bialko": 68
-  },
-  "na_porcje": {
-   "kcal": null,
-   "bialko": null
-  },
-  "warianty": [],
-  "zrodlo": [
-   "plik 2, str. 23",
-   "plik 3, str. 30"
-  ],
-  "podzial": {
-   "13:00": {
-    "ona": "nalej do szklanki na wadze 341 g · 270 kcal, 27 g białka",
-    "on": "reszta kielicha, BEZ dosypki · 414 kcal, 41 g białka",
-    "ona_g": 341,
-    "ona_kcal": 270,
-    "ona_bialko": 27,
-    "on_kcal": 414,
-    "on_bialko": 41,
-    "dosypka": false
-   }
-  },
-  "nazwa": "Owocowy z bananem i masłem orzechowym",
-  "masa_g": 865,
-  "pora": "13:00",
-  "wystapienia": [
-   "A:sob",
-   "B:nie"
-  ],
-  "kroki": [
-   "Do kielicha wkładaj w tej kolejności: mleko, skyr, odżywka, masło orzechowe, na końcu owoce mrożone i banan. Tak blender nie stanie.",
-   "Blenduj 30–45 s na wysokich obrotach, aż będzie gładko.",
-   "Za gęsty? Dolej 30–50 ml wody (0 kcal).",
-   "BANAN: jeśli w lodówce czeka połówka banana z poprzedniego dnia — użyj jej najpierw. Nową połówkę, która zostanie, zawiń w folię i schowaj do lodówki na następny koktajl."
-  ],
-  "odgrzewanie": null,
-  "uwaga": null,
-  "wieczorem": [],
-  "id": "k3-malinowo-bananowy-z-maslem-orzechowym",
-  "kroki_liczby": [
-   [],
-   [],
-   [
-    [
-     "50 ml",
-     null,
-     1
-    ]
-   ],
-   []
-  ],
-  "kroki_skl": [
-   [
-    [
-     "s0",
-     1.0,
-     0
-    ],
-    [
-     "s1",
-     1.0,
-     0
-    ],
-    [
-     "s2",
-     1.0,
-     0
-    ],
-    [
-     "s3",
-     1.0,
-     0
-    ],
-    [
-     "s4",
-     1.0,
-     0
-    ],
-    [
-     "s5",
-     1.0,
-     0
-    ]
-   ],
-   [],
-   [],
-   []
-  ],
-  "smaki": [
-   "wanilia",
-   "natural",
-   "banan",
-   "orzech",
-   "truskawka",
-   "jagoda",
-   "malina",
-   "karmel"
-  ]
- },
- {
   "typ": "obiad_sobota",
   "porcje": 2,
   "kod": null,
@@ -9022,18 +8022,6 @@
     "ref": "s6"
    },
    {
-    "nazwa": "sałata",
-    "produkt": "sałata",
-    "ilosc": 60.0,
-    "jednostka": "g",
-    "kcal": 9,
-    "bialko": 1,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "świeże",
-    "ref": "s7"
-   },
-   {
     "nazwa": "pomidor",
     "produkt": "pomidor",
     "ilosc": 1.0,
@@ -9099,11 +8087,11 @@
    "przyprawa kebab/gyros 2 łyżeczki, czosnek"
   ],
   "razem": {
-   "kcal": 1424,
-   "bialko": 156
+   "kcal": 1415,
+   "bialko": 155
   },
   "na_porcje": {
-   "kcal": 712,
+   "kcal": 708,
    "bialko": 78
   },
   "warianty": [],
@@ -9136,8 +8124,8 @@
    "MARYNATA (w trakcie pieczenia): kurczaka (350 g) pokrój w paski 1 cm. Wymieszaj z ½ łyżki oleju i 2 łyżeczkami przyprawy kebab/gyros i odstaw na 15 min.",
    "TZATZIKI: 1 ogórka zetrzyj na grubej tarce i MOCNO odciśnij w dłoniach. Wymieszaj z 200 g jogurtu (połowa opakowania 400 g — druga połowa na jutrzejszy obiad, zakręć i do lodówki), 1 przeciśniętym ząbkiem czosnku, 1 łyżką koperku, łyżeczką soku z cytryny i solą. Odstaw do lodówki do podania.",
    "Kurczaka grilluj 5–6 min na zamkniętym grillu albo smaż 7 min na patelni na mocnym ogniu.",
-   "Sałatę (60 g) porwij, pomidora pokrój w plastry, paprykę w cienkie paski, cebulę w krążki.",
-   "Placki przekrój wzdłuż jak pitę, nie do końca, i otwórz kieszeń. Wypełnij sałatą, kurczakiem, pomidorem, papryką, cebulą i tzatzikami; co się nie zmieści, podaj obok na talerzu."
+   "Pomidora pokrój w plastry, paprykę w cienkie paski, cebulę w krążki.",
+   "Placki przekrój wzdłuż jak pitę, nie do końca, i otwórz kieszeń. Wypełnij kurczakiem, pomidorem, papryką, cebulą i tzatzikami; co się nie zmieści, podaj obok na talerzu."
   ],
   "odgrzewanie": null,
   "uwaga": null,
@@ -9179,13 +8167,7 @@
     ]
    ],
    [],
-   [
-    [
-     "60 g",
-     "s7",
-     1
-    ]
-   ],
+   [],
    []
   ],
   "kroki_skl": [
@@ -9245,11 +8227,6 @@
    ],
    [],
    [
-    [
-     "s7",
-     1.0,
-     0
-    ],
     [
      "s8",
      1.0,
@@ -9371,18 +8348,6 @@
     "ref": "s8"
    },
    {
-    "nazwa": "sałata",
-    "produkt": "sałata",
-    "ilosc": 60.0,
-    "jednostka": "g",
-    "kcal": 9,
-    "bialko": 1,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "świeże",
-    "ref": "s9"
-   },
-   {
     "nazwa": "ogórek świeży",
     "produkt": "ogórek świeży",
     "ilosc": 1.0,
@@ -9400,12 +8365,12 @@
    "oregano, czosnek"
   ],
   "razem": {
-   "kcal": 1650,
-   "bialko": 159
+   "kcal": 1641,
+   "bialko": 158
   },
   "na_porcje": {
-   "kcal": 825,
-   "bialko": 80
+   "kcal": 820,
+   "bialko": 79
   },
   "warianty": [],
   "zrodlo": [
@@ -9440,7 +8405,7 @@
    "Rozsmaruj sos na spodzie. Ułóż kurczaka, paprykę i pomidora, posyp grubo serem.",
    "Piecz kolejne 10–12 min, aż ser się roztopi.",
    "SOS CZOSNKOWY do maczania brzegów: 200 g jogurtu (połowa opakowania 400 g — druga połowa na jutrzejszy obiad) wymieszaj z 1 przeciśniętym ząbkiem czosnku, szczyptą soli i oregano.",
-   "Pokrój na 8 kawałków. Obok sałatka: sałata (60 g) i ogórek w plasterkach."
+   "Pokrój na 8 kawałków. Obok podaj ogórka w plasterkach."
   ],
   "odgrzewanie": null,
   "uwaga": null,
@@ -9497,13 +8462,7 @@
      1
     ]
    ],
-   [
-    [
-     "60 g",
-     "s9",
-     1
-    ]
-   ]
+   []
   ],
   "kroki_skl": [
    [],
@@ -9562,11 +8521,6 @@
     ]
    ],
    [
-    [
-     "s9",
-     1.0,
-     0
-    ],
     [
      "s10",
      1.0,
@@ -9677,18 +8631,6 @@
     "ref": "s7"
    },
    {
-    "nazwa": "sałata",
-    "produkt": "sałata",
-    "ilosc": 60.0,
-    "jednostka": "g",
-    "kcal": 9,
-    "bialko": 1,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "świeże",
-    "ref": "s8"
-   },
-   {
     "nazwa": "cebula czerwona",
     "produkt": "cebula",
     "ilosc": 0.25,
@@ -9717,11 +8659,11 @@
    "przyprawa gyros 2 łyżeczki, czosnek"
   ],
   "razem": {
-   "kcal": 1237,
-   "bialko": 113
+   "kcal": 1228,
+   "bialko": 112
   },
   "na_porcje": {
-   "kcal": 618,
+   "kcal": 614,
    "bialko": 56
   },
   "warianty": [],
@@ -9752,8 +8694,8 @@
    "Kurczaka (350 g) pokrój w paski. Wymieszaj z 1 łyżką oleju i 2 łyżeczkami przyprawy gyros i odstaw na 15 min. Zrób to w trakcie pieczenia frytek.",
    "Kurczaka grilluj 5–6 min albo smaż 7 min na patelni na mocnym ogniu. Gotowe frytki odstaw pod przykryciem (albo wrzuć na 1 min do airfryera przed podaniem), żeby były ciepłe.",
    "SOS: 200 g jogurtu (połowa opakowania 400 g — druga połowa na jutrzejszy obiad), przeciśnięty ząbek czosnku, 1 łyżka koperku i sól.",
-   "Sałatę (60 g) porwij, pomidora, ogórka i paprykę pokrój w kostkę, cebulę w krążki. Ser (40 g) zetrzyj.",
-   "Podaj na talerzach: frytki, kurczaka, sałatkę z warzyw i sos tzatzikowy obok do maczania, ser posyp na kurczaku."
+   "Pomidora, ogórka i paprykę pokrój w kostkę, cebulę w krążki. Ser (40 g) zetrzyj.",
+   "Podaj na talerzach: frytki, kurczaka, warzywa i sos tzatzikowy obok do maczania, ser posyp na kurczaku."
   ],
   "odgrzewanie": null,
   "uwaga": null,
@@ -9789,11 +8731,6 @@
     ]
    ],
    [
-    [
-     "60 g",
-     "s8",
-     1
-    ],
     [
      "40 g",
      "s4",
@@ -9854,11 +8791,6 @@
     ],
     [
      "s7",
-     1.0,
-     0
-    ],
-    [
-     "s8",
      1.0,
      0
     ],
@@ -10077,196 +9009,6 @@
   ]
  },
  {
-  "typ": "koktajl",
-  "porcje": 2,
-  "kod": "K2",
-  "skladniki": [
-   {
-    "nazwa": "skyr naturalny",
-    "produkt": "skyr naturalny",
-    "ilosc": 300.0,
-    "jednostka": "g",
-    "kcal": 189,
-    "bialko": 33,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "świeże",
-    "ref": "s0"
-   },
-   {
-    "nazwa": "mleko 2%",
-    "produkt": "mleko 2%",
-    "ilosc": 250.0,
-    "jednostka": "ml",
-    "kcal": 125,
-    "bialko": 8,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "świeże",
-    "ref": "s1"
-   },
-   {
-    "nazwa": "odżywka jogurtowo-jagodowa",
-    "produkt": "odżywka białkowa",
-    "ilosc": 25.0,
-    "jednostka": "g",
-    "kcal": 100,
-    "bialko": 19,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zapas",
-    "ref": "s2"
-   },
-   {
-    "nazwa": "kakao gorzkie",
-    "produkt": "kakao gorzkie",
-    "ilosc": 2.0,
-    "jednostka": "łyżecz.",
-    "kcal": 40,
-    "bialko": 2,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zapas",
-    "ref": "s3"
-   },
-   {
-    "nazwa": "banan",
-    "produkt": "banan",
-    "ilosc": 1.0,
-    "jednostka": "szt.",
-    "kcal": 90,
-    "bialko": 1,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "świeże",
-    "ref": "s4"
-   },
-   {
-    "nazwa": "masło orzechowe",
-    "produkt": "masło orzechowe",
-    "ilosc": 20.0,
-    "jednostka": "g",
-    "kcal": 120,
-    "bialko": 5,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zapas",
-    "ref": "s5"
-   }
-  ],
-  "przyprawy": [],
-  "razem": {
-   "kcal": 664,
-   "bialko": 69
-  },
-  "na_porcje": {
-   "kcal": null,
-   "bialko": null
-  },
-  "warianty": [],
-  "zrodlo": [
-   "plik 2, str. 29",
-   "plik 3, str. 24"
-  ],
-  "podzial": {
-   "13:00": {
-    "ona": "nalej do szklanki na wadze 295 g · 270 kcal, 28 g białka",
-    "on": "reszta kielicha, BEZ dosypki · 394 kcal, 41 g białka",
-    "ona_g": 295,
-    "ona_kcal": 270,
-    "ona_bialko": 28,
-    "on_kcal": 394,
-    "on_bialko": 41,
-    "dosypka": false
-   },
-   "~18:00": {
-    "ona_g": 295,
-    "ona_kcal": 270,
-    "ona_bialko": 28,
-    "on_kcal": 577,
-    "on_bialko": 72,
-    "dosypka": true
-   }
-  },
-  "nazwa": "Kakaowo-bananowy z masłem orzechowym",
-  "masa_g": 725,
-  "pora": "13:00",
-  "wystapienia": [
-   "A:nie",
-   "B:sob"
-  ],
-  "kroki": [
-   "Do kielicha wkładaj w tej kolejności: mleko, skyr, odżywka, kakao gorzkie, masło orzechowe, na końcu banan. Tak blender nie stanie.",
-   "Blenduj 30–45 s na wysokich obrotach, aż będzie gładko.",
-   "Za gęsty? Dolej 30–50 ml wody (0 kcal).",
-   "BANAN: jeśli w lodówce czeka połówka banana z poprzedniego dnia — użyj jej najpierw. Nową połówkę, która zostanie, zawiń w folię i schowaj do lodówki na następny koktajl."
-  ],
-  "odgrzewanie": null,
-  "uwaga": null,
-  "wieczorem": [],
-  "id": "k2-kakaowo-orzechowy",
-  "kroki_liczby": [
-   [],
-   [],
-   [
-    [
-     "50 ml",
-     null,
-     1
-    ]
-   ],
-   []
-  ],
-  "kroki_skl": [
-   [
-    [
-     "s0",
-     1.0,
-     0
-    ],
-    [
-     "s1",
-     1.0,
-     0
-    ],
-    [
-     "s2",
-     1.0,
-     0
-    ],
-    [
-     "s3",
-     1.0,
-     0
-    ],
-    [
-     "s4",
-     1.0,
-     0
-    ],
-    [
-     "s5",
-     1.0,
-     0
-    ]
-   ],
-   [],
-   [],
-   []
-  ],
-  "smaki": [
-   "czekolada",
-   "orzech",
-   "wanilia",
-   "banan",
-   "karmel",
-   "ciastko",
-   "kawa",
-   "natural",
-   "kokos"
-  ]
- },
- {
   "typ": "obiad_niedziela",
   "porcje": 2,
   "kod": null,
@@ -10344,18 +9086,6 @@
     "ref": "s5"
    },
    {
-    "nazwa": "sałata",
-    "produkt": "sałata",
-    "ilosc": 60.0,
-    "jednostka": "g",
-    "kcal": 9,
-    "bialko": 1,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "świeże",
-    "ref": "s6"
-   },
-   {
     "nazwa": "pomidor",
     "produkt": "pomidor",
     "ilosc": 1.0,
@@ -10394,12 +9124,12 @@
   ],
   "przyprawy": [],
   "razem": {
-   "kcal": 1352,
-   "bialko": 107
+   "kcal": 1343,
+   "bialko": 106
   },
   "na_porcje": {
-   "kcal": 676,
-   "bialko": 54
+   "kcal": 672,
+   "bialko": 53
   },
   "warianty": [],
   "zrodlo": [
@@ -10432,7 +9162,7 @@
    "Grilluj na mocnym ogniu 5–6 min z każdej strony, aż w środku nie będzie różowo, a sok będzie przejrzysty (min. 71°C). Nie dociskaj łopatką, bo wypłynie sok. Na ostatnią minutę połóż plaster sera (10 g na kotlet) i przykryj.",
    "SOS: 200 g jogurtu (reszta z sobotniego opakowania), 1 łyżeczka musztardy, szczypta soli. Połowa do burgerów, połowa jako dip do frytek.",
    "Bułki przekrój i opiecz przekrojem 1 min na grillu.",
-   "SKŁADANIE: dół bułki, sos, sałata (po 30 g), kotlet z serem, plastry pomidora i ogórka kiszonego, cebula, góra bułki."
+   "SKŁADANIE: dół bułki, sos, kotlet z serem, plastry pomidora i ogórka kiszonego, cebula, góra bułki."
   ],
   "odgrzewanie": null,
   "uwaga": null,
@@ -10471,13 +9201,7 @@
     ]
    ],
    [],
-   [
-    [
-     "30 g",
-     "s6",
-     2
-    ]
-   ]
+   []
   ],
   "kroki_skl": [
    [
@@ -10524,11 +9248,6 @@
    ],
    [],
    [
-    [
-     "s6",
-     1.0,
-     1
-    ],
     [
      "s7",
      1.0,
@@ -10589,18 +9308,6 @@
     "ref": "s2"
    },
    {
-    "nazwa": "sałata",
-    "produkt": "sałata",
-    "ilosc": 60.0,
-    "jednostka": "g",
-    "kcal": 9,
-    "bialko": 1,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "świeże",
-    "ref": "s3"
-   },
-   {
     "nazwa": "pomidor",
     "produkt": "pomidor",
     "ilosc": 1.0,
@@ -10653,12 +9360,12 @@
    "czosnek, sól"
   ],
   "razem": {
-   "kcal": 1349,
-   "bialko": 94
+   "kcal": 1340,
+   "bialko": 93
   },
   "na_porcje": {
-   "kcal": 674,
-   "bialko": 47
+   "kcal": 670,
+   "bialko": 46
   },
   "warianty": [],
   "zrodlo": [
@@ -10688,7 +9395,7 @@
    "ŁOSOŚ: osusz ręcznikiem i podziel na 2 kawałki po 175 g. Dopraw solą, pieprzem i łyżką soku z cytryny (łyżeczkę zostaw do sosu).",
    "Airfryer 180°C, 10–12 min, skórą do dołu (albo piekarnik 200°C, 12–15 min). Gotowy, gdy w najgrubszym miejscu rozchodzi się widelcem na płatki.",
    "SOS: 200 g jogurtu (reszta z sobotniego opakowania), 2 łyżki posiekanego koperku, 1 łyżeczka soku z cytryny, ½ ząbka czosnku, sól.",
-   "SURÓWKA: sałatę (60 g) porwij, pomidora i 2 ogórki kiszone pokrój w kostkę."
+   "SURÓWKA: pomidora i 2 ogórki kiszone pokrój w kostkę."
   ],
   "odgrzewanie": null,
   "uwaga": null,
@@ -10718,13 +9425,7 @@
      1
     ]
    ],
-   [
-    [
-     "60 g",
-     "s3",
-     1
-    ]
-   ]
+   []
   ],
   "kroki_skl": [
    [
@@ -10766,11 +9467,6 @@
     ]
    ],
    [
-    [
-     "s3",
-     1.0,
-     0
-    ],
     [
      "s4",
      1.0,
@@ -10850,18 +9546,6 @@
     "ref": "s4"
    },
    {
-    "nazwa": "sałata",
-    "produkt": "sałata",
-    "ilosc": 60.0,
-    "jednostka": "g",
-    "kcal": 9,
-    "bialko": 1,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "świeże",
-    "ref": "s5"
-   },
-   {
     "nazwa": "koperek",
     "produkt": "koperek",
     "ilosc": 10,
@@ -10878,12 +9562,12 @@
    "czosnek"
   ],
   "razem": {
-   "kcal": 1259,
-   "bialko": 67
+   "kcal": 1250,
+   "bialko": 66
   },
   "na_porcje": {
-   "kcal": 630,
-   "bialko": 34
+   "kcal": 625,
+   "bialko": 33
   },
   "warianty": [],
   "zrodlo": [
@@ -10913,7 +9597,7 @@
    "PALUSZKI: 360 g (ok. 12 szt.) prosto z zamrażarki, nie rozmrażaj. Airfryer 200°C, 10–12 min, przewróć w połowie. Bez tłuszczu. Układaj jedną warstwę (w razie potrzeby w 2 partiach).",
    "SOS: 200 g jogurtu (reszta z sobotniego opakowania) wymieszaj z koperkiem, przeciśniętym ząbkiem czosnku i solą. Odłóż trochę sosu do surówki.",
    "SURÓWKA: 2 marchewki zetrzyj na drobnej tarce. Dodaj 2 ogórki kiszone w drobnej kostce, odłożony sos jogurtowy, sól i pieprz.",
-   "Sałatę (60 g) podaj obok."
+   ""
   ],
   "odgrzewanie": null,
   "uwaga": "Białko niższe niż w pozostałych (~34 g/os.) — kupujcie paluszki z min. 65% ryby.",
@@ -10943,13 +9627,7 @@
     ]
    ],
    [],
-   [
-    [
-     "60 g",
-     "s5",
-     1
-    ]
-   ]
+   []
   ],
   "kroki_skl": [
    [
@@ -10991,13 +9669,7 @@
      0
     ]
    ],
-   [
-    [
-     "s5",
-     1.0,
-     0
-    ]
-   ]
+   []
   ]
  },
  {
@@ -12177,18 +10849,6 @@
     "ref": "s6"
    },
    {
-    "nazwa": "sałata",
-    "produkt": "sałata",
-    "ilosc": 50.0,
-    "jednostka": "g",
-    "kcal": 8,
-    "bialko": 1,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "świeże",
-    "ref": "s7"
-   },
-   {
     "nazwa": "pomidor",
     "produkt": "pomidor",
     "ilosc": 1.0,
@@ -12217,12 +10877,12 @@
    "sól, pieprz"
   ],
   "razem": {
-   "kcal": 1076,
-   "bialko": 83
+   "kcal": 1068,
+   "bialko": 82
   },
   "na_porcje": {
-   "kcal": 538,
-   "bialko": 42
+   "kcal": 534,
+   "bialko": 41
   },
   "warianty": [],
   "zrodlo": [
@@ -12248,7 +10908,7 @@
    "WIECZOREM: 6 jaj zalej zimną wodą, zagotuj i gotuj 9 min od wrzenia. Schłodź w zimnej wodzie 5 min i obierz.",
    "WIECZOREM: jaja rozgnieć widelcem, dodaj 60 g skyru, 1 łyżeczkę musztardy, 2 łyżki posiekanego szczypiorku, sól i pieprz. Przełóż do 2 pojemników i wstaw do lodówki.",
    "RANO: 10 rzodkiewek (cały pęczek) umyj i pokrój w plasterki, pomidora w plastry.",
-   "Na kromki rozłóż po równo: sałatę (razem 50 g), całą pastę, szynkę (85 g) i ser (40 g), na wierzch rzodkiewka i pomidor.",
+   "Na kromki rozłóż po równo: całą pastę, szynkę (85 g) i ser (40 g), na wierzch rzodkiewka i pomidor.",
    "Do pracy: pasta w pojemniku, kanapki składasz na miejscu — chleb nie rozmięknie."
   ],
   "odgrzewanie": null,
@@ -12268,11 +10928,6 @@
    ],
    [],
    [
-    [
-     "50 g",
-     "s7",
-     1
-    ],
     [
      "85 g",
      "s4",
@@ -12338,11 +10993,6 @@
      "s5",
      1.0,
      1
-    ],
-    [
-     "s7",
-     1.0,
-     0
     ]
    ],
    []

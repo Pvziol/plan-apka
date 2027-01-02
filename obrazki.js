@@ -76,7 +76,6 @@ const Obr = (() => {
     wiorka: () => { let s = ''; for (let i = 0; i < 9; i++) { const x = los(-11, 11), y = los(-8, 8); s += L(`M${z(x)} ${z(y)}q${z(los(-6, 6))} ${z(los(-6, 6))} ${z(los(-10, 10))} ${z(los(-7, 7))}`, i % 3 ? '#f58a22' : '#fcae4c', 2); } return s; },
     por: () => C(2, 3, 8, CIEN, op(.15)) + C(0, 0, 8, '#a9c46a') + C(0, 0, 6, '#e7efbe') + C(0, 0, 3.8, '#c6da8c') + C(0, 0, 2, '#f4f7dc'),
     szpinak: () => E(2, 4, 14, 8, CIEN, op(.18)) + lisc(16, 13, '#2f6e31', '#7fae55'),
-    salata: () => E(3, 6, 18, 14, CIEN, op(.16)) + blob(0, 0, 20, 16, '#5f9c34', '', 14, .3) + blob(-1, -1, 15, 11, '#85bb4a', '', 12, .28) + L('M-13 4Q-2-1 13-5M-3 1l-2-7M4-2l3 7', '#c5e08e', 1.4),
     rukola: () => lisc(15, 9, '#4d8a2f', '#b5d479'),
     cukinia: () => E(2, 3, 12, 10, CIEN, op(.18)) + P('M-12 0A12 11 0 0 1 12 0Q0 6-12 0Z', '#e9efb4') + L('M-12 0A12 11 0 0 1 12 0', '#4c7d2c', 3) + [[-5, -3], [0, -6], [5, -3], [0, -1]].map(([x, y]) => E(x, y, 1.2, 1.7, '#cbd584')).join(''),
     kukurydza: () => [[-7, -1], [0, -5], [7, -1], [-3, 4], [4, 5], [0, 0]].map(([x, y]) => Q(x - 2.6, y - 2.4, 5.6, 5.4, 2.4, '#e9ad14') + Q(x - 2.4, y - 2.4, 4.4, 4, 2, '#fbd13c')).join(''),
@@ -164,7 +163,7 @@ const Obr = (() => {
     ['wedzony', /losos wedz/], ['losos', /losos filet|(^|\|)losos(\||$)/], ['dorsz', /dorsz/], ['paluszek', /paluszki/], ['tunczyk', /tunczyk/],
     ['jajko', /\bjaja\b|\bjajko/], ['pomidorek', /pomidorki/], ['pomidor', /\bpomidor\b/], ['passata', /passata|koncentrat|pomidory krojone/], ['ogorek', /ogorek swiezy/], ['kiszony', /ogorek kiszony/], ['rzodkiewka', /rzodkiew/],
     ['papryka', /(^|\|)papryka(\||$)/], ['cebula', /cebula czerwona/], ['cebulka', /(^|\|)cebula(\||$)/], ['pieczarka', /pieczark/], ['brokul', /brokul/], ['kalafior', /kalafior/], ['marchew', /marchew/], ['por', /(^|\|)por(\||$)/],
-    ['szpinak', /szpinak/], ['salata', /(^|\|)salata/], ['cukinia', /cukini/], ['kukurydza', /kukurydz/], ['fasola', /fasol/], ['ciecierzyca', /ciecierzy/], ['soczewica', /soczewic/], ['awokado', /awokado/], ['dynia', /dynia pizm/], ['pestki', /pestki/], ['szczaw', /szczaw/], ['kapusta', /kapusta/],
+    ['szpinak', /szpinak/], ['cukinia', /cukini/], ['kukurydza', /kukurydz/], ['fasola', /fasol/], ['ciecierzyca', /ciecierzy/], ['soczewica', /soczewic/], ['awokado', /awokado/], ['dynia', /dynia pizm/], ['pestki', /pestki/], ['szczaw', /szczaw/], ['kapusta', /kapusta/],
     ['ziemniak', /ziemniaki/], ['frytka', /frytki/], ['batat', /batat/], ['ryz', /(^|\|)ryz(\||$)/], ['kasza', /kasza gryczana/], ['bulgur', /bulgur/], ['kuskus', /kuskus/], ['jaglana', /jaglan/], ['manna', /manna/],
     ['makryz', /makaron ryzowy/], ['nitki', /makaron nitki/], ['makaron', /makaron pszenny/], ['gnocchi', /gnocchi/], ['lasagne', /lasagne/],
     ['feta', /feta/], ['ser', /ser zolty|ser topiony/], ['parmezan', /parmezan/], ['twarog', /twarog/], ['serek', /serek wiejski/], ['smietana', /smietan/], ['jogurt', /jogurt/], ['skyr', /skyr/],
@@ -483,9 +482,9 @@ const Obr = (() => {
     else if (m.ziemniak) w += s('ziemniak', 58, 82, 1.150) + s('ziemniak', 84, 62, 1.150) + s('ziemniak', 82, 92, 1.050);
     const zz = (k, x, y, sk) => s(k, x, y, sk);
     const warz = [];
-    if (m.salata) warz.push('salata'); if (m.brokul) warz.push('brokul'); if (m.cukinia) warz.push('cukinia'); if (m.pomidor) warz.push('pomidorplaster'); if (m.pomidorek) warz.push('pomidorek'); if (m.kiszony) warz.push('kiszony'); if (m.szpinak) warz.push('szpinak');
-    warz.slice(0, 4).forEach((k, i) => { const [x, y] = [[134, 70], [150, 100], [122, 58], [142, 128]][i]; w += zz(k, x, y, k === 'salata' ? 1.200 : 1.050) + (k !== 'salata' ? zz(k, x + los(-14, 6), y + los(8, 18), .9) : ''); });
-    if (m.marchew && (/surowk/.test(n) || !m.salata)) { const [x, y] = m.salata ? [150, 112] : [134, 76]; w += s('wiorka', x, y, 1.600) + s('wiorka', x + 6, y + 14, 1.200); }
+    if (m.brokul) warz.push('brokul'); if (m.cukinia) warz.push('cukinia'); if (m.pomidor) warz.push('pomidorplaster'); if (m.pomidorek) warz.push('pomidorek'); if (m.kiszony) warz.push('kiszony'); if (m.szpinak) warz.push('szpinak');
+    warz.slice(0, 4).forEach((k, i) => { const [x, y] = [[134, 70], [150, 100], [122, 58], [142, 128]][i]; w += zz(k, x, y, 1.050) + zz(k, x + los(-14, 6), y + los(8, 18), .9); });
+    if (m.marchew) { const [x, y] = [134, 76]; w += s('wiorka', x, y, 1.600) + s('wiorka', x + 6, y + 14, 1.200); }
     if (m.passata) w += blob(96, 122, 62, 36, '#b93a1f', '', 12, .1) + blob(94, 119, 50, 27, '#d4532c', '', 11, .14);
     if (palu) w += s('paluszek', 78, 114, 1.100, -22) + s('paluszek', 96, 132, 1.100, -16) + s('paluszek', 112, 150, 1, -10);
     else { w += AT(94, 124, S[m.losos ? 'losos' : 'dorsz'](), -16, 1.450); if (/teriyaki/.test(n)) w += blob(92, 122, 34, 17, '#8c3a10', op(.6)) + L('M62 130q22-16 56-20', '#f6b05c', 2.400, ' stroke-opacity=".8"') + s('sezam', 94, 120, 1.700); }
@@ -505,8 +504,8 @@ const Obr = (() => {
     else if (dodatek(W)) w += s(dodatek(W), 126, 80, 1.450, 20);
     if (/mizeri/.test(n)) { w += blob(124, 130, 36, 30, '#f8f5e8'); for (let i = 0; i < 9; i++) w += s('ogorek', 124 + los(-22, 20), 130 + los(-18, 16), .85); w += s('koperek', 124, 126, 1); }
     else {
-      const warz = [/surowk/.test(n) && m.marchew ? 'wiorka' : '', 'brokul', 'salata', 'cukinia', 'papryka', 'pomidorplaster', 'ogorek', 'cebula', 'kiszony', 'pieczarka'].filter(k => k && (k === 'wiorka' || m[k === 'pomidorplaster' ? 'pomidor' : k]));
-      warz.slice(0, 4).forEach((k, i) => { const [x, y] = [[112, 138], [142, 120], [88, 144], [146, 98]][i]; w += s(k, x, y, k === 'salata' ? 1.300 : k === 'wiorka' ? 1.600 : 1.100) + (['salata', 'brokul'].includes(k) ? '' : s(k, x + los(-12, 12), y + los(-12, 4), .9)); });
+      const warz = [/surowk/.test(n) && m.marchew ? 'wiorka' : '', 'brokul', 'cukinia', 'papryka', 'pomidorplaster', 'ogorek', 'cebula', 'kiszony', 'pieczarka'].filter(k => k && (k === 'wiorka' || m[k === 'pomidorplaster' ? 'pomidor' : k]));
+      warz.slice(0, 4).forEach((k, i) => { const [x, y] = [[112, 138], [142, 120], [88, 144], [146, 98]][i]; w += s(k, x, y, k === 'wiorka' ? 1.600 : 1.100) + (k === 'brokul' ? '' : s(k, x + los(-12, 12), y + los(-12, 4), .9)); });
     }
     const wSosie = !!m.passata && /pulpet|klops/.test(n);
     if (wSosie) { w += blob(83, 104, 48, 54, CIEN, op(.15), 12, .1) + blob(80, 101, 48, 54, '#a92f18', '', 12, .1) + blob(78, 98, 39, 44, '#cf4426', '', 11, .14); if (m.marchew) w += [[50, 98], [104, 74], [92, 138], [58, 130]].map(([x, y]) => s('marchew', x, y, .65)).join(''); }
@@ -636,8 +635,7 @@ const Obr = (() => {
     const baza = m.ryz ? 'ryz' : m.kasza ? 'kasza' : m.bulgur ? 'bulgur' : m.kuskus ? 'kuskus' : m.makaron ? 'makrurki' : '';
     if (bowl && baza) { w += C(100, 103, 66, m.kasza ? '#b98c58' : m.ryz ? '#f8f4e6' : '#eecb70'); w += ziarnka(150, wKole(100, 103, 63), m.kasza ? ['#c99a60', '#ad7c46'] : m.ryz ? ['#fffef9'] : ['#f9de8c'], 2.800, 4, 1); }
     else {
-      if (m.salata) { for (let i = 0; i < 9; i++) { const a = i / 9 * 6.283; w += s('salata', 100 + Math.cos(a) * 40, 103 + Math.sin(a) * 40, 1.250); } if (baza === 'makrurki') w += s(baza, 82, 88, 1.200) + s(baza, 120, 118, 1.200, 90); else if (baza) w += s(baza, 82, 88, 1.250) + s(baza, 120, 118, 1.150); }
-      else if (baza === 'makrurki') for (let i = 0; i < 15; i++) { const a = i * 2.400, d = Math.sqrt((i + .5) / 15) * 50; w += s(baza, 100 + Math.cos(a) * d, 103 + Math.sin(a) * d, .95); }
+      if (baza === 'makrurki') for (let i = 0; i < 15; i++) { const a = i * 2.400, d = Math.sqrt((i + .5) / 15) * 50; w += s(baza, 100 + Math.cos(a) * d, 103 + Math.sin(a) * d, .95); }
       else if (baza) { const k = m.ryz ? ['#fffef9', '#f7f3e4'] : m.kasza ? ['#c99a60', '#a9763f'] : m.bulgur ? ['#e3ad5e', '#c98f40'] : ['#f9de8c', '#eec45c']; w += blob(100, 103, 64, 64, m.ryz ? '#ece6d2' : k[1], '', 16, .04) + ziarnka(170, wKole(100, 103, 61), k, 2.600, 4.200, 1); }
       else { const k = m.ciecierzyca ? 'ciecierzyca' : 'ogorek'; for (let i = 0; i < 12; i++) { const a = i * 2.400, d = Math.sqrt((i + .5) / 12) * 52; w += s(i % 3 === 2 ? (m.ogorek ? 'ogorek' : m.kiszony ? 'kiszony' : k) : k, 100 + Math.cos(a) * d, 103 + Math.sin(a) * d, i % 3 === 2 ? .9 : 1.200); } if (m.natka) w += rozsyp('natka', 7, 52, 52, 100, 103, 1.100); }
     }
@@ -704,7 +702,7 @@ const Obr = (() => {
     }
     const pasta = /pasta|past/.test(n) ? (m.tunczyk ? ['#d9ac8c', '#e9c4a6'] : ['#eec64a', '#f7dc7a']) : /hummus/.test(n) ? ['#d9b46a', '#ecd094'] : /serkiem|twarozk|serek/.test(n) || m.serek ? ['#ece6d4', '#fffdf6'] : m.twarog ? ['#ece6d4', '#fffdf6'] : null;
     const na = (x, y, i) => {
-      let t = m.salata ? s('salata', x - 4, y - 4, 1.200) : '';
+      let t = '';
       if (m.ser) t += AT(x, y, Q(-20, -18, 40, 36, 4, '#f6c945') + C(-8, -6, 3, '#e3ac25') + C(9, 7, 2.400, '#e3ac25'), los(-20, 20));
       if (pasta) t += blob(x, y, 22, 19, pasta[0], '', 10, .14) + blob(x - 2, y - 2, 15, 12, pasta[1], '', 9, .18) + L(`M${x - 10} ${y + 2}q8-10 18-2`, '#fff', 2.400, ' stroke-opacity=".5"') + (m.hummus || /hummus/.test(n) ? kropki(x, y, 0, 15, '#b9482a', 14) : kropki(x, y, 0, 15, m.tunczyk ? '#a8704c' : '#c9982a', 12)) + (m.kukurydza ? s('kukurydza', x + 3, y + 2, .7) : '');
       if (m.szynka) t += s('szynka', x + (i ? -3 : 3), y + (pasta ? -9 : 0), 1.300);
@@ -739,7 +737,7 @@ const Obr = (() => {
   const wrap = W => {
     const n = W.n, m = W.m;
     let w = obok(W, '') + (W.h % 2 ? deska(100, 106, 188, 140, 8) : talerz(['granat', 'biel', 'brzosk'][(W.h >> 2) % 3], 88));
-    const srodek = () => { let t = ''; const k = [m.kurczak && 'kurczak', m.wolmiel && 'mielone', m.tunczyk && 'tunczyk', m.jajko && 'jajecznica', m.salata && 'salata', m.kukurydza && 'kukurydza', m.fasola && 'fasola', m.papryka && 'papryka', m.pomidor && 'polpomidor', m.ogorek && 'ogorek', m.serek && 'serek', m.ser && 'ser', m.szynka && 'szynka'].filter(Boolean); const p = [[0, 0], [-10, -6], [10, -7], [-9, 8], [10, 8], [0, -11], [0, 11]]; p.forEach(([x, y], i) => { const q = k[i % k.length]; t += s(q, x, y, q === 'jajecznica' ? .6 : q === 'salata' ? .7 : .65); }); return t; };
+    const srodek = () => { let t = ''; const k = [m.kurczak && 'kurczak', m.wolmiel && 'mielone', m.tunczyk && 'tunczyk', m.jajko && 'jajecznica', m.kukurydza && 'kukurydza', m.fasola && 'fasola', m.papryka && 'papryka', m.pomidor && 'polpomidor', m.ogorek && 'ogorek', m.serek && 'serek', m.ser && 'ser', m.szynka && 'szynka'].filter(Boolean); const p = [[0, 0], [-10, -6], [10, -7], [-9, 8], [10, 8], [0, -11], [0, 11]]; p.forEach(([x, y], i) => { const q = k[i % k.length]; t += s(q, x, y, q === 'jajecznica' ? .6 : 0.65); }); return t; };
     const pol = (x, y, r) => AT(x, y, Q(-52, -22, 112, 58, 28, CIEN, op(.22)) + Q(-58, -30, 112, 60, 29, '#d9a85c') + Q(-56, -29, 106, 53, 26, '#f1cf8e') + [[-36, -12], [-14, 6], [6, -16], [-44, 10], [-4, 14]].map(([a, b]) => blob(a, b, los(5, 9), los(3, 6), '#c4863a', op(.7))).join('') + L('M-28-28Q-44 0-28 28', '#cf9f56', 2) + E(36, 0, 22, 30, '#e8c07c') + E(37, 0, 18, 26, '#8a4a28', op(.35)) + AT(37, 0, srodek(), 0, 1) + E(36, 0, 20, 28, 'none', ' stroke="#f7dda6" stroke-width="5"'), r);
     w += pol(84, 78, -18) + pol(108, 134, 12);
     if (m.jogurt || /sals/.test(n)) w += miseczka(152, 62, 23, /sals|burrito/.test(n) ? '#c9391f' : '#fbf8ee', /sals|burrito/.test(n) ? rozsyp('cebula', 4, 10, 10, 152, 62, .5) + (m.natka ? s('natka', 152, 62, .6) : '') : (m.koperek ? s('koperek', 152, 62, .7) : ''));
@@ -778,7 +776,6 @@ const Obr = (() => {
     let w = obok(W, '') + pergamin(100, 104, 188, 156, -8);
     w += P('M26 112Q30 172 100 174Q170 172 174 112Z', CIEN, op(.22) + ' transform="translate(6 9)"');
     w += P('M24 106Q28 30 100 28Q172 30 176 106Z', '#b9752a') + P('M32 104Q38 42 100 40Q162 42 168 104Z', '#e3a84e') + kropki(100, 74, 0, 36, '#f7dca0', 26) + blob(70, 62, 20, 9, '#f0c074');
-    for (let i = 0; i < 8; i++) w += s('salata', 40 + i * 17, 108 + (i % 2) * 6, 1.200);
     for (let i = 0; i < 9; i++) w += s('kurczak', 44 + i * 14, 112 + (i % 3) * 6, 1.050);
     w += [52, 96, 140].map(x => s('pomidorplaster', x, 128, 1)).join('') + [74, 120, 156].map(x => s('ogorek', x, 130, 1)).join('') + [62, 108, 138].map(x => s('cebula', x, 118, 1.100, 0)).join('') + s('papryka', 86, 128, 1) + L('M38 114q14 14 26 0t26 2t26-2t26 2t20-4', '#fdfaf0', 5);
     w += P('M26 134Q100 150 174 134Q166 176 100 178Q34 176 26 134Z', '#c4812f') + P('M32 138Q100 152 168 138Q158 168 100 170Q42 168 32 138Z', '#e8b25c') + blob(74, 156, 14, 7, '#c4812f', op(.7)) + blob(130, 154, 11, 6, '#c4812f', op(.7));
@@ -809,7 +806,7 @@ const Obr = (() => {
     return w + pieczywoBok;
   };
 
-  const neutralne = W => obok(W, 'widelec') + talerz('biel') + rozsyp('salata', 3, 26, 22) + s('pomidorek', 116, 92, 1.400);
+  const neutralne = W => obok(W, 'widelec') + talerz('biel') + s('pomidorek', 116, 92, 1.400);
 
   // ══ WYBÓR KOMPOZYCJI ══
   const BL = {
@@ -854,9 +851,10 @@ const Obr = (() => {
   function rysuj(d) {
     const n = norm(d.nazwa), typ = d.typ || '';
     const skl = (d.skladniki || []).map(i => norm(i.produkt || i.nazwa)).join('|');
-    const h = hash(String(d.id || d.nazwa));
+    const h = hash(String(d.rysId || d.id || d.nazwa));
     siej(h);
     const m = wykryj(skl, n);
+    if (d.zFrytkami) { m.frytka = true; delete m.ziemniak; }
     mroz = !!m.owoce;
     if (mroz) for (const k of Z_MIESZANKI) delete m[k];
     const [grupa, rys] = wybierz(n, typ, m);
@@ -898,7 +896,7 @@ const Obr = (() => {
   // object-fit:fill: SVG sam zachowuje proporcje (xMidYMid meet) i wypełnia blatem całą ramkę, jak rysunek wstawiony wprost.
   // data-rysunek="<svg>" tylko oznacza, że to ilustracja, a nie zdjęcie.
   const adresy = new Map();
-  const adres = d => { let u = adresy.get(d.id); if (!u) { u = URL.createObjectURL(new Blob([api.svg(d)], { type: 'image/svg+xml' })); adresy.set(d.id, u); } return u; };
+  const adres = d => { const k = d.rysId || d.id; let u = adresy.get(k); if (!u) { u = URL.createObjectURL(new Blob([api.svg(d)], { type: 'image/svg+xml' })); adresy.set(k, u); } return u; };
   const rysunek = d => `<img class="rysunek" data-rysunek="<svg>" loading="lazy" decoding="async" style="object-fit:fill" alt="${String(d.nazwa || '').replace(/[&<>"]/g, '')}" src="${adres(d)}">`;
   // Po starcie rysunki powstają w tle małymi porcjami, żeby pierwsze otwarcie długiej listy nie czekało na rysowanie.
   let wTle = false;
@@ -913,16 +911,18 @@ const Obr = (() => {
     };
     setTimeout(porcja, 800);
   };
+  // Wariant z frytkami: zdjęcie dołączone pokazuje inny dodatek, więc zostaje tylko własne zdjęcie użytkownika albo rysunek.
+  const zdjId = d => d.zFrytkami && !foto.has(d.id) ? d.rysId : d.id;
   const api = {
     foto,
-    svg(d) { if (!cache.has(d.id)) cache.set(d.id, rysuj(d)); return cache.get(d.id); },
-    wnetrze(d) { return znaczek(d.id) || rysunek(d); },
+    svg(d) { const k = d.rysId || d.id; if (!cache.has(k)) cache.set(k, rysuj(d)); return cache.get(k); },
+    wnetrze(d) { return znaczek(zdjId(d)) || rysunek(d); },
     podpis,
     kadr(d, zPodpisem = true) {
-      const u = znaczek(d.id), t = zPodpisem && podpis(d.id);
+      const u = znaczek(zdjId(d)), t = zPodpisem && podpis(zdjId(d));
       return `<span class="obr kadr ${u ? 'foto' : 'zastepczy'}" data-obr="${String(d.id).replace(/"/g, '')}">${u || rysunek(d)}${t ? `<span class="kadr-podpis">${t.replace(/&/g, '&amp;').replace(/</g, '&lt;')}</span>` : ''}</span>`;
     },
-    html(d, klasa = '') { return `<span class="obr ${klasa} ${foto.has(d.id) || zdj.has(d.id) ? 'foto' : ''}" data-obr="${String(d.id).replace(/"/g, '')}">${this.wnetrze(d)}</span>`; },
+    html(d, klasa = '') { return `<span class="obr ${klasa} ${foto.has(d.id) || zdj.has(zdjId(d)) ? 'foto' : ''}" data-obr="${String(d.id).replace(/"/g, '')}">${this.wnetrze(d)}</span>`; },
     maFoto: id => foto.has(id),
     maZdjecie: id => foto.has(id) || zdj.has(id),
     async wczytaj() { try { const r = await fetch('foto/lista.json'); if (r.ok) (await r.json()).forEach(id => { if (!/^k\d/.test(id)) zdj.add(id); }); } catch (e) { /* bez spisu zostają ilustracje */ } try { const r = await fetch('foto/podpisy.json'); if (r.ok) podpisy = await r.json(); } catch (e) { /* bez spisu nie ma podpisów */ } try { const db = await idb(); await new Promise(ok => { const r = db.transaction('f').objectStore('f').openCursor(); r.onsuccess = () => { const c = r.result; if (c) { foto.set(c.key, c.value); c.continue(); } else ok(); }; r.onerror = ok; }); db.close(); } catch (e) { /* bez IndexedDB zdjęcia po prostu nie działają */ } narysujWTle(); },

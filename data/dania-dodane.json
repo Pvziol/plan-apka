@@ -1904,18 +1904,6 @@
     "ref": "s4"
    },
    {
-    "nazwa": "sałata",
-    "produkt": "sałata",
-    "ilosc": 25,
-    "jednostka": "g",
-    "kcal": 4,
-    "bialko": 0,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "świeże",
-    "ref": "s5"
-   },
-   {
     "nazwa": "kukurydza konserwowa",
     "produkt": "kukurydza konserwowa",
     "ilosc": 40,
@@ -1932,11 +1920,11 @@
    "czosnek, sól, pieprz"
   ],
   "razem": {
-   "kcal": 510,
+   "kcal": 506,
    "bialko": 56
   },
   "na_porcje": {
-   "kcal": 510,
+   "kcal": 506,
    "bialko": 56
   },
   "tylko_wybor": true,
@@ -1945,7 +1933,7 @@
   "kroki": [
    "WIECZOREM: kurczaka (175 g) pokrój w paski, dopraw solą, pieprzem i papryką. Usmaż na suchej patelni 6–7 min. Ostudź.",
    "WIECZOREM: skyr (40 g) wymieszaj z odrobiną czosnku i solą — to sos.",
-   "WIECZOREM: tortillę (ok. 25–30 cm) rozłóż na desce i posmaruj sosem, zostawiając 3 cm wolnego brzegu. Ułóż pośrodku pasem sałatę, kurczaka, paprykę w paskach, kukurydzę (40 g) i starty ser (20 g).",
+   "WIECZOREM: tortillę (ok. 25–30 cm) rozłóż na desce i posmaruj sosem, zostawiając 3 cm wolnego brzegu. Ułóż pośrodku pasem kurczaka, paprykę w paskach, kukurydzę (40 g) i starty ser (20 g).",
    "WIECZOREM: zagnij boki tortilli do środka, zwiń ciasno od dołu jak burrito, zawiń w folię (szwem do dołu). Do pracy bierzesz w całości."
   ],
   "odgrzewanie": null,
@@ -2015,11 +2003,6 @@
     ],
     [
      "s2",
-     1.0,
-     0
-    ],
-    [
-     "s5",
      1.0,
      0
     ],
@@ -3186,7 +3169,217 @@
      0
     ]
    ]
-  ]
+  ],
+  "frytki": {
+   "nazwa": "Dorsz pieczony z frytkami i surówką z marchwi",
+   "skladniki": [
+    {
+     "nazwa": "dorsz filet",
+     "produkt": "dorsz filet",
+     "ilosc": 350,
+     "jednostka": "g",
+     "kcal": 280,
+     "bialko": 63,
+     "grupa": null,
+     "uwaga": null,
+     "kategoria": "zamrażarka",
+     "ref": "s0"
+    },
+    {
+     "nazwa": "ziemniaki",
+     "produkt": "ziemniaki",
+     "ilosc": 600,
+     "jednostka": "g",
+     "kcal": 480,
+     "bialko": 12,
+     "grupa": null,
+     "uwaga": null,
+     "kategoria": "zapas",
+     "ref": "s1"
+    },
+    {
+     "nazwa": "oliwa / olej",
+     "produkt": "oliwa / olej",
+     "ilosc": 1,
+     "jednostka": "łyż.",
+     "kcal": 120,
+     "bialko": 0,
+     "grupa": null,
+     "uwaga": null,
+     "kategoria": "zapas",
+     "ref": "s3"
+    },
+    {
+     "nazwa": "marchew",
+     "produkt": "marchew",
+     "ilosc": 2,
+     "jednostka": "szt.",
+     "kcal": 70,
+     "bialko": 2,
+     "grupa": "SURÓWKA",
+     "uwaga": null,
+     "kategoria": "zapas",
+     "ref": "s4"
+    },
+    {
+     "nazwa": "ogórek kiszony",
+     "produkt": "ogórek kiszony",
+     "ilosc": 2,
+     "jednostka": "szt.",
+     "kcal": 20,
+     "bialko": 1,
+     "grupa": null,
+     "uwaga": null,
+     "kategoria": "świeże",
+     "ref": "s5"
+    },
+    {
+     "nazwa": "jogurt naturalny",
+     "produkt": "jogurt naturalny",
+     "ilosc": 100,
+     "jednostka": "g",
+     "kcal": 60,
+     "bialko": 4,
+     "grupa": null,
+     "uwaga": null,
+     "kategoria": "świeże",
+     "ref": "s6"
+    },
+    {
+     "nazwa": "koperek",
+     "produkt": "koperek",
+     "ilosc": 10,
+     "jednostka": "g",
+     "kcal": 0,
+     "bialko": 0,
+     "grupa": null,
+     "uwaga": null,
+     "kategoria": "świeże",
+     "ref": "s7"
+    },
+    {
+     "nazwa": "cytryna (sok)",
+     "produkt": "cytryna",
+     "ilosc": 0.25,
+     "jednostka": "szt.",
+     "kcal": 0,
+     "bialko": 0,
+     "grupa": null,
+     "uwaga": null,
+     "kategoria": "świeże",
+     "ref": "s8"
+    },
+    {
+     "nazwa": "oliwa / olej",
+     "produkt": "oliwa / olej",
+     "ilosc": 1,
+     "jednostka": "łyż.",
+     "kcal": 120,
+     "bialko": 0,
+     "grupa": "FRYTKI",
+     "uwaga": null,
+     "kategoria": "zapas",
+     "ref": "s9"
+    }
+   ],
+   "razem": {
+    "kcal": 1150,
+    "bialko": 82
+   },
+   "czas": "55 min (dorsza rozmroź dzień wcześniej w lodówce)",
+   "sprzet": "piekarnik lub airfryer, tarka",
+   "kroki": [
+    "FRYTKI: ziemniaki (600 g) obierz lub dobrze wyszoruj, pokrój w słupki grubości ok. 1 cm, namocz 10 min w zimnej wodzie i bardzo dokładnie osusz ręcznikiem.",
+    "Frytki wymieszaj z 1 łyżką oliwy i ½ łyżeczki soli. Piekarnik 220°C (góra-dół): 35–40 min w jednej warstwie na papierze, w połowie przemieszaj. Albo airfryer 200°C: 18–22 min w dwóch turach, w połowie potrząśnij koszem.",
+    "Dorsza (350 g) osusz ręcznikiem, podziel na 2 porcje. Natrzyj 1 łyżką oliwy, solą, pieprzem i sokiem z cytryny.",
+    "Dorsza ułóż na kawałku papieru do pieczenia. Piekarnik: dołóż go na osobnej blasze na ostatnie 15 min pieczenia frytek. Airfryer: po frytkach 180°C, 10–12 min (frytki trzymaj w ciepłym piekarniku). Gotowy, gdy rozchodzi się widelcem na płatki.",
+    "SURÓWKA: 2 marchewki zetrzyj na drobnej tarce, dodaj 2 ogórki kiszone w kostce (odciśnięte z soku), 100 g jogurtu, koperek, przeciśnięty czosnek, sól i pieprz."
+   ],
+   "kroki_skl": [
+    [
+     [
+      "s1",
+      1.0,
+      0
+     ]
+    ],
+    [
+     [
+      "s9",
+      1.0,
+      0
+     ]
+    ],
+    [
+     [
+      "s0",
+      1.0,
+      0
+     ],
+     [
+      "s3",
+      1.0,
+      0
+     ],
+     [
+      "s8",
+      1.0,
+      0
+     ]
+    ],
+    [],
+    [
+     [
+      "s4",
+      1.0,
+      0
+     ],
+     [
+      "s5",
+      1.0,
+      0
+     ],
+     [
+      "s6",
+      1.0,
+      0
+     ],
+     [
+      "s7",
+      1.0,
+      0
+     ]
+    ]
+   ],
+   "kroki_liczby": [
+    [
+     [
+      "600 g",
+      "s1",
+      1
+     ]
+    ],
+    [],
+    [
+     [
+      "350 g",
+      "s0",
+      1
+     ]
+    ],
+    [],
+    [
+     [
+      "100 g",
+      "s6",
+      1
+     ]
+    ]
+   ],
+   "odgrzewanie": null,
+   "wieczorem": [],
+   "uwaga": null
+  }
  },
  {
   "id": "poledwiczka-wieprzowa-w-sosie-musztardowym-z-kasza",
@@ -3904,18 +4097,6 @@
     "ref": "s4"
    },
    {
-    "nazwa": "sałata",
-    "produkt": "sałata",
-    "ilosc": 60,
-    "jednostka": "g",
-    "kcal": 9,
-    "bialko": 1,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "świeże",
-    "ref": "s5"
-   },
-   {
     "nazwa": "jogurt naturalny",
     "produkt": "jogurt naturalny",
     "ilosc": 100,
@@ -3944,11 +4125,11 @@
    "czosnek, kmin, papryka wędzona, sól"
   ],
   "razem": {
-   "kcal": 1309,
-   "bialko": 109
+   "kcal": 1300,
+   "bialko": 108
   },
   "na_porcje": {
-   "kcal": 654,
+   "kcal": 650,
    "bialko": 54
   },
   "tylko_wybor": false,
@@ -3959,7 +4140,7 @@
    "Papryki pokrój w paski, cebulę w piórka (cebula tylko na jego porcję — smaż ją osobno z boku patelni).",
    "Na mocnym ogniu smaż kurczaka 5–6 min, odłóż. Na tej samej patelni smaż paprykę 4 min — ma zostać jędrna — a cebulę (tylko na jego porcję) smaż obok, z boku patelni, tyle samo.",
    "SOS: 100 g jogurtu z przeciśniętym czosnkiem, sokiem z limonki i solą.",
-   "Tortille podgrzej po 20 s na suchej patelni. Na każdą tortillę połóż pośrodku sałatę, kurczaka, paprykę i sos (po równo), zagnij dolny brzeg i zwiń."
+   "Tortille podgrzej po 20 s na suchej patelni. Na każdą tortillę połóż pośrodku kurczaka, paprykę i sos (po równo), zagnij dolny brzeg i zwiń."
   ],
   "odgrzewanie": null,
   "uwaga": null,
@@ -4029,11 +4210,6 @@
    [
     [
      "s0",
-     1.0,
-     0
-    ],
-    [
-     "s5",
      1.0,
      0
     ]
@@ -4487,7 +4663,201 @@
      0
     ]
    ]
-  ]
+  ],
+  "frytki": {
+   "nazwa": "Kotleciki mielone z frytkami i mizerią",
+   "skladniki": [
+    {
+     "nazwa": "wieprzowina mielona",
+     "produkt": "wieprzowina mielona",
+     "ilosc": 350,
+     "jednostka": "g",
+     "kcal": 805,
+     "bialko": 60,
+     "grupa": null,
+     "uwaga": null,
+     "kategoria": "zamrażarka",
+     "ref": "s0"
+    },
+    {
+     "nazwa": "jaja",
+     "produkt": "jaja",
+     "ilosc": 1,
+     "jednostka": "szt.",
+     "kcal": 78,
+     "bialko": 6,
+     "grupa": null,
+     "uwaga": null,
+     "kategoria": "świeże",
+     "ref": "s1"
+    },
+    {
+     "nazwa": "oliwa / olej",
+     "produkt": "oliwa / olej",
+     "ilosc": 1,
+     "jednostka": "łyż.",
+     "kcal": 120,
+     "bialko": 0,
+     "grupa": null,
+     "uwaga": null,
+     "kategoria": "zapas",
+     "ref": "s2"
+    },
+    {
+     "nazwa": "ziemniaki",
+     "produkt": "ziemniaki",
+     "ilosc": 500,
+     "jednostka": "g",
+     "kcal": 400,
+     "bialko": 10,
+     "grupa": "FRYTKI",
+     "uwaga": null,
+     "kategoria": "zapas",
+     "ref": "s3"
+    },
+    {
+     "nazwa": "ogórek świeży",
+     "produkt": "ogórek świeży",
+     "ilosc": 2,
+     "jednostka": "szt.",
+     "kcal": 30,
+     "bialko": 2,
+     "grupa": "MIZERIA",
+     "uwaga": null,
+     "kategoria": "świeże",
+     "ref": "s6"
+    },
+    {
+     "nazwa": "jogurt naturalny",
+     "produkt": "jogurt naturalny",
+     "ilosc": 100,
+     "jednostka": "g",
+     "kcal": 60,
+     "bialko": 4,
+     "grupa": null,
+     "uwaga": null,
+     "kategoria": "świeże",
+     "ref": "s7"
+    },
+    {
+     "nazwa": "koperek",
+     "produkt": "koperek",
+     "ilosc": 10,
+     "jednostka": "g",
+     "kcal": 0,
+     "bialko": 0,
+     "grupa": null,
+     "uwaga": null,
+     "kategoria": "świeże",
+     "ref": "s8"
+    },
+    {
+     "nazwa": "oliwa / olej",
+     "produkt": "oliwa / olej",
+     "ilosc": 1,
+     "jednostka": "łyż.",
+     "kcal": 120,
+     "bialko": 0,
+     "grupa": "FRYTKI",
+     "uwaga": null,
+     "kategoria": "zapas",
+     "ref": "s9"
+    }
+   ],
+   "razem": {
+    "kcal": 1613,
+    "bialko": 82
+   },
+   "czas": "55 min",
+   "sprzet": "patelnia, piekarnik lub airfryer",
+   "kroki": [
+    "FRYTKI: ziemniaki (500 g) obierz lub dobrze wyszoruj, pokrój w słupki grubości ok. 1 cm, namocz 10 min w zimnej wodzie i bardzo dokładnie osusz ręcznikiem.",
+    "Frytki wymieszaj z 1 łyżką oliwy i ½ łyżeczki soli. Piekarnik 220°C (góra-dół): 35–40 min w jednej warstwie na papierze, w połowie przemieszaj. Albo airfryer 200°C: 18–22 min w dwóch turach, w połowie potrząśnij koszem.",
+    "Mięso (350 g) wymieszaj z jajkiem, przeciśniętym czosnkiem, majerankiem, ½ łyżeczki soli i pieprzem. Mokrymi dłońmi uformuj 6 płaskich kotlecików (średnica ok. 7–8 cm, grubość 1,5 cm).",
+    "Na średnim ogniu rozgrzej 1 łyżkę oliwy. Smaż kotleciki 4–5 min z każdej strony, aż będą rumiane i ścięte w środku.",
+    "MIZERIA: 2 ogórki pokrój w cienkie plasterki, posól, po 5 min odciśnij wodę. Wymieszaj ze 100 g jogurtu i koperkiem."
+   ],
+   "kroki_skl": [
+    [
+     [
+      "s3",
+      1.0,
+      0
+     ]
+    ],
+    [
+     [
+      "s9",
+      1.0,
+      0
+     ]
+    ],
+    [
+     [
+      "s0",
+      1.0,
+      0
+     ],
+     [
+      "s1",
+      1.0,
+      0
+     ]
+    ],
+    [
+     [
+      "s2",
+      1.0,
+      0
+     ]
+    ],
+    [
+     [
+      "s6",
+      1.0,
+      0
+     ],
+     [
+      "s7",
+      1.0,
+      0
+     ],
+     [
+      "s8",
+      1.0,
+      0
+     ]
+    ]
+   ],
+   "kroki_liczby": [
+    [
+     [
+      "500 g",
+      "s3",
+      1
+     ]
+    ],
+    [],
+    [
+     [
+      "350 g",
+      "s0",
+      1
+     ]
+    ],
+    [],
+    [
+     [
+      "100 g",
+      "s7",
+      1
+     ]
+    ]
+   ],
+   "odgrzewanie": null,
+   "wieczorem": [],
+   "uwaga": null
+  }
  },
  {
   "id": "curry-z-kurczaka-z-ciecierzyca-i-ryzem",
@@ -5659,182 +6029,6 @@
      0
     ]
    ]
-  ]
- },
- {
-  "id": "k9-wisniowo-kakaowy",
-  "typ": "koktajl",
-  "porcje": 2,
-  "kod": "K9",
-  "nazwa": "Owocowo-kakaowy",
-  "dodane": true,
-  "czas": null,
-  "sprzet": null,
-  "skladniki": [
-   {
-    "nazwa": "skyr naturalny",
-    "produkt": "skyr naturalny",
-    "ilosc": 300,
-    "jednostka": "g",
-    "kcal": 189,
-    "bialko": 33,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "świeże",
-    "ref": "s0"
-   },
-   {
-    "nazwa": "mleko 2%",
-    "produkt": "mleko 2%",
-    "ilosc": 250,
-    "jednostka": "ml",
-    "kcal": 125,
-    "bialko": 8,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "świeże",
-    "ref": "s1"
-   },
-   {
-    "nazwa": "odżywka białkowa",
-    "produkt": "odżywka białkowa",
-    "ilosc": 25,
-    "jednostka": "g",
-    "kcal": 100,
-    "bialko": 19,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zapas",
-    "ref": "s2"
-   },
-   {
-    "nazwa": "owoce mrożone",
-    "produkt": "owoce mrożone",
-    "ilosc": 200,
-    "jednostka": "g",
-    "kcal": 100,
-    "bialko": 2,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zamrażarka",
-    "ref": "s3"
-   },
-   {
-    "nazwa": "kakao gorzkie",
-    "produkt": "kakao gorzkie",
-    "ilosc": 2,
-    "jednostka": "łyżecz.",
-    "kcal": 40,
-    "bialko": 2,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zapas",
-    "ref": "s4"
-   },
-   {
-    "nazwa": "miód",
-    "produkt": "miód",
-    "ilosc": 1,
-    "jednostka": "łyż.",
-    "kcal": 60,
-    "bialko": 0,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zapas",
-    "ref": "s5"
-   }
-  ],
-  "przyprawy": [],
-  "razem": {
-   "kcal": 614,
-   "bialko": 64
-  },
-  "na_porcje": {
-   "kcal": 307,
-   "bialko": 32
-  },
-  "tylko_wybor": false,
-  "weekend": false,
-  "warianty": [],
-  "kroki": [
-   "Do kielicha wkładaj w tej kolejności: mleko, skyr, odżywka, kakao gorzkie, miód, na końcu owoce mrożone. Tak blender nie stanie.",
-   "Blenduj 30–45 s na wysokich obrotach, aż będzie gładko. Całość to ok. litra — jeśli kielich jest mniejszy niż 1,5 l, zrób w 2 partiach.",
-   "Za gęsty? Dolej 30–50 ml wody (0 kcal)."
-  ],
-  "odgrzewanie": null,
-  "uwaga": null,
-  "wieczorem": [],
-  "podzial": {
-   "~18:00": {
-    "ona_g": 354,
-    "ona_kcal": 270,
-    "ona_bialko": 28,
-    "on_kcal": 527,
-    "on_bialko": 70,
-    "dosypka": true
-   }
-  },
-  "zrodlo": [
-   "dodane do bazy"
-  ],
-  "wystapienia": [],
-  "masa_g": 805,
-  "pora": "~18:00",
-  "kroki_liczby": [
-   [],
-   [],
-   [
-    [
-     "50 ml",
-     null,
-     1
-    ]
-   ]
-  ],
-  "kroki_skl": [
-   [
-    [
-     "s0",
-     1.0,
-     0
-    ],
-    [
-     "s1",
-     1.0,
-     0
-    ],
-    [
-     "s2",
-     1.0,
-     0
-    ],
-    [
-     "s3",
-     1.0,
-     0
-    ],
-    [
-     "s4",
-     1.0,
-     0
-    ],
-    [
-     "s5",
-     1.0,
-     0
-    ]
-   ],
-   [],
-   []
-  ],
-  "smaki": [
-   "czekolada",
-   "truskawka",
-   "jagoda",
-   "malina",
-   "wanilia",
-   "natural",
-   "kokos"
   ]
  },
  {
@@ -7966,18 +8160,6 @@
     "ref": "s3"
    },
    {
-    "nazwa": "sałata",
-    "produkt": "sałata",
-    "ilosc": 25,
-    "jednostka": "g",
-    "kcal": 4,
-    "bialko": 0,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "świeże",
-    "ref": "s4"
-   },
-   {
     "nazwa": "kukurydza konserwowa",
     "produkt": "kukurydza konserwowa",
     "ilosc": 40,
@@ -8006,11 +8188,11 @@
    "pieprz"
   ],
   "razem": {
-   "kcal": 452,
+   "kcal": 448,
    "bialko": 48
   },
   "na_porcje": {
-   "kcal": 452,
+   "kcal": 448,
    "bialko": 48
   },
   "tylko_wybor": true,
@@ -8019,7 +8201,7 @@
   "kroki": [
    "Tuńczyka odsącz i rozgnieć widelcem z serkiem wiejskim (80 g), odsączoną kukurydzą (40 g), sokiem z cytryny i pieprzem.",
    "Ogórka pokrój w cienkie paski. Tortillę podgrzej 20 s na suchej patelni.",
-   "Na środek tortilli połóż sałatę (25 g), pastę z tuńczyka i ogórka, zostawiając 3 cm wolnego brzegu. Zagnij boki do środka, zwiń ciasno i zawiń w folię."
+   "Na środek tortilli połóż pastę z tuńczyka i ogórka, zostawiając 3 cm wolnego brzegu. Zagnij boki do środka, zwiń ciasno i zawiń w folię."
   ],
   "odgrzewanie": null,
   "uwaga": "Najlepszy na świeżo (weekend). Zrobiony dzień wcześniej mięknie, dlatego apka nie układa go sama w tygodniu — możesz go wybrać ręcznie.",
@@ -8043,13 +8225,7 @@
     ]
    ],
    [],
-   [
-    [
-     "25 g",
-     "s4",
-     1
-    ]
-   ]
+   []
   ],
   "kroki_skl": [
    [
@@ -8086,13 +8262,7 @@
      0
     ]
    ],
-   [
-    [
-     "s4",
-     1.0,
-     0
-    ]
-   ]
+   []
   ]
  },
  {
@@ -9819,18 +9989,6 @@
     "ref": "s6"
    },
    {
-    "nazwa": "sałata",
-    "produkt": "sałata",
-    "ilosc": 40,
-    "jednostka": "g",
-    "kcal": 6,
-    "bialko": 1,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "świeże",
-    "ref": "s7"
-   },
-   {
     "nazwa": "oliwa / olej",
     "produkt": "oliwa / olej",
     "ilosc": 0.5,
@@ -9871,11 +10029,11 @@
    "czosnek 2 ząbki, kmin, papryka wędzona, sól"
   ],
   "razem": {
-   "kcal": 1275,
-   "bialko": 104
+   "kcal": 1269,
+   "bialko": 103
   },
   "na_porcje": {
-   "kcal": 638,
+   "kcal": 634,
    "bialko": 52
   },
   "tylko_wybor": false,
@@ -9886,7 +10044,7 @@
    "Dodaj mięso (350 g) i smaż na mocnym ogniu 7 min, rozbijając łopatką. Dopraw kminem, papryką wędzoną, chili i solą.",
    "Dodaj odsączoną fasolę (100 g) i 50 ml wody, duś 5 min, lekko rozgniatając część fasoli.",
    "SALSA: pomidory krojone (200 g) odcedź z nadmiaru soku z puszki i wymieszaj z sokiem z limonki i solą. SOS: jogurt (100 g) z solą i odrobiną czosnku.",
-   "Tortille (duże, ok. 30 cm, takie „burrito” – mniejsze się nie zamkną) podgrzej 20 s na suchej patelni. Na każdą nałóż mięso z fasolą, sałatę (40 g), ser (30 g), salsę i sos w pasie na środku, zostawiając ok. 5 cm wolnego brzegu. Zegnij boki do środka i zwiń burrito."
+   "Tortille (duże, ok. 30 cm, takie „burrito” – mniejsze się nie zamkną) podgrzej 20 s na suchej patelni. Na każdą nałóż mięso z fasolą, ser (30 g), salsę i sos w pasie na środku, zostawiając ok. 5 cm wolnego brzegu. Zegnij boki do środka i zwiń burrito."
   ],
   "odgrzewanie": null,
   "uwaga": null,
@@ -9930,11 +10088,6 @@
     ]
    ],
    [
-    [
-     "40 g",
-     "s7",
-     1
-    ],
     [
      "30 g",
      "s3",
@@ -9999,11 +10152,6 @@
     ],
     [
      "s3",
-     1.0,
-     0
-    ],
-    [
-     "s7",
      1.0,
      0
     ]
@@ -12181,30 +12329,30 @@
   "typ": "koktajl_maly",
   "porcje": 1,
   "kod": "K15",
-  "nazwa": "Owocowy z granolą (mały)",
+  "nazwa": "Koktajl owocowy (mały)",
   "dodane": true,
   "czas": null,
   "sprzet": null,
   "skladniki": [
    {
-    "nazwa": "skyr naturalny",
-    "produkt": "skyr naturalny",
-    "ilosc": 150,
-    "jednostka": "g",
-    "kcal": 94,
-    "bialko": 16,
+    "nazwa": "mleko 2%",
+    "produkt": "mleko 2%",
+    "ilosc": 175,
+    "jednostka": "ml",
+    "kcal": 88,
+    "bialko": 6,
     "grupa": null,
     "uwaga": null,
     "kategoria": "świeże",
     "ref": "s0"
    },
    {
-    "nazwa": "mleko 2%",
-    "produkt": "mleko 2%",
-    "ilosc": 125,
-    "jednostka": "ml",
-    "kcal": 62,
-    "bialko": 4,
+    "nazwa": "skyr naturalny",
+    "produkt": "skyr naturalny",
+    "ilosc": 100,
+    "jednostka": "g",
+    "kcal": 63,
+    "bialko": 11,
     "grupa": null,
     "uwaga": null,
     "kategoria": "świeże",
@@ -12213,10 +12361,10 @@
    {
     "nazwa": "odżywka białkowa",
     "produkt": "odżywka białkowa",
-    "ilosc": 12.5,
+    "ilosc": 10,
     "jednostka": "g",
-    "kcal": 50,
-    "bialko": 9,
+    "kcal": 40,
+    "bialko": 8,
     "grupa": null,
     "uwaga": null,
     "kategoria": "zapas",
@@ -12225,54 +12373,49 @@
    {
     "nazwa": "owoce mrożone",
     "produkt": "owoce mrożone",
-    "ilosc": 100,
+    "ilosc": 150,
     "jednostka": "g",
     "kcal": 60,
-    "bialko": 1,
+    "bialko": 2,
     "grupa": null,
     "uwaga": null,
     "kategoria": "zamrażarka",
     "ref": "s3"
-   },
-   {
-    "nazwa": "granola",
-    "produkt": "granola",
-    "ilosc": 15,
-    "jednostka": "g",
-    "kcal": 63,
-    "bialko": 2,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zapas",
-    "ref": "s4"
    }
   ],
   "przyprawy": [],
   "razem": {
-   "kcal": 329,
-   "bialko": 32
+   "kcal": 251,
+   "bialko": 27
   },
   "na_porcje": {
-   "kcal": 329,
-   "bialko": 32
+   "kcal": 251,
+   "bialko": 27
   },
   "tylko_wybor": false,
   "weekend": false,
   "warianty": [],
   "kroki": [
-   "Do kielicha wkładaj w tej kolejności: mleko, skyr, odżywka, granola, na końcu owoce mrożone. Tak blender nie stanie.",
+   "Do kielicha wkładaj w tej kolejności: mleko, skyr, odżywka, na końcu owoce mrożone. Tak blender nie stanie.",
    "Blenduj 30–45 s na wysokich obrotach, aż będzie gładko.",
    "Za gęsty? Dolej 30–50 ml wody (0 kcal)."
   ],
   "odgrzewanie": null,
   "uwaga": null,
   "wieczorem": [],
-  "podzial": {},
+  "podzial": {
+   "ona": "wypija całość · 251 kcal, 27 g białka",
+   "on": "nie pije — ma swoje drugie śniadanie (niżej)",
+   "ona_kcal": 251,
+   "ona_bialko": 27,
+   "on_kcal": null,
+   "on_bialko": null
+  },
   "zrodlo": [
    "dodane do bazy"
   ],
   "wystapienia": [],
-  "masa_g": 400,
+  "masa_g": 435,
   "pora": "13:00",
   "kroki_liczby": [
    [],
@@ -12306,22 +12449,23 @@
      "s3",
      1.0,
      0
-    ],
-    [
-     "s4",
-     1.0,
-     0
     ]
    ],
    [],
    []
   ],
   "smaki": [
-   "tropik",
-   "kokos",
-   "banan",
    "wanilia",
-   "natural"
+   "natural",
+   "banan",
+   "ciastko",
+   "cytryna",
+   "czekolada",
+   "jagoda",
+   "kokos",
+   "malina",
+   "tropik",
+   "truskawka"
   ]
  },
  {
@@ -14447,18 +14591,6 @@
     "ref": "s4"
    },
    {
-    "nazwa": "sałata",
-    "produkt": "sałata",
-    "ilosc": 30,
-    "jednostka": "g",
-    "kcal": 5,
-    "bialko": 0,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "świeże",
-    "ref": "s5"
-   },
-   {
     "nazwa": "jogurt naturalny",
     "produkt": "jogurt naturalny",
     "ilosc": 60,
@@ -14487,11 +14619,11 @@
    "kmin, papryka wędzona, sól, pieprz"
   ],
   "razem": {
-   "kcal": 530,
+   "kcal": 525,
    "bialko": 55
   },
   "na_porcje": {
-   "kcal": 530,
+   "kcal": 525,
    "bialko": 55
   },
   "tylko_wybor": false,
@@ -14500,7 +14632,7 @@
   "kroki": [
    "WIECZOREM: ryż (40 g) ugotuj w osolonej wodzie wg opakowania, odcedź i ostudź.",
    "WIECZOREM: kurczaka (175 g) pokrój w kostkę, dopraw kminem, papryką wędzoną, solą i pieprzem. Usmaż na suchej patelni 6–7 min (albo airfryer 190°C, 10 min). Ostudź.",
-   "WIECZOREM: fasolę (100 g) i kukurydzę (50 g) odsącz. Paprykę pokrój w kostkę, sałatę porwij.",
+   "WIECZOREM: fasolę (100 g) i kukurydzę (50 g) odsącz. Paprykę pokrój w kostkę.",
    "WIECZOREM: SOS: jogurt (60 g) z sokiem z limonki, solą i pieprzem. Wymieszaj wszystko, sos zabierz osobno."
   ],
   "odgrzewanie": null,
@@ -14577,11 +14709,6 @@
     ],
     [
      "s4",
-     1.0,
-     0
-    ],
-    [
-     "s5",
      1.0,
      0
     ]
@@ -17120,7 +17247,7 @@
    "Piecz 8–10 min, aż ser się zarumieni. Każda z dwóch długich połówek bagietki to jedna porcja (jeśli nie mieści się na talerzu, przekrój ją w poprzek na pół), smak jak z pizzerii."
   ],
   "odgrzewanie": null,
-  "uwaga": "Najlepsza prosto z piekarnika, póki bagietka chrupie. Do tego świeży ogórek albo sałata jako dodatek.",
+  "uwaga": "Najlepsza prosto z piekarnika, póki bagietka chrupie. Do tego świeży ogórek jako dodatek.",
   "wieczorem": [],
   "podzial": {},
   "zrodlo": [
@@ -18910,737 +19037,11 @@
   ]
  },
  {
-  "id": "k20-pistacjowy-z-miodem-i-wanilia",
-  "typ": "koktajl",
-  "porcje": 2,
-  "kod": "K20",
-  "nazwa": "Pistacjowy z miodem i wanilią",
-  "dodane": true,
-  "czas": null,
-  "sprzet": null,
-  "skladniki": [
-   {
-    "nazwa": "mleko 2%",
-    "produkt": "mleko 2%",
-    "ilosc": 250,
-    "jednostka": "ml",
-    "kcal": 125,
-    "bialko": 8,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "świeże",
-    "ref": "s0"
-   },
-   {
-    "nazwa": "skyr naturalny",
-    "produkt": "skyr naturalny",
-    "ilosc": 300,
-    "jednostka": "g",
-    "kcal": 189,
-    "bialko": 33,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "świeże",
-    "ref": "s1"
-   },
-   {
-    "nazwa": "odżywka pistacjowa (lub waniliowa)",
-    "produkt": "odżywka białkowa",
-    "ilosc": 30,
-    "jednostka": "g",
-    "kcal": 120,
-    "bialko": 22,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zapas",
-    "ref": "s2"
-   },
-   {
-    "nazwa": "pistacje",
-    "produkt": "pistacje",
-    "ilosc": 25,
-    "jednostka": "g",
-    "kcal": 148,
-    "bialko": 5,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zapas",
-    "ref": "s3"
-   },
-   {
-    "nazwa": "miód",
-    "produkt": "miód",
-    "ilosc": 1,
-    "jednostka": "łyż.",
-    "kcal": 60,
-    "bialko": 0,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zapas",
-    "ref": "s4"
-   }
-  ],
-  "przyprawy": [],
-  "razem": {
-   "kcal": 642,
-   "bialko": 68
-  },
-  "na_porcje": {
-   "kcal": 321,
-   "bialko": 34
-  },
-  "tylko_wybor": false,
-  "weekend": false,
-  "warianty": [],
-  "kroki": [
-   "Do kielicha wkładaj w tej kolejności: mleko, skyr, odżywka, miód, na końcu pistacje (bez skorupek, niesolone). Tak blender nie stanie.",
-   "Blenduj 30–45 s na wysokich obrotach, aż będzie gładko.",
-   "Za gęsty? Dolej 30–50 ml wody (0 kcal)."
-  ],
-  "odgrzewanie": null,
-  "uwaga": "Bez owoców: pistacja najlepiej smakuje sama.",
-  "wieczorem": [],
-  "podzial": {
-   "13:00": {
-    "ona": "nalej do szklanki na wadze 263 g — 270 kcal, 29 g białka",
-    "on": "reszta kielicha, BEZ dosypki — 372 kcal, 39 g białka",
-    "ona_g": 263,
-    "ona_kcal": 270,
-    "ona_bialko": 29,
-    "on_kcal": 372,
-    "on_bialko": 39,
-    "dosypka": false
-   },
-   "~18:00": {
-    "ona": "nalej do szklanki na wadze 263 g — 270 kcal, 29 g białka",
-    "on": "do reszty w kielichu dosyp 30 g odżywki + 100 g skyru, zblenduj 10 s, wypij — 555 kcal, 72 g białka",
-    "ona_g": 263,
-    "ona_kcal": 270,
-    "ona_bialko": 29,
-    "on_kcal": 555,
-    "on_bialko": 72,
-    "dosypka": true
-   }
-  },
-  "zrodlo": [
-   "dodane do bazy"
-  ],
-  "wystapienia": [],
-  "masa_g": 625,
-  "pora": "13:00",
-  "smaki": [
-   "pistacja",
-   "wanilia",
-   "natural",
-   "kokos",
-   "karmel"
-  ],
-  "kroki_liczby": [
-   [],
-   [],
-   [
-    [
-     "50 ml",
-     null,
-     1
-    ]
-   ]
-  ],
-  "kroki_skl": [
-   [
-    [
-     "s0",
-     1.0,
-     0
-    ],
-    [
-     "s1",
-     1.0,
-     0
-    ],
-    [
-     "s2",
-     1.0,
-     0
-    ],
-    [
-     "s3",
-     1.0,
-     0
-    ],
-    [
-     "s4",
-     1.0,
-     0
-    ]
-   ],
-   [],
-   []
-  ]
- },
- {
-  "id": "k21-pistacjowo-czekoladowy",
-  "typ": "koktajl",
-  "porcje": 2,
-  "kod": "K21",
-  "nazwa": "Pistacjowo-czekoladowy",
-  "dodane": true,
-  "czas": null,
-  "sprzet": null,
-  "skladniki": [
-   {
-    "nazwa": "mleko 2%",
-    "produkt": "mleko 2%",
-    "ilosc": 250,
-    "jednostka": "ml",
-    "kcal": 125,
-    "bialko": 8,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "świeże",
-    "ref": "s0"
-   },
-   {
-    "nazwa": "skyr naturalny",
-    "produkt": "skyr naturalny",
-    "ilosc": 300,
-    "jednostka": "g",
-    "kcal": 189,
-    "bialko": 33,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "świeże",
-    "ref": "s1"
-   },
-   {
-    "nazwa": "odżywka pistacjowa lub czekoladowa",
-    "produkt": "odżywka białkowa",
-    "ilosc": 30,
-    "jednostka": "g",
-    "kcal": 120,
-    "bialko": 22,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zapas",
-    "ref": "s2"
-   },
-   {
-    "nazwa": "pistacje",
-    "produkt": "pistacje",
-    "ilosc": 20,
-    "jednostka": "g",
-    "kcal": 118,
-    "bialko": 4,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zapas",
-    "ref": "s3"
-   },
-   {
-    "nazwa": "kakao gorzkie",
-    "produkt": "kakao gorzkie",
-    "ilosc": 1,
-    "jednostka": "łyżecz.",
-    "kcal": 20,
-    "bialko": 1,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zapas",
-    "ref": "s4"
-   },
-   {
-    "nazwa": "gorzka czekolada",
-    "produkt": "gorzka czekolada",
-    "ilosc": 10,
-    "jednostka": "g",
-    "kcal": 55,
-    "bialko": 1,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zapas",
-    "ref": "s5"
-   }
-  ],
-  "przyprawy": [],
-  "razem": {
-   "kcal": 627,
-   "bialko": 69
-  },
-  "na_porcje": {
-   "kcal": 314,
-   "bialko": 34
-  },
-  "tylko_wybor": false,
-  "weekend": false,
-  "warianty": [],
-  "kroki": [
-   "Do kielicha wkładaj w tej kolejności: mleko, skyr, odżywka, kakao, czekolada, na końcu pistacje. Tak blender nie stanie.",
-   "Blenduj 30–45 s na wysokich obrotach, aż będzie gładko.",
-   "Za gęsty? Dolej 30–50 ml wody (0 kcal)."
-  ],
-  "odgrzewanie": null,
-  "uwaga": "Bez owoców. Czekoladę połam na kostki, blender poradzi sobie szybciej.",
-  "wieczorem": [],
-  "podzial": {
-   "13:00": {
-    "ona": "nalej do szklanki na wadze 265 g — 270 kcal, 30 g białka",
-    "on": "reszta kielicha, BEZ dosypki — 357 kcal, 39 g białka",
-    "ona_g": 265,
-    "ona_kcal": 270,
-    "ona_bialko": 30,
-    "on_kcal": 357,
-    "on_bialko": 39,
-    "dosypka": false
-   },
-   "~18:00": {
-    "ona": "nalej do szklanki na wadze 265 g — 270 kcal, 30 g białka",
-    "on": "do reszty w kielichu dosyp 30 g odżywki + 100 g skyru, zblenduj 10 s, wypij — 540 kcal, 72 g białka",
-    "ona_g": 265,
-    "ona_kcal": 270,
-    "ona_bialko": 30,
-    "on_kcal": 540,
-    "on_bialko": 72,
-    "dosypka": true
-   }
-  },
-  "zrodlo": [
-   "dodane do bazy"
-  ],
-  "wystapienia": [],
-  "masa_g": 615,
-  "pora": "13:00",
-  "smaki": [
-   "pistacja",
-   "czekolada",
-   "wanilia",
-   "natural",
-   "ciastko"
-  ],
-  "kroki_liczby": [
-   [],
-   [],
-   [
-    [
-     "50 ml",
-     null,
-     1
-    ]
-   ]
-  ],
-  "kroki_skl": [
-   [
-    [
-     "s0",
-     1.0,
-     0
-    ],
-    [
-     "s1",
-     1.0,
-     0
-    ],
-    [
-     "s2",
-     1.0,
-     0
-    ],
-    [
-     "s3",
-     1.0,
-     0
-    ],
-    [
-     "s4",
-     1.0,
-     0
-    ],
-    [
-     "s5",
-     1.0,
-     0
-    ]
-   ],
-   [],
-   []
-  ]
- },
- {
-  "id": "k22-pistacjowo-kokosowy",
-  "typ": "koktajl",
-  "porcje": 2,
-  "kod": "K22",
-  "nazwa": "Pistacjowo-kokosowy",
-  "dodane": true,
-  "czas": null,
-  "sprzet": null,
-  "skladniki": [
-   {
-    "nazwa": "mleko 2%",
-    "produkt": "mleko 2%",
-    "ilosc": 200,
-    "jednostka": "ml",
-    "kcal": 100,
-    "bialko": 6,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "świeże",
-    "ref": "s0"
-   },
-   {
-    "nazwa": "mleko kokosowe (puszka)",
-    "produkt": "mleko kokosowe (puszka)",
-    "ilosc": 50,
-    "jednostka": "ml",
-    "kcal": 90,
-    "bialko": 1,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zapas",
-    "ref": "s1"
-   },
-   {
-    "nazwa": "skyr naturalny",
-    "produkt": "skyr naturalny",
-    "ilosc": 300,
-    "jednostka": "g",
-    "kcal": 189,
-    "bialko": 33,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "świeże",
-    "ref": "s2"
-   },
-   {
-    "nazwa": "odżywka pistacjowa lub kokosowa",
-    "produkt": "odżywka białkowa",
-    "ilosc": 30,
-    "jednostka": "g",
-    "kcal": 120,
-    "bialko": 22,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zapas",
-    "ref": "s3"
-   },
-   {
-    "nazwa": "pistacje",
-    "produkt": "pistacje",
-    "ilosc": 20,
-    "jednostka": "g",
-    "kcal": 118,
-    "bialko": 4,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zapas",
-    "ref": "s4"
-   },
-   {
-    "nazwa": "wiórki kokosowe",
-    "produkt": "wiórki kokosowe",
-    "ilosc": 10,
-    "jednostka": "g",
-    "kcal": 65,
-    "bialko": 1,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zapas",
-    "ref": "s5"
-   }
-  ],
-  "przyprawy": [],
-  "razem": {
-   "kcal": 682,
-   "bialko": 67
-  },
-  "na_porcje": {
-   "kcal": 341,
-   "bialko": 34
-  },
-  "tylko_wybor": false,
-  "weekend": false,
-  "warianty": [],
-  "kroki": [
-   "Do kielicha wkładaj w tej kolejności: mleko, mleko kokosowe (przed użyciem wymieszaj w puszce), skyr, odżywka, wiórki, na końcu pistacje. Tak blender nie stanie.",
-   "Blenduj 30–45 s na wysokich obrotach, aż będzie gładko.",
-   "Za gęsty? Dolej 30–50 ml wody (0 kcal)."
-  ],
-  "odgrzewanie": null,
-  "uwaga": "Bez owoców. Resztę mleka kokosowego z puszki możesz zamrozić w kostkach.",
-  "wieczorem": [],
-  "podzial": {
-   "13:00": {
-    "ona": "nalej do szklanki na wadze 241 g — 270 kcal, 27 g białka",
-    "on": "reszta kielicha, BEZ dosypki — 412 kcal, 40 g białka",
-    "ona_g": 241,
-    "ona_kcal": 270,
-    "ona_bialko": 27,
-    "on_kcal": 412,
-    "on_bialko": 40,
-    "dosypka": false
-   },
-   "~18:00": {
-    "ona": "nalej do szklanki na wadze 241 g — 270 kcal, 27 g białka",
-    "on": "do reszty w kielichu dosyp 30 g odżywki + 100 g skyru, zblenduj 10 s, wypij — 595 kcal, 73 g białka",
-    "ona_g": 241,
-    "ona_kcal": 270,
-    "ona_bialko": 27,
-    "on_kcal": 595,
-    "on_bialko": 73,
-    "dosypka": true
-   }
-  },
-  "zrodlo": [
-   "dodane do bazy"
-  ],
-  "wystapienia": [],
-  "masa_g": 610,
-  "pora": "13:00",
-  "smaki": [
-   "pistacja",
-   "kokos",
-   "wanilia",
-   "natural"
-  ],
-  "kroki_liczby": [
-   [],
-   [],
-   [
-    [
-     "50 ml",
-     null,
-     1
-    ]
-   ]
-  ],
-  "kroki_skl": [
-   [
-    [
-     "s0",
-     1.0,
-     0
-    ],
-    [
-     "s1",
-     1.0,
-     0
-    ],
-    [
-     "s2",
-     1.0,
-     0
-    ],
-    [
-     "s3",
-     1.0,
-     0
-    ],
-    [
-     "s4",
-     1.0,
-     0
-    ],
-    [
-     "s5",
-     1.0,
-     0
-    ]
-   ],
-   [],
-   []
-  ]
- },
- {
-  "id": "k23-pistacjowe-latte",
-  "typ": "koktajl",
-  "porcje": 2,
-  "kod": "K23",
-  "nazwa": "Pistacjowe latte (z kawą)",
-  "dodane": true,
-  "czas": null,
-  "sprzet": null,
-  "skladniki": [
-   {
-    "nazwa": "mleko 2%",
-    "produkt": "mleko 2%",
-    "ilosc": 250,
-    "jednostka": "ml",
-    "kcal": 125,
-    "bialko": 8,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "świeże",
-    "ref": "s0"
-   },
-   {
-    "nazwa": "skyr naturalny",
-    "produkt": "skyr naturalny",
-    "ilosc": 300,
-    "jednostka": "g",
-    "kcal": 189,
-    "bialko": 33,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "świeże",
-    "ref": "s1"
-   },
-   {
-    "nazwa": "odżywka pistacjowa lub waniliowa",
-    "produkt": "odżywka białkowa",
-    "ilosc": 30,
-    "jednostka": "g",
-    "kcal": 120,
-    "bialko": 22,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zapas",
-    "ref": "s2"
-   },
-   {
-    "nazwa": "pistacje",
-    "produkt": "pistacje",
-    "ilosc": 20,
-    "jednostka": "g",
-    "kcal": 118,
-    "bialko": 4,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zapas",
-    "ref": "s3"
-   },
-   {
-    "nazwa": "kawa rozpuszczalna",
-    "produkt": "kawa rozpuszczalna",
-    "ilosc": 1,
-    "jednostka": "łyżecz.",
-    "kcal": 5,
-    "bialko": 0,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zapas",
-    "ref": "s4"
-   },
-   {
-    "nazwa": "miód",
-    "produkt": "miód",
-    "ilosc": 1,
-    "jednostka": "łyż.",
-    "kcal": 60,
-    "bialko": 0,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zapas",
-    "ref": "s5"
-   }
-  ],
-  "przyprawy": [],
-  "razem": {
-   "kcal": 617,
-   "bialko": 67
-  },
-  "na_porcje": {
-   "kcal": 308,
-   "bialko": 34
-  },
-  "tylko_wybor": false,
-  "weekend": false,
-  "warianty": [],
-  "kroki": [
-   "Do kielicha wkładaj w tej kolejności: mleko, skyr, odżywka, kawa rozpuszczalna, miód, na końcu pistacje. Tak blender nie stanie.",
-   "Blenduj 30–45 s na wysokich obrotach, aż będzie gładko.",
-   "Za gęsty? Dolej 30–50 ml wody (0 kcal)."
-  ],
-  "odgrzewanie": null,
-  "uwaga": "Bez owoców. Kawę rozpuść wcześniej w łyżce ciepłej wody.",
-  "wieczorem": [],
-  "podzial": {
-   "13:00": {
-    "ona": "nalej do szklanki na wadze 274 g — 270 kcal, 29 g białka",
-    "on": "reszta kielicha, BEZ dosypki — 347 kcal, 38 g białka",
-    "ona_g": 274,
-    "ona_kcal": 270,
-    "ona_bialko": 29,
-    "on_kcal": 347,
-    "on_bialko": 38,
-    "dosypka": false
-   },
-   "~18:00": {
-    "ona": "nalej do szklanki na wadze 274 g — 270 kcal, 29 g białka",
-    "on": "do reszty w kielichu dosyp 30 g odżywki + 100 g skyru, zblenduj 10 s, wypij — 530 kcal, 71 g białka",
-    "ona_g": 274,
-    "ona_kcal": 270,
-    "ona_bialko": 29,
-    "on_kcal": 530,
-    "on_bialko": 71,
-    "dosypka": true
-   }
-  },
-  "zrodlo": [
-   "dodane do bazy"
-  ],
-  "wystapienia": [],
-  "masa_g": 625,
-  "pora": "13:00",
-  "smaki": [
-   "pistacja",
-   "kawa",
-   "wanilia",
-   "natural",
-   "karmel"
-  ],
-  "kroki_liczby": [
-   [],
-   [],
-   [
-    [
-     "50 ml",
-     null,
-     1
-    ]
-   ]
-  ],
-  "kroki_skl": [
-   [
-    [
-     "s0",
-     1.0,
-     0
-    ],
-    [
-     "s1",
-     1.0,
-     0
-    ],
-    [
-     "s2",
-     1.0,
-     0
-    ],
-    [
-     "s3",
-     1.0,
-     0
-    ],
-    [
-     "s4",
-     1.0,
-     0
-    ],
-    [
-     "s5",
-     1.0,
-     0
-    ]
-   ],
-   [],
-   []
-  ]
- },
- {
   "id": "k24-pistacjowy-z-daktylami",
   "typ": "koktajl",
   "porcje": 2,
   "kod": "K24",
-  "nazwa": "Pistacjowy z daktylami",
+  "nazwa": "Koktajl daktylowy",
   "dodane": true,
   "czas": null,
   "sprzet": null,
@@ -19648,10 +19049,10 @@
    {
     "nazwa": "mleko 2%",
     "produkt": "mleko 2%",
-    "ilosc": 250,
+    "ilosc": 350,
     "jednostka": "ml",
-    "kcal": 125,
-    "bialko": 8,
+    "kcal": 175,
+    "bialko": 11,
     "grupa": null,
     "uwaga": null,
     "kategoria": "świeże",
@@ -19660,91 +19061,79 @@
    {
     "nazwa": "skyr naturalny",
     "produkt": "skyr naturalny",
-    "ilosc": 300,
+    "ilosc": 200,
     "jednostka": "g",
-    "kcal": 189,
-    "bialko": 33,
+    "kcal": 126,
+    "bialko": 22,
     "grupa": null,
     "uwaga": null,
     "kategoria": "świeże",
     "ref": "s1"
    },
    {
-    "nazwa": "odżywka pistacjowa lub waniliowa",
+    "nazwa": "odżywka białkowa",
     "produkt": "odżywka białkowa",
-    "ilosc": 30,
+    "ilosc": 20,
     "jednostka": "g",
-    "kcal": 120,
-    "bialko": 22,
+    "kcal": 80,
+    "bialko": 15,
     "grupa": null,
     "uwaga": null,
     "kategoria": "zapas",
     "ref": "s2"
-   },
-   {
-    "nazwa": "pistacje",
-    "produkt": "pistacje",
-    "ilosc": 20,
-    "jednostka": "g",
-    "kcal": 118,
-    "bialko": 4,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zapas",
-    "ref": "s3"
    },
    {
     "nazwa": "daktyle",
     "produkt": "daktyle",
-    "ilosc": 25,
+    "ilosc": 60,
     "jednostka": "g",
-    "kcal": 70,
+    "kcal": 168,
     "bialko": 0,
     "grupa": null,
     "uwaga": null,
     "kategoria": "zapas",
-    "ref": "s4"
+    "ref": "s3"
    }
   ],
   "przyprawy": [],
   "razem": {
-   "kcal": 622,
-   "bialko": 67
+   "kcal": 549,
+   "bialko": 48
   },
   "na_porcje": {
-   "kcal": 311,
-   "bialko": 34
+   "kcal": 274,
+   "bialko": 24
   },
   "tylko_wybor": false,
   "weekend": false,
   "warianty": [],
   "kroki": [
-   "Do kielicha wkładaj w tej kolejności: mleko, skyr, odżywka, daktyle (bez pestek, najlepiej namoczone), na końcu pistacje. Tak blender nie stanie.",
+   "Do kielicha wkładaj w tej kolejności: mleko, skyr, odżywka, na końcu daktyle (bez pestek). Tak blender nie stanie.",
    "Blenduj 30–45 s na wysokich obrotach, aż będzie gładko.",
    "Za gęsty? Dolej 30–50 ml wody (0 kcal)."
   ],
   "odgrzewanie": null,
-  "uwaga": "Bez owoców świeżych: daktyle słodzą, więc miodu nie trzeba.",
+  "uwaga": null,
   "wieczorem": [],
   "podzial": {
    "13:00": {
-    "ona": "nalej do szklanki na wadze 271 g — 270 kcal, 29 g białka",
-    "on": "reszta kielicha, BEZ dosypki — 352 kcal, 38 g białka",
-    "ona_g": 271,
+    "ona": "nalej do szklanki na wadze 310 g · 270 kcal, 24 g białka",
+    "ona_g": 310,
     "ona_kcal": 270,
-    "ona_bialko": 29,
-    "on_kcal": 352,
-    "on_bialko": 38,
+    "ona_bialko": 24,
+    "on": "reszta kielicha, BEZ dosypki · 279 kcal, 24 g białka",
+    "on_kcal": 279,
+    "on_bialko": 24,
     "dosypka": false
    },
    "~18:00": {
-    "ona": "nalej do szklanki na wadze 271 g — 270 kcal, 29 g białka",
-    "on": "do reszty w kielichu dosyp 30 g odżywki + 100 g skyru, zblenduj 10 s, wypij — 535 kcal, 71 g białka",
-    "ona_g": 271,
+    "ona": "nalej do szklanki na wadze 310 g · 270 kcal, 24 g białka",
+    "ona_g": 310,
     "ona_kcal": 270,
-    "ona_bialko": 29,
-    "on_kcal": 535,
-    "on_bialko": 71,
+    "ona_bialko": 24,
+    "on": "do reszty w kielichu dosyp 30 g odżywki + 100 g skyru, zblenduj 10 s, wypij · 462 kcal, 58 g białka",
+    "on_kcal": 462,
+    "on_bialko": 58,
     "dosypka": true
    }
   },
@@ -19752,14 +19141,16 @@
    "dodane do bazy"
   ],
   "wystapienia": [],
-  "masa_g": 625,
+  "masa_g": 630,
   "pora": "13:00",
   "smaki": [
-   "pistacja",
+   "wanilia",
+   "natural",
+   "ciastko",
    "karmel",
-   "wanilia",
-   "natural",
-   "orzech"
+   "kawa",
+   "orzech",
+   "pistacja"
   ],
   "kroki_liczby": [
    [],
@@ -19791,586 +19182,6 @@
     ],
     [
      "s3",
-     1.0,
-     0
-    ],
-    [
-     "s4",
-     1.0,
-     0
-    ]
-   ],
-   [],
-   []
-  ]
- },
- {
-  "id": "k25-kokosowo-czekoladowy",
-  "typ": "koktajl",
-  "porcje": 2,
-  "kod": "K25",
-  "nazwa": "Kokosowo-czekoladowy (jak batonik)",
-  "dodane": true,
-  "czas": null,
-  "sprzet": null,
-  "skladniki": [
-   {
-    "nazwa": "mleko 2%",
-    "produkt": "mleko 2%",
-    "ilosc": 200,
-    "jednostka": "ml",
-    "kcal": 100,
-    "bialko": 6,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "świeże",
-    "ref": "s0"
-   },
-   {
-    "nazwa": "mleko kokosowe (puszka)",
-    "produkt": "mleko kokosowe (puszka)",
-    "ilosc": 50,
-    "jednostka": "ml",
-    "kcal": 90,
-    "bialko": 1,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zapas",
-    "ref": "s1"
-   },
-   {
-    "nazwa": "skyr naturalny",
-    "produkt": "skyr naturalny",
-    "ilosc": 300,
-    "jednostka": "g",
-    "kcal": 189,
-    "bialko": 33,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "świeże",
-    "ref": "s2"
-   },
-   {
-    "nazwa": "odżywka kokosowa lub czekoladowa",
-    "produkt": "odżywka białkowa",
-    "ilosc": 30,
-    "jednostka": "g",
-    "kcal": 120,
-    "bialko": 22,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zapas",
-    "ref": "s3"
-   },
-   {
-    "nazwa": "kakao gorzkie",
-    "produkt": "kakao gorzkie",
-    "ilosc": 2,
-    "jednostka": "łyżecz.",
-    "kcal": 40,
-    "bialko": 2,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zapas",
-    "ref": "s4"
-   },
-   {
-    "nazwa": "wiórki kokosowe",
-    "produkt": "wiórki kokosowe",
-    "ilosc": 15,
-    "jednostka": "g",
-    "kcal": 98,
-    "bialko": 1,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zapas",
-    "ref": "s5"
-   },
-   {
-    "nazwa": "miód",
-    "produkt": "miód",
-    "ilosc": 1,
-    "jednostka": "łyż.",
-    "kcal": 60,
-    "bialko": 0,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zapas",
-    "ref": "s6"
-   }
-  ],
-  "przyprawy": [],
-  "razem": {
-   "kcal": 696,
-   "bialko": 65
-  },
-  "na_porcje": {
-   "kcal": 348,
-   "bialko": 32
-  },
-  "tylko_wybor": false,
-  "weekend": false,
-  "warianty": [],
-  "kroki": [
-   "Do kielicha wkładaj w tej kolejności: mleko, mleko kokosowe, skyr, odżywka, kakao, miód, na końcu wiórki. Tak blender nie stanie.",
-   "Blenduj 30–45 s na wysokich obrotach, aż będzie gładko.",
-   "Za gęsty? Dolej 30–50 ml wody (0 kcal)."
-  ],
-  "odgrzewanie": null,
-  "uwaga": "Bez owoców.",
-  "wieczorem": [],
-  "podzial": {
-   "13:00": {
-    "ona": "nalej do szklanki na wadze 242 g — 270 kcal, 25 g białka",
-    "on": "reszta kielicha, BEZ dosypki — 426 kcal, 40 g białka",
-    "ona_g": 242,
-    "ona_kcal": 270,
-    "ona_bialko": 25,
-    "on_kcal": 426,
-    "on_bialko": 40,
-    "dosypka": false
-   },
-   "~18:00": {
-    "ona": "nalej do szklanki na wadze 242 g — 270 kcal, 25 g białka",
-    "on": "do reszty w kielichu dosyp 30 g odżywki + 100 g skyru, zblenduj 10 s, wypij — 609 kcal, 73 g białka",
-    "ona_g": 242,
-    "ona_kcal": 270,
-    "ona_bialko": 25,
-    "on_kcal": 609,
-    "on_bialko": 73,
-    "dosypka": true
-   }
-  },
-  "zrodlo": [
-   "dodane do bazy"
-  ],
-  "wystapienia": [],
-  "masa_g": 625,
-  "pora": "13:00",
-  "smaki": [
-   "kokos",
-   "czekolada",
-   "wanilia",
-   "natural",
-   "ciastko"
-  ],
-  "kroki_liczby": [
-   [],
-   [],
-   [
-    [
-     "50 ml",
-     null,
-     1
-    ]
-   ]
-  ],
-  "kroki_skl": [
-   [
-    [
-     "s0",
-     1.0,
-     0
-    ],
-    [
-     "s1",
-     1.0,
-     0
-    ],
-    [
-     "s2",
-     1.0,
-     0
-    ],
-    [
-     "s3",
-     1.0,
-     0
-    ],
-    [
-     "s4",
-     1.0,
-     0
-    ],
-    [
-     "s5",
-     1.0,
-     0
-    ],
-    [
-     "s6",
-     1.0,
-     0
-    ]
-   ],
-   [],
-   []
-  ]
- },
- {
-  "id": "k26-kokosowy-z-ananasem",
-  "typ": "koktajl",
-  "porcje": 2,
-  "kod": "K26",
-  "nazwa": "Kokosowy z owocami (piña colada)",
-  "dodane": true,
-  "czas": null,
-  "sprzet": null,
-  "skladniki": [
-   {
-    "nazwa": "mleko 2%",
-    "produkt": "mleko 2%",
-    "ilosc": 150,
-    "jednostka": "ml",
-    "kcal": 75,
-    "bialko": 5,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "świeże",
-    "ref": "s0"
-   },
-   {
-    "nazwa": "mleko kokosowe (puszka)",
-    "produkt": "mleko kokosowe (puszka)",
-    "ilosc": 60,
-    "jednostka": "ml",
-    "kcal": 108,
-    "bialko": 1,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zapas",
-    "ref": "s1"
-   },
-   {
-    "nazwa": "skyr naturalny",
-    "produkt": "skyr naturalny",
-    "ilosc": 300,
-    "jednostka": "g",
-    "kcal": 189,
-    "bialko": 33,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "świeże",
-    "ref": "s2"
-   },
-   {
-    "nazwa": "odżywka kokosowa lub waniliowa",
-    "produkt": "odżywka białkowa",
-    "ilosc": 30,
-    "jednostka": "g",
-    "kcal": 120,
-    "bialko": 22,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zapas",
-    "ref": "s3"
-   },
-   {
-    "nazwa": "owoce mrożone",
-    "produkt": "owoce mrożone",
-    "ilosc": 150,
-    "jednostka": "g",
-    "kcal": 60,
-    "bialko": 1,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zamrażarka",
-    "ref": "s4"
-   },
-   {
-    "nazwa": "wiórki kokosowe",
-    "produkt": "wiórki kokosowe",
-    "ilosc": 10,
-    "jednostka": "g",
-    "kcal": 65,
-    "bialko": 1,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zapas",
-    "ref": "s5"
-   }
-  ],
-  "przyprawy": [],
-  "razem": {
-   "kcal": 617,
-   "bialko": 63
-  },
-  "na_porcje": {
-   "kcal": 308,
-   "bialko": 32
-  },
-  "tylko_wybor": false,
-  "weekend": false,
-  "warianty": [],
-  "kroki": [
-   "Do kielicha wkładaj w tej kolejności: mleko, mleko kokosowe, skyr, odżywka, wiórki, na końcu mrożone owoce. Tak blender nie stanie.",
-   "Blenduj 30–45 s na wysokich obrotach, aż będzie gładko.",
-   "Za gęsty? Dolej 30–50 ml wody (0 kcal)."
-  ],
-  "odgrzewanie": null,
-  "uwaga": "Owoce: mrożona mieszanka, ta sama co do innych koktajli. Pasuje do kokosa.",
-  "wieczorem": [],
-  "podzial": {
-   "13:00": {
-    "ona": "nalej do szklanki na wadze 306 g — 270 kcal, 28 g białka",
-    "on": "reszta kielicha, BEZ dosypki — 347 kcal, 35 g białka",
-    "ona_g": 306,
-    "ona_kcal": 270,
-    "ona_bialko": 28,
-    "on_kcal": 347,
-    "on_bialko": 35,
-    "dosypka": false
-   },
-   "~18:00": {
-    "ona": "nalej do szklanki na wadze 306 g — 270 kcal, 28 g białka",
-    "on": "do reszty w kielichu dosyp 30 g odżywki + 100 g skyru, zblenduj 10 s, wypij — 530 kcal, 68 g białka",
-    "ona_g": 306,
-    "ona_kcal": 270,
-    "ona_bialko": 28,
-    "on_kcal": 530,
-    "on_bialko": 68,
-    "dosypka": true
-   }
-  },
-  "zrodlo": [
-   "dodane do bazy"
-  ],
-  "wystapienia": [],
-  "masa_g": 700,
-  "pora": "13:00",
-  "smaki": [
-   "kokos",
-   "tropik",
-   "banan",
-   "wanilia",
-   "natural"
-  ],
-  "kroki_liczby": [
-   [],
-   [],
-   [
-    [
-     "50 ml",
-     null,
-     1
-    ]
-   ]
-  ],
-  "kroki_skl": [
-   [
-    [
-     "s0",
-     1.0,
-     0
-    ],
-    [
-     "s1",
-     1.0,
-     0
-    ],
-    [
-     "s2",
-     1.0,
-     0
-    ],
-    [
-     "s3",
-     1.0,
-     0
-    ],
-    [
-     "s4",
-     1.0,
-     0
-    ],
-    [
-     "s5",
-     1.0,
-     0
-    ]
-   ],
-   [],
-   []
-  ]
- },
- {
-  "id": "k27-kokosowo-mango",
-  "typ": "koktajl",
-  "porcje": 2,
-  "kod": "K27",
-  "nazwa": "Kokosowo-owocowy z miodem",
-  "dodane": true,
-  "czas": null,
-  "sprzet": null,
-  "skladniki": [
-   {
-    "nazwa": "mleko 2%",
-    "produkt": "mleko 2%",
-    "ilosc": 150,
-    "jednostka": "ml",
-    "kcal": 75,
-    "bialko": 5,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "świeże",
-    "ref": "s0"
-   },
-   {
-    "nazwa": "mleko kokosowe (puszka)",
-    "produkt": "mleko kokosowe (puszka)",
-    "ilosc": 60,
-    "jednostka": "ml",
-    "kcal": 108,
-    "bialko": 1,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zapas",
-    "ref": "s1"
-   },
-   {
-    "nazwa": "skyr naturalny",
-    "produkt": "skyr naturalny",
-    "ilosc": 300,
-    "jednostka": "g",
-    "kcal": 189,
-    "bialko": 33,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "świeże",
-    "ref": "s2"
-   },
-   {
-    "nazwa": "odżywka kokosowa lub waniliowa",
-    "produkt": "odżywka białkowa",
-    "ilosc": 30,
-    "jednostka": "g",
-    "kcal": 120,
-    "bialko": 22,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zapas",
-    "ref": "s3"
-   },
-   {
-    "nazwa": "owoce mrożone",
-    "produkt": "owoce mrożone",
-    "ilosc": 150,
-    "jednostka": "g",
-    "kcal": 60,
-    "bialko": 1,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zamrażarka",
-    "ref": "s4"
-   },
-   {
-    "nazwa": "miód",
-    "produkt": "miód",
-    "ilosc": 1,
-    "jednostka": "łyż.",
-    "kcal": 60,
-    "bialko": 0,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zapas",
-    "ref": "s5"
-   }
-  ],
-  "przyprawy": [],
-  "razem": {
-   "kcal": 612,
-   "bialko": 62
-  },
-  "na_porcje": {
-   "kcal": 306,
-   "bialko": 31
-  },
-  "tylko_wybor": false,
-  "weekend": false,
-  "warianty": [],
-  "kroki": [
-   "Do kielicha wkładaj w tej kolejności: mleko, mleko kokosowe, skyr, odżywka, miód, na końcu mrożone owoce. Tak blender nie stanie.",
-   "Blenduj 30–45 s na wysokich obrotach, aż będzie gładko.",
-   "Za gęsty? Dolej 30–50 ml wody (0 kcal)."
-  ],
-  "odgrzewanie": null,
-  "uwaga": "Owoce: mrożona mieszanka, ta sama co do innych koktajli.",
-  "wieczorem": [],
-  "podzial": {
-   "13:00": {
-    "ona": "nalej do szklanki na wadze 313 g — 270 kcal, 27 g białka",
-    "on": "reszta kielicha, BEZ dosypki — 342 kcal, 35 g białka",
-    "ona_g": 313,
-    "ona_kcal": 270,
-    "ona_bialko": 27,
-    "on_kcal": 342,
-    "on_bialko": 35,
-    "dosypka": false
-   },
-   "~18:00": {
-    "ona": "nalej do szklanki na wadze 313 g — 270 kcal, 27 g białka",
-    "on": "do reszty w kielichu dosyp 30 g odżywki + 100 g skyru, zblenduj 10 s, wypij — 525 kcal, 68 g białka",
-    "ona_g": 313,
-    "ona_kcal": 270,
-    "ona_bialko": 27,
-    "on_kcal": 525,
-    "on_bialko": 68,
-    "dosypka": true
-   }
-  },
-  "zrodlo": [
-   "dodane do bazy"
-  ],
-  "wystapienia": [],
-  "masa_g": 710,
-  "pora": "13:00",
-  "smaki": [
-   "kokos",
-   "tropik",
-   "banan",
-   "wanilia",
-   "natural"
-  ],
-  "kroki_liczby": [
-   [],
-   [],
-   [
-    [
-     "50 ml",
-     null,
-     1
-    ]
-   ]
-  ],
-  "kroki_skl": [
-   [
-    [
-     "s0",
-     1.0,
-     0
-    ],
-    [
-     "s1",
-     1.0,
-     0
-    ],
-    [
-     "s2",
-     1.0,
-     0
-    ],
-    [
-     "s3",
-     1.0,
-     0
-    ],
-    [
-     "s4",
-     1.0,
-     0
-    ],
-    [
-     "s5",
      1.0,
      0
     ]
@@ -20384,7 +19195,7 @@
   "typ": "koktajl",
   "porcje": 2,
   "kod": "K28",
-  "nazwa": "Kokosowo-bananowy",
+  "nazwa": "Koktajl bananowy",
   "dodane": true,
   "czas": null,
   "sprzet": null,
@@ -20392,115 +19203,91 @@
    {
     "nazwa": "mleko 2%",
     "produkt": "mleko 2%",
-    "ilosc": 200,
+    "ilosc": 300,
     "jednostka": "ml",
-    "kcal": 100,
-    "bialko": 6,
+    "kcal": 150,
+    "bialko": 10,
     "grupa": null,
     "uwaga": null,
     "kategoria": "świeże",
     "ref": "s0"
    },
    {
-    "nazwa": "mleko kokosowe (puszka)",
-    "produkt": "mleko kokosowe (puszka)",
-    "ilosc": 40,
-    "jednostka": "ml",
-    "kcal": 72,
-    "bialko": 1,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zapas",
-    "ref": "s1"
-   },
-   {
     "nazwa": "skyr naturalny",
     "produkt": "skyr naturalny",
-    "ilosc": 300,
+    "ilosc": 200,
     "jednostka": "g",
-    "kcal": 189,
-    "bialko": 33,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "świeże",
-    "ref": "s2"
-   },
-   {
-    "nazwa": "odżywka kokosowa lub bananowa",
-    "produkt": "odżywka białkowa",
-    "ilosc": 30,
-    "jednostka": "g",
-    "kcal": 120,
+    "kcal": 126,
     "bialko": 22,
     "grupa": null,
     "uwaga": null,
+    "kategoria": "świeże",
+    "ref": "s1"
+   },
+   {
+    "nazwa": "odżywka białkowa",
+    "produkt": "odżywka białkowa",
+    "ilosc": 20,
+    "jednostka": "g",
+    "kcal": 80,
+    "bialko": 15,
+    "grupa": null,
+    "uwaga": null,
     "kategoria": "zapas",
-    "ref": "s3"
+    "ref": "s2"
    },
    {
     "nazwa": "banan",
     "produkt": "banan",
-    "ilosc": 1,
+    "ilosc": 2,
     "jednostka": "szt.",
-    "kcal": 90,
-    "bialko": 1,
+    "kcal": 180,
+    "bialko": 2,
     "grupa": null,
     "uwaga": null,
     "kategoria": "świeże",
-    "ref": "s4"
-   },
-   {
-    "nazwa": "wiórki kokosowe",
-    "produkt": "wiórki kokosowe",
-    "ilosc": 10,
-    "jednostka": "g",
-    "kcal": 65,
-    "bialko": 1,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zapas",
-    "ref": "s5"
+    "ref": "s3"
    }
   ],
   "przyprawy": [],
   "razem": {
-   "kcal": 636,
-   "bialko": 64
+   "kcal": 536,
+   "bialko": 49
   },
   "na_porcje": {
-   "kcal": 318,
-   "bialko": 32
+   "kcal": 268,
+   "bialko": 24
   },
   "tylko_wybor": false,
   "weekend": false,
   "warianty": [],
   "kroki": [
-   "Do kielicha wkładaj w tej kolejności: mleko, mleko kokosowe, skyr, odżywka, wiórki, na końcu banan. Tak blender nie stanie.",
+   "Do kielicha wkładaj w tej kolejności: mleko, skyr, odżywka, na końcu banan (obrany). Tak blender nie stanie.",
    "Blenduj 30–45 s na wysokich obrotach, aż będzie gładko.",
    "Za gęsty? Dolej 30–50 ml wody (0 kcal)."
   ],
   "odgrzewanie": null,
-  "uwaga": "Banan i kokos to klasyka. Jeśli banan jest nieduży, dodaj łyżeczkę miodu.",
+  "uwaga": null,
   "wieczorem": [],
   "podzial": {
    "13:00": {
-    "ona": "nalej do szklanki na wadze 297 g — 270 kcal, 27 g białka",
-    "on": "reszta kielicha, BEZ dosypki — 366 kcal, 37 g białka",
-    "ona_g": 297,
+    "ona": "nalej do szklanki na wadze 383 g · 270 kcal, 25 g białka",
+    "ona_g": 383,
     "ona_kcal": 270,
-    "ona_bialko": 27,
-    "on_kcal": 366,
-    "on_bialko": 37,
+    "ona_bialko": 25,
+    "on": "reszta kielicha, BEZ dosypki · 266 kcal, 24 g białka",
+    "on_kcal": 266,
+    "on_bialko": 24,
     "dosypka": false
    },
    "~18:00": {
-    "ona": "nalej do szklanki na wadze 297 g — 270 kcal, 27 g białka",
-    "on": "do reszty w kielichu dosyp 30 g odżywki + 100 g skyru, zblenduj 10 s, wypij — 549 kcal, 70 g białka",
-    "ona_g": 297,
+    "ona": "nalej do szklanki na wadze 383 g · 270 kcal, 25 g białka",
+    "ona_g": 383,
     "ona_kcal": 270,
-    "ona_bialko": 27,
-    "on_kcal": 549,
-    "on_bialko": 70,
+    "ona_bialko": 25,
+    "on": "do reszty w kielichu dosyp 30 g odżywki + 100 g skyru, zblenduj 10 s, wypij · 449 kcal, 58 g białka",
+    "on_kcal": 449,
+    "on_bialko": 58,
     "dosypka": true
    }
   },
@@ -20508,14 +19295,19 @@
    "dodane do bazy"
   ],
   "wystapienia": [],
-  "masa_g": 700,
+  "masa_g": 760,
   "pora": "13:00",
   "smaki": [
-   "kokos",
-   "banan",
    "wanilia",
    "natural",
-   "karmel"
+   "banan",
+   "ciastko",
+   "cynamon",
+   "czekolada",
+   "karmel",
+   "kawa",
+   "kokos",
+   "orzech"
   ],
   "kroki_liczby": [
    [],
@@ -20547,16 +19339,6 @@
     ],
     [
      "s3",
-     1.0,
-     0
-    ],
-    [
-     "s4",
-     1.0,
-     0
-    ],
-    [
-     "s5",
      1.0,
      0
     ]
@@ -20570,7 +19352,7 @@
   "typ": "koktajl",
   "porcje": 2,
   "kod": "K29",
-  "nazwa": "Kokosowy waniliowy (bez owoców)",
+  "nazwa": "Koktajl mleczny (smak z odżywki)",
   "dodane": true,
   "czas": null,
   "sprzet": null,
@@ -20578,194 +19360,10 @@
    {
     "nazwa": "mleko 2%",
     "produkt": "mleko 2%",
-    "ilosc": 200,
+    "ilosc": 600,
     "jednostka": "ml",
-    "kcal": 100,
-    "bialko": 6,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "świeże",
-    "ref": "s0"
-   },
-   {
-    "nazwa": "mleko kokosowe (puszka)",
-    "produkt": "mleko kokosowe (puszka)",
-    "ilosc": 60,
-    "jednostka": "ml",
-    "kcal": 108,
-    "bialko": 1,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zapas",
-    "ref": "s1"
-   },
-   {
-    "nazwa": "skyr naturalny",
-    "produkt": "skyr naturalny",
-    "ilosc": 300,
-    "jednostka": "g",
-    "kcal": 189,
-    "bialko": 33,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "świeże",
-    "ref": "s2"
-   },
-   {
-    "nazwa": "odżywka kokosowa lub waniliowa",
-    "produkt": "odżywka białkowa",
-    "ilosc": 30,
-    "jednostka": "g",
-    "kcal": 120,
-    "bialko": 22,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zapas",
-    "ref": "s3"
-   },
-   {
-    "nazwa": "wiórki kokosowe",
-    "produkt": "wiórki kokosowe",
-    "ilosc": 15,
-    "jednostka": "g",
-    "kcal": 98,
-    "bialko": 1,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zapas",
-    "ref": "s4"
-   },
-   {
-    "nazwa": "miód",
-    "produkt": "miód",
-    "ilosc": 1,
-    "jednostka": "łyż.",
-    "kcal": 60,
-    "bialko": 0,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zapas",
-    "ref": "s5"
-   }
-  ],
-  "przyprawy": [],
-  "razem": {
-   "kcal": 674,
-   "bialko": 63
-  },
-  "na_porcje": {
-   "kcal": 337,
-   "bialko": 32
-  },
-  "tylko_wybor": false,
-  "weekend": false,
-  "warianty": [],
-  "kroki": [
-   "Do kielicha wkładaj w tej kolejności: mleko, mleko kokosowe, skyr, odżywka, miód, na końcu wiórki. Tak blender nie stanie.",
-   "Blenduj 30–45 s na wysokich obrotach, aż będzie gładko.",
-   "Za gęsty? Dolej 30–50 ml wody (0 kcal)."
-  ],
-  "odgrzewanie": null,
-  "uwaga": "Bez owoców: czysty smak kokosa. Możesz dodać szczyptę wanilii.",
-  "wieczorem": [],
-  "podzial": {
-   "13:00": {
-    "ona": "nalej do szklanki na wadze 250 g — 270 kcal, 25 g białka",
-    "on": "reszta kielicha, BEZ dosypki — 404 kcal, 38 g białka",
-    "ona_g": 250,
-    "ona_kcal": 270,
-    "ona_bialko": 25,
-    "on_kcal": 404,
-    "on_bialko": 38,
-    "dosypka": false
-   },
-   "~18:00": {
-    "ona": "nalej do szklanki na wadze 250 g — 270 kcal, 25 g białka",
-    "on": "do reszty w kielichu dosyp 30 g odżywki + 100 g skyru, zblenduj 10 s, wypij — 587 kcal, 71 g białka",
-    "ona_g": 250,
-    "ona_kcal": 270,
-    "ona_bialko": 25,
-    "on_kcal": 587,
-    "on_bialko": 71,
-    "dosypka": true
-   }
-  },
-  "zrodlo": [
-   "dodane do bazy"
-  ],
-  "wystapienia": [],
-  "masa_g": 625,
-  "pora": "13:00",
-  "smaki": [
-   "kokos",
-   "wanilia",
-   "natural"
-  ],
-  "kroki_liczby": [
-   [],
-   [],
-   [
-    [
-     "50 ml",
-     null,
-     1
-    ]
-   ]
-  ],
-  "kroki_skl": [
-   [
-    [
-     "s0",
-     1.0,
-     0
-    ],
-    [
-     "s1",
-     1.0,
-     0
-    ],
-    [
-     "s2",
-     1.0,
-     0
-    ],
-    [
-     "s3",
-     1.0,
-     0
-    ],
-    [
-     "s4",
-     1.0,
-     0
-    ],
-    [
-     "s5",
-     1.0,
-     0
-    ]
-   ],
-   [],
-   []
-  ]
- },
- {
-  "id": "k30-czekoladowo-malinowy",
-  "typ": "koktajl",
-  "porcje": 2,
-  "kod": "K30",
-  "nazwa": "Czekoladowy z owocami i orzechami",
-  "dodane": true,
-  "czas": null,
-  "sprzet": null,
-  "skladniki": [
-   {
-    "nazwa": "mleko 2%",
-    "produkt": "mleko 2%",
-    "ilosc": 250,
-    "jednostka": "ml",
-    "kcal": 125,
-    "bialko": 8,
+    "kcal": 300,
+    "bialko": 19,
     "grupa": null,
     "uwaga": null,
     "kategoria": "świeże",
@@ -20774,78 +19372,42 @@
    {
     "nazwa": "skyr naturalny",
     "produkt": "skyr naturalny",
-    "ilosc": 300,
-    "jednostka": "g",
-    "kcal": 189,
-    "bialko": 33,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "świeże",
-    "ref": "s1"
-   },
-   {
-    "nazwa": "odżywka czekoladowa lub waniliowa",
-    "produkt": "odżywka białkowa",
-    "ilosc": 30,
-    "jednostka": "g",
-    "kcal": 120,
-    "bialko": 22,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zapas",
-    "ref": "s2"
-   },
-   {
-    "nazwa": "owoce mrożone",
-    "produkt": "owoce mrożone",
     "ilosc": 150,
     "jednostka": "g",
-    "kcal": 60,
-    "bialko": 1,
+    "kcal": 94,
+    "bialko": 16,
     "grupa": null,
     "uwaga": null,
-    "kategoria": "zamrażarka",
-    "ref": "s3"
+    "kategoria": "świeże",
+    "ref": "s1"
    },
    {
-    "nazwa": "kakao gorzkie",
-    "produkt": "kakao gorzkie",
-    "ilosc": 2,
-    "jednostka": "łyżecz.",
-    "kcal": 40,
-    "bialko": 2,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zapas",
-    "ref": "s4"
-   },
-   {
-    "nazwa": "orzechy włoskie",
-    "produkt": "orzechy włoskie",
-    "ilosc": 15,
+    "nazwa": "odżywka białkowa",
+    "produkt": "odżywka białkowa",
+    "ilosc": 20,
     "jednostka": "g",
-    "kcal": 98,
-    "bialko": 2,
+    "kcal": 80,
+    "bialko": 15,
     "grupa": null,
     "uwaga": null,
     "kategoria": "zapas",
-    "ref": "s5"
+    "ref": "s2"
    }
   ],
   "przyprawy": [],
   "razem": {
-   "kcal": 632,
-   "bialko": 68
+   "kcal": 474,
+   "bialko": 50
   },
   "na_porcje": {
-   "kcal": 316,
-   "bialko": 34
+   "kcal": 237,
+   "bialko": 25
   },
   "tylko_wybor": false,
   "weekend": false,
   "warianty": [],
   "kroki": [
-   "Do kielicha wkładaj w tej kolejności: mleko, skyr, odżywka, kakao, orzechy, na końcu mrożone owoce. Tak blender nie stanie.",
+   "Do kielicha wkładaj w tej kolejności: mleko, skyr, na końcu odżywka. Tak blender nie stanie.",
    "Blenduj 30–45 s na wysokich obrotach, aż będzie gładko.",
    "Za gęsty? Dolej 30–50 ml wody (0 kcal)."
   ],
@@ -20854,23 +19416,23 @@
   "wieczorem": [],
   "podzial": {
    "13:00": {
-    "ona": "nalej do szklanki na wadze 325 g — 270 kcal, 29 g białka",
-    "on": "reszta kielicha, BEZ dosypki — 362 kcal, 39 g białka",
-    "ona_g": 325,
+    "ona": "nalej do szklanki na wadze 439 g · 270 kcal, 28 g białka",
+    "ona_g": 439,
     "ona_kcal": 270,
-    "ona_bialko": 29,
-    "on_kcal": 362,
-    "on_bialko": 39,
+    "ona_bialko": 28,
+    "on": "reszta kielicha, BEZ dosypki · 204 kcal, 22 g białka",
+    "on_kcal": 204,
+    "on_bialko": 22,
     "dosypka": false
    },
    "~18:00": {
-    "ona": "nalej do szklanki na wadze 325 g — 270 kcal, 29 g białka",
-    "on": "do reszty w kielichu dosyp 30 g odżywki + 100 g skyru, zblenduj 10 s, wypij — 545 kcal, 72 g białka",
-    "ona_g": 325,
+    "ona": "nalej do szklanki na wadze 439 g · 270 kcal, 28 g białka",
+    "ona_g": 439,
     "ona_kcal": 270,
-    "ona_bialko": 29,
-    "on_kcal": 545,
-    "on_bialko": 72,
+    "ona_bialko": 28,
+    "on": "do reszty w kielichu dosyp 30 g odżywki + 100 g skyru, zblenduj 10 s, wypij · 387 kcal, 56 g białka",
+    "on_kcal": 387,
+    "on_bialko": 56,
     "dosypka": true
    }
   },
@@ -20878,766 +19440,22 @@
    "dodane do bazy"
   ],
   "wystapienia": [],
-  "masa_g": 760,
+  "masa_g": 770,
   "pora": "13:00",
   "smaki": [
+   "wanilia",
+   "natural",
+   "ciastko",
+   "cytryna",
    "czekolada",
-   "malina",
    "jagoda",
-   "truskawka",
-   "wanilia",
-   "natural",
-   "ciastko"
-  ],
-  "kroki_liczby": [
-   [],
-   [],
-   [
-    [
-     "50 ml",
-     null,
-     1
-    ]
-   ]
-  ],
-  "kroki_skl": [
-   [
-    [
-     "s0",
-     1.0,
-     0
-    ],
-    [
-     "s1",
-     1.0,
-     0
-    ],
-    [
-     "s2",
-     1.0,
-     0
-    ],
-    [
-     "s3",
-     1.0,
-     0
-    ],
-    [
-     "s4",
-     1.0,
-     0
-    ],
-    [
-     "s5",
-     1.0,
-     0
-    ]
-   ],
-   [],
-   []
-  ]
- },
- {
-  "id": "k31-ciasteczkowy-z-granola",
-  "typ": "koktajl",
-  "porcje": 2,
-  "kod": "K31",
-  "nazwa": "Ciasteczkowy z granolą i kakao",
-  "dodane": true,
-  "czas": null,
-  "sprzet": null,
-  "skladniki": [
-   {
-    "nazwa": "mleko 2%",
-    "produkt": "mleko 2%",
-    "ilosc": 250,
-    "jednostka": "ml",
-    "kcal": 125,
-    "bialko": 8,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "świeże",
-    "ref": "s0"
-   },
-   {
-    "nazwa": "skyr naturalny",
-    "produkt": "skyr naturalny",
-    "ilosc": 300,
-    "jednostka": "g",
-    "kcal": 189,
-    "bialko": 33,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "świeże",
-    "ref": "s1"
-   },
-   {
-    "nazwa": "odżywka ciasteczkowa lub waniliowa",
-    "produkt": "odżywka białkowa",
-    "ilosc": 30,
-    "jednostka": "g",
-    "kcal": 120,
-    "bialko": 22,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zapas",
-    "ref": "s2"
-   },
-   {
-    "nazwa": "kakao gorzkie",
-    "produkt": "kakao gorzkie",
-    "ilosc": 1,
-    "jednostka": "łyżecz.",
-    "kcal": 20,
-    "bialko": 1,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zapas",
-    "ref": "s3"
-   },
-   {
-    "nazwa": "granola",
-    "produkt": "granola",
-    "ilosc": 30,
-    "jednostka": "g",
-    "kcal": 126,
-    "bialko": 3,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zapas",
-    "ref": "s4"
-   },
-   {
-    "nazwa": "miód",
-    "produkt": "miód",
-    "ilosc": 1,
-    "jednostka": "łyż.",
-    "kcal": 60,
-    "bialko": 0,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zapas",
-    "ref": "s5"
-   }
-  ],
-  "przyprawy": [],
-  "razem": {
-   "kcal": 640,
-   "bialko": 67
-  },
-  "na_porcje": {
-   "kcal": 320,
-   "bialko": 34
-  },
-  "tylko_wybor": false,
-  "weekend": false,
-  "warianty": [],
-  "kroki": [
-   "Do kielicha wkładaj w tej kolejności: mleko, skyr, odżywka, kakao, miód, na końcu granola (na wierzch zostaw odrobinę). Tak blender nie stanie.",
-   "Blenduj 30–45 s na wysokich obrotach, aż będzie gładko. Zostawioną granolę posyp na wierzch.",
-   "Za gęsty? Dolej 30–50 ml wody (0 kcal)."
-  ],
-  "odgrzewanie": null,
-  "uwaga": null,
-  "wieczorem": [],
-  "podzial": {
-   "13:00": {
-    "ona": "nalej do szklanki na wadze 268 g — 270 kcal, 28 g białka",
-    "on": "reszta kielicha, BEZ dosypki — 370 kcal, 39 g białka",
-    "ona_g": 268,
-    "ona_kcal": 270,
-    "ona_bialko": 28,
-    "on_kcal": 370,
-    "on_bialko": 39,
-    "dosypka": false
-   },
-   "~18:00": {
-    "ona": "nalej do szklanki na wadze 268 g — 270 kcal, 28 g białka",
-    "on": "do reszty w kielichu dosyp 30 g odżywki + 100 g skyru, zblenduj 10 s, wypij — 553 kcal, 72 g białka",
-    "ona_g": 268,
-    "ona_kcal": 270,
-    "ona_bialko": 28,
-    "on_kcal": 553,
-    "on_bialko": 72,
-    "dosypka": true
-   }
-  },
-  "zrodlo": [
-   "dodane do bazy"
-  ],
-  "wystapienia": [],
-  "masa_g": 635,
-  "pora": "13:00",
-  "smaki": [
-   "ciastko",
-   "czekolada",
-   "wanilia",
-   "natural",
    "karmel",
-   "orzech"
-  ],
-  "kroki_liczby": [
-   [],
-   [],
-   [
-    [
-     "50 ml",
-     null,
-     1
-    ]
-   ]
-  ],
-  "kroki_skl": [
-   [
-    [
-     "s0",
-     1.0,
-     0
-    ],
-    [
-     "s1",
-     1.0,
-     0
-    ],
-    [
-     "s2",
-     1.0,
-     0
-    ],
-    [
-     "s3",
-     1.0,
-     0
-    ],
-    [
-     "s4",
-     1.0,
-     0
-    ],
-    [
-     "s5",
-     1.0,
-     0
-    ]
-   ],
-   [],
-   []
-  ]
- },
- {
-  "id": "k32-slony-karmel-z-daktylami",
-  "typ": "koktajl",
-  "porcje": 2,
-  "kod": "K32",
-  "nazwa": "Słony karmel z daktylami",
-  "dodane": true,
-  "czas": null,
-  "sprzet": null,
-  "skladniki": [
-   {
-    "nazwa": "mleko 2%",
-    "produkt": "mleko 2%",
-    "ilosc": 250,
-    "jednostka": "ml",
-    "kcal": 125,
-    "bialko": 8,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "świeże",
-    "ref": "s0"
-   },
-   {
-    "nazwa": "skyr naturalny",
-    "produkt": "skyr naturalny",
-    "ilosc": 300,
-    "jednostka": "g",
-    "kcal": 189,
-    "bialko": 33,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "świeże",
-    "ref": "s1"
-   },
-   {
-    "nazwa": "odżywka karmelowa lub waniliowa",
-    "produkt": "odżywka białkowa",
-    "ilosc": 30,
-    "jednostka": "g",
-    "kcal": 120,
-    "bialko": 22,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zapas",
-    "ref": "s2"
-   },
-   {
-    "nazwa": "daktyle",
-    "produkt": "daktyle",
-    "ilosc": 30,
-    "jednostka": "g",
-    "kcal": 84,
-    "bialko": 1,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zapas",
-    "ref": "s3"
-   },
-   {
-    "nazwa": "masło orzechowe",
-    "produkt": "masło orzechowe",
-    "ilosc": 15,
-    "jednostka": "g",
-    "kcal": 90,
-    "bialko": 3,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zapas",
-    "ref": "s4"
-   }
-  ],
-  "przyprawy": [],
-  "razem": {
-   "kcal": 608,
-   "bialko": 67
-  },
-  "na_porcje": {
-   "kcal": 304,
-   "bialko": 34
-  },
-  "tylko_wybor": false,
-  "weekend": false,
-  "warianty": [],
-  "kroki": [
-   "Do kielicha wkładaj w tej kolejności: mleko, skyr, odżywka, daktyle (bez pestek, najlepiej namoczone), masło orzechowe. Tak blender nie stanie.",
-   "Blenduj 30–45 s na wysokich obrotach, aż będzie gładko.",
-   "Za gęsty? Dolej 30–50 ml wody (0 kcal)."
-  ],
-  "odgrzewanie": null,
-  "uwaga": "Dodaj szczyptę soli: wtedy smakuje jak słony karmel.",
-  "wieczorem": [],
-  "podzial": {
-   "13:00": {
-    "ona": "nalej do szklanki na wadze 278 g — 270 kcal, 30 g białka",
-    "on": "reszta kielicha, BEZ dosypki — 338 kcal, 37 g białka",
-    "ona_g": 278,
-    "ona_kcal": 270,
-    "ona_bialko": 30,
-    "on_kcal": 338,
-    "on_bialko": 37,
-    "dosypka": false
-   },
-   "~18:00": {
-    "ona": "nalej do szklanki na wadze 278 g — 270 kcal, 30 g białka",
-    "on": "do reszty w kielichu dosyp 30 g odżywki + 100 g skyru, zblenduj 10 s, wypij — 521 kcal, 70 g białka",
-    "ona_g": 278,
-    "ona_kcal": 270,
-    "ona_bialko": 30,
-    "on_kcal": 521,
-    "on_bialko": 70,
-    "dosypka": true
-   }
-  },
-  "zrodlo": [
-   "dodane do bazy"
-  ],
-  "wystapienia": [],
-  "masa_g": 625,
-  "pora": "13:00",
-  "smaki": [
-   "karmel",
-   "orzech",
-   "wanilia",
-   "natural",
-   "ciastko",
-   "kawa"
-  ],
-  "kroki_liczby": [
-   [],
-   [],
-   [
-    [
-     "50 ml",
-     null,
-     1
-    ]
-   ]
-  ],
-  "kroki_skl": [
-   [
-    [
-     "s0",
-     1.0,
-     0
-    ],
-    [
-     "s1",
-     1.0,
-     0
-    ],
-    [
-     "s2",
-     1.0,
-     0
-    ],
-    [
-     "s3",
-     1.0,
-     0
-    ],
-    [
-     "s4",
-     1.0,
-     0
-    ]
-   ],
-   [],
-   []
-  ]
- },
- {
-  "id": "k33-kawowy-z-bananem",
-  "typ": "koktajl",
-  "porcje": 2,
-  "kod": "K33",
-  "nazwa": "Kawowy z bananem",
-  "dodane": true,
-  "czas": null,
-  "sprzet": null,
-  "skladniki": [
-   {
-    "nazwa": "mleko 2%",
-    "produkt": "mleko 2%",
-    "ilosc": 250,
-    "jednostka": "ml",
-    "kcal": 125,
-    "bialko": 8,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "świeże",
-    "ref": "s0"
-   },
-   {
-    "nazwa": "skyr naturalny",
-    "produkt": "skyr naturalny",
-    "ilosc": 300,
-    "jednostka": "g",
-    "kcal": 189,
-    "bialko": 33,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "świeże",
-    "ref": "s1"
-   },
-   {
-    "nazwa": "odżywka kawowa, czekoladowa lub waniliowa",
-    "produkt": "odżywka białkowa",
-    "ilosc": 30,
-    "jednostka": "g",
-    "kcal": 120,
-    "bialko": 22,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zapas",
-    "ref": "s2"
-   },
-   {
-    "nazwa": "kawa rozpuszczalna",
-    "produkt": "kawa rozpuszczalna",
-    "ilosc": 2,
-    "jednostka": "łyżecz.",
-    "kcal": 10,
-    "bialko": 0,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zapas",
-    "ref": "s3"
-   },
-   {
-    "nazwa": "banan",
-    "produkt": "banan",
-    "ilosc": 1,
-    "jednostka": "szt.",
-    "kcal": 90,
-    "bialko": 1,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "świeże",
-    "ref": "s4"
-   },
-   {
-    "nazwa": "kakao gorzkie",
-    "produkt": "kakao gorzkie",
-    "ilosc": 1,
-    "jednostka": "łyżecz.",
-    "kcal": 20,
-    "bialko": 1,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zapas",
-    "ref": "s5"
-   },
-   {
-    "nazwa": "masło orzechowe",
-    "produkt": "masło orzechowe",
-    "ilosc": 10,
-    "jednostka": "g",
-    "kcal": 60,
-    "bialko": 2,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zapas",
-    "ref": "s6"
-   }
-  ],
-  "przyprawy": [],
-  "razem": {
-   "kcal": 614,
-   "bialko": 68
-  },
-  "na_porcje": {
-   "kcal": 307,
-   "bialko": 34
-  },
-  "tylko_wybor": false,
-  "weekend": false,
-  "warianty": [],
-  "kroki": [
-   "Do kielicha wkładaj w tej kolejności: mleko, skyr, odżywka, kawa rozpuszczalna, kakao, masło orzechowe, na końcu banan. Tak blender nie stanie.",
-   "Blenduj 30–45 s na wysokich obrotach, aż będzie gładko.",
-   "Za gęsty? Dolej 30–50 ml wody (0 kcal)."
-  ],
-  "odgrzewanie": null,
-  "uwaga": "Kawę rozpuść wcześniej w łyżce ciepłej wody.",
-  "wieczorem": [],
-  "podzial": {
-   "13:00": {
-    "ona": "nalej do szklanki na wadze 319 g — 270 kcal, 30 g białka",
-    "on": "reszta kielicha, BEZ dosypki — 344 kcal, 38 g białka",
-    "ona_g": 319,
-    "ona_kcal": 270,
-    "ona_bialko": 30,
-    "on_kcal": 344,
-    "on_bialko": 38,
-    "dosypka": false
-   },
-   "~18:00": {
-    "ona": "nalej do szklanki na wadze 319 g — 270 kcal, 30 g białka",
-    "on": "do reszty w kielichu dosyp 30 g odżywki + 100 g skyru, zblenduj 10 s, wypij — 527 kcal, 71 g białka",
-    "ona_g": 319,
-    "ona_kcal": 270,
-    "ona_bialko": 30,
-    "on_kcal": 527,
-    "on_bialko": 71,
-    "dosypka": true
-   }
-  },
-  "zrodlo": [
-   "dodane do bazy"
-  ],
-  "wystapienia": [],
-  "masa_g": 725,
-  "pora": "13:00",
-  "smaki": [
    "kawa",
-   "czekolada",
-   "banan",
-   "karmel",
-   "wanilia",
-   "natural",
-   "ciastko"
-  ],
-  "kroki_liczby": [
-   [],
-   [],
-   [
-    [
-     "50 ml",
-     null,
-     1
-    ]
-   ]
-  ],
-  "kroki_skl": [
-   [
-    [
-     "s0",
-     1.0,
-     0
-    ],
-    [
-     "s1",
-     1.0,
-     0
-    ],
-    [
-     "s2",
-     1.0,
-     0
-    ],
-    [
-     "s3",
-     1.0,
-     0
-    ],
-    [
-     "s4",
-     1.0,
-     0
-    ],
-    [
-     "s5",
-     1.0,
-     0
-    ],
-    [
-     "s6",
-     1.0,
-     0
-    ]
-   ],
-   [],
-   []
-  ]
- },
- {
-  "id": "k34-orzechowy-z-platkami",
-  "typ": "koktajl",
-  "porcje": 2,
-  "kod": "K34",
-  "nazwa": "Orzechowy z płatkami owsianymi",
-  "dodane": true,
-  "czas": null,
-  "sprzet": null,
-  "skladniki": [
-   {
-    "nazwa": "mleko 2%",
-    "produkt": "mleko 2%",
-    "ilosc": 250,
-    "jednostka": "ml",
-    "kcal": 125,
-    "bialko": 8,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "świeże",
-    "ref": "s0"
-   },
-   {
-    "nazwa": "skyr naturalny",
-    "produkt": "skyr naturalny",
-    "ilosc": 250,
-    "jednostka": "g",
-    "kcal": 158,
-    "bialko": 28,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "świeże",
-    "ref": "s1"
-   },
-   {
-    "nazwa": "odżywka orzechowa lub waniliowa",
-    "produkt": "odżywka białkowa",
-    "ilosc": 30,
-    "jednostka": "g",
-    "kcal": 120,
-    "bialko": 22,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zapas",
-    "ref": "s2"
-   },
-   {
-    "nazwa": "płatki owsiane",
-    "produkt": "płatki owsiane",
-    "ilosc": 25,
-    "jednostka": "g",
-    "kcal": 92,
-    "bialko": 3,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zapas",
-    "ref": "s3"
-   },
-   {
-    "nazwa": "masło orzechowe",
-    "produkt": "masło orzechowe",
-    "ilosc": 15,
-    "jednostka": "g",
-    "kcal": 90,
-    "bialko": 3,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zapas",
-    "ref": "s4"
-   },
-   {
-    "nazwa": "banan",
-    "produkt": "banan",
-    "ilosc": 1,
-    "jednostka": "szt.",
-    "kcal": 90,
-    "bialko": 1,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "świeże",
-    "ref": "s5"
-   }
-  ],
-  "przyprawy": [],
-  "razem": {
-   "kcal": 675,
-   "bialko": 65
-  },
-  "na_porcje": {
-   "kcal": 338,
-   "bialko": 32
-  },
-  "tylko_wybor": false,
-  "weekend": false,
-  "warianty": [],
-  "kroki": [
-   "Do kielicha wkładaj w tej kolejności: mleko, skyr, odżywka, płatki, masło orzechowe, na końcu banan. Tak blender nie stanie.",
-   "Blenduj 30–45 s na wysokich obrotach, aż będzie gładko.",
-   "Za gęsty? Dolej 30–50 ml wody (0 kcal)."
-  ],
-  "odgrzewanie": null,
-  "uwaga": null,
-  "wieczorem": [],
-  "podzial": {
-   "13:00": {
-    "ona": "nalej do szklanki na wadze 276 g — 270 kcal, 26 g białka",
-    "on": "reszta kielicha, BEZ dosypki — 405 kcal, 39 g białka",
-    "ona_g": 276,
-    "ona_kcal": 270,
-    "ona_bialko": 26,
-    "on_kcal": 405,
-    "on_bialko": 39,
-    "dosypka": false
-   },
-   "~18:00": {
-    "ona": "nalej do szklanki na wadze 276 g — 270 kcal, 26 g białka",
-    "on": "do reszty w kielichu dosyp 30 g odżywki + 100 g skyru, zblenduj 10 s, wypij — 588 kcal, 72 g białka",
-    "ona_g": 276,
-    "ona_kcal": 270,
-    "ona_bialko": 26,
-    "on_kcal": 588,
-    "on_bialko": 72,
-    "dosypka": true
-   }
-  },
-  "zrodlo": [
-   "dodane do bazy"
-  ],
-  "wystapienia": [],
-  "masa_g": 690,
-  "pora": "13:00",
-  "smaki": [
+   "kokos",
+   "malina",
    "orzech",
-   "karmel",
-   "wanilia",
-   "natural",
-   "ciastko",
-   "banan",
-   "czekolada"
+   "pistacja",
+   "truskawka"
   ],
   "kroki_liczby": [
    [],
@@ -21664,210 +19482,6 @@
     ],
     [
      "s2",
-     1.0,
-     0
-    ],
-    [
-     "s3",
-     1.0,
-     0
-    ],
-    [
-     "s4",
-     1.0,
-     0
-    ],
-    [
-     "s5",
-     1.0,
-     0
-    ]
-   ],
-   [],
-   []
-  ]
- },
- {
-  "id": "k35-cynamonowy-churros",
-  "typ": "koktajl",
-  "porcje": 2,
-  "kod": "K35",
-  "nazwa": "Cynamonowy z płatkami (churros)",
-  "dodane": true,
-  "czas": null,
-  "sprzet": null,
-  "skladniki": [
-   {
-    "nazwa": "mleko 2%",
-    "produkt": "mleko 2%",
-    "ilosc": 250,
-    "jednostka": "ml",
-    "kcal": 125,
-    "bialko": 8,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "świeże",
-    "ref": "s0"
-   },
-   {
-    "nazwa": "skyr naturalny",
-    "produkt": "skyr naturalny",
-    "ilosc": 300,
-    "jednostka": "g",
-    "kcal": 189,
-    "bialko": 33,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "świeże",
-    "ref": "s1"
-   },
-   {
-    "nazwa": "odżywka cynamonowa lub waniliowa",
-    "produkt": "odżywka białkowa",
-    "ilosc": 30,
-    "jednostka": "g",
-    "kcal": 120,
-    "bialko": 22,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zapas",
-    "ref": "s2"
-   },
-   {
-    "nazwa": "płatki owsiane",
-    "produkt": "płatki owsiane",
-    "ilosc": 30,
-    "jednostka": "g",
-    "kcal": 111,
-    "bialko": 4,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zapas",
-    "ref": "s3"
-   },
-   {
-    "nazwa": "miód",
-    "produkt": "miód",
-    "ilosc": 1,
-    "jednostka": "łyż.",
-    "kcal": 60,
-    "bialko": 0,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zapas",
-    "ref": "s4"
-   },
-   {
-    "nazwa": "banan",
-    "produkt": "banan",
-    "ilosc": 1,
-    "jednostka": "szt.",
-    "kcal": 90,
-    "bialko": 1,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "świeże",
-    "ref": "s5"
-   }
-  ],
-  "przyprawy": [
-   "cynamon"
-  ],
-  "razem": {
-   "kcal": 695,
-   "bialko": 68
-  },
-  "na_porcje": {
-   "kcal": 348,
-   "bialko": 34
-  },
-  "tylko_wybor": false,
-  "weekend": false,
-  "warianty": [],
-  "kroki": [
-   "Do kielicha wkładaj w tej kolejności: mleko, skyr, odżywka, płatki, miód, cynamon (1 łyżeczka), na końcu banan. Tak blender nie stanie.",
-   "Blenduj 30–45 s na wysokich obrotach, aż będzie gładko.",
-   "Za gęsty? Dolej 30–50 ml wody (0 kcal)."
-  ],
-  "odgrzewanie": null,
-  "uwaga": null,
-  "wieczorem": [],
-  "podzial": {
-   "13:00": {
-    "ona": "nalej do szklanki na wadze 291 g — 270 kcal, 26 g białka",
-    "on": "reszta kielicha, BEZ dosypki — 425 kcal, 42 g białka",
-    "ona_g": 291,
-    "ona_kcal": 270,
-    "ona_bialko": 26,
-    "on_kcal": 425,
-    "on_bialko": 42,
-    "dosypka": false
-   },
-   "~18:00": {
-    "ona": "nalej do szklanki na wadze 291 g — 270 kcal, 26 g białka",
-    "on": "do reszty w kielichu dosyp 30 g odżywki + 100 g skyru, zblenduj 10 s, wypij — 608 kcal, 75 g białka",
-    "ona_g": 291,
-    "ona_kcal": 270,
-    "ona_bialko": 26,
-    "on_kcal": 608,
-    "on_bialko": 75,
-    "dosypka": true
-   }
-  },
-  "zrodlo": [
-   "dodane do bazy"
-  ],
-  "wystapienia": [],
-  "masa_g": 750,
-  "pora": "13:00",
-  "smaki": [
-   "cynamon",
-   "karmel",
-   "wanilia",
-   "natural",
-   "ciastko",
-   "orzech"
-  ],
-  "kroki_liczby": [
-   [],
-   [],
-   [
-    [
-     "50 ml",
-     null,
-     1
-    ]
-   ]
-  ],
-  "kroki_skl": [
-   [
-    [
-     "s0",
-     1.0,
-     0
-    ],
-    [
-     "s1",
-     1.0,
-     0
-    ],
-    [
-     "s2",
-     1.0,
-     0
-    ],
-    [
-     "s3",
-     1.0,
-     0
-    ],
-    [
-     "s4",
-     1.0,
-     0
-    ],
-    [
-     "s5",
      1.0,
      0
     ]
@@ -21881,7 +19495,7 @@
   "typ": "koktajl",
   "porcje": 2,
   "kod": "K36",
-  "nazwa": "Owocowo-bananowy",
+  "nazwa": "Koktajl owocowo-bananowy",
   "dodane": true,
   "czas": null,
   "sprzet": null,
@@ -21889,10 +19503,10 @@
    {
     "nazwa": "mleko 2%",
     "produkt": "mleko 2%",
-    "ilosc": 250,
+    "ilosc": 300,
     "jednostka": "ml",
-    "kcal": 125,
-    "bialko": 8,
+    "kcal": 150,
+    "bialko": 10,
     "grupa": null,
     "uwaga": null,
     "kategoria": "świeże",
@@ -21901,38 +19515,26 @@
    {
     "nazwa": "skyr naturalny",
     "produkt": "skyr naturalny",
-    "ilosc": 300,
+    "ilosc": 200,
     "jednostka": "g",
-    "kcal": 189,
-    "bialko": 33,
+    "kcal": 126,
+    "bialko": 22,
     "grupa": null,
     "uwaga": null,
     "kategoria": "świeże",
     "ref": "s1"
    },
    {
-    "nazwa": "odżywka truskawkowa lub waniliowa",
+    "nazwa": "odżywka białkowa",
     "produkt": "odżywka białkowa",
-    "ilosc": 30,
+    "ilosc": 20,
     "jednostka": "g",
-    "kcal": 120,
-    "bialko": 22,
+    "kcal": 80,
+    "bialko": 15,
     "grupa": null,
     "uwaga": null,
     "kategoria": "zapas",
     "ref": "s2"
-   },
-   {
-    "nazwa": "owoce mrożone",
-    "produkt": "owoce mrożone",
-    "ilosc": 150,
-    "jednostka": "g",
-    "kcal": 60,
-    "bialko": 1,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zamrażarka",
-    "ref": "s3"
    },
    {
     "nazwa": "banan",
@@ -21944,23 +19546,35 @@
     "grupa": null,
     "uwaga": null,
     "kategoria": "świeże",
+    "ref": "s3"
+   },
+   {
+    "nazwa": "owoce mrożone",
+    "produkt": "owoce mrożone",
+    "ilosc": 250,
+    "jednostka": "g",
+    "kcal": 100,
+    "bialko": 2,
+    "grupa": null,
+    "uwaga": null,
+    "kategoria": "zamrażarka",
     "ref": "s4"
    }
   ],
   "przyprawy": [],
   "razem": {
-   "kcal": 584,
-   "bialko": 65
+   "kcal": 546,
+   "bialko": 50
   },
   "na_porcje": {
-   "kcal": 292,
-   "bialko": 32
+   "kcal": 273,
+   "bialko": 25
   },
   "tylko_wybor": false,
   "weekend": false,
   "warianty": [],
   "kroki": [
-   "Do kielicha wkładaj w tej kolejności: mleko, skyr, odżywka, na końcu banan i mrożone owoce. Tak blender nie stanie.",
+   "Do kielicha wkładaj w tej kolejności: mleko, skyr, odżywka, banan (obrany), na końcu owoce mrożone. Tak blender nie stanie.",
    "Blenduj 30–45 s na wysokich obrotach, aż będzie gładko.",
    "Za gęsty? Dolej 30–50 ml wody (0 kcal)."
   ],
@@ -21969,23 +19583,23 @@
   "wieczorem": [],
   "podzial": {
    "13:00": {
-    "ona": "nalej do szklanki na wadze 393 g — 270 kcal, 30 g białka",
-    "on": "reszta kielicha, BEZ dosypki — 314 kcal, 35 g białka",
-    "ona_g": 393,
+    "ona": "nalej do szklanki na wadze 440 g · 270 kcal, 25 g białka",
+    "ona_g": 440,
     "ona_kcal": 270,
-    "ona_bialko": 30,
-    "on_kcal": 314,
-    "on_bialko": 35,
+    "ona_bialko": 25,
+    "on": "reszta kielicha, BEZ dosypki · 276 kcal, 25 g białka",
+    "on_kcal": 276,
+    "on_bialko": 25,
     "dosypka": false
    },
    "~18:00": {
-    "ona": "nalej do szklanki na wadze 393 g — 270 kcal, 30 g białka",
-    "on": "do reszty w kielichu dosyp 30 g odżywki + 100 g skyru, zblenduj 10 s, wypij — 497 kcal, 68 g białka",
-    "ona_g": 393,
+    "ona": "nalej do szklanki na wadze 440 g · 270 kcal, 25 g białka",
+    "ona_g": 440,
     "ona_kcal": 270,
-    "ona_bialko": 30,
-    "on_kcal": 497,
-    "on_bialko": 68,
+    "ona_bialko": 25,
+    "on": "do reszty w kielichu dosyp 30 g odżywki + 100 g skyru, zblenduj 10 s, wypij · 459 kcal, 59 g białka",
+    "on_kcal": 459,
+    "on_bialko": 59,
     "dosypka": true
    }
   },
@@ -21993,15 +19607,18 @@
    "dodane do bazy"
   ],
   "wystapienia": [],
-  "masa_g": 850,
+  "masa_g": 890,
   "pora": "13:00",
   "smaki": [
-   "truskawka",
-   "banan",
-   "malina",
-   "jagoda",
    "wanilia",
-   "natural"
+   "natural",
+   "banan",
+   "ciastko",
+   "jagoda",
+   "karmel",
+   "malina",
+   "orzech",
+   "truskawka"
   ],
   "kroki_liczby": [
    [],
@@ -22047,11 +19664,11 @@
   ]
  },
  {
-  "id": "k37-jagodowy-z-platkami",
-  "typ": "koktajl",
-  "porcje": 2,
-  "kod": "K37",
-  "nazwa": "Owocowy z płatkami owsianymi",
+  "id": "k24-pistacjowy-z-daktylami-maly",
+  "typ": "koktajl_maly",
+  "porcje": 1,
+  "kod": "K24",
+  "nazwa": "Koktajl daktylowy (mały)",
   "dodane": true,
   "czas": null,
   "sprzet": null,
@@ -22059,10 +19676,10 @@
    {
     "nazwa": "mleko 2%",
     "produkt": "mleko 2%",
-    "ilosc": 250,
+    "ilosc": 175,
     "jednostka": "ml",
-    "kcal": 125,
-    "bialko": 8,
+    "kcal": 88,
+    "bialko": 6,
     "grupa": null,
     "uwaga": null,
     "kategoria": "świeże",
@@ -22071,78 +19688,54 @@
    {
     "nazwa": "skyr naturalny",
     "produkt": "skyr naturalny",
-    "ilosc": 300,
+    "ilosc": 100,
     "jednostka": "g",
-    "kcal": 189,
-    "bialko": 33,
+    "kcal": 63,
+    "bialko": 11,
     "grupa": null,
     "uwaga": null,
     "kategoria": "świeże",
     "ref": "s1"
    },
    {
-    "nazwa": "odżywka jagodowa lub waniliowa",
+    "nazwa": "odżywka białkowa",
     "produkt": "odżywka białkowa",
-    "ilosc": 30,
+    "ilosc": 10,
     "jednostka": "g",
-    "kcal": 120,
-    "bialko": 22,
+    "kcal": 40,
+    "bialko": 8,
     "grupa": null,
     "uwaga": null,
     "kategoria": "zapas",
     "ref": "s2"
    },
    {
-    "nazwa": "owoce mrożone",
-    "produkt": "owoce mrożone",
-    "ilosc": 150,
-    "jednostka": "g",
-    "kcal": 60,
-    "bialko": 1,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zamrażarka",
-    "ref": "s3"
-   },
-   {
-    "nazwa": "płatki owsiane",
-    "produkt": "płatki owsiane",
+    "nazwa": "daktyle",
+    "produkt": "daktyle",
     "ilosc": 30,
     "jednostka": "g",
-    "kcal": 111,
-    "bialko": 4,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zapas",
-    "ref": "s4"
-   },
-   {
-    "nazwa": "miód",
-    "produkt": "miód",
-    "ilosc": 1,
-    "jednostka": "łyż.",
-    "kcal": 60,
+    "kcal": 84,
     "bialko": 0,
     "grupa": null,
     "uwaga": null,
     "kategoria": "zapas",
-    "ref": "s5"
+    "ref": "s3"
    }
   ],
   "przyprawy": [],
   "razem": {
-   "kcal": 665,
-   "bialko": 68
+   "kcal": 275,
+   "bialko": 25
   },
   "na_porcje": {
-   "kcal": 332,
-   "bialko": 34
+   "kcal": 275,
+   "bialko": 25
   },
   "tylko_wybor": false,
   "weekend": false,
   "warianty": [],
   "kroki": [
-   "Do kielicha wkładaj w tej kolejności: mleko, skyr, odżywka, płatki, miód, na końcu mrożone owoce. Tak blender nie stanie.",
+   "Do kielicha wkładaj w tej kolejności: mleko, skyr, odżywka, na końcu daktyle (bez pestek). Tak blender nie stanie.",
    "Blenduj 30–45 s na wysokich obrotach, aż będzie gładko.",
    "Za gęsty? Dolej 30–50 ml wody (0 kcal)."
   ],
@@ -22150,40 +19743,26 @@
   "uwaga": null,
   "wieczorem": [],
   "podzial": {
-   "13:00": {
-    "ona": "nalej do szklanki na wadze 317 g — 270 kcal, 28 g białka",
-    "on": "reszta kielicha, BEZ dosypki — 395 kcal, 40 g białka",
-    "ona_g": 317,
-    "ona_kcal": 270,
-    "ona_bialko": 28,
-    "on_kcal": 395,
-    "on_bialko": 40,
-    "dosypka": false
-   },
-   "~18:00": {
-    "ona": "nalej do szklanki na wadze 317 g — 270 kcal, 28 g białka",
-    "on": "do reszty w kielichu dosyp 30 g odżywki + 100 g skyru, zblenduj 10 s, wypij — 578 kcal, 73 g białka",
-    "ona_g": 317,
-    "ona_kcal": 270,
-    "ona_bialko": 28,
-    "on_kcal": 578,
-    "on_bialko": 73,
-    "dosypka": true
-   }
+   "ona": "wypija całość · 275 kcal, 25 g białka",
+   "on": "nie pije — ma swoje drugie śniadanie (niżej)",
+   "ona_kcal": 275,
+   "ona_bialko": 25,
+   "on_kcal": null,
+   "on_bialko": null
   },
   "zrodlo": [
    "dodane do bazy"
   ],
   "wystapienia": [],
-  "masa_g": 780,
   "pora": "13:00",
   "smaki": [
-   "jagoda",
-   "malina",
-   "truskawka",
    "wanilia",
    "natural",
-   "cytryna"
+   "ciastko",
+   "karmel",
+   "kawa",
+   "orzech",
+   "pistacja"
   ],
   "kroki_liczby": [
    [],
@@ -22217,28 +19796,19 @@
      "s3",
      1.0,
      0
-    ],
-    [
-     "s4",
-     1.0,
-     0
-    ],
-    [
-     "s5",
-     1.0,
-     0
     ]
    ],
    [],
    []
-  ]
+  ],
+  "masa_g": 315
  },
  {
-  "id": "k38-sernikowy-z-cytryna",
-  "typ": "koktajl",
-  "porcje": 2,
-  "kod": "K38",
-  "nazwa": "Sernikowy z cytryną i granolą",
+  "id": "k28-kokosowo-bananowy-maly",
+  "typ": "koktajl_maly",
+  "porcje": 1,
+  "kod": "K28",
+  "nazwa": "Koktajl bananowy (mały)",
   "dodane": true,
   "czas": null,
   "sprzet": null,
@@ -22258,412 +19828,22 @@
    {
     "nazwa": "skyr naturalny",
     "produkt": "skyr naturalny",
-    "ilosc": 300,
-    "jednostka": "g",
-    "kcal": 189,
-    "bialko": 33,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "świeże",
-    "ref": "s1"
-   },
-   {
-    "nazwa": "jogurt naturalny",
-    "produkt": "jogurt naturalny",
     "ilosc": 100,
     "jednostka": "g",
-    "kcal": 60,
-    "bialko": 4,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "świeże",
-    "ref": "s2"
-   },
-   {
-    "nazwa": "odżywka sernikowa lub waniliowa",
-    "produkt": "odżywka białkowa",
-    "ilosc": 30,
-    "jednostka": "g",
-    "kcal": 120,
-    "bialko": 22,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zapas",
-    "ref": "s3"
-   },
-   {
-    "nazwa": "cytryna",
-    "produkt": "cytryna",
-    "ilosc": 0.5,
-    "jednostka": "szt.",
-    "kcal": 0,
-    "bialko": 0,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "świeże",
-    "ref": "s4"
-   },
-   {
-    "nazwa": "granola",
-    "produkt": "granola",
-    "ilosc": 30,
-    "jednostka": "g",
-    "kcal": 126,
-    "bialko": 3,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zapas",
-    "ref": "s5"
-   },
-   {
-    "nazwa": "miód",
-    "produkt": "miód",
-    "ilosc": 1,
-    "jednostka": "łyż.",
-    "kcal": 60,
-    "bialko": 0,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zapas",
-    "ref": "s6"
-   }
-  ],
-  "przyprawy": [],
-  "razem": {
-   "kcal": 630,
-   "bialko": 67
-  },
-  "na_porcje": {
-   "kcal": 315,
-   "bialko": 34
-  },
-  "tylko_wybor": false,
-  "weekend": false,
-  "warianty": [],
-  "kroki": [
-   "Do kielicha wkładaj w tej kolejności: mleko, skyr, jogurt, odżywka, sok z połowy cytryny (wyciśnij ją wcześniej, pestki wyjmij), miód, na końcu granola. Tak blender nie stanie.",
-   "Blenduj 30–45 s na wysokich obrotach, aż będzie gładko.",
-   "Za gęsty? Dolej 30–50 ml wody (0 kcal)."
-  ],
-  "odgrzewanie": null,
-  "uwaga": "Z cytryny wyciśnij sok, skórkę możesz otrzeć do kielicha.",
-  "wieczorem": [],
-  "podzial": {
-   "13:00": {
-    "ona": "nalej do szklanki na wadze 274 g — 270 kcal, 29 g białka",
-    "on": "reszta kielicha, BEZ dosypki — 360 kcal, 38 g białka",
-    "ona_g": 274,
-    "ona_kcal": 270,
-    "ona_bialko": 29,
-    "on_kcal": 360,
-    "on_bialko": 38,
-    "dosypka": false
-   },
-   "~18:00": {
-    "ona": "nalej do szklanki na wadze 274 g — 270 kcal, 29 g białka",
-    "on": "do reszty w kielichu dosyp 30 g odżywki + 100 g skyru, zblenduj 10 s, wypij — 543 kcal, 71 g białka",
-    "ona_g": 274,
-    "ona_kcal": 270,
-    "ona_bialko": 29,
-    "on_kcal": 543,
-    "on_bialko": 71,
-    "dosypka": true
-   }
-  },
-  "zrodlo": [
-   "dodane do bazy"
-  ],
-  "wystapienia": [],
-  "masa_g": 640,
-  "pora": "13:00",
-  "smaki": [
-   "cytryna",
-   "wanilia",
-   "natural",
-   "jagoda",
-   "malina",
-   "truskawka"
-  ],
-  "kroki_liczby": [
-   [],
-   [],
-   [
-    [
-     "50 ml",
-     null,
-     1
-    ]
-   ]
-  ],
-  "kroki_skl": [
-   [
-    [
-     "s0",
-     1.0,
-     0
-    ],
-    [
-     "s1",
-     1.0,
-     0
-    ],
-    [
-     "s2",
-     1.0,
-     0
-    ],
-    [
-     "s3",
-     1.0,
-     0
-    ],
-    [
-     "s4",
-     1.0,
-     0
-    ],
-    [
-     "s5",
-     1.0,
-     0
-    ],
-    [
-     "s6",
-     1.0,
-     0
-    ]
-   ],
-   [],
-   []
-  ]
- },
- {
-  "id": "k39-tropikalny-z-chia",
-  "typ": "koktajl",
-  "porcje": 2,
-  "kod": "K39",
-  "nazwa": "Tropikalny z owocami i chia",
-  "dodane": true,
-  "czas": null,
-  "sprzet": null,
-  "skladniki": [
-   {
-    "nazwa": "mleko 2%",
-    "produkt": "mleko 2%",
-    "ilosc": 250,
-    "jednostka": "ml",
-    "kcal": 125,
-    "bialko": 8,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "świeże",
-    "ref": "s0"
-   },
-   {
-    "nazwa": "skyr naturalny",
-    "produkt": "skyr naturalny",
-    "ilosc": 300,
-    "jednostka": "g",
-    "kcal": 189,
-    "bialko": 33,
+    "kcal": 63,
+    "bialko": 11,
     "grupa": null,
     "uwaga": null,
     "kategoria": "świeże",
     "ref": "s1"
    },
    {
-    "nazwa": "odżywka waniliowa lub kokosowa",
+    "nazwa": "odżywka białkowa",
     "produkt": "odżywka białkowa",
-    "ilosc": 30,
+    "ilosc": 10,
     "jednostka": "g",
-    "kcal": 120,
-    "bialko": 22,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zapas",
-    "ref": "s2"
-   },
-   {
-    "nazwa": "owoce mrożone",
-    "produkt": "owoce mrożone",
-    "ilosc": 150,
-    "jednostka": "g",
-    "kcal": 60,
-    "bialko": 1,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zamrażarka",
-    "ref": "s3"
-   },
-   {
-    "nazwa": "chia",
-    "produkt": "chia",
-    "ilosc": 15,
-    "jednostka": "g",
-    "kcal": 74,
-    "bialko": 2,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zapas",
-    "ref": "s4"
-   },
-   {
-    "nazwa": "miód",
-    "produkt": "miód",
-    "ilosc": 1,
-    "jednostka": "łyż.",
-    "kcal": 60,
-    "bialko": 0,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zapas",
-    "ref": "s5"
-   }
-  ],
-  "przyprawy": [],
-  "razem": {
-   "kcal": 628,
-   "bialko": 66
-  },
-  "na_porcje": {
-   "kcal": 314,
-   "bialko": 33
-  },
-  "tylko_wybor": false,
-  "weekend": false,
-  "warianty": [],
-  "kroki": [
-   "Do kielicha wkładaj w tej kolejności: mleko, skyr, odżywka, chia, miód, na końcu mrożone owoce. Tak blender nie stanie. Wypij od razu, chia po kilku minutach zagęszcza koktajl.",
-   "Blenduj 30–45 s na wysokich obrotach, aż będzie gładko.",
-   "Za gęsty? Dolej 30–50 ml wody (0 kcal)."
-  ],
-  "odgrzewanie": null,
-  "uwaga": null,
-  "wieczorem": [],
-  "podzial": {
-   "13:00": {
-    "ona": "nalej do szklanki na wadze 329 g — 270 kcal, 28 g białka",
-    "on": "reszta kielicha, BEZ dosypki — 358 kcal, 38 g białka",
-    "ona_g": 329,
-    "ona_kcal": 270,
-    "ona_bialko": 28,
-    "on_kcal": 358,
-    "on_bialko": 38,
-    "dosypka": false
-   },
-   "~18:00": {
-    "ona": "nalej do szklanki na wadze 329 g — 270 kcal, 28 g białka",
-    "on": "do reszty w kielichu dosyp 30 g odżywki + 100 g skyru, zblenduj 10 s, wypij — 541 kcal, 71 g białka",
-    "ona_g": 329,
-    "ona_kcal": 270,
-    "ona_bialko": 28,
-    "on_kcal": 541,
-    "on_bialko": 71,
-    "dosypka": true
-   }
-  },
-  "zrodlo": [
-   "dodane do bazy"
-  ],
-  "wystapienia": [],
-  "masa_g": 765,
-  "pora": "13:00",
-  "smaki": [
-   "tropik",
-   "kokos",
-   "banan",
-   "wanilia",
-   "natural"
-  ],
-  "kroki_liczby": [
-   [],
-   [],
-   [
-    [
-     "50 ml",
-     null,
-     1
-    ]
-   ]
-  ],
-  "kroki_skl": [
-   [
-    [
-     "s0",
-     1.0,
-     0
-    ],
-    [
-     "s1",
-     1.0,
-     0
-    ],
-    [
-     "s2",
-     1.0,
-     0
-    ],
-    [
-     "s3",
-     1.0,
-     0
-    ],
-    [
-     "s4",
-     1.0,
-     0
-    ],
-    [
-     "s5",
-     1.0,
-     0
-    ]
-   ],
-   [],
-   []
-  ]
- },
- {
-  "id": "k40-bananowo-czekoladowy-z-orzechami-wloskimi",
-  "typ": "koktajl",
-  "porcje": 2,
-  "kod": "K40",
-  "nazwa": "Bananowo-czekoladowy z orzechami włoskimi",
-  "dodane": true,
-  "czas": null,
-  "sprzet": null,
-  "skladniki": [
-   {
-    "nazwa": "mleko 2%",
-    "produkt": "mleko 2%",
-    "ilosc": 250,
-    "jednostka": "ml",
-    "kcal": 125,
+    "kcal": 40,
     "bialko": 8,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "świeże",
-    "ref": "s0"
-   },
-   {
-    "nazwa": "skyr naturalny",
-    "produkt": "skyr naturalny",
-    "ilosc": 300,
-    "jednostka": "g",
-    "kcal": 189,
-    "bialko": 33,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "świeże",
-    "ref": "s1"
-   },
-   {
-    "nazwa": "odżywka bananowa lub czekoladowa",
-    "produkt": "odżywka białkowa",
-    "ilosc": 30,
-    "jednostka": "g",
-    "kcal": 120,
-    "bialko": 22,
     "grupa": null,
     "uwaga": null,
     "kategoria": "zapas",
@@ -22680,46 +19860,22 @@
     "uwaga": null,
     "kategoria": "świeże",
     "ref": "s3"
-   },
-   {
-    "nazwa": "kakao gorzkie",
-    "produkt": "kakao gorzkie",
-    "ilosc": 1,
-    "jednostka": "łyżecz.",
-    "kcal": 20,
-    "bialko": 1,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zapas",
-    "ref": "s4"
-   },
-   {
-    "nazwa": "orzechy włoskie",
-    "produkt": "orzechy włoskie",
-    "ilosc": 15,
-    "jednostka": "g",
-    "kcal": 98,
-    "bialko": 2,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zapas",
-    "ref": "s5"
    }
   ],
   "przyprawy": [],
   "razem": {
-   "kcal": 642,
-   "bialko": 67
+   "kcal": 268,
+   "bialko": 25
   },
   "na_porcje": {
-   "kcal": 321,
-   "bialko": 34
+   "kcal": 268,
+   "bialko": 25
   },
   "tylko_wybor": false,
   "weekend": false,
   "warianty": [],
   "kroki": [
-   "Do kielicha wkładaj w tej kolejności: mleko, skyr, odżywka, kakao, orzechy, na końcu banan. Tak blender nie stanie.",
+   "Do kielicha wkładaj w tej kolejności: mleko, skyr, odżywka, na końcu banan (obrany). Tak blender nie stanie.",
    "Blenduj 30–45 s na wysokich obrotach, aż będzie gładko.",
    "Za gęsty? Dolej 30–50 ml wody (0 kcal)."
   ],
@@ -22727,2671 +19883,28 @@
   "uwaga": null,
   "wieczorem": [],
   "podzial": {
-   "13:00": {
-    "ona": "nalej do szklanki na wadze 303 g — 270 kcal, 28 g białka",
-    "on": "reszta kielicha, BEZ dosypki — 372 kcal, 39 g białka",
-    "ona_g": 303,
-    "ona_kcal": 270,
-    "ona_bialko": 28,
-    "on_kcal": 372,
-    "on_bialko": 39,
-    "dosypka": false
-   },
-   "~18:00": {
-    "ona": "nalej do szklanki na wadze 303 g — 270 kcal, 28 g białka",
-    "on": "do reszty w kielichu dosyp 30 g odżywki + 100 g skyru, zblenduj 10 s, wypij — 555 kcal, 72 g białka",
-    "ona_g": 303,
-    "ona_kcal": 270,
-    "ona_bialko": 28,
-    "on_kcal": 555,
-    "on_bialko": 72,
-    "dosypka": true
-   }
+   "ona": "wypija całość · 268 kcal, 25 g białka",
+   "on": "nie pije — ma swoje drugie śniadanie (niżej)",
+   "ona_kcal": 268,
+   "ona_bialko": 25,
+   "on_kcal": null,
+   "on_bialko": null
   },
   "zrodlo": [
    "dodane do bazy"
   ],
   "wystapienia": [],
-  "masa_g": 720,
   "pora": "13:00",
   "smaki": [
+   "wanilia",
+   "natural",
    "banan",
-   "czekolada",
-   "orzech",
-   "kokos",
-   "karmel",
-   "wanilia",
-   "natural",
-   "ciastko"
-  ],
-  "kroki_liczby": [
-   [],
-   [],
-   [
-    [
-     "50 ml",
-     null,
-     1
-    ]
-   ]
-  ],
-  "kroki_skl": [
-   [
-    [
-     "s0",
-     1.0,
-     0
-    ],
-    [
-     "s1",
-     1.0,
-     0
-    ],
-    [
-     "s2",
-     1.0,
-     0
-    ],
-    [
-     "s3",
-     1.0,
-     0
-    ],
-    [
-     "s4",
-     1.0,
-     0
-    ],
-    [
-     "s5",
-     1.0,
-     0
-    ]
-   ],
-   [],
-   []
-  ]
- },
- {
-  "id": "k20-pistacjowy-z-miodem-i-wanilia-maly",
-  "typ": "koktajl_maly",
-  "porcje": 1,
-  "kod": "K20",
-  "nazwa": "Pistacjowy z miodem i wanilią (mały)",
-  "dodane": true,
-  "czas": null,
-  "sprzet": null,
-  "skladniki": [
-   {
-    "nazwa": "mleko 2%",
-    "produkt": "mleko 2%",
-    "ilosc": 125,
-    "jednostka": "ml",
-    "kcal": 62,
-    "bialko": 4,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "świeże",
-    "ref": "s0"
-   },
-   {
-    "nazwa": "skyr naturalny",
-    "produkt": "skyr naturalny",
-    "ilosc": 150,
-    "jednostka": "g",
-    "kcal": 94,
-    "bialko": 16,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "świeże",
-    "ref": "s1"
-   },
-   {
-    "nazwa": "odżywka pistacjowa (lub waniliowa)",
-    "produkt": "odżywka białkowa",
-    "ilosc": 15.0,
-    "jednostka": "g",
-    "kcal": 60,
-    "bialko": 11,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zapas",
-    "ref": "s2"
-   },
-   {
-    "nazwa": "pistacje",
-    "produkt": "pistacje",
-    "ilosc": 12.5,
-    "jednostka": "g",
-    "kcal": 74,
-    "bialko": 2,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zapas",
-    "ref": "s3"
-   },
-   {
-    "nazwa": "miód",
-    "produkt": "miód",
-    "ilosc": 1,
-    "jednostka": "łyż.",
-    "kcal": 60,
-    "bialko": 0,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zapas",
-    "ref": "s4"
-   }
-  ],
-  "przyprawy": [],
-  "razem": {
-   "kcal": 351,
-   "bialko": 34
-  },
-  "na_porcje": {
-   "kcal": 351,
-   "bialko": 34
-  },
-  "tylko_wybor": false,
-  "weekend": false,
-  "warianty": [],
-  "kroki": [
-   "Do kielicha wkładaj w tej kolejności: mleko, skyr, odżywka, miód, na końcu pistacje (bez skorupek, niesolone). Tak blender nie stanie.",
-   "Blenduj 30–45 s na wysokich obrotach, aż będzie gładko.",
-   "Za gęsty? Dolej 30–50 ml wody (0 kcal)."
-  ],
-  "odgrzewanie": null,
-  "uwaga": "Bez owoców: pistacja najlepiej smakuje sama.",
-  "wieczorem": [],
-  "podzial": {},
-  "zrodlo": [
-   "dodane do bazy"
-  ],
-  "wystapienia": [],
-  "pora": "13:00",
-  "smaki": [
-   "pistacja",
-   "wanilia",
-   "natural",
-   "kokos",
-   "karmel"
-  ],
-  "kroki_liczby": [
-   [],
-   [],
-   [
-    [
-     "50 ml",
-     null,
-     1
-    ]
-   ]
-  ],
-  "kroki_skl": [
-   [
-    [
-     "s0",
-     1.0,
-     0
-    ],
-    [
-     "s1",
-     1.0,
-     0
-    ],
-    [
-     "s2",
-     1.0,
-     0
-    ],
-    [
-     "s3",
-     1.0,
-     0
-    ],
-    [
-     "s4",
-     1.0,
-     0
-    ]
-   ],
-   [],
-   []
-  ],
-  "masa_g": 300
- },
- {
-  "id": "k21-pistacjowo-czekoladowy-maly",
-  "typ": "koktajl_maly",
-  "porcje": 1,
-  "kod": "K21",
-  "nazwa": "Pistacjowo-czekoladowy (mały)",
-  "dodane": true,
-  "czas": null,
-  "sprzet": null,
-  "skladniki": [
-   {
-    "nazwa": "mleko 2%",
-    "produkt": "mleko 2%",
-    "ilosc": 125,
-    "jednostka": "ml",
-    "kcal": 62,
-    "bialko": 4,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "świeże",
-    "ref": "s0"
-   },
-   {
-    "nazwa": "skyr naturalny",
-    "produkt": "skyr naturalny",
-    "ilosc": 150,
-    "jednostka": "g",
-    "kcal": 94,
-    "bialko": 16,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "świeże",
-    "ref": "s1"
-   },
-   {
-    "nazwa": "odżywka pistacjowa lub czekoladowa",
-    "produkt": "odżywka białkowa",
-    "ilosc": 15.0,
-    "jednostka": "g",
-    "kcal": 60,
-    "bialko": 11,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zapas",
-    "ref": "s2"
-   },
-   {
-    "nazwa": "pistacje",
-    "produkt": "pistacje",
-    "ilosc": 10.0,
-    "jednostka": "g",
-    "kcal": 59,
-    "bialko": 2,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zapas",
-    "ref": "s3"
-   },
-   {
-    "nazwa": "kakao gorzkie",
-    "produkt": "kakao gorzkie",
-    "ilosc": 1,
-    "jednostka": "łyżecz.",
-    "kcal": 20,
-    "bialko": 1,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zapas",
-    "ref": "s4"
-   },
-   {
-    "nazwa": "gorzka czekolada",
-    "produkt": "gorzka czekolada",
-    "ilosc": 5.0,
-    "jednostka": "g",
-    "kcal": 28,
-    "bialko": 0,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zapas",
-    "ref": "s5"
-   }
-  ],
-  "przyprawy": [],
-  "razem": {
-   "kcal": 324,
-   "bialko": 35
-  },
-  "na_porcje": {
-   "kcal": 324,
-   "bialko": 35
-  },
-  "tylko_wybor": false,
-  "weekend": false,
-  "warianty": [],
-  "kroki": [
-   "Do kielicha wkładaj w tej kolejności: mleko, skyr, odżywka, kakao, czekolada (połamana na kostki), na końcu pistacje. Tak blender nie stanie.",
-   "Blenduj 30–45 s na wysokich obrotach, aż będzie gładko.",
-   "Za gęsty? Dolej 30–50 ml wody (0 kcal)."
-  ],
-  "odgrzewanie": null,
-  "uwaga": "Bez owoców. Czekoladę połam na kostki, blender poradzi sobie szybciej.",
-  "wieczorem": [],
-  "podzial": {},
-  "zrodlo": [
-   "dodane do bazy"
-  ],
-  "wystapienia": [],
-  "pora": "13:00",
-  "smaki": [
-   "pistacja",
-   "czekolada",
-   "wanilia",
-   "natural",
-   "ciastko"
-  ],
-  "kroki_liczby": [
-   [],
-   [],
-   [
-    [
-     "50 ml",
-     null,
-     1
-    ]
-   ]
-  ],
-  "kroki_skl": [
-   [
-    [
-     "s0",
-     1.0,
-     0
-    ],
-    [
-     "s1",
-     1.0,
-     0
-    ],
-    [
-     "s2",
-     1.0,
-     0
-    ],
-    [
-     "s3",
-     1.0,
-     0
-    ],
-    [
-     "s4",
-     1.0,
-     0
-    ],
-    [
-     "s5",
-     1.0,
-     0
-    ]
-   ],
-   [],
-   []
-  ],
-  "masa_g": 305
- },
- {
-  "id": "k22-pistacjowo-kokosowy-maly",
-  "typ": "koktajl_maly",
-  "porcje": 1,
-  "kod": "K22",
-  "nazwa": "Pistacjowo-kokosowy (mały)",
-  "dodane": true,
-  "czas": null,
-  "sprzet": null,
-  "skladniki": [
-   {
-    "nazwa": "mleko 2%",
-    "produkt": "mleko 2%",
-    "ilosc": 100,
-    "jednostka": "ml",
-    "kcal": 50,
-    "bialko": 3,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "świeże",
-    "ref": "s0"
-   },
-   {
-    "nazwa": "mleko kokosowe (puszka)",
-    "produkt": "mleko kokosowe (puszka)",
-    "ilosc": 25,
-    "jednostka": "ml",
-    "kcal": 45,
-    "bialko": 0,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zapas",
-    "ref": "s1"
-   },
-   {
-    "nazwa": "skyr naturalny",
-    "produkt": "skyr naturalny",
-    "ilosc": 150,
-    "jednostka": "g",
-    "kcal": 94,
-    "bialko": 16,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "świeże",
-    "ref": "s2"
-   },
-   {
-    "nazwa": "odżywka pistacjowa lub kokosowa",
-    "produkt": "odżywka białkowa",
-    "ilosc": 15.0,
-    "jednostka": "g",
-    "kcal": 60,
-    "bialko": 11,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zapas",
-    "ref": "s3"
-   },
-   {
-    "nazwa": "pistacje",
-    "produkt": "pistacje",
-    "ilosc": 10.0,
-    "jednostka": "g",
-    "kcal": 59,
-    "bialko": 2,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zapas",
-    "ref": "s4"
-   },
-   {
-    "nazwa": "wiórki kokosowe",
-    "produkt": "wiórki kokosowe",
-    "ilosc": 5.0,
-    "jednostka": "g",
-    "kcal": 32,
-    "bialko": 0,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zapas",
-    "ref": "s5"
-   }
-  ],
-  "przyprawy": [],
-  "razem": {
-   "kcal": 341,
-   "bialko": 33
-  },
-  "na_porcje": {
-   "kcal": 341,
-   "bialko": 33
-  },
-  "tylko_wybor": false,
-  "weekend": false,
-  "warianty": [],
-  "kroki": [
-   "Do kielicha wkładaj w tej kolejności: mleko, mleko kokosowe (przed użyciem wymieszaj w puszce), skyr, odżywka, wiórki, na końcu pistacje. Tak blender nie stanie.",
-   "Blenduj 30–45 s na wysokich obrotach, aż będzie gładko.",
-   "Za gęsty? Dolej 30–50 ml wody (0 kcal)."
-  ],
-  "odgrzewanie": null,
-  "uwaga": "Bez owoców. Resztę mleka kokosowego z puszki możesz zamrozić w kostkach.",
-  "wieczorem": [],
-  "podzial": {},
-  "zrodlo": [
-   "dodane do bazy"
-  ],
-  "wystapienia": [],
-  "pora": "13:00",
-  "smaki": [
-   "pistacja",
-   "kokos",
-   "wanilia",
-   "natural"
-  ],
-  "kroki_liczby": [
-   [],
-   [],
-   [
-    [
-     "50 ml",
-     null,
-     1
-    ]
-   ]
-  ],
-  "kroki_skl": [
-   [
-    [
-     "s0",
-     1.0,
-     0
-    ],
-    [
-     "s1",
-     1.0,
-     0
-    ],
-    [
-     "s2",
-     1.0,
-     0
-    ],
-    [
-     "s3",
-     1.0,
-     0
-    ],
-    [
-     "s4",
-     1.0,
-     0
-    ],
-    [
-     "s5",
-     1.0,
-     0
-    ]
-   ],
-   [],
-   []
-  ],
-  "masa_g": 305
- },
- {
-  "id": "k23-pistacjowe-latte-maly",
-  "typ": "koktajl_maly",
-  "porcje": 1,
-  "kod": "K23",
-  "nazwa": "Pistacjowe latte z kawą (mały)",
-  "dodane": true,
-  "czas": null,
-  "sprzet": null,
-  "skladniki": [
-   {
-    "nazwa": "mleko 2%",
-    "produkt": "mleko 2%",
-    "ilosc": 125,
-    "jednostka": "ml",
-    "kcal": 62,
-    "bialko": 4,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "świeże",
-    "ref": "s0"
-   },
-   {
-    "nazwa": "skyr naturalny",
-    "produkt": "skyr naturalny",
-    "ilosc": 150,
-    "jednostka": "g",
-    "kcal": 94,
-    "bialko": 16,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "świeże",
-    "ref": "s1"
-   },
-   {
-    "nazwa": "odżywka pistacjowa lub waniliowa",
-    "produkt": "odżywka białkowa",
-    "ilosc": 15.0,
-    "jednostka": "g",
-    "kcal": 60,
-    "bialko": 11,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zapas",
-    "ref": "s2"
-   },
-   {
-    "nazwa": "pistacje",
-    "produkt": "pistacje",
-    "ilosc": 10.0,
-    "jednostka": "g",
-    "kcal": 59,
-    "bialko": 2,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zapas",
-    "ref": "s3"
-   },
-   {
-    "nazwa": "kawa rozpuszczalna",
-    "produkt": "kawa rozpuszczalna",
-    "ilosc": 1,
-    "jednostka": "łyżecz.",
-    "kcal": 5,
-    "bialko": 0,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zapas",
-    "ref": "s4"
-   },
-   {
-    "nazwa": "miód",
-    "produkt": "miód",
-    "ilosc": 1,
-    "jednostka": "łyż.",
-    "kcal": 60,
-    "bialko": 0,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zapas",
-    "ref": "s5"
-   }
-  ],
-  "przyprawy": [],
-  "razem": {
-   "kcal": 341,
-   "bialko": 34
-  },
-  "na_porcje": {
-   "kcal": 341,
-   "bialko": 34
-  },
-  "tylko_wybor": false,
-  "weekend": false,
-  "warianty": [],
-  "kroki": [
-   "Do kielicha wkładaj w tej kolejności: mleko, skyr, odżywka, kawa rozpuszczalna (rozpuszczona wcześniej w łyżce ciepłej wody), miód, na końcu pistacje. Tak blender nie stanie.",
-   "Blenduj 30–45 s na wysokich obrotach, aż będzie gładko.",
-   "Za gęsty? Dolej 30–50 ml wody (0 kcal)."
-  ],
-  "odgrzewanie": null,
-  "uwaga": "Bez owoców. Kawę rozpuść wcześniej w łyżce ciepłej wody.",
-  "wieczorem": [],
-  "podzial": {},
-  "zrodlo": [
-   "dodane do bazy"
-  ],
-  "wystapienia": [],
-  "pora": "13:00",
-  "smaki": [
-   "pistacja",
-   "kawa",
-   "wanilia",
-   "natural",
-   "karmel"
-  ],
-  "kroki_liczby": [
-   [],
-   [],
-   [
-    [
-     "50 ml",
-     null,
-     1
-    ]
-   ]
-  ],
-  "kroki_skl": [
-   [
-    [
-     "s0",
-     1.0,
-     0
-    ],
-    [
-     "s1",
-     1.0,
-     0
-    ],
-    [
-     "s2",
-     1.0,
-     0
-    ],
-    [
-     "s3",
-     1.0,
-     0
-    ],
-    [
-     "s4",
-     1.0,
-     0
-    ],
-    [
-     "s5",
-     1.0,
-     0
-    ]
-   ],
-   [],
-   []
-  ],
-  "masa_g": 300
- },
- {
-  "id": "k24-pistacjowy-z-daktylami-maly",
-  "typ": "koktajl_maly",
-  "porcje": 1,
-  "kod": "K24",
-  "nazwa": "Pistacjowy z daktylami (mały)",
-  "dodane": true,
-  "czas": null,
-  "sprzet": null,
-  "skladniki": [
-   {
-    "nazwa": "mleko 2%",
-    "produkt": "mleko 2%",
-    "ilosc": 125,
-    "jednostka": "ml",
-    "kcal": 62,
-    "bialko": 4,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "świeże",
-    "ref": "s0"
-   },
-   {
-    "nazwa": "skyr naturalny",
-    "produkt": "skyr naturalny",
-    "ilosc": 150,
-    "jednostka": "g",
-    "kcal": 94,
-    "bialko": 16,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "świeże",
-    "ref": "s1"
-   },
-   {
-    "nazwa": "odżywka pistacjowa lub waniliowa",
-    "produkt": "odżywka białkowa",
-    "ilosc": 15.0,
-    "jednostka": "g",
-    "kcal": 60,
-    "bialko": 11,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zapas",
-    "ref": "s2"
-   },
-   {
-    "nazwa": "pistacje",
-    "produkt": "pistacje",
-    "ilosc": 10.0,
-    "jednostka": "g",
-    "kcal": 59,
-    "bialko": 2,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zapas",
-    "ref": "s3"
-   },
-   {
-    "nazwa": "daktyle",
-    "produkt": "daktyle",
-    "ilosc": 12.5,
-    "jednostka": "g",
-    "kcal": 35,
-    "bialko": 0,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zapas",
-    "ref": "s4"
-   }
-  ],
-  "przyprawy": [],
-  "razem": {
-   "kcal": 311,
-   "bialko": 34
-  },
-  "na_porcje": {
-   "kcal": 311,
-   "bialko": 34
-  },
-  "tylko_wybor": false,
-  "weekend": false,
-  "warianty": [],
-  "kroki": [
-   "Do kielicha wkładaj w tej kolejności: mleko, skyr, odżywka, daktyle (bez pestek, najlepiej namoczone), na końcu pistacje. Tak blender nie stanie.",
-   "Blenduj 30–45 s na wysokich obrotach, aż będzie gładko.",
-   "Za gęsty? Dolej 30–50 ml wody (0 kcal)."
-  ],
-  "odgrzewanie": null,
-  "uwaga": "Bez owoców świeżych: daktyle słodzą, więc miodu nie trzeba.",
-  "wieczorem": [],
-  "podzial": {},
-  "zrodlo": [
-   "dodane do bazy"
-  ],
-  "wystapienia": [],
-  "pora": "13:00",
-  "smaki": [
-   "pistacja",
-   "karmel",
-   "wanilia",
-   "natural",
-   "orzech"
-  ],
-  "kroki_liczby": [
-   [],
-   [],
-   [
-    [
-     "50 ml",
-     null,
-     1
-    ]
-   ]
-  ],
-  "kroki_skl": [
-   [
-    [
-     "s0",
-     1.0,
-     0
-    ],
-    [
-     "s1",
-     1.0,
-     0
-    ],
-    [
-     "s2",
-     1.0,
-     0
-    ],
-    [
-     "s3",
-     1.0,
-     0
-    ],
-    [
-     "s4",
-     1.0,
-     0
-    ]
-   ],
-   [],
-   []
-  ],
-  "masa_g": 310
- },
- {
-  "id": "k25-kokosowo-czekoladowy-maly",
-  "typ": "koktajl_maly",
-  "porcje": 1,
-  "kod": "K25",
-  "nazwa": "Kokosowo-czekoladowy jak batonik (mały)",
-  "dodane": true,
-  "czas": null,
-  "sprzet": null,
-  "skladniki": [
-   {
-    "nazwa": "mleko 2%",
-    "produkt": "mleko 2%",
-    "ilosc": 100,
-    "jednostka": "ml",
-    "kcal": 50,
-    "bialko": 3,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "świeże",
-    "ref": "s0"
-   },
-   {
-    "nazwa": "mleko kokosowe (puszka)",
-    "produkt": "mleko kokosowe (puszka)",
-    "ilosc": 25,
-    "jednostka": "ml",
-    "kcal": 45,
-    "bialko": 0,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zapas",
-    "ref": "s1"
-   },
-   {
-    "nazwa": "skyr naturalny",
-    "produkt": "skyr naturalny",
-    "ilosc": 150,
-    "jednostka": "g",
-    "kcal": 94,
-    "bialko": 16,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "świeże",
-    "ref": "s2"
-   },
-   {
-    "nazwa": "odżywka kokosowa lub czekoladowa",
-    "produkt": "odżywka białkowa",
-    "ilosc": 15.0,
-    "jednostka": "g",
-    "kcal": 60,
-    "bialko": 11,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zapas",
-    "ref": "s3"
-   },
-   {
-    "nazwa": "kakao gorzkie",
-    "produkt": "kakao gorzkie",
-    "ilosc": 1,
-    "jednostka": "łyżecz.",
-    "kcal": 20,
-    "bialko": 1,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zapas",
-    "ref": "s4"
-   },
-   {
-    "nazwa": "wiórki kokosowe",
-    "produkt": "wiórki kokosowe",
-    "ilosc": 7.5,
-    "jednostka": "g",
-    "kcal": 49,
-    "bialko": 0,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zapas",
-    "ref": "s5"
-   },
-   {
-    "nazwa": "miód",
-    "produkt": "miód",
-    "ilosc": 1,
-    "jednostka": "łyż.",
-    "kcal": 60,
-    "bialko": 0,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zapas",
-    "ref": "s6"
-   }
-  ],
-  "przyprawy": [],
-  "razem": {
-   "kcal": 378,
-   "bialko": 33
-  },
-  "na_porcje": {
-   "kcal": 378,
-   "bialko": 33
-  },
-  "tylko_wybor": false,
-  "weekend": false,
-  "warianty": [],
-  "kroki": [
-   "Do kielicha wkładaj w tej kolejności: mleko, mleko kokosowe, skyr, odżywka, kakao, miód, na końcu wiórki. Tak blender nie stanie.",
-   "Blenduj 30–45 s na wysokich obrotach, aż będzie gładko.",
-   "Za gęsty? Dolej 30–50 ml wody (0 kcal)."
-  ],
-  "odgrzewanie": null,
-  "uwaga": "Bez owoców.",
-  "wieczorem": [],
-  "podzial": {},
-  "zrodlo": [
-   "dodane do bazy"
-  ],
-  "wystapienia": [],
-  "pora": "13:00",
-  "smaki": [
-   "kokos",
-   "czekolada",
-   "wanilia",
-   "natural",
-   "ciastko"
-  ],
-  "kroki_liczby": [
-   [],
-   [],
-   [
-    [
-     "50 ml",
-     null,
-     1
-    ]
-   ]
-  ],
-  "kroki_skl": [
-   [
-    [
-     "s0",
-     1.0,
-     0
-    ],
-    [
-     "s1",
-     1.0,
-     0
-    ],
-    [
-     "s2",
-     1.0,
-     0
-    ],
-    [
-     "s3",
-     1.0,
-     0
-    ],
-    [
-     "s4",
-     1.0,
-     0
-    ],
-    [
-     "s5",
-     1.0,
-     0
-    ],
-    [
-     "s6",
-     1.0,
-     0
-    ]
-   ],
-   [],
-   []
-  ],
-  "masa_g": 300
- },
- {
-  "id": "k26-kokosowy-z-ananasem-maly",
-  "typ": "koktajl_maly",
-  "porcje": 1,
-  "kod": "K26",
-  "nazwa": "Kokosowy z owocami, piña colada (mały)",
-  "dodane": true,
-  "czas": null,
-  "sprzet": null,
-  "skladniki": [
-   {
-    "nazwa": "mleko 2%",
-    "produkt": "mleko 2%",
-    "ilosc": 75,
-    "jednostka": "ml",
-    "kcal": 38,
-    "bialko": 2,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "świeże",
-    "ref": "s0"
-   },
-   {
-    "nazwa": "mleko kokosowe (puszka)",
-    "produkt": "mleko kokosowe (puszka)",
-    "ilosc": 30,
-    "jednostka": "ml",
-    "kcal": 54,
-    "bialko": 1,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zapas",
-    "ref": "s1"
-   },
-   {
-    "nazwa": "skyr naturalny",
-    "produkt": "skyr naturalny",
-    "ilosc": 150,
-    "jednostka": "g",
-    "kcal": 94,
-    "bialko": 16,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "świeże",
-    "ref": "s2"
-   },
-   {
-    "nazwa": "odżywka kokosowa lub waniliowa",
-    "produkt": "odżywka białkowa",
-    "ilosc": 15.0,
-    "jednostka": "g",
-    "kcal": 60,
-    "bialko": 11,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zapas",
-    "ref": "s3"
-   },
-   {
-    "nazwa": "owoce mrożone",
-    "produkt": "owoce mrożone",
-    "ilosc": 75,
-    "jednostka": "g",
-    "kcal": 30,
-    "bialko": 1,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zamrażarka",
-    "ref": "s4"
-   },
-   {
-    "nazwa": "wiórki kokosowe",
-    "produkt": "wiórki kokosowe",
-    "ilosc": 5.0,
-    "jednostka": "g",
-    "kcal": 32,
-    "bialko": 0,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zapas",
-    "ref": "s5"
-   }
-  ],
-  "przyprawy": [],
-  "razem": {
-   "kcal": 308,
-   "bialko": 31
-  },
-  "na_porcje": {
-   "kcal": 308,
-   "bialko": 31
-  },
-  "tylko_wybor": false,
-  "weekend": false,
-  "warianty": [],
-  "kroki": [
-   "Do kielicha wkładaj w tej kolejności: mleko, mleko kokosowe, skyr, odżywka, wiórki, na końcu mrożone owoce. Tak blender nie stanie.",
-   "Blenduj 30–45 s na wysokich obrotach, aż będzie gładko.",
-   "Za gęsty? Dolej 30–50 ml wody (0 kcal)."
-  ],
-  "odgrzewanie": null,
-  "uwaga": "Owoce: mrożona mieszanka, ta sama co do innych koktajli. Pasuje do kokosa.",
-  "wieczorem": [],
-  "podzial": {},
-  "zrodlo": [
-   "dodane do bazy"
-  ],
-  "wystapienia": [],
-  "pora": "13:00",
-  "smaki": [
-   "kokos",
-   "tropik",
-   "banan",
-   "wanilia",
-   "natural"
-  ],
-  "kroki_liczby": [
-   [],
-   [],
-   [
-    [
-     "50 ml",
-     null,
-     1
-    ]
-   ]
-  ],
-  "kroki_skl": [
-   [
-    [
-     "s0",
-     1.0,
-     0
-    ],
-    [
-     "s1",
-     1.0,
-     0
-    ],
-    [
-     "s2",
-     1.0,
-     0
-    ],
-    [
-     "s3",
-     1.0,
-     0
-    ],
-    [
-     "s4",
-     1.0,
-     0
-    ],
-    [
-     "s5",
-     1.0,
-     0
-    ]
-   ],
-   [],
-   []
-  ],
-  "masa_g": 350
- },
- {
-  "id": "k27-kokosowo-mango-maly",
-  "typ": "koktajl_maly",
-  "porcje": 1,
-  "kod": "K27",
-  "nazwa": "Kokosowo-owocowy z miodem (mały)",
-  "dodane": true,
-  "czas": null,
-  "sprzet": null,
-  "skladniki": [
-   {
-    "nazwa": "mleko 2%",
-    "produkt": "mleko 2%",
-    "ilosc": 75,
-    "jednostka": "ml",
-    "kcal": 38,
-    "bialko": 2,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "świeże",
-    "ref": "s0"
-   },
-   {
-    "nazwa": "mleko kokosowe (puszka)",
-    "produkt": "mleko kokosowe (puszka)",
-    "ilosc": 30,
-    "jednostka": "ml",
-    "kcal": 54,
-    "bialko": 1,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zapas",
-    "ref": "s1"
-   },
-   {
-    "nazwa": "skyr naturalny",
-    "produkt": "skyr naturalny",
-    "ilosc": 150,
-    "jednostka": "g",
-    "kcal": 94,
-    "bialko": 16,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "świeże",
-    "ref": "s2"
-   },
-   {
-    "nazwa": "odżywka kokosowa lub waniliowa",
-    "produkt": "odżywka białkowa",
-    "ilosc": 15.0,
-    "jednostka": "g",
-    "kcal": 60,
-    "bialko": 11,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zapas",
-    "ref": "s3"
-   },
-   {
-    "nazwa": "owoce mrożone",
-    "produkt": "owoce mrożone",
-    "ilosc": 75,
-    "jednostka": "g",
-    "kcal": 30,
-    "bialko": 1,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zamrażarka",
-    "ref": "s4"
-   },
-   {
-    "nazwa": "miód",
-    "produkt": "miód",
-    "ilosc": 1,
-    "jednostka": "łyż.",
-    "kcal": 60,
-    "bialko": 0,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zapas",
-    "ref": "s5"
-   }
-  ],
-  "przyprawy": [],
-  "razem": {
-   "kcal": 336,
-   "bialko": 31
-  },
-  "na_porcje": {
-   "kcal": 336,
-   "bialko": 31
-  },
-  "tylko_wybor": false,
-  "weekend": false,
-  "warianty": [],
-  "kroki": [
-   "Do kielicha wkładaj w tej kolejności: mleko, mleko kokosowe, skyr, odżywka, miód, na końcu mrożone owoce. Tak blender nie stanie.",
-   "Blenduj 30–45 s na wysokich obrotach, aż będzie gładko.",
-   "Za gęsty? Dolej 30–50 ml wody (0 kcal)."
-  ],
-  "odgrzewanie": null,
-  "uwaga": "Owoce: mrożona mieszanka, ta sama co do innych koktajli.",
-  "wieczorem": [],
-  "podzial": {},
-  "zrodlo": [
-   "dodane do bazy"
-  ],
-  "wystapienia": [],
-  "pora": "13:00",
-  "smaki": [
-   "kokos",
-   "tropik",
-   "banan",
-   "wanilia",
-   "natural"
-  ],
-  "kroki_liczby": [
-   [],
-   [],
-   [
-    [
-     "50 ml",
-     null,
-     1
-    ]
-   ]
-  ],
-  "kroki_skl": [
-   [
-    [
-     "s0",
-     1.0,
-     0
-    ],
-    [
-     "s1",
-     1.0,
-     0
-    ],
-    [
-     "s2",
-     1.0,
-     0
-    ],
-    [
-     "s3",
-     1.0,
-     0
-    ],
-    [
-     "s4",
-     1.0,
-     0
-    ],
-    [
-     "s5",
-     1.0,
-     0
-    ]
-   ],
-   [],
-   []
-  ],
-  "masa_g": 345
- },
- {
-  "id": "k28-kokosowo-bananowy-maly",
-  "typ": "koktajl_maly",
-  "porcje": 1,
-  "kod": "K28",
-  "nazwa": "Kokosowo-bananowy (mały)",
-  "dodane": true,
-  "czas": null,
-  "sprzet": null,
-  "skladniki": [
-   {
-    "nazwa": "mleko 2%",
-    "produkt": "mleko 2%",
-    "ilosc": 100,
-    "jednostka": "ml",
-    "kcal": 50,
-    "bialko": 3,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "świeże",
-    "ref": "s0"
-   },
-   {
-    "nazwa": "mleko kokosowe (puszka)",
-    "produkt": "mleko kokosowe (puszka)",
-    "ilosc": 20,
-    "jednostka": "ml",
-    "kcal": 36,
-    "bialko": 0,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zapas",
-    "ref": "s1"
-   },
-   {
-    "nazwa": "skyr naturalny",
-    "produkt": "skyr naturalny",
-    "ilosc": 150,
-    "jednostka": "g",
-    "kcal": 94,
-    "bialko": 16,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "świeże",
-    "ref": "s2"
-   },
-   {
-    "nazwa": "odżywka kokosowa lub bananowa",
-    "produkt": "odżywka białkowa",
-    "ilosc": 15.0,
-    "jednostka": "g",
-    "kcal": 60,
-    "bialko": 11,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zapas",
-    "ref": "s3"
-   },
-   {
-    "nazwa": "banan",
-    "produkt": "banan",
-    "ilosc": 0.5,
-    "jednostka": "szt.",
-    "kcal": 45,
-    "bialko": 0,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "świeże",
-    "ref": "s4"
-   },
-   {
-    "nazwa": "wiórki kokosowe",
-    "produkt": "wiórki kokosowe",
-    "ilosc": 5.0,
-    "jednostka": "g",
-    "kcal": 32,
-    "bialko": 0,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zapas",
-    "ref": "s5"
-   }
-  ],
-  "przyprawy": [],
-  "razem": {
-   "kcal": 318,
-   "bialko": 32
-  },
-  "na_porcje": {
-   "kcal": 318,
-   "bialko": 32
-  },
-  "tylko_wybor": false,
-  "weekend": false,
-  "warianty": [],
-  "kroki": [
-   "Do kielicha wkładaj w tej kolejności: mleko, mleko kokosowe, skyr, odżywka, wiórki, na końcu banan. Tak blender nie stanie.",
-   "Blenduj 30–45 s na wysokich obrotach, aż będzie gładko.",
-   "Za gęsty? Dolej 30–50 ml wody (0 kcal)."
-  ],
-  "odgrzewanie": null,
-  "uwaga": "Banan i kokos to klasyka. Jeśli banan jest nieduży, dodaj łyżeczkę miodu.",
-  "wieczorem": [],
-  "podzial": {},
-  "zrodlo": [
-   "dodane do bazy"
-  ],
-  "wystapienia": [],
-  "pora": "13:00",
-  "smaki": [
-   "kokos",
-   "banan",
-   "wanilia",
-   "natural",
-   "karmel"
-  ],
-  "kroki_liczby": [
-   [],
-   [],
-   [
-    [
-     "50 ml",
-     null,
-     1
-    ]
-   ]
-  ],
-  "kroki_skl": [
-   [
-    [
-     "s0",
-     1.0,
-     0
-    ],
-    [
-     "s1",
-     1.0,
-     0
-    ],
-    [
-     "s2",
-     1.0,
-     0
-    ],
-    [
-     "s3",
-     1.0,
-     0
-    ],
-    [
-     "s4",
-     1.0,
-     0
-    ],
-    [
-     "s5",
-     1.0,
-     0
-    ]
-   ],
-   [],
-   []
-  ],
-  "masa_g": 290
- },
- {
-  "id": "k29-kokosowy-waniliowy-maly",
-  "typ": "koktajl_maly",
-  "porcje": 1,
-  "kod": "K29",
-  "nazwa": "Kokosowy waniliowy bez owoców (mały)",
-  "dodane": true,
-  "czas": null,
-  "sprzet": null,
-  "skladniki": [
-   {
-    "nazwa": "mleko 2%",
-    "produkt": "mleko 2%",
-    "ilosc": 100,
-    "jednostka": "ml",
-    "kcal": 50,
-    "bialko": 3,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "świeże",
-    "ref": "s0"
-   },
-   {
-    "nazwa": "mleko kokosowe (puszka)",
-    "produkt": "mleko kokosowe (puszka)",
-    "ilosc": 30,
-    "jednostka": "ml",
-    "kcal": 54,
-    "bialko": 1,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zapas",
-    "ref": "s1"
-   },
-   {
-    "nazwa": "skyr naturalny",
-    "produkt": "skyr naturalny",
-    "ilosc": 150,
-    "jednostka": "g",
-    "kcal": 94,
-    "bialko": 16,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "świeże",
-    "ref": "s2"
-   },
-   {
-    "nazwa": "odżywka kokosowa lub waniliowa",
-    "produkt": "odżywka białkowa",
-    "ilosc": 15.0,
-    "jednostka": "g",
-    "kcal": 60,
-    "bialko": 11,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zapas",
-    "ref": "s3"
-   },
-   {
-    "nazwa": "wiórki kokosowe",
-    "produkt": "wiórki kokosowe",
-    "ilosc": 7.5,
-    "jednostka": "g",
-    "kcal": 49,
-    "bialko": 0,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zapas",
-    "ref": "s4"
-   },
-   {
-    "nazwa": "miód",
-    "produkt": "miód",
-    "ilosc": 1,
-    "jednostka": "łyż.",
-    "kcal": 60,
-    "bialko": 0,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zapas",
-    "ref": "s5"
-   }
-  ],
-  "przyprawy": [],
-  "razem": {
-   "kcal": 367,
-   "bialko": 32
-  },
-  "na_porcje": {
-   "kcal": 367,
-   "bialko": 32
-  },
-  "tylko_wybor": false,
-  "weekend": false,
-  "warianty": [],
-  "kroki": [
-   "Do kielicha wkładaj w tej kolejności: mleko, mleko kokosowe, skyr, odżywka, miód, na końcu wiórki. Tak blender nie stanie.",
-   "Blenduj 30–45 s na wysokich obrotach, aż będzie gładko.",
-   "Za gęsty? Dolej 30–50 ml wody (0 kcal)."
-  ],
-  "odgrzewanie": null,
-  "uwaga": "Bez owoców: czysty smak kokosa. Możesz dodać szczyptę wanilii.",
-  "wieczorem": [],
-  "podzial": {},
-  "zrodlo": [
-   "dodane do bazy"
-  ],
-  "wystapienia": [],
-  "pora": "13:00",
-  "smaki": [
-   "kokos",
-   "wanilia",
-   "natural"
-  ],
-  "kroki_liczby": [
-   [],
-   [],
-   [
-    [
-     "50 ml",
-     null,
-     1
-    ]
-   ]
-  ],
-  "kroki_skl": [
-   [
-    [
-     "s0",
-     1.0,
-     0
-    ],
-    [
-     "s1",
-     1.0,
-     0
-    ],
-    [
-     "s2",
-     1.0,
-     0
-    ],
-    [
-     "s3",
-     1.0,
-     0
-    ],
-    [
-     "s4",
-     1.0,
-     0
-    ],
-    [
-     "s5",
-     1.0,
-     0
-    ]
-   ],
-   [],
-   []
-  ],
-  "masa_g": 300
- },
- {
-  "id": "k30-czekoladowo-malinowy-maly",
-  "typ": "koktajl_maly",
-  "porcje": 1,
-  "kod": "K30",
-  "nazwa": "Czekoladowy z owocami i orzechami (mały)",
-  "dodane": true,
-  "czas": null,
-  "sprzet": null,
-  "skladniki": [
-   {
-    "nazwa": "mleko 2%",
-    "produkt": "mleko 2%",
-    "ilosc": 125,
-    "jednostka": "ml",
-    "kcal": 62,
-    "bialko": 4,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "świeże",
-    "ref": "s0"
-   },
-   {
-    "nazwa": "skyr naturalny",
-    "produkt": "skyr naturalny",
-    "ilosc": 150,
-    "jednostka": "g",
-    "kcal": 94,
-    "bialko": 16,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "świeże",
-    "ref": "s1"
-   },
-   {
-    "nazwa": "odżywka czekoladowa lub waniliowa",
-    "produkt": "odżywka białkowa",
-    "ilosc": 15.0,
-    "jednostka": "g",
-    "kcal": 60,
-    "bialko": 11,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zapas",
-    "ref": "s2"
-   },
-   {
-    "nazwa": "owoce mrożone",
-    "produkt": "owoce mrożone",
-    "ilosc": 75,
-    "jednostka": "g",
-    "kcal": 30,
-    "bialko": 1,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zamrażarka",
-    "ref": "s3"
-   },
-   {
-    "nazwa": "kakao gorzkie",
-    "produkt": "kakao gorzkie",
-    "ilosc": 1,
-    "jednostka": "łyżecz.",
-    "kcal": 20,
-    "bialko": 1,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zapas",
-    "ref": "s4"
-   },
-   {
-    "nazwa": "orzechy włoskie",
-    "produkt": "orzechy włoskie",
-    "ilosc": 7.5,
-    "jednostka": "g",
-    "kcal": 49,
-    "bialko": 1,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zapas",
-    "ref": "s5"
-   }
-  ],
-  "przyprawy": [],
-  "razem": {
-   "kcal": 315,
-   "bialko": 34
-  },
-  "na_porcje": {
-   "kcal": 315,
-   "bialko": 34
-  },
-  "tylko_wybor": false,
-  "weekend": false,
-  "warianty": [],
-  "kroki": [
-   "Do kielicha wkładaj w tej kolejności: mleko, skyr, odżywka, kakao, orzechy, na końcu mrożone owoce. Tak blender nie stanie.",
-   "Blenduj 30–45 s na wysokich obrotach, aż będzie gładko.",
-   "Za gęsty? Dolej 30–50 ml wody (0 kcal)."
-  ],
-  "odgrzewanie": null,
-  "uwaga": null,
-  "wieczorem": [],
-  "podzial": {},
-  "zrodlo": [
-   "dodane do bazy"
-  ],
-  "wystapienia": [],
-  "pora": "13:00",
-  "smaki": [
-   "czekolada",
-   "malina",
-   "jagoda",
-   "truskawka",
-   "wanilia",
-   "natural",
-   "ciastko"
-  ],
-  "kroki_liczby": [
-   [],
-   [],
-   [
-    [
-     "50 ml",
-     null,
-     1
-    ]
-   ]
-  ],
-  "kroki_skl": [
-   [
-    [
-     "s0",
-     1.0,
-     0
-    ],
-    [
-     "s1",
-     1.0,
-     0
-    ],
-    [
-     "s2",
-     1.0,
-     0
-    ],
-    [
-     "s3",
-     1.0,
-     0
-    ],
-    [
-     "s4",
-     1.0,
-     0
-    ],
-    [
-     "s5",
-     1.0,
-     0
-    ]
-   ],
-   [],
-   []
-  ],
-  "masa_g": 370
- },
- {
-  "id": "k31-ciasteczkowy-z-granola-maly",
-  "typ": "koktajl_maly",
-  "porcje": 1,
-  "kod": "K31",
-  "nazwa": "Ciasteczkowy z granolą i kakao (mały)",
-  "dodane": true,
-  "czas": null,
-  "sprzet": null,
-  "skladniki": [
-   {
-    "nazwa": "mleko 2%",
-    "produkt": "mleko 2%",
-    "ilosc": 125,
-    "jednostka": "ml",
-    "kcal": 62,
-    "bialko": 4,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "świeże",
-    "ref": "s0"
-   },
-   {
-    "nazwa": "skyr naturalny",
-    "produkt": "skyr naturalny",
-    "ilosc": 150,
-    "jednostka": "g",
-    "kcal": 94,
-    "bialko": 16,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "świeże",
-    "ref": "s1"
-   },
-   {
-    "nazwa": "odżywka ciasteczkowa lub waniliowa",
-    "produkt": "odżywka białkowa",
-    "ilosc": 15.0,
-    "jednostka": "g",
-    "kcal": 60,
-    "bialko": 11,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zapas",
-    "ref": "s2"
-   },
-   {
-    "nazwa": "kakao gorzkie",
-    "produkt": "kakao gorzkie",
-    "ilosc": 1,
-    "jednostka": "łyżecz.",
-    "kcal": 20,
-    "bialko": 1,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zapas",
-    "ref": "s3"
-   },
-   {
-    "nazwa": "granola",
-    "produkt": "granola",
-    "ilosc": 15.0,
-    "jednostka": "g",
-    "kcal": 63,
-    "bialko": 2,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zapas",
-    "ref": "s4"
-   },
-   {
-    "nazwa": "miód",
-    "produkt": "miód",
-    "ilosc": 1,
-    "jednostka": "łyż.",
-    "kcal": 60,
-    "bialko": 0,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zapas",
-    "ref": "s5"
-   }
-  ],
-  "przyprawy": [],
-  "razem": {
-   "kcal": 360,
-   "bialko": 34
-  },
-  "na_porcje": {
-   "kcal": 360,
-   "bialko": 34
-  },
-  "tylko_wybor": false,
-  "weekend": false,
-  "warianty": [],
-  "kroki": [
-   "Do kielicha wkładaj w tej kolejności: mleko, skyr, odżywka, kakao, miód, na końcu granola (na wierzch zostaw odrobinę). Tak blender nie stanie.",
-   "Blenduj 30–45 s na wysokich obrotach, aż będzie gładko.",
-   "Za gęsty? Dolej 30–50 ml wody (0 kcal)."
-  ],
-  "odgrzewanie": null,
-  "uwaga": null,
-  "wieczorem": [],
-  "podzial": {},
-  "zrodlo": [
-   "dodane do bazy"
-  ],
-  "wystapienia": [],
-  "pora": "13:00",
-  "smaki": [
    "ciastko",
-   "czekolada",
-   "wanilia",
-   "natural",
-   "karmel",
-   "orzech"
-  ],
-  "kroki_liczby": [
-   [],
-   [],
-   [
-    [
-     "50 ml",
-     null,
-     1
-    ]
-   ]
-  ],
-  "kroki_skl": [
-   [
-    [
-     "s0",
-     1.0,
-     0
-    ],
-    [
-     "s1",
-     1.0,
-     0
-    ],
-    [
-     "s2",
-     1.0,
-     0
-    ],
-    [
-     "s3",
-     1.0,
-     0
-    ],
-    [
-     "s4",
-     1.0,
-     0
-    ],
-    [
-     "s5",
-     1.0,
-     0
-    ]
-   ],
-   [],
-   []
-  ],
-  "masa_g": 305
- },
- {
-  "id": "k32-slony-karmel-z-daktylami-maly",
-  "typ": "koktajl_maly",
-  "porcje": 1,
-  "kod": "K32",
-  "nazwa": "Słony karmel z daktylami (mały)",
-  "dodane": true,
-  "czas": null,
-  "sprzet": null,
-  "skladniki": [
-   {
-    "nazwa": "mleko 2%",
-    "produkt": "mleko 2%",
-    "ilosc": 125,
-    "jednostka": "ml",
-    "kcal": 62,
-    "bialko": 4,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "świeże",
-    "ref": "s0"
-   },
-   {
-    "nazwa": "skyr naturalny",
-    "produkt": "skyr naturalny",
-    "ilosc": 150,
-    "jednostka": "g",
-    "kcal": 94,
-    "bialko": 16,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "świeże",
-    "ref": "s1"
-   },
-   {
-    "nazwa": "odżywka karmelowa lub waniliowa",
-    "produkt": "odżywka białkowa",
-    "ilosc": 15.0,
-    "jednostka": "g",
-    "kcal": 60,
-    "bialko": 11,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zapas",
-    "ref": "s2"
-   },
-   {
-    "nazwa": "daktyle",
-    "produkt": "daktyle",
-    "ilosc": 15.0,
-    "jednostka": "g",
-    "kcal": 42,
-    "bialko": 0,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zapas",
-    "ref": "s3"
-   },
-   {
-    "nazwa": "masło orzechowe",
-    "produkt": "masło orzechowe",
-    "ilosc": 7.5,
-    "jednostka": "g",
-    "kcal": 45,
-    "bialko": 2,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zapas",
-    "ref": "s4"
-   }
-  ],
-  "przyprawy": [],
-  "razem": {
-   "kcal": 304,
-   "bialko": 33
-  },
-  "na_porcje": {
-   "kcal": 304,
-   "bialko": 33
-  },
-  "tylko_wybor": false,
-  "weekend": false,
-  "warianty": [],
-  "kroki": [
-   "Do kielicha wkładaj w tej kolejności: mleko, skyr, odżywka, daktyle (bez pestek, najlepiej namoczone), masło orzechowe. Tak blender nie stanie.",
-   "Blenduj 30–45 s na wysokich obrotach, aż będzie gładko.",
-   "Za gęsty? Dolej 30–50 ml wody (0 kcal)."
-  ],
-  "odgrzewanie": null,
-  "uwaga": "Dodaj szczyptę soli: wtedy smakuje jak słony karmel.",
-  "wieczorem": [],
-  "podzial": {},
-  "zrodlo": [
-   "dodane do bazy"
-  ],
-  "wystapienia": [],
-  "pora": "13:00",
-  "smaki": [
-   "karmel",
-   "orzech",
-   "wanilia",
-   "natural",
-   "ciastko",
-   "kawa"
-  ],
-  "kroki_liczby": [
-   [],
-   [],
-   [
-    [
-     "50 ml",
-     null,
-     1
-    ]
-   ]
-  ],
-  "kroki_skl": [
-   [
-    [
-     "s0",
-     1.0,
-     0
-    ],
-    [
-     "s1",
-     1.0,
-     0
-    ],
-    [
-     "s2",
-     1.0,
-     0
-    ],
-    [
-     "s3",
-     1.0,
-     0
-    ],
-    [
-     "s4",
-     1.0,
-     0
-    ]
-   ],
-   [],
-   []
-  ],
-  "masa_g": 310
- },
- {
-  "id": "k33-kawowy-z-bananem-maly",
-  "typ": "koktajl_maly",
-  "porcje": 1,
-  "kod": "K33",
-  "nazwa": "Kawowy z bananem (mały)",
-  "dodane": true,
-  "czas": null,
-  "sprzet": null,
-  "skladniki": [
-   {
-    "nazwa": "mleko 2%",
-    "produkt": "mleko 2%",
-    "ilosc": 125,
-    "jednostka": "ml",
-    "kcal": 62,
-    "bialko": 4,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "świeże",
-    "ref": "s0"
-   },
-   {
-    "nazwa": "skyr naturalny",
-    "produkt": "skyr naturalny",
-    "ilosc": 150,
-    "jednostka": "g",
-    "kcal": 94,
-    "bialko": 16,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "świeże",
-    "ref": "s1"
-   },
-   {
-    "nazwa": "odżywka kawowa, czekoladowa lub waniliowa",
-    "produkt": "odżywka białkowa",
-    "ilosc": 15.0,
-    "jednostka": "g",
-    "kcal": 60,
-    "bialko": 11,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zapas",
-    "ref": "s2"
-   },
-   {
-    "nazwa": "kawa rozpuszczalna",
-    "produkt": "kawa rozpuszczalna",
-    "ilosc": 1,
-    "jednostka": "łyżecz.",
-    "kcal": 5,
-    "bialko": 0,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zapas",
-    "ref": "s3"
-   },
-   {
-    "nazwa": "banan",
-    "produkt": "banan",
-    "ilosc": 0.5,
-    "jednostka": "szt.",
-    "kcal": 45,
-    "bialko": 0,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "świeże",
-    "ref": "s4"
-   },
-   {
-    "nazwa": "kakao gorzkie",
-    "produkt": "kakao gorzkie",
-    "ilosc": 1,
-    "jednostka": "łyżecz.",
-    "kcal": 20,
-    "bialko": 1,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zapas",
-    "ref": "s5"
-   },
-   {
-    "nazwa": "masło orzechowe",
-    "produkt": "masło orzechowe",
-    "ilosc": 5.0,
-    "jednostka": "g",
-    "kcal": 30,
-    "bialko": 1,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zapas",
-    "ref": "s6"
-   }
-  ],
-  "przyprawy": [],
-  "razem": {
-   "kcal": 317,
-   "bialko": 34
-  },
-  "na_porcje": {
-   "kcal": 317,
-   "bialko": 34
-  },
-  "tylko_wybor": false,
-  "weekend": false,
-  "warianty": [],
-  "kroki": [
-   "Do kielicha wkładaj w tej kolejności: mleko, skyr, odżywka, kawa rozpuszczalna (rozpuszczona wcześniej w łyżce ciepłej wody), kakao, masło orzechowe, na końcu banan. Tak blender nie stanie.",
-   "Blenduj 30–45 s na wysokich obrotach, aż będzie gładko.",
-   "Za gęsty? Dolej 30–50 ml wody (0 kcal)."
-  ],
-  "odgrzewanie": null,
-  "uwaga": "Kawę rozpuść wcześniej w łyżce ciepłej wody.",
-  "wieczorem": [],
-  "podzial": {},
-  "zrodlo": [
-   "dodane do bazy"
-  ],
-  "wystapienia": [],
-  "pora": "13:00",
-  "smaki": [
-   "kawa",
-   "czekolada",
-   "banan",
-   "karmel",
-   "wanilia",
-   "natural",
-   "ciastko"
-  ],
-  "kroki_liczby": [
-   [],
-   [],
-   [
-    [
-     "50 ml",
-     null,
-     1
-    ]
-   ]
-  ],
-  "kroki_skl": [
-   [
-    [
-     "s0",
-     1.0,
-     0
-    ],
-    [
-     "s1",
-     1.0,
-     0
-    ],
-    [
-     "s2",
-     1.0,
-     0
-    ],
-    [
-     "s3",
-     1.0,
-     0
-    ],
-    [
-     "s4",
-     1.0,
-     0
-    ],
-    [
-     "s5",
-     1.0,
-     0
-    ],
-    [
-     "s6",
-     1.0,
-     0
-    ]
-   ],
-   [],
-   []
-  ],
-  "masa_g": 295
- },
- {
-  "id": "k34-orzechowy-z-platkami-maly",
-  "typ": "koktajl_maly",
-  "porcje": 1,
-  "kod": "K34",
-  "nazwa": "Orzechowy z płatkami owsianymi (mały)",
-  "dodane": true,
-  "czas": null,
-  "sprzet": null,
-  "skladniki": [
-   {
-    "nazwa": "mleko 2%",
-    "produkt": "mleko 2%",
-    "ilosc": 125,
-    "jednostka": "ml",
-    "kcal": 62,
-    "bialko": 4,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "świeże",
-    "ref": "s0"
-   },
-   {
-    "nazwa": "skyr naturalny",
-    "produkt": "skyr naturalny",
-    "ilosc": 125,
-    "jednostka": "g",
-    "kcal": 79,
-    "bialko": 14,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "świeże",
-    "ref": "s1"
-   },
-   {
-    "nazwa": "odżywka orzechowa lub waniliowa",
-    "produkt": "odżywka białkowa",
-    "ilosc": 15.0,
-    "jednostka": "g",
-    "kcal": 60,
-    "bialko": 11,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zapas",
-    "ref": "s2"
-   },
-   {
-    "nazwa": "płatki owsiane",
-    "produkt": "płatki owsiane",
-    "ilosc": 12.5,
-    "jednostka": "g",
-    "kcal": 46,
-    "bialko": 2,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zapas",
-    "ref": "s3"
-   },
-   {
-    "nazwa": "masło orzechowe",
-    "produkt": "masło orzechowe",
-    "ilosc": 7.5,
-    "jednostka": "g",
-    "kcal": 45,
-    "bialko": 2,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zapas",
-    "ref": "s4"
-   },
-   {
-    "nazwa": "banan",
-    "produkt": "banan",
-    "ilosc": 0.5,
-    "jednostka": "szt.",
-    "kcal": 45,
-    "bialko": 0,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "świeże",
-    "ref": "s5"
-   }
-  ],
-  "przyprawy": [],
-  "razem": {
-   "kcal": 338,
-   "bialko": 32
-  },
-  "na_porcje": {
-   "kcal": 338,
-   "bialko": 32
-  },
-  "tylko_wybor": false,
-  "weekend": false,
-  "warianty": [],
-  "kroki": [
-   "Do kielicha wkładaj w tej kolejności: mleko, skyr, odżywka, płatki, masło orzechowe, na końcu banan. Tak blender nie stanie.",
-   "Blenduj 30–45 s na wysokich obrotach, aż będzie gładko.",
-   "Za gęsty? Dolej 30–50 ml wody (0 kcal)."
-  ],
-  "odgrzewanie": null,
-  "uwaga": null,
-  "wieczorem": [],
-  "podzial": {},
-  "zrodlo": [
-   "dodane do bazy"
-  ],
-  "wystapienia": [],
-  "pora": "13:00",
-  "smaki": [
-   "orzech",
-   "karmel",
-   "wanilia",
-   "natural",
-   "ciastko",
-   "banan",
-   "czekolada"
-  ],
-  "kroki_liczby": [
-   [],
-   [],
-   [
-    [
-     "50 ml",
-     null,
-     1
-    ]
-   ]
-  ],
-  "kroki_skl": [
-   [
-    [
-     "s0",
-     1.0,
-     0
-    ],
-    [
-     "s1",
-     1.0,
-     0
-    ],
-    [
-     "s2",
-     1.0,
-     0
-    ],
-    [
-     "s3",
-     1.0,
-     0
-    ],
-    [
-     "s4",
-     1.0,
-     0
-    ],
-    [
-     "s5",
-     1.0,
-     0
-    ]
-   ],
-   [],
-   []
-  ],
-  "masa_g": 285
- },
- {
-  "id": "k35-cynamonowy-churros-maly",
-  "typ": "koktajl_maly",
-  "porcje": 1,
-  "kod": "K35",
-  "nazwa": "Cynamonowy z płatkami, churros (mały)",
-  "dodane": true,
-  "czas": null,
-  "sprzet": null,
-  "skladniki": [
-   {
-    "nazwa": "mleko 2%",
-    "produkt": "mleko 2%",
-    "ilosc": 125,
-    "jednostka": "ml",
-    "kcal": 62,
-    "bialko": 4,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "świeże",
-    "ref": "s0"
-   },
-   {
-    "nazwa": "skyr naturalny",
-    "produkt": "skyr naturalny",
-    "ilosc": 150,
-    "jednostka": "g",
-    "kcal": 94,
-    "bialko": 16,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "świeże",
-    "ref": "s1"
-   },
-   {
-    "nazwa": "odżywka cynamonowa lub waniliowa",
-    "produkt": "odżywka białkowa",
-    "ilosc": 15.0,
-    "jednostka": "g",
-    "kcal": 60,
-    "bialko": 11,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zapas",
-    "ref": "s2"
-   },
-   {
-    "nazwa": "płatki owsiane",
-    "produkt": "płatki owsiane",
-    "ilosc": 15.0,
-    "jednostka": "g",
-    "kcal": 56,
-    "bialko": 2,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zapas",
-    "ref": "s3"
-   },
-   {
-    "nazwa": "miód",
-    "produkt": "miód",
-    "ilosc": 1,
-    "jednostka": "łyż.",
-    "kcal": 60,
-    "bialko": 0,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zapas",
-    "ref": "s4"
-   },
-   {
-    "nazwa": "banan",
-    "produkt": "banan",
-    "ilosc": 0.5,
-    "jednostka": "szt.",
-    "kcal": 45,
-    "bialko": 0,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "świeże",
-    "ref": "s5"
-   }
-  ],
-  "przyprawy": [
-   "cynamon"
-  ],
-  "razem": {
-   "kcal": 378,
-   "bialko": 34
-  },
-  "na_porcje": {
-   "kcal": 378,
-   "bialko": 34
-  },
-  "tylko_wybor": false,
-  "weekend": false,
-  "warianty": [],
-  "kroki": [
-   "Do kielicha wkładaj w tej kolejności: mleko, skyr, odżywka, płatki, miód, cynamon (½ łyżeczki), na końcu banan. Tak blender nie stanie.",
-   "Blenduj 30–45 s na wysokich obrotach, aż będzie gładko.",
-   "Za gęsty? Dolej 30–50 ml wody (0 kcal)."
-  ],
-  "odgrzewanie": null,
-  "uwaga": null,
-  "wieczorem": [],
-  "podzial": {},
-  "zrodlo": [
-   "dodane do bazy"
-  ],
-  "wystapienia": [],
-  "pora": "13:00",
-  "smaki": [
    "cynamon",
+   "czekolada",
    "karmel",
-   "wanilia",
-   "natural",
-   "ciastko",
+   "kawa",
+   "kokos",
    "orzech"
   ],
   "kroki_liczby": [
@@ -25424,331 +19937,6 @@
     ],
     [
      "s3",
-     1.0,
-     0
-    ],
-    [
-     "s4",
-     1.0,
-     0
-    ],
-    [
-     "s5",
-     1.0,
-     0
-    ]
-   ],
-   [],
-   []
-  ],
-  "masa_g": 305
- },
- {
-  "id": "k36-truskawkowo-bananowy-maly",
-  "typ": "koktajl_maly",
-  "porcje": 1,
-  "kod": "K36",
-  "nazwa": "Owocowo-bananowy (mały)",
-  "dodane": true,
-  "czas": null,
-  "sprzet": null,
-  "skladniki": [
-   {
-    "nazwa": "mleko 2%",
-    "produkt": "mleko 2%",
-    "ilosc": 125,
-    "jednostka": "ml",
-    "kcal": 62,
-    "bialko": 4,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "świeże",
-    "ref": "s0"
-   },
-   {
-    "nazwa": "skyr naturalny",
-    "produkt": "skyr naturalny",
-    "ilosc": 150,
-    "jednostka": "g",
-    "kcal": 94,
-    "bialko": 16,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "świeże",
-    "ref": "s1"
-   },
-   {
-    "nazwa": "odżywka truskawkowa lub waniliowa",
-    "produkt": "odżywka białkowa",
-    "ilosc": 15.0,
-    "jednostka": "g",
-    "kcal": 60,
-    "bialko": 11,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zapas",
-    "ref": "s2"
-   },
-   {
-    "nazwa": "owoce mrożone",
-    "produkt": "owoce mrożone",
-    "ilosc": 75,
-    "jednostka": "g",
-    "kcal": 30,
-    "bialko": 1,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zamrażarka",
-    "ref": "s3"
-   },
-   {
-    "nazwa": "banan",
-    "produkt": "banan",
-    "ilosc": 0.5,
-    "jednostka": "szt.",
-    "kcal": 45,
-    "bialko": 0,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "świeże",
-    "ref": "s4"
-   }
-  ],
-  "przyprawy": [],
-  "razem": {
-   "kcal": 292,
-   "bialko": 32
-  },
-  "na_porcje": {
-   "kcal": 292,
-   "bialko": 32
-  },
-  "tylko_wybor": false,
-  "weekend": false,
-  "warianty": [],
-  "kroki": [
-   "Do kielicha wkładaj w tej kolejności: mleko, skyr, odżywka, na końcu banan i mrożone owoce. Tak blender nie stanie.",
-   "Blenduj 30–45 s na wysokich obrotach, aż będzie gładko.",
-   "Za gęsty? Dolej 30–50 ml wody (0 kcal)."
-  ],
-  "odgrzewanie": null,
-  "uwaga": null,
-  "wieczorem": [],
-  "podzial": {},
-  "zrodlo": [
-   "dodane do bazy"
-  ],
-  "wystapienia": [],
-  "pora": "13:00",
-  "smaki": [
-   "truskawka",
-   "banan",
-   "malina",
-   "jagoda",
-   "wanilia",
-   "natural"
-  ],
-  "kroki_liczby": [
-   [],
-   [],
-   [
-    [
-     "50 ml",
-     null,
-     1
-    ]
-   ]
-  ],
-  "kroki_skl": [
-   [
-    [
-     "s0",
-     1.0,
-     0
-    ],
-    [
-     "s1",
-     1.0,
-     0
-    ],
-    [
-     "s2",
-     1.0,
-     0
-    ],
-    [
-     "s3",
-     1.0,
-     0
-    ],
-    [
-     "s4",
-     1.0,
-     0
-    ]
-   ],
-   [],
-   []
-  ],
-  "masa_g": 365
- },
- {
-  "id": "k37-jagodowy-z-platkami-maly",
-  "typ": "koktajl_maly",
-  "porcje": 1,
-  "kod": "K37",
-  "nazwa": "Owocowy z płatkami owsianymi (mały)",
-  "dodane": true,
-  "czas": null,
-  "sprzet": null,
-  "skladniki": [
-   {
-    "nazwa": "mleko 2%",
-    "produkt": "mleko 2%",
-    "ilosc": 125,
-    "jednostka": "ml",
-    "kcal": 62,
-    "bialko": 4,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "świeże",
-    "ref": "s0"
-   },
-   {
-    "nazwa": "skyr naturalny",
-    "produkt": "skyr naturalny",
-    "ilosc": 150,
-    "jednostka": "g",
-    "kcal": 94,
-    "bialko": 16,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "świeże",
-    "ref": "s1"
-   },
-   {
-    "nazwa": "odżywka jagodowa lub waniliowa",
-    "produkt": "odżywka białkowa",
-    "ilosc": 15.0,
-    "jednostka": "g",
-    "kcal": 60,
-    "bialko": 11,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zapas",
-    "ref": "s2"
-   },
-   {
-    "nazwa": "owoce mrożone",
-    "produkt": "owoce mrożone",
-    "ilosc": 75,
-    "jednostka": "g",
-    "kcal": 30,
-    "bialko": 1,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zamrażarka",
-    "ref": "s3"
-   },
-   {
-    "nazwa": "płatki owsiane",
-    "produkt": "płatki owsiane",
-    "ilosc": 15.0,
-    "jednostka": "g",
-    "kcal": 56,
-    "bialko": 2,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zapas",
-    "ref": "s4"
-   },
-   {
-    "nazwa": "miód",
-    "produkt": "miód",
-    "ilosc": 1,
-    "jednostka": "łyż.",
-    "kcal": 60,
-    "bialko": 0,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zapas",
-    "ref": "s5"
-   }
-  ],
-  "przyprawy": [],
-  "razem": {
-   "kcal": 362,
-   "bialko": 34
-  },
-  "na_porcje": {
-   "kcal": 362,
-   "bialko": 34
-  },
-  "tylko_wybor": false,
-  "weekend": false,
-  "warianty": [],
-  "kroki": [
-   "Do kielicha wkładaj w tej kolejności: mleko, skyr, odżywka, płatki, miód, na końcu mrożone owoce. Tak blender nie stanie.",
-   "Blenduj 30–45 s na wysokich obrotach, aż będzie gładko.",
-   "Za gęsty? Dolej 30–50 ml wody (0 kcal)."
-  ],
-  "odgrzewanie": null,
-  "uwaga": null,
-  "wieczorem": [],
-  "podzial": {},
-  "zrodlo": [
-   "dodane do bazy"
-  ],
-  "wystapienia": [],
-  "pora": "13:00",
-  "smaki": [
-   "jagoda",
-   "malina",
-   "truskawka",
-   "wanilia",
-   "natural",
-   "cytryna"
-  ],
-  "kroki_liczby": [
-   [],
-   [],
-   [
-    [
-     "50 ml",
-     null,
-     1
-    ]
-   ]
-  ],
-  "kroki_skl": [
-   [
-    [
-     "s0",
-     1.0,
-     0
-    ],
-    [
-     "s1",
-     1.0,
-     0
-    ],
-    [
-     "s2",
-     1.0,
-     0
-    ],
-    [
-     "s3",
-     1.0,
-     0
-    ],
-    [
-     "s4",
-     1.0,
-     0
-    ],
-    [
-     "s5",
      1.0,
      0
     ]
@@ -25759,11 +19947,11 @@
   "masa_g": 380
  },
  {
-  "id": "k38-sernikowy-z-cytryna-maly",
+  "id": "k29-kokosowy-waniliowy-maly",
   "typ": "koktajl_maly",
   "porcje": 1,
-  "kod": "K38",
-  "nazwa": "Sernikowy z cytryną i granolą (mały)",
+  "kod": "K29",
+  "nazwa": "Koktajl mleczny (smak z odżywki) (mały)",
   "dodane": true,
   "czas": null,
   "sprzet": null,
@@ -25771,10 +19959,10 @@
    {
     "nazwa": "mleko 2%",
     "produkt": "mleko 2%",
-    "ilosc": 75,
+    "ilosc": 300,
     "jednostka": "ml",
-    "kcal": 38,
-    "bialko": 2,
+    "kcal": 150,
+    "bialko": 10,
     "grupa": null,
     "uwaga": null,
     "kategoria": "świeże",
@@ -25783,108 +19971,222 @@
    {
     "nazwa": "skyr naturalny",
     "produkt": "skyr naturalny",
-    "ilosc": 150,
+    "ilosc": 75,
     "jednostka": "g",
-    "kcal": 94,
-    "bialko": 16,
+    "kcal": 47,
+    "bialko": 8,
     "grupa": null,
     "uwaga": null,
     "kategoria": "świeże",
     "ref": "s1"
    },
    {
-    "nazwa": "jogurt naturalny",
-    "produkt": "jogurt naturalny",
-    "ilosc": 50,
-    "jednostka": "g",
-    "kcal": 30,
-    "bialko": 2,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "świeże",
-    "ref": "s2"
-   },
-   {
-    "nazwa": "odżywka sernikowa lub waniliowa",
+    "nazwa": "odżywka białkowa",
     "produkt": "odżywka białkowa",
-    "ilosc": 15.0,
+    "ilosc": 10,
     "jednostka": "g",
-    "kcal": 60,
-    "bialko": 11,
+    "kcal": 40,
+    "bialko": 8,
     "grupa": null,
     "uwaga": null,
     "kategoria": "zapas",
-    "ref": "s3"
-   },
-   {
-    "nazwa": "cytryna",
-    "produkt": "cytryna",
-    "ilosc": 0.25,
-    "jednostka": "szt.",
-    "kcal": 0,
-    "bialko": 0,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "świeże",
-    "ref": "s4"
-   },
-   {
-    "nazwa": "granola",
-    "produkt": "granola",
-    "ilosc": 15.0,
-    "jednostka": "g",
-    "kcal": 63,
-    "bialko": 2,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zapas",
-    "ref": "s5"
-   },
-   {
-    "nazwa": "miód",
-    "produkt": "miód",
-    "ilosc": 1,
-    "jednostka": "łyż.",
-    "kcal": 60,
-    "bialko": 0,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zapas",
-    "ref": "s6"
+    "ref": "s2"
    }
   ],
   "przyprawy": [],
   "razem": {
-   "kcal": 345,
-   "bialko": 34
+   "kcal": 237,
+   "bialko": 26
   },
   "na_porcje": {
-   "kcal": 345,
-   "bialko": 34
+   "kcal": 237,
+   "bialko": 26
   },
   "tylko_wybor": false,
   "weekend": false,
   "warianty": [],
   "kroki": [
-   "Do kielicha wkładaj w tej kolejności: mleko, skyr, jogurt, odżywka, sok z ćwiartki cytryny (wyciśnij ją wcześniej, pestki wyjmij), miód, na końcu granola. Tak blender nie stanie.",
+   "Do kielicha wkładaj w tej kolejności: mleko, skyr, na końcu odżywka. Tak blender nie stanie.",
    "Blenduj 30–45 s na wysokich obrotach, aż będzie gładko.",
    "Za gęsty? Dolej 30–50 ml wody (0 kcal)."
   ],
   "odgrzewanie": null,
-  "uwaga": "Z cytryny wyciśnij sok, skórkę możesz otrzeć do kielicha.",
+  "uwaga": null,
   "wieczorem": [],
-  "podzial": {},
+  "podzial": {
+   "ona": "wypija całość · 237 kcal, 26 g białka",
+   "on": "nie pije — ma swoje drugie śniadanie (niżej)",
+   "ona_kcal": 237,
+   "ona_bialko": 26,
+   "on_kcal": null,
+   "on_bialko": null
+  },
   "zrodlo": [
    "dodane do bazy"
   ],
   "wystapienia": [],
   "pora": "13:00",
   "smaki": [
-   "cytryna",
    "wanilia",
    "natural",
+   "ciastko",
+   "cytryna",
+   "czekolada",
    "jagoda",
+   "karmel",
+   "kawa",
+   "kokos",
    "malina",
+   "orzech",
+   "pistacja",
+   "truskawka"
+  ],
+  "kroki_liczby": [
+   [],
+   [],
+   [
+    [
+     "50 ml",
+     null,
+     1
+    ]
+   ]
+  ],
+  "kroki_skl": [
+   [
+    [
+     "s0",
+     1.0,
+     0
+    ],
+    [
+     "s1",
+     1.0,
+     0
+    ],
+    [
+     "s2",
+     1.0,
+     0
+    ]
+   ],
+   [],
+   []
+  ],
+  "masa_g": 385
+ },
+ {
+  "id": "k36-truskawkowo-bananowy-maly",
+  "typ": "koktajl_maly",
+  "porcje": 1,
+  "kod": "K36",
+  "nazwa": "Koktajl owocowo-bananowy (mały)",
+  "dodane": true,
+  "czas": null,
+  "sprzet": null,
+  "skladniki": [
+   {
+    "nazwa": "mleko 2%",
+    "produkt": "mleko 2%",
+    "ilosc": 150,
+    "jednostka": "ml",
+    "kcal": 75,
+    "bialko": 5,
+    "grupa": null,
+    "uwaga": null,
+    "kategoria": "świeże",
+    "ref": "s0"
+   },
+   {
+    "nazwa": "skyr naturalny",
+    "produkt": "skyr naturalny",
+    "ilosc": 100,
+    "jednostka": "g",
+    "kcal": 63,
+    "bialko": 11,
+    "grupa": null,
+    "uwaga": null,
+    "kategoria": "świeże",
+    "ref": "s1"
+   },
+   {
+    "nazwa": "odżywka białkowa",
+    "produkt": "odżywka białkowa",
+    "ilosc": 10,
+    "jednostka": "g",
+    "kcal": 40,
+    "bialko": 8,
+    "grupa": null,
+    "uwaga": null,
+    "kategoria": "zapas",
+    "ref": "s2"
+   },
+   {
+    "nazwa": "banan",
+    "produkt": "banan",
+    "ilosc": 0.5,
+    "jednostka": "szt.",
+    "kcal": 45,
+    "bialko": 0,
+    "grupa": null,
+    "uwaga": null,
+    "kategoria": "świeże",
+    "ref": "s3"
+   },
+   {
+    "nazwa": "owoce mrożone",
+    "produkt": "owoce mrożone",
+    "ilosc": 125,
+    "jednostka": "g",
+    "kcal": 50,
+    "bialko": 1,
+    "grupa": null,
+    "uwaga": null,
+    "kategoria": "zamrażarka",
+    "ref": "s4"
+   }
+  ],
+  "przyprawy": [],
+  "razem": {
+   "kcal": 273,
+   "bialko": 25
+  },
+  "na_porcje": {
+   "kcal": 273,
+   "bialko": 25
+  },
+  "tylko_wybor": false,
+  "weekend": false,
+  "warianty": [],
+  "kroki": [
+   "Do kielicha wkładaj w tej kolejności: mleko, skyr, odżywka, banan (obrany), na końcu owoce mrożone. Tak blender nie stanie.",
+   "Blenduj 30–45 s na wysokich obrotach, aż będzie gładko.",
+   "Za gęsty? Dolej 30–50 ml wody (0 kcal)."
+  ],
+  "odgrzewanie": null,
+  "uwaga": null,
+  "wieczorem": [],
+  "podzial": {
+   "ona": "wypija całość · 273 kcal, 25 g białka",
+   "on": "nie pije — ma swoje drugie śniadanie (niżej)",
+   "ona_kcal": 273,
+   "ona_bialko": 25,
+   "on_kcal": null,
+   "on_bialko": null
+  },
+  "zrodlo": [
+   "dodane do bazy"
+  ],
+  "wystapienia": [],
+  "pora": "13:00",
+  "smaki": [
+   "wanilia",
+   "natural",
+   "banan",
+   "jagoda",
+   "karmel",
+   "malina",
+   "orzech",
    "truskawka"
   ],
   "kroki_liczby": [
@@ -25924,354 +20226,11 @@
      "s4",
      1.0,
      0
-    ],
-    [
-     "s5",
-     1.0,
-     0
-    ],
-    [
-     "s6",
-     1.0,
-     0
     ]
    ],
    [],
    []
   ],
-  "masa_g": 305
- },
- {
-  "id": "k39-tropikalny-z-chia-maly",
-  "typ": "koktajl_maly",
-  "porcje": 1,
-  "kod": "K39",
-  "nazwa": "Tropikalny z owocami i chia (mały)",
-  "dodane": true,
-  "czas": null,
-  "sprzet": null,
-  "skladniki": [
-   {
-    "nazwa": "mleko 2%",
-    "produkt": "mleko 2%",
-    "ilosc": 125,
-    "jednostka": "ml",
-    "kcal": 62,
-    "bialko": 4,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "świeże",
-    "ref": "s0"
-   },
-   {
-    "nazwa": "skyr naturalny",
-    "produkt": "skyr naturalny",
-    "ilosc": 150,
-    "jednostka": "g",
-    "kcal": 94,
-    "bialko": 16,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "świeże",
-    "ref": "s1"
-   },
-   {
-    "nazwa": "odżywka waniliowa lub kokosowa",
-    "produkt": "odżywka białkowa",
-    "ilosc": 15.0,
-    "jednostka": "g",
-    "kcal": 60,
-    "bialko": 11,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zapas",
-    "ref": "s2"
-   },
-   {
-    "nazwa": "owoce mrożone",
-    "produkt": "owoce mrożone",
-    "ilosc": 75,
-    "jednostka": "g",
-    "kcal": 30,
-    "bialko": 1,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zamrażarka",
-    "ref": "s3"
-   },
-   {
-    "nazwa": "chia",
-    "produkt": "chia",
-    "ilosc": 7.5,
-    "jednostka": "g",
-    "kcal": 37,
-    "bialko": 1,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zapas",
-    "ref": "s4"
-   },
-   {
-    "nazwa": "miód",
-    "produkt": "miód",
-    "ilosc": 1,
-    "jednostka": "łyż.",
-    "kcal": 60,
-    "bialko": 0,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zapas",
-    "ref": "s5"
-   }
-  ],
-  "przyprawy": [],
-  "razem": {
-   "kcal": 344,
-   "bialko": 33
-  },
-  "na_porcje": {
-   "kcal": 344,
-   "bialko": 33
-  },
-  "tylko_wybor": false,
-  "weekend": false,
-  "warianty": [],
-  "kroki": [
-   "Do kielicha wkładaj w tej kolejności: mleko, skyr, odżywka, chia, miód, na końcu mrożone owoce. Tak blender nie stanie. Wypij od razu, chia po kilku minutach zagęszcza koktajl.",
-   "Blenduj 30–45 s na wysokich obrotach, aż będzie gładko.",
-   "Za gęsty? Dolej 30–50 ml wody (0 kcal)."
-  ],
-  "odgrzewanie": null,
-  "uwaga": null,
-  "wieczorem": [],
-  "podzial": {},
-  "zrodlo": [
-   "dodane do bazy"
-  ],
-  "wystapienia": [],
-  "pora": "13:00",
-  "smaki": [
-   "tropik",
-   "kokos",
-   "banan",
-   "wanilia",
-   "natural"
-  ],
-  "kroki_liczby": [
-   [],
-   [],
-   [
-    [
-     "50 ml",
-     null,
-     1
-    ]
-   ]
-  ],
-  "kroki_skl": [
-   [
-    [
-     "s0",
-     1.0,
-     0
-    ],
-    [
-     "s1",
-     1.0,
-     0
-    ],
-    [
-     "s2",
-     1.0,
-     0
-    ],
-    [
-     "s3",
-     1.0,
-     0
-    ],
-    [
-     "s4",
-     1.0,
-     0
-    ],
-    [
-     "s5",
-     1.0,
-     0
-    ]
-   ],
-   [],
-   []
-  ],
-  "masa_g": 370
- },
- {
-  "id": "k40-bananowo-czekoladowy-z-orzechami-wloskimi-maly",
-  "typ": "koktajl_maly",
-  "porcje": 1,
-  "kod": "K40",
-  "nazwa": "Bananowo-czekoladowy z orzechami włoskimi (mały)",
-  "dodane": true,
-  "czas": null,
-  "sprzet": null,
-  "skladniki": [
-   {
-    "nazwa": "mleko 2%",
-    "produkt": "mleko 2%",
-    "ilosc": 125,
-    "jednostka": "ml",
-    "kcal": 62,
-    "bialko": 4,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "świeże",
-    "ref": "s0"
-   },
-   {
-    "nazwa": "skyr naturalny",
-    "produkt": "skyr naturalny",
-    "ilosc": 150,
-    "jednostka": "g",
-    "kcal": 94,
-    "bialko": 16,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "świeże",
-    "ref": "s1"
-   },
-   {
-    "nazwa": "odżywka bananowa lub czekoladowa",
-    "produkt": "odżywka białkowa",
-    "ilosc": 15.0,
-    "jednostka": "g",
-    "kcal": 60,
-    "bialko": 11,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zapas",
-    "ref": "s2"
-   },
-   {
-    "nazwa": "banan",
-    "produkt": "banan",
-    "ilosc": 0.5,
-    "jednostka": "szt.",
-    "kcal": 45,
-    "bialko": 0,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "świeże",
-    "ref": "s3"
-   },
-   {
-    "nazwa": "kakao gorzkie",
-    "produkt": "kakao gorzkie",
-    "ilosc": 1,
-    "jednostka": "łyżecz.",
-    "kcal": 20,
-    "bialko": 1,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zapas",
-    "ref": "s4"
-   },
-   {
-    "nazwa": "orzechy włoskie",
-    "produkt": "orzechy włoskie",
-    "ilosc": 7.5,
-    "jednostka": "g",
-    "kcal": 49,
-    "bialko": 1,
-    "grupa": null,
-    "uwaga": null,
-    "kategoria": "zapas",
-    "ref": "s5"
-   }
-  ],
-  "przyprawy": [],
-  "razem": {
-   "kcal": 331,
-   "bialko": 34
-  },
-  "na_porcje": {
-   "kcal": 331,
-   "bialko": 34
-  },
-  "tylko_wybor": false,
-  "weekend": false,
-  "warianty": [],
-  "kroki": [
-   "Do kielicha wkładaj w tej kolejności: mleko, skyr, odżywka, kakao, orzechy, na końcu banan. Tak blender nie stanie.",
-   "Blenduj 30–45 s na wysokich obrotach, aż będzie gładko.",
-   "Za gęsty? Dolej 30–50 ml wody (0 kcal)."
-  ],
-  "odgrzewanie": null,
-  "uwaga": null,
-  "wieczorem": [],
-  "podzial": {},
-  "zrodlo": [
-   "dodane do bazy"
-  ],
-  "wystapienia": [],
-  "pora": "13:00",
-  "smaki": [
-   "banan",
-   "czekolada",
-   "orzech",
-   "kokos",
-   "karmel",
-   "wanilia",
-   "natural",
-   "ciastko"
-  ],
-  "kroki_liczby": [
-   [],
-   [],
-   [
-    [
-     "50 ml",
-     null,
-     1
-    ]
-   ]
-  ],
-  "kroki_skl": [
-   [
-    [
-     "s0",
-     1.0,
-     0
-    ],
-    [
-     "s1",
-     1.0,
-     0
-    ],
-    [
-     "s2",
-     1.0,
-     0
-    ],
-    [
-     "s3",
-     1.0,
-     0
-    ],
-    [
-     "s4",
-     1.0,
-     0
-    ],
-    [
-     "s5",
-     1.0,
-     0
-    ]
-   ],
-   [],
-   []
-  ],
-  "masa_g": 300
+  "masa_g": 445
  }
 ]

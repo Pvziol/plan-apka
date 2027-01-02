@@ -699,7 +699,7 @@ const FORMY = {
   'brokuł mrożony': ['brokuł', 'brokułu', 'brokuł', 'brokułem', 'brokuły'], 'kalafior mrożony': ['kalafior', 'kalafiora', 'kalafior', 'kalafiorem', 'kalafiory'], 'kapusta biała': ['kapusta', 'kapusty', 'kapustę', 'kapustą', 'kapusty'],
   'cukinia': ['cukinia', 'cukinii', 'cukinię', 'cukinią', 'cukinie'], 'dynia piżmowa': ['dynia', 'dyni', 'dynię', 'dynią', 'dynie'],
   'marchew': ['marchew', 'marchwi', 'marchew', 'marchwią', 'marchewki'], 'seler korzeniowy': ['seler', 'selera', 'seler', 'selerem', 'selery'], 'pietruszka (korzeń)': ['pietruszka', 'pietruszki', 'pietruszkę', 'pietruszką', 'pietruszki'],
-  'szpinak mrożony': ['szpinak', 'szpinaku', 'szpinak', 'szpinakiem', 'szpinaki'], 'sałata': ['sałata', 'sałaty', 'sałatę', 'sałatą', 'sałaty'],
+  'szpinak mrożony': ['szpinak', 'szpinaku', 'szpinak', 'szpinakiem', 'szpinaki'],
   'por': ['por', 'pora', 'pora', 'porem', 'pory'], 'cebula': ['cebula', 'cebuli', 'cebulę', 'cebulą', 'cebule'],
   'papryka': ['papryka', 'papryki', 'paprykę', 'papryką', 'papryki'], 'ogórek świeży': ['ogórek', 'ogórka', 'ogórka', 'ogórkiem', 'ogórki'], 'pieczarki': ['pieczarki', 'pieczarek', 'pieczarki', 'pieczarkami', 'pieczarki'],
   'ryż': ['ryż', 'ryżu', 'ryż', 'ryżem', 'ryże'], 'kasza gryczana': ['kasza', 'kaszy', 'kaszę', 'kaszą', 'kasze'], 'kasza bulgur': ['bulgur', 'bulguru', 'bulgur', 'bulgurem', 'bulgury'], 'kuskus': ['kuskus', 'kuskusu', 'kuskus', 'kuskusem', 'kuskusy'],
@@ -946,7 +946,7 @@ async function wczytajBaze() {
   ceny = (cenyDane && cenyDane.ceny) || {}; promocje = (cenyDane && cenyDane.promocje) || [];
   DB.jedzenie = jedz;
   DB.dania.clear();
-  for (const d of dania.concat(dodane, wlasneDania.map(x => JSON.parse(JSON.stringify(x))))) { normalizujPomidory(d); normalizujScalone(d); normalizujOwoce(d); normalizujLyzki(d); normalizujPuszki(d); normalizujNazwy(d); DB.dania.set(d.id, d); }
+  for (const d of dania.concat(dodane, wlasneDania.map(x => JSON.parse(JSON.stringify(x))))) { normalizujPomidory(d); normalizujScalone(d); normalizujOwoce(d); normalizujLyzki(d); normalizujPuszki(d); normalizujNazwy(d); if (d.frytki) for (const f of [normalizujPomidory, normalizujScalone, normalizujOwoce, normalizujLyzki, normalizujPuszki, normalizujNazwy]) f(d.frytki); DB.dania.set(d.id, d); }
   const wsz = [...DB.dania.values()];
   const typ = (...t) => wsz.filter(d => t.includes(d.typ));
   DB.pula = {
@@ -1555,14 +1555,63 @@ function zachowajZjedzone(naj, sloty) {
   return blok;
 }
 // Jeśli w planie jest danie, którego już nie ma w bazie (np. usunięte), zastępuję je innym z tej samej grupy i synchronizuję zmianę.
-// Koktajle różniły się tylko nazwą mrożonych owoców (zawsze ta sama mieszanka), więc powtórki zostały scalone. Stare wybory w planie i oceny przechodzą na odpowiednik.
-const STARE_DANIA = { 'k8-mango-z-granola': 'k5-truskawkowy-z-granola', 'k16-brzoskwiniowy-z-granola': 'k5-truskawkowy-z-granola', 'k11-wisniowy-z-granola-maly': 'k15-mango-z-granola-maly', 'k13-brzoskwiniowo-waniliowy-maly': 'k15-mango-z-granola-maly', 'k17-bananowo-czekoladowy': 'k2-kakaowo-orzechowy' };
+// Koktajle to tylko skyr, mleko, odżywka i ewentualnie owoce (smak daje odżywka), więc przepisy o tym samym składzie zostały scalone. Stare wybory w planie i oceny przechodzą na odpowiednik.
+const STARE_DANIA = {
+  'k2-kakaowo-orzechowy-maly': 'k28-kokosowo-bananowy-maly',
+  'k3-malinowo-bananowy-z-maslem-orzechowym-maly': 'k36-truskawkowo-bananowy-maly',
+  'k5-truskawkowy-z-granola': 'k4-jagodowy-klasyk',
+  'k7-malinowo-waniliowy': 'k36-truskawkowo-bananowy',
+  'k3-malinowo-bananowy-z-maslem-orzechowym': 'k36-truskawkowo-bananowy',
+  'k2-kakaowo-orzechowy': 'k28-kokosowo-bananowy',
+  'k9-wisniowo-kakaowy': 'k4-jagodowy-klasyk',
+  'k20-pistacjowy-z-miodem-i-wanilia': 'k29-kokosowy-waniliowy',
+  'k21-pistacjowo-czekoladowy': 'k29-kokosowy-waniliowy',
+  'k22-pistacjowo-kokosowy': 'k29-kokosowy-waniliowy',
+  'k23-pistacjowe-latte': 'k29-kokosowy-waniliowy',
+  'k25-kokosowo-czekoladowy': 'k29-kokosowy-waniliowy',
+  'k26-kokosowy-z-ananasem': 'k4-jagodowy-klasyk',
+  'k27-kokosowo-mango': 'k4-jagodowy-klasyk',
+  'k30-czekoladowo-malinowy': 'k4-jagodowy-klasyk',
+  'k31-ciasteczkowy-z-granola': 'k29-kokosowy-waniliowy',
+  'k32-slony-karmel-z-daktylami': 'k24-pistacjowy-z-daktylami',
+  'k33-kawowy-z-bananem': 'k28-kokosowo-bananowy',
+  'k34-orzechowy-z-platkami': 'k28-kokosowo-bananowy',
+  'k35-cynamonowy-churros': 'k28-kokosowo-bananowy',
+  'k37-jagodowy-z-platkami': 'k4-jagodowy-klasyk',
+  'k38-sernikowy-z-cytryna': 'k29-kokosowy-waniliowy',
+  'k39-tropikalny-z-chia': 'k4-jagodowy-klasyk',
+  'k40-bananowo-czekoladowy-z-orzechami-wloskimi': 'k28-kokosowo-bananowy',
+  'k20-pistacjowy-z-miodem-i-wanilia-maly': 'k29-kokosowy-waniliowy-maly',
+  'k21-pistacjowo-czekoladowy-maly': 'k29-kokosowy-waniliowy-maly',
+  'k22-pistacjowo-kokosowy-maly': 'k29-kokosowy-waniliowy-maly',
+  'k23-pistacjowe-latte-maly': 'k29-kokosowy-waniliowy-maly',
+  'k25-kokosowo-czekoladowy-maly': 'k29-kokosowy-waniliowy-maly',
+  'k26-kokosowy-z-ananasem-maly': 'k15-mango-z-granola-maly',
+  'k27-kokosowo-mango-maly': 'k15-mango-z-granola-maly',
+  'k30-czekoladowo-malinowy-maly': 'k15-mango-z-granola-maly',
+  'k31-ciasteczkowy-z-granola-maly': 'k29-kokosowy-waniliowy-maly',
+  'k32-slony-karmel-z-daktylami-maly': 'k24-pistacjowy-z-daktylami-maly',
+  'k33-kawowy-z-bananem-maly': 'k28-kokosowo-bananowy-maly',
+  'k34-orzechowy-z-platkami-maly': 'k28-kokosowo-bananowy-maly',
+  'k35-cynamonowy-churros-maly': 'k28-kokosowo-bananowy-maly',
+  'k37-jagodowy-z-platkami-maly': 'k15-mango-z-granola-maly',
+  'k38-sernikowy-z-cytryna-maly': 'k29-kokosowy-waniliowy-maly',
+  'k39-tropikalny-z-chia-maly': 'k15-mango-z-granola-maly',
+  'k40-bananowo-czekoladowy-z-orzechami-wloskimi-maly': 'k28-kokosowo-bananowy-maly',
+  'k8-mango-z-granola': 'k4-jagodowy-klasyk',
+  'k16-brzoskwiniowy-z-granola': 'k4-jagodowy-klasyk',
+  'k11-wisniowy-z-granola-maly': 'k15-mango-z-granola-maly',
+  'k13-brzoskwiniowo-waniliowy-maly': 'k15-mango-z-granola-maly',
+  'k17-bananowo-czekoladowy': 'k28-kokosowo-bananowy',
+};
 function migrujDania() {
   const zm = [], nowy = id => STARE_DANIA[id];
   const tydzien = (tyg, sciezka, zapisz) => {
     let ile = zm.length;
     tyg.dni.forEach((day, i) => {
       const p = [...sciezka, String(i)];
+      const byly = []; for (const [sl, id] of [['sn', day.sn], ['k18', day.k18], ['m13', day.m13 && day.m13.wsp], ['m13ona', day.m13 && day.m13.ona], ['m13on', day.m13 && day.m13.on], ...OS.flatMap(os => ['sn', 'm13', 'ob', 'k18'].map(b => [nazwaSl(b, os), day.dla && day.dla[os] && day.dla[os][b]]))]) if (nowy(id)) byly.push(sl);
+      for (const sl of byly) for (const pole of ['fix', 'zam']) if (day[pole] && day[pole][sl]) { delete day[pole][sl]; zm.push([[...p, pole, sl], undefined]); }
       for (const k of ['sn', 'k18']) if (nowy(day[k])) { day[k] = nowy(day[k]); zm.push([[...p, k], day[k]]); }
       for (const k of ['wsp', 'ona', 'on']) if (day.m13 && nowy(day.m13[k])) { day.m13[k] = nowy(day.m13[k]); zm.push([[...p, 'm13', k], day.m13[k]]); }
       for (const os of OS) for (const b of ['sn', 'm13', 'ob', 'k18']) { const id = day.dla && day.dla[os] && day.dla[os][b]; if (id && nowy(id)) { day.dla[os][b] = nowy(id); zm.push([[...p, 'dla', os, b], nowy(id)]); } }
@@ -2188,7 +2237,7 @@ let _bezAuto = 0, _autoTyg = null, _autoCache = { sig: '', mapa: {} }, _stratyCa
 // Ile dni po otwarciu opakowania resztka nadaje się do jedzenia. Brak wpisu = produkt trwały (suche, tłuszcze, słoiki): jego resztka nie jest stratą.
 const OTWARTE_DNI = { 'passata': 5, 'pomidory krojone (puszka)': 4, 'kukurydza konserwowa': 4, 'ciecierzyca z puszki (odsączona)': 4, 'fasola czerwona z puszki (odsączona)': 4, 'ananas z puszki (mała 230 g)': 4,
   'jogurt naturalny': 6, 'skyr naturalny': 6, 'śmietana 12%': 5, 'serek wiejski': 4, 'twaróg półtłusty': 5, 'feta': 7, 'ser topiony': 10, 'ser żółty': 14, 'szynka w plastrach': 4, 'kiełbasa biała': 5, 'łosoś wędzony': 3, 'mleko 2%': 5,
-  'sałata': 3, 'pieczarki': 4, 'cukinia': 6, 'dynia piżmowa': 7, 'papryka': 7, 'pomidorki koktajlowe': 5, 'ogórek świeży': 5, 'awokado': 3, 'gnocchi': 5, 'rzodkiewka (pęczek)': 5, 'bułka pełnoziarnista': 3, 'bagietka': 2 };
+  'pieczarki': 4, 'cukinia': 6, 'dynia piżmowa': 7, 'papryka': 7, 'pomidorki koktajlowe': 5, 'ogórek świeży': 5, 'awokado': 3, 'gnocchi': 5, 'rzodkiewka (pęczek)': 5, 'bułka pełnoziarnista': 3, 'bagietka': 2 };
 // Produkty, które w przepisie można podmienić na prawie to samo: produkt → [[zamiennik, tryb]]. „masa” = tyle samo gramów, „kcal” = tyle samo kalorii.
 const ROWNOW = new Map([
   ['pomidory krojone (puszka)', [['passata', 'masa']]],
@@ -2322,8 +2371,13 @@ function ustawNaKlonie(t, d, slot, id, c) {
 }
 // „Brak w sklepie → pomiń”: wartość „-” w zamiennikach posiłku usuwa składnik z przepisu, listy zakupów i lodówki (day.zam[slot][produkt] = '-'); '' = wróć do oryginału.
 const BRAK_SKL = '-';
+// „Zamień na frytki”: danie z ziemniakami ma w danych drugi wariant (d.frytki). Wybór siedzi przy posiłku: day.fr[slot] = id dania,
+// więc po zmianie dania nie przechodzi na następne. rysId = osobny rysunek (bez zdjęcia z puree czy gotowanymi ziemniakami).
+const wariantFrytki = d => Object.assign({}, d, d.frytki, { frytki: d.frytki, zFrytkami: true, rysId: d.id + '#fr', _tw: undefined, _szuk: undefined });
+const saFrytki = (day, slot, dish) => !!(dish && dish.frytki && day && day.fr && day.fr[slot] === dish.id);
 function zamienione(dish, day, slot, auto) {
   if (!dish) return dish;
+  if (saFrytki(day, slot, dish)) dish = wariantFrytki(dish);
   const gl = zamiennik[dish.id] || {}, ml = (day && day.zam && day.zam[slot]) || {}, m = {}, au = {};
   for (const k of new Set([...Object.keys(gl), ...Object.keys(ml)])) { const v = k in ml ? ml[k] : gl[k]; if (v) m[k] = v; }       // wartość '' w posiłku = wróć do oryginału
   if (auto) for (const [p, a] of Object.entries(auto)) if (!(p in gl) && !(p in ml) && dish.skladniki.some(i => i.produkt === p)) { m[p] = a.p; au[p] = a; }    // automat tylko tam, gdzie nic nie wybrano ręcznie
@@ -2404,6 +2458,17 @@ function przelaczOwoce(d, slot, p) {
   const on = !day.bezOw[slot][p]; if (on) day.bezOw[slot][p] = true; else delete day.bezOw[slot][p];
   LS.set('plan', plan); Z([[['dni', d, 'bezOw', slot, p], on ? true : undefined]]);
 }
+function frytkiWybor(g) {
+  if (!g.dish.frytki) return '';
+  return `<button type="button" class="btn szeroki frytki-przel" data-frytki="${g.d}:${g.slot}" style="margin-top:12px">${g.dish.zFrytkami ? 'Wróć do ziemniaków' : 'Zamień na frytki'}</button>`;
+}
+function przelaczFrytki(g) {
+  if (dniGarnka(g).some(dd => zuzyte[kluczZ(dd, g.slot)])) { pokazToast('Najpierw odznacz „zjedzone” przy tym posiłku.'); return false; }
+  const day = plan.dni[g.d], on = !g.dish.zFrytkami; day.fr = day.fr || {};
+  if (on) day.fr[g.slot] = g.dish.id; else delete day.fr[g.slot];
+  LS.set('plan', plan); Z([[['dni', g.d, 'fr', g.slot], on ? g.dish.id : undefined]]);
+  return true;
+}
 // Danie „na 2 dni” wybrane na jeden dzień: wyrzuca zdania o przełożeniu połowy do pojemnika na jutro (kroki i uwaga).
 const naJedenDzien = g => !!(g && g.dish && g.dish.typ === 'obiad_2dni' && Array.isArray(g.porcje) && g.porcje.length && dniGarnka(g).length === 1);
 const bezJutra = t => String(t).split(/(?<=[.!?])\s+/).filter(z => !(/jutro/i.test(z) && /(pojemnik|przełóż|przełóż)/i.test(z))).join(' ').trim();
@@ -2440,6 +2505,7 @@ function pokazPrzepis(g, spont) {
     ${osobyP.length > 1 ? `<p class="garnek-et">${dni > 1 ? `Jedno gotowanie na ${dni} dni · porcja na dzień` : 'Jedno przygotowanie, dwie porcje'}</p>` : ''}
     <div class="porcje n${osobyP.length}">${blokiP}</div>
     ${notaPominietych(g)}${notaPrepu(g)}
+    ${innyTydz || spont || g.d == null || g.slot === 'spont' ? '' : frytkiWybor(g)}
     ${(() => { const zl = dish.skladniki.filter(i => i.zam); return zl.length ? `<div class="uwaga zam-uwaga"><b>Zamienione składniki</b><br>${zl.map(i => `${esc(i.zam.z)} → <b>${esc(i.produkt)}</b>${i.zam.auto ? ` (${esc(i.zam.auto)})` : ''}`).join(', ')}. Gramatury w tabeli i w krokach są już przeliczone; w krokach czytaj nowy składnik.</div>` : ''; })()}
     ${krokiP.length ? `<div class="seg prz-seg" role="tablist">${[['skl', 'Składniki'], ['kroki', `Kroki (${krokiP.length})`]].map(([id, et]) => `<button role="tab" data-prz="${id}" aria-selected="${zakl === id}" class="${zakl === id ? 'akt' : ''}">${et}</button>`).join('')}</div>` : ''}
     <div data-prz-panel="skl" ${zakl === 'skl' ? '' : 'hidden'}><h3>Składniki — ${opisGarnka(g)}</h3>${koszt}
@@ -2495,7 +2561,7 @@ const ALIASY = [
   ['kukurydza konserwowa', /^kukurydza\b|kukurydza (konserw|z puszki|w puszce|slodka)/], ['ciecierzyca z puszki (odsączona)', /ciecierzyc/], ['fasola czerwona z puszki (odsączona)', /fasol/], ['soczewica czerwona', /soczewic/], ['ogórek kiszony', /korniszon|ogorki kiszon|ogorek kiszon/],
   ['ogórek świeży', /ogork|ogorek/], ['cebula', /^cebul(?!k|a prazon)/], ['papryka', /^papryk(?!a mielon|a wedzon)/], ['pomidorki koktajlowe', /koktajl|cherry|^pomidor(?!y krojon|y w |y suszon|y pelati)/],
   ['marchew', /marchew/], ['ziemniaki', /ziemniak/], ['bataty', /batat/], ['por', /^por\b/], ['seler korzeniowy', /^seler/], ['natka pietruszki', /natk/], ['koperek', /koper/], ['szczypiorek', /szczypior/], ['imbir', /imbir/], ['papryczka chili', /^papryczk|^chili/], ['cytryna', /^cytryn/], ['limonka', /^limonk/], ['pietruszka (korzeń)', /pietruszk/], ['brokuł mrożony', /brokul/], ['kalafior mrożony', /kalafior/], ['cukinia', /cukini/],
-  ['sałata', /^salat|rukola|roszponka|mix salat/], ['szpinak mrożony', /szpinak/], ['pieczarki', /pieczark/], ['awokado', /awokad/], ['banan', /banan/], ['jabłko', /jablk/], ['dynia piżmowa', /^dyni/], ['rzodkiewka (pęczek)', /rzodkiew/],
+  ['szpinak mrożony', /szpinak/], ['pieczarki', /pieczark/], ['awokado', /awokad/], ['banan', /banan/], ['jabłko', /jablk/], ['dynia piżmowa', /^dyni/], ['rzodkiewka (pęczek)', /rzodkiew/],
   ['tortilla pełnoziarnista', /tortill/], ['chleb żytni', /chleb|pieczywo (zytnie|razowe)/], ['bułka pełnoziarnista', /^bulk/], ['pieczywo chrupkie', /chrupk/], ['paluszki rybne', /paluszki rybne/],
   ['owoce mrożone', /maliny|truskawk|jagod|owoce mrozon|mrozone owoce|mieszanka owocow mrozon|^mango|tropikaln/], ['ananas z puszki (mała 230 g)', /ananas/],
   ['orzechy włoskie', /orzechy wloskie|orzech wloski/], ['orzeszki ziemne', /orzeszki/], ['sezam', /^sezam/], ['chia', /^chia|nasiona chia/], ['pesto bazyliowe', /pesto/], ['chrzan', /chrzan/], ['mąka pszenna', /make pszenna|^maka\b/],
@@ -3271,7 +3337,7 @@ function widokRanking() {
 }
 // ---------- sezonowość ----------
 // Świeże warzywa i owoce z krajowej uprawy: w których miesiącach (1–12) są w sezonie. Produkty bez wpisu (marchew, ziemniaki, cebula, banany…) są neutralne.
-const SEZON = { 'pomidorki koktajlowe': [6, 7, 8, 9, 10], 'ogórek świeży': [5, 6, 7, 8, 9], papryka: [7, 8, 9, 10], cukinia: [6, 7, 8, 9, 10], 'rzodkiewka (pęczek)': [4, 5, 6, 9], 'dynia piżmowa': [9, 10, 11, 12], 'sałata': [5, 6, 7, 8, 9], 'jabłko': [8, 9, 10, 11, 12, 1, 2, 3] };
+const SEZON = { 'pomidorki koktajlowe': [6, 7, 8, 9, 10], 'ogórek świeży': [5, 6, 7, 8, 9], papryka: [7, 8, 9, 10], cukinia: [6, 7, 8, 9, 10], 'rzodkiewka (pęczek)': [4, 5, 6, 9], 'dynia piżmowa': [9, 10, 11, 12], 'jabłko': [8, 9, 10, 11, 12, 1, 2, 3] };
 const miesiac = () => new Date().getMonth() + 1;
 function sezonDania(d) {
   const m = miesiac(), w = [], poza = [];
@@ -6401,6 +6467,7 @@ document.addEventListener('click', async e => {
   if (t.dataset.dalejWiecej !== undefined) { dalejWiecej = t.dataset.dalejWiecej === '1'; rysuj(); return; }
   if (t.dataset.dopToggle) { dopDzien = !dopDzien; otwartyDzien = otwartyDzien; rysuj(); return; }
   if (t.dataset.blok) { const [dd, sl] = t.dataset.blok.split(':'), day = plan.dni[+dd]; day.blok = day.blok || {}; if (day.blok[sl]) delete day.blok[sl]; else day.blok[sl] = true; LS.set('plan', plan); Z([[['dni', +dd, 'blok'], Object.keys(day.blok).length ? day.blok : undefined]]); otwartyDzien = +dd; rysuj(); pokazToast(day.blok[sl] ? 'Zablokowane: zostanie przy ponownym losowaniu tygodnia' : 'Odblokowane'); return; }
+  if (t.dataset.frytki) { const [d, sl] = t.dataset.frytki.split(':'), znajdz = () => oblicz(plan, cele()).garnki.find(x => x.d === +d && x.slot === sl), g = znajdz(); if (g && przelaczFrytki(g)) { window._przTab = null; rysuj(); const g2 = znajdz(); if (g2) pokazPrzepis(g2, false); } return; }
   if (t.dataset.bezow) { const [d, sl, p] = t.dataset.bezow.split(':'), wOknie = !$('#modal').hidden; przelaczOwoce(+d, sl, p); if (wOknie) { const g2 = oblicz(plan, cele()).garnki.find(x => x.d === +d && x.slot === sl); if (g2) pokazPrzepis(g2, false); odroczone = true; } else rysuj(); return; }
   if (t.dataset.pozaSkan) { skanDlaPoza = { nazwa: (($('#poza-n') || {}).value || '').trim() }; oknoSkaner('Zeskanuj kod z opakowania. Kalorie i makro wpiszę sam.'); return; }
   if (t.dataset.pozaG) { $('#poza-g').value = t.dataset.pozaG; pozaPrzeliczSkan(); return; }
@@ -6746,7 +6813,7 @@ window.App = {
     korekta = { ona: Object.assign({ kcal: 0, od: null, hist: [] }, data.korekta && data.korekta.ona), on: Object.assign({ kcal: 0, od: null, hist: [] }, data.korekta && data.korekta.on) };
     waga = { ona: (data.waga && data.waga.ona) || {}, on: (data.waga && data.waga.on) || {} };
     obw = { ona: (data.obw && data.obw.ona) || {}, on: (data.obw && data.obw.on) || {} };
-    porzadki(() => { uporzadkujTygodnie(); migrujNazwy(); migrujUjemneStany(); przeniesOceny(data.smaki, data.ulubOs); });
+    porzadki(() => { migrujDania(); uporzadkujTygodnie(); migrujNazwy(); migrujUjemneStany(); przeniesOceny(data.smaki, data.ulubOs); });
     if (window.Sync && window.Sync.swieze) {
       try { autoZjedz(); } catch (e) { /* nie może blokować synchronizacji */ }   // zanim miniony tydzień zniknie z tego telefonu
       if (window.Sync.stan === 'polaczony' && window.Sync.transakcja && zlozKsiege(data).length) window.Sync.transakcja(zlozKsiege, true);

@@ -1,25 +1,28 @@
 /* Plan · kierunek „marka dla dwojga”: granat i brzoskwinia, bloki koloru, duże liczby, kadry. Bez gradientów.
    ONA = brzoskwinia, ON = granat. Ładowane po style.css; bloki @media (prefers-color-scheme: dark) zawierają wyłącznie reguły ciemne. */
 :root {
-  --bg: #F2F3F7; --bg2: #F2F3F7; --card: #FFFFFF; --pole: #E8EAF2; --pole2: #D9DDEA;
-  --ink: #121C38; --mute: #525C7A; --line: #DCDFEA; --nav: #FFFFFF;
-  --akc: #A8421A; --akc-ink: #FFFFFF; --akc-tlo: #FFE7DB;
-  --prim: #121C38; --prim-ink: #FFFFFF;
-  --granat: #121C38; --granat-ink: #FFFFFF; --granat-mute: #B9C2DD; --granat-tor: #31406B;
+  /* warstwy: tło wyraźnie ciemniejsze od karty, karta z obrysem; akcent tylko na akcji i zaznaczeniu */
+  --bg: #E3E6EF; --bg2: #E3E6EF; --card: #FFFFFF; --pole: #EFF1F7; --pole2: #D8DCE9;
+  --ink: #101831; --mute: #454F6B; --line: #D3D7E5; --nav: #FFFFFF;
+  --akc: #A8421A; --akc-ink: #FFFFFF; --akc-tlo: #FCE7DD;
+  --prim: #A8421A; --prim-ink: #FFFFFF;
+  --granat: #FFFFFF; --granat-ink: #101831; --granat-mute: #454F6B; --granat-tor: #D8DCE9;
   --brz: #FFA47E; --brz-ink: #121C38; --brz-mute: #3A2A38;
-  --ona: #A8421A; --on: #24397A; --ona-tlo: #FFE7DB; --on-tlo: #E2E7F7;
-  --cien: 0 0 0 1px rgba(18, 28, 56, .07);  /* bez rozmycia: rozmyty cień na każdej karcie spowalniał rysowanie */ --cien-maly: 0 0 0 1px var(--line);
-  --r: 24px; --r-m: 16px; --r-l: 30px;
+  --ona: #A8421A; --on: #2B479C; --ona-tlo: #FCE7DD; --on-tlo: #E2E7F7;
+  --obrys: #C3C8DA;
+  --cien: 0 0 0 1px var(--obrys), 0 2px 0 1px rgba(16, 24, 49, .05);  /* bez rozmycia: rozmyty cień na każdej karcie spowalniał rysowanie */ --cien-maly: 0 0 0 1px var(--obrys);
+  --r: 22px; --r-m: 14px; --r-l: 28px;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #0A1022; --bg2: #0A1022; --card: #151D36; --pole: #1F2947; --pole2: #2B365A;
-    --ink: #F1F3FA; --mute: #A9B3D0; --line: #2A3558; --nav: #111931;
-    --akc: #FFA47E; --akc-ink: #0A1022; --akc-tlo: #38252B;
+    --bg: #04060D; --bg2: #04060D; --card: #19213B; --pole: #252F51; --pole2: #35416A;
+    --ink: #F4F6FC; --mute: #B6BFDA; --line: #313C63; --nav: #121930;
+    --akc: #FFA47E; --akc-ink: #0A1022; --akc-tlo: #3D2720;
     --prim: #FFA47E; --prim-ink: #0A1022;
-    --granat: #233159; --granat-ink: #FFFFFF; --granat-mute: #C2CAE4; --granat-tor: #3D4E82;
-    --ona: #FFA47E; --on: #B7C7FF; --ona-tlo: #38252B; --on-tlo: #233159;
-    --cien: 0 0 0 1px #222C4D; --cien-maly: 0 0 0 1px var(--line);
+    --granat: #19213B; --granat-ink: #F4F6FC; --granat-mute: #B6BFDA; --granat-tor: #35416A;
+    --ona: #FFA47E; --on: #AFC1FF; --ona-tlo: #3D2720; --on-tlo: #233159;
+    --obrys: #38446E;
+    --cien: 0 0 0 1px var(--obrys); --cien-maly: 0 0 0 1px var(--obrys);
   }
 }
 h1 { font-size: 2.125rem; letter-spacing: -.04em; }
@@ -1039,4 +1042,88 @@ details.wg-zwin > .karta { margin-top: 0; }
   #view .pl-p { grid-template-columns: 56px minmax(0, 1fr) auto; grid-template-areas: "foto tx tx" "por por akc" "menu menu menu" "zn zn zn" "ow ow ow"; }
   #view .pl-p.duzy { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "foto foto" "tx tx" "por akc" "menu menu" "zn zn" "ow ow"; }
   #view .pl-p > .pl-akc { flex-direction: row; justify-content: flex-end; }
+}
+
+/* ═════ PRZEJRZYSTOŚĆ: jedna pełna plama koloru na ekran (główna akcja), reszta to białe/neutralne karty ═════
+   ONA/ON rozróżnia kolor etykiety, nie wypełnione bloki. */
+#tabs { background: var(--nav); border-top: 1px solid var(--obrys); }
+#tabs button.akt { color: var(--akc); }
+#tabs button.akt svg { background: var(--akc-tlo); color: var(--akc); }
+
+/* nagłówki sekcji */
+#view h2 { letter-spacing: -.02em; }
+
+/* porcje ONA/ON */
+.dz-por, .dz-por.on, .porcja, .porcja.on { background: var(--pole); color: var(--ink); }
+.dz-por i, .porcja i, .porcja > span:first-child, .porcja > small:first-child { color: var(--ona); }
+.dz-por.on i, .porcja.on i, .porcja.on > span:first-child, .porcja.on > small:first-child { color: var(--on); }
+
+/* Dziś: postęp dnia cicho, najbliższe danie najważniejsze */
+.dz-post { gap: 6px; padding: 8px 14px 10px; }
+.dz-ile b { font-size: 1.1875rem; }
+.dz-hero { margin-bottom: 20px; }
+.dz-tytul h2, #view .dz-tytul h2 { font-size: 1.5rem; }
+.dz-hero .dz-por b { font-size: 1.375rem; }
+.dz-akcje .btn:not(.glowny):not(.hero-btn), .dz-akcje .btn.hero-btn.jasny { background: var(--card); box-shadow: inset 0 0 0 1.5px var(--obrys); }
+.dz-kiedy { box-shadow: 0 0 0 1px rgba(16, 24, 49, .18); }
+.dz-hero.ok { box-shadow: var(--cien); }
+
+/* zaznaczenie w przełącznikach: neutralne, żeby nie konkurowało z główną akcją */
+.seg, #modal-box .seg { background: var(--pole2); }
+.seg button.akt, #modal-box .seg button.akt, .seg.mini button.akt { background: var(--card); color: var(--ink); font-weight: 800; box-shadow: 0 1px 3px rgba(16, 24, 49, .22); }
+#view .ct-wid.seg button.akt { color: var(--ink); }
+@media (prefers-color-scheme: dark) {
+  .seg, #modal-box .seg { background: #101730; }
+  .seg button.akt, #modal-box .seg button.akt, .seg.mini button.akt { background: #3A4674; color: #FFFFFF; }
+}
+
+/* Plan */
+.pd.akt { background: var(--prim); color: var(--prim-ink); }
+.pl-dzis { background: var(--akc-tlo); color: var(--akc); }
+.pl-suma .on i, .pl-por .on i { background: var(--on); }
+.ct-dzien.dzis .ct-nag { background: var(--akc-tlo); color: var(--akc); }
+.plan-gora .btn { box-shadow: var(--cien); }
+
+/* Zakupy */
+.zk-skan { background: var(--card); color: var(--ink); box-shadow: var(--cien); }
+.zk-gora { box-shadow: var(--cien); margin: 1px 1px 4px; }
+#view details.zk-hero .wd-zmien { background: var(--pole); color: var(--ink); box-shadow: inset 0 0 0 1px var(--obrys); }
+#view details.zk-hero .zk-prog .pasek i { background: var(--akc); }
+#view details.zk-hero .zk-prog .zk-taniej { color: var(--akc); }
+.zk-gora .trasa-wiersz .chip { background: var(--pole); color: var(--ink); }
+.zk-gora .trasa-wiersz .chip.akt { background: var(--akc-tlo); color: var(--akc); box-shadow: inset 0 0 0 2px var(--akc); font-weight: 800; }
+#view details.zk-hero > .zk-wybor { border-top: 1px solid var(--line); }
+#view .zk-sek-gora .zk-ik { background: var(--card); color: var(--ink); box-shadow: var(--cien-maly); }
+#view .zk-poz input:checked + .zk-ptak { background: var(--akc); border-color: var(--akc); }
+#view .zk-poz input:checked + .zk-ptak::after { border-color: var(--akc-ink); }
+
+/* przepis i gotowanie */
+.prz-kroki li::before { background: var(--ink); color: var(--card); }
+.got-skl.on { background: var(--akc-tlo); color: var(--ink); box-shadow: inset 0 0 0 2px var(--akc); }
+.got-tm .btn { background: var(--akc-tlo); color: var(--akc); }
+details.prz-zwin .oc-b.akt { background: var(--prim); color: var(--prim-ink); }
+
+/* Więcej, podsumowanie, profile */
+.wc-dwoje { box-shadow: var(--cien); }
+.wc-os i { color: var(--ona); }
+.wc-os .on i { color: var(--on); }
+#view .kafel-ik { background: var(--pole); color: var(--ink); }
+.ps-hero { box-shadow: var(--cien); }
+.ps-hero .ps-kolo .w { stroke: var(--akc); }
+.ps-kom.on .pasek i { background: var(--on); }
+.os-gora, .os-karta.on .os-gora { background: var(--pole); color: var(--ink); }
+.bi-stan, .bi-stan.on { background: var(--card); color: var(--ink); box-shadow: var(--cien); }
+.bi-stan .pasek { background: var(--pole2); }
+.bi-stan .pasek i, .bi-stan.on .pasek i { background: var(--akc); }
+.wtile.akt.ona, .wtile.akt.on { background: var(--prim); color: var(--prim-ink); }
+.wyb-teraz, .dop-tag { background: var(--akc-tlo); color: var(--akc); }
+
+/* pływające paski zostają ciemne, żeby odcinały się od ekranu */
+#sync-pasek, #nowa-wersja, #smak-pasek { background: #1B2647; color: #FFFFFF; box-shadow: 0 0 0 1px #46548A, 0 8px 20px rgba(0, 0, 0, .3); }
+#sync-pasek small { color: #C2CAE4; }
+#sync-pasek > .ik, #nowa-wersja > .ik { color: #FFA47E; }
+/* okna: reguła o wyższej szczegółowości przebijała tor przełącznika, w ciemnym zaznaczenie ginęło */
+@media (prefers-color-scheme: dark) {
+  #modal-box:not(:has(.przepis-x)) .seg { background: #0E142A; }
+  #modal-box:not(:has(.przepis-x)) .seg button.akt { background: #45538A; color: #FFFFFF; }
 }

@@ -1457,7 +1457,7 @@
   });
   await test('Dania: frytki mrożone', 'frytki zawsze mrożone, gotowe z zamrażarki (nie ziemniaki do krojenia)', async () => {
     let n = 0;
-    for (const d of DB.dania.values()) {
+    for (const d of [...DB.dania.values()].flatMap(x => x.frytki ? [x, wariantFrytki(x)] : [x])) {
       const kr = (d.kroki || []).join(' ');
       prawda(!/ziemniaków obierz i pokrój w słupki|na frytki \(airfryer/i.test(kr), d.nazwa + ': w krokach nadal ziemniaki na frytki');
       prawda(!d.skladniki.some(i => /frytk/i.test(i.nazwa) && i.produkt === 'ziemniaki'), d.nazwa + ': ziemniaki zamiast frytek');
@@ -2201,7 +2201,8 @@
     for (const d of z) {
       const k = kandydat(); k.dni[0].ob = d.id; delete k.dni[0].dla; delete k.dni[0].nb; delete k.dni[0].pom; const w0 = oblicz(k, c); k.dni[0].fr = { ob: d.id }; const w1 = oblicz(k, c), g = w1.garnki.find(g => g.d === 0 && g.slot === 'ob');
       prawda(/frytkami/.test(g.dish.nazwa) && g.dish.kroki.some(t => /FRYTKI/.test(t)), 'brak wariantu ' + d.id);
-      prawda(!g.dish.skladniki.some(i => ['mleko 2%', 'masło'].includes(i.produkt)) && g.dish.skladniki.some(i => i.ref === 's9' && i.produkt === 'oliwa / olej'), 'składniki');
+      prawda(!g.dish.skladniki.some(i => ['ziemniaki', 'mleko 2%', 'masło'].includes(i.produkt)) && g.dish.skladniki.some(i => i.produkt === 'frytki mrożone'), 'składniki');
+      prawda(w1.zakupy === undefined || !JSON.stringify(w1.zakupy).includes('"ziemniaki"') || w0.garnki.some(x => x.d !== 0 && x.dish.skladniki.some(i => i.produkt === 'ziemniaki')), 'ziemniaki na liście');
       rowne(Math.round(w1.dni[0].on.kcal), Math.round(w0.dni[0].on.kcal), 'kcal');
       prawda(/Wróć do ziemniaków/.test(frytkiWybor(g)) && /Zamień na frytki/.test(frytkiWybor(w0.garnki.find(g => g.d === 0 && g.slot === 'ob'))), 'przycisk');
       prawda(Obr.svg(g.dish) !== Obr.svg(d), 'ten sam rysunek');

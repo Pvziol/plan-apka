@@ -1,6 +1,6 @@
 // Sieć najpierw, pamięć jako zapas: odświeżenie zawsze bierze nową bazę, a bez sieci działa ostatnia pobrana.
 // Obsługuję tylko pliki aplikacji i biblioteki Firebase — samego ruchu bazy (firestore.googleapis.com) nie dotykam.
-const CACHE = 'plan-v249';
+const CACHE = 'plan-v250';
 const PLIKI = ['./', 'index.html', 'style.css', 'marka.css', 'foto/lista.json', 'foto/podpisy.json', 'foto/autorzy.json', 'icons/maskable-512.png', 'app.js', 'ilustracje.js', 'obrazki.js', 'sync.js', 'manifest.json',
   'data/dania.json', 'data/dania-dodane.json', 'data/shake.json', 'data/opakowania.json', 'data/jedzenie.json', 'data/ceny.json', 'data/firebase.json',
   'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png'];

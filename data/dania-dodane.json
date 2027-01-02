@@ -3186,15 +3186,15 @@
      "ref": "s0"
     },
     {
-     "nazwa": "ziemniaki",
-     "produkt": "ziemniaki",
-     "ilosc": 600,
+     "nazwa": "frytki mrożone",
+     "produkt": "frytki mrożone",
+     "ilosc": 370,
      "jednostka": "g",
      "kcal": 480,
      "bialko": 12,
-     "grupa": null,
+     "grupa": "FRYTKI",
      "uwaga": null,
-     "kategoria": "zapas",
+     "kategoria": "zamrażarka",
      "ref": "s1"
     },
     {
@@ -3268,29 +3268,16 @@
      "uwaga": null,
      "kategoria": "świeże",
      "ref": "s8"
-    },
-    {
-     "nazwa": "oliwa / olej",
-     "produkt": "oliwa / olej",
-     "ilosc": 1,
-     "jednostka": "łyż.",
-     "kcal": 120,
-     "bialko": 0,
-     "grupa": "FRYTKI",
-     "uwaga": null,
-     "kategoria": "zapas",
-     "ref": "s9"
     }
    ],
    "razem": {
-    "kcal": 1150,
+    "kcal": 1030,
     "bialko": 82
    },
-   "czas": "55 min (dorsza rozmroź dzień wcześniej w lodówce)",
+   "czas": "35 min (dorsza rozmroź dzień wcześniej w lodówce)",
    "sprzet": "piekarnik lub airfryer, tarka",
    "kroki": [
-    "FRYTKI: ziemniaki (600 g) obierz lub dobrze wyszoruj, pokrój w słupki grubości ok. 1 cm, namocz 10 min w zimnej wodzie i bardzo dokładnie osusz ręcznikiem.",
-    "Frytki wymieszaj z 1 łyżką oliwy i ½ łyżeczki soli. Piekarnik 220°C (góra-dół): 35–40 min w jednej warstwie na papierze, w połowie przemieszaj. Albo airfryer 200°C: 18–22 min w dwóch turach, w połowie potrząśnij koszem.",
+    "FRYTKI: 370 g mrożonych frytek wysyp prosto z zamrażarki, nie rozmrażaj. Piekarnik 220°C (góra-dół): 25–30 min w jednej warstwie na papierze, w połowie przemieszaj. Albo airfryer 200°C: 15–18 min w dwóch turach, BEZ tłuszczu, w połowie potrząśnij koszem. Posól po upieczeniu.",
     "Dorsza (350 g) osusz ręcznikiem, podziel na 2 porcje. Natrzyj 1 łyżką oliwy, solą, pieprzem i sokiem z cytryny.",
     "Dorsza ułóż na kawałku papieru do pieczenia. Piekarnik: dołóż go na osobnej blasze na ostatnie 15 min pieczenia frytek. Airfryer: po frytkach 180°C, 10–12 min (frytki trzymaj w ciepłym piekarniku). Gotowy, gdy rozchodzi się widelcem na płatki.",
     "SURÓWKA: 2 marchewki zetrzyj na drobnej tarce, dodaj 2 ogórki kiszone w kostce (odciśnięte z soku), 100 g jogurtu, koperek, przeciśnięty czosnek, sól i pieprz."
@@ -3299,13 +3286,6 @@
     [
      [
       "s1",
-      1.0,
-      0
-     ]
-    ],
-    [
-     [
-      "s9",
       1.0,
       0
      ]
@@ -3354,12 +3334,11 @@
    "kroki_liczby": [
     [
      [
-      "600 g",
+      "370 g",
       "s1",
       1
      ]
     ],
-    [],
     [
      [
       "350 g",
@@ -4704,15 +4683,15 @@
      "ref": "s2"
     },
     {
-     "nazwa": "ziemniaki",
-     "produkt": "ziemniaki",
-     "ilosc": 500,
+     "nazwa": "frytki mrożone",
+     "produkt": "frytki mrożone",
+     "ilosc": 310,
      "jednostka": "g",
      "kcal": 400,
      "bialko": 10,
      "grupa": "FRYTKI",
      "uwaga": null,
-     "kategoria": "zapas",
+     "kategoria": "zamrażarka",
      "ref": "s3"
     },
     {
@@ -4750,29 +4729,16 @@
      "uwaga": null,
      "kategoria": "świeże",
      "ref": "s8"
-    },
-    {
-     "nazwa": "oliwa / olej",
-     "produkt": "oliwa / olej",
-     "ilosc": 1,
-     "jednostka": "łyż.",
-     "kcal": 120,
-     "bialko": 0,
-     "grupa": "FRYTKI",
-     "uwaga": null,
-     "kategoria": "zapas",
-     "ref": "s9"
     }
    ],
    "razem": {
-    "kcal": 1613,
+    "kcal": 1493,
     "bialko": 82
    },
-   "czas": "55 min",
+   "czas": "40 min",
    "sprzet": "patelnia, piekarnik lub airfryer",
    "kroki": [
-    "FRYTKI: ziemniaki (500 g) obierz lub dobrze wyszoruj, pokrój w słupki grubości ok. 1 cm, namocz 10 min w zimnej wodzie i bardzo dokładnie osusz ręcznikiem.",
-    "Frytki wymieszaj z 1 łyżką oliwy i ½ łyżeczki soli. Piekarnik 220°C (góra-dół): 35–40 min w jednej warstwie na papierze, w połowie przemieszaj. Albo airfryer 200°C: 18–22 min w dwóch turach, w połowie potrząśnij koszem.",
+    "FRYTKI: 310 g mrożonych frytek wysyp prosto z zamrażarki, nie rozmrażaj. Piekarnik 220°C (góra-dół): 25–30 min w jednej warstwie na papierze, w połowie przemieszaj. Albo airfryer 200°C: 15–18 min w dwóch turach, BEZ tłuszczu, w połowie potrząśnij koszem. Posól po upieczeniu.",
     "Mięso (350 g) wymieszaj z jajkiem, przeciśniętym czosnkiem, majerankiem, ½ łyżeczki soli i pieprzem. Mokrymi dłońmi uformuj 6 płaskich kotlecików (średnica ok. 7–8 cm, grubość 1,5 cm).",
     "Na średnim ogniu rozgrzej 1 łyżkę oliwy. Smaż kotleciki 4–5 min z każdej strony, aż będą rumiane i ścięte w środku.",
     "MIZERIA: 2 ogórki pokrój w cienkie plasterki, posól, po 5 min odciśnij wodę. Wymieszaj ze 100 g jogurtu i koperkiem."
@@ -4781,13 +4747,6 @@
     [
      [
       "s3",
-      1.0,
-      0
-     ]
-    ],
-    [
-     [
-      "s9",
       1.0,
       0
      ]
@@ -4832,12 +4791,11 @@
    "kroki_liczby": [
     [
      [
-      "500 g",
+      "310 g",
       "s3",
       1
      ]
     ],
-    [],
     [
      [
       "350 g",
